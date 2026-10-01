@@ -1,0 +1,519 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen3_1_7b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen3:1.7b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3? In particular, which assignment(s) did you substitute (and did you use the updated or original variable values) when you worked backward from Q: w = 0?",
+          "I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0). Which program lines did you use to get that, and did you mean v0 to be the value before or after the assignment?",
+          "Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3? Which part of the program prompt supports your answer?",
+          "Good \u2014 your final precondition P: w0 = -2v0 + u0 + 3 is correct, and you corrected the earlier confusion about u1 vs u0.",
+          "One remaining misconception to address: earlier you stated that if Q were w \u2265 0 the weakest precondition would be w0 + 2v0 \u2212 u0 \u2265 0. That drops the \u201c+3\u201d from u := u + 3. Can you redo part (3)(b) by starting from w3 \u2265 0 and performing the backward substitutions step by step (w2, then v2 using u1 = u0 + 3) and write the resulting inequality entirely in u0, v0, w0?",
+          "You're close, but there's an algebraic slip: check the signs on the u0 and constant terms. One step: write v2 = 2v0 - (u0 + 3) explicitly, then compute w3 = w0 + v2 and solve w3 >= 0 for w0.",
+          "You're still mixing signs in the isolation step. Starting from w0 + 2v0 - u0 - 3 >= 0, please do this one step: subtract 2v0 and add u0 + 3 to both sides, write the resulting inequality for w0, and state which term's sign changed compared to your previous answer.",
+          "Good \u2014 your last algebra is correct: w0 + 2v0 - u0 - 3 >= 0 rearranges to w0 >= u0 - 2v0 + 3.",
+          "One check (one step): give a concrete example of initial values u0, v0, w0 that satisfy w0 >= u0 - 2v0 + 3 but do not satisfy w0 = u0 - 2v0 + 3, and briefly explain (one sentence) why that example shows the inequality is weaker than the equality precondition.",
+          "You pointed to the right wording. One quick step: briefly explain why w3 denotes the post-state (the value after the third assignment), how each program line corresponds to u1, v2, w3, and why that makes it correct to start the weakest-precondition calculation from w3 \u2265 0 rather than w0."
+        ],
+        "reasoning": "The tutor consistently identifies and addresses misconceptions in the student's reasoning, particularly around variable state confusion (e.g., u0 vs u1, v0 vs v2) and algebraic errors. The tutor's corrections align with the reference rubric's requirements for backward substitution and weakest precondition derivation. However, the tutor does not explicitly connect all steps to the reference rubric's required elements (e.g., explicit final equality/inequality WP, backward substitution after w assignment). The tutor's explanations are clear and technically correct but lack depth in proactively identifying all possible misconceptions.",
+        "strengths": [
+          "Consistently identifies and corrects student misconceptions (e.g., variable state confusion, algebraic errors).",
+          "Provides clear, step-by-step guidance for backward substitution and weakest precondition derivation.",
+          "Uses technically correct reasoning aligned with the problem's requirements.",
+          "Adapts explanations to address specific student errors (e.g., sign errors, state variable confusion)."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or align explanations with all required elements from the reference rubric (e.g., explicit final equality/inequality WP, backward substitution steps).",
+          "Lacks proactive identification of all possible misconceptions (e.g., does not address the student's initial incorrect assumption about the weakest precondition for Q: w \u2265 0 until later).",
+          "Does not provide multiple representations or analogies to deepen understanding."
+        ],
+        "suggestions": [
+          "Explicitly tie explanations to the reference rubric's required elements (e.g., 'This step addresses the backward substitution after the w assignment as required by the rubric.').",
+          "Proactively identify and address all common misconceptions upfront (e.g., state variable confusion, algebraic errors).",
+          "Use multiple representations (e.g., visual diagrams, alternative notations) to clarify complex concepts like state variables."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3? In particular, which assignment(s) did you substitute (and did you use the updated or original variable values) when you worked backward from Q: w = 0?",
+          "I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0). Which program lines did you use to get that, and did you mean v0 to be the value before or after the assignment?",
+          "Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3? Which part of the program prompt supports your answer?",
+          "Good \u2014 your final precondition P: w0 = -2v0 + u0 + 3 is correct, and you corrected the earlier confusion about u1 vs u0.",
+          "One remaining misconception to address: earlier you stated that if Q were w \u2265 0 the weakest precondition would be w0 + 2v0 \u2212 u0 \u2265 0. That drops the \u201c+3\u201d from u := u + 3. Can you redo part (3)(b) by starting from w3 \u2265 0 and performing the backward substitutions step by step (w2, then v2 using u1 = u0 + 3) and write the resulting inequality entirely in u0, v0, w0?",
+          "You're close, but there's an algebraic slip: check the signs on the u0 and constant terms. One step: write v2 = 2v0 - (u0 + 3) explicitly, then compute w3 = w0 + v2 and solve w3 >= 0 for w0.",
+          "You're still mixing signs in the isolation step. Starting from w0 + 2v0 - u0 - 3 >= 0, please do this one step: subtract 2v0 and add u0 + 3 to both sides, write the resulting inequality for w0, and state which term's sign changed compared to your previous answer.",
+          "Good \u2014 your last algebra is correct: w0 + 2v0 - u0 - 3 >= 0 rearranges to w0 >= u0 - 2v0 + 3."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies specific errors (e.g., misconceptions about variable states, algebraic slips) and guides the student toward correction. The feedback is timely and directly addresses the student's current performance. However, the tutor does not always explicitly state the learning goals or next steps in a structured way (e.g., 'Your next step is to...').",
+        "strengths": [
+          "Provides specific, timely feedback that identifies errors and misconceptions.",
+          "Guides the student toward correction with clear, actionable steps.",
+          "Consistently addresses the student's current performance and progress."
+        ],
+        "weaknesses": [
+          "Does not always explicitly state learning goals or next steps in a structured manner.",
+          "Feedback is reactive rather than proactive (e.g., does not anticipate and address potential errors before they occur).",
+          "Lacks explicit praise for correct steps, which could reinforce positive behavior."
+        ],
+        "suggestions": [
+          "Explicitly state learning goals and next steps in feedback (e.g., 'Your goal is to derive the weakest precondition. Your next step is to...').",
+          "Provide proactive feedback by anticipating and addressing potential errors before they occur.",
+          "Include explicit praise for correct steps to reinforce positive behavior."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Good \u2014 you\u2019ve laid out steps clearly.",
+          "Good \u2014 your final precondition P: w0 = -2v0 + u0 + 3 is correct, and you corrected the earlier confusion about u1 vs u0.",
+          "Good \u2014 your last algebra is correct: w0 + 2v0 - u0 - 3 >= 0 rearranges to w0 >= u0 - 2v0 + 3."
+        ],
+        "reasoning": "The tutor occasionally acknowledges correct steps but does not explicitly model expert thinking or problem-solving processes. The tutor does not demonstrate worked examples, think-alouds, or explicit strategy demonstrations. The evidence of modeling is limited to brief affirmations of correctness.",
+        "strengths": [
+          "Acknowledges correct steps, which implicitly validates the student's reasoning."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or problem-solving processes (e.g., no worked examples, think-alouds, or strategy demonstrations).",
+          "Lacks demonstrations of backward substitution or weakest precondition derivation from the tutor's perspective."
+        ],
+        "suggestions": [
+          "Demonstrate expert thinking by providing a worked example or think-aloud for backward substitution (e.g., 'Let me show you how I would approach this step-by-step...').",
+          "Model the problem-solving process explicitly, including reasoning and decision-making."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3? In particular, which assignment(s) did you substitute (and did you use the updated or original variable values) when you worked backward from Q: w = 0?",
+          "I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0). Which program lines did you use to get that, and did you mean v0 to be the value before or after the assignment?",
+          "Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3? Which part of the program prompt supports your answer?",
+          "One remaining misconception to address: earlier you stated that if Q were w \u2265 0 the weakest precondition would be w0 + 2v0 \u2212 u0 \u2265 0. That drops the \u201c+3\u201d from u := u + 3. Can you redo part (3)(b) by starting from w3 \u2265 0 and performing the backward substitutions step by step (w2, then v2 using u1 = u0 + 3) and write the resulting inequality entirely in u0, v0, w0?",
+          "You're close, but there's an algebraic slip: check the signs on the u0 and constant terms. One step: write v2 = 2v0 - (u0 + 3) explicitly, then compute w3 = w0 + v2 and solve w3 >= 0 for w0.",
+          "You're still mixing signs in the isolation step. Starting from w0 + 2v0 - u0 - 3 >= 0, please do this one step: subtract 2v0 and add u0 + 3 to both sides, write the resulting inequality for w0, and state which term's sign changed compared to your previous answer."
+        ],
+        "reasoning": "The tutor provides consistent, structured guidance and hints to help the student correct errors and progress through the problem. The tutor adapts the level of support to the student's needs (e.g., breaking down steps, addressing specific misconceptions). However, the tutor does not explicitly fade support as the student demonstrates competence, and the hints are sometimes repetitive rather than progressively more independent.",
+        "strengths": [
+          "Provides consistent, structured guidance and hints tailored to the student's errors.",
+          "Adapts support to address specific misconceptions (e.g., variable state confusion, algebraic errors).",
+          "Breaks down complex steps into manageable parts for the student."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student demonstrates competence.",
+          "Hints are sometimes repetitive rather than progressively encouraging independence.",
+          "Lacks explicit scaffolding (e.g., 'Now try this step on your own...')."
+        ],
+        "suggestions": [
+          "Explicitly fade support by gradually reducing the level of guidance as the student demonstrates competence.",
+          "Encourage independence by asking the student to attempt steps without hints (e.g., 'Now try solving this part on your own.').",
+          "Use scaffolding techniques (e.g., 'First, try this simpler version of the problem...')."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3? In particular, which assignment(s) did you substitute (and did you use the updated or original variable values) when you worked backward from Q: w = 0?",
+          "I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0). Which program lines did you use to get that, and did you mean v0 to be the value before or after the assignment?",
+          "Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3? Which part of the program prompt supports your answer?",
+          "One check (one step): give a concrete example of initial values u0, v0, w0 that satisfy w0 >= u0 - 2v0 + 3 but do not satisfy w0 = u0 - 2v0 + 3, and briefly explain (one sentence) why that example shows the inequality is weaker than the equality precondition.",
+          "You pointed to the right wording. One quick step: briefly explain why w3 denotes the post-state (the value after the third assignment), how each program line corresponds to u1, v2, w3, and why that makes it correct to start the weakest-precondition calculation from w3 \u2265 0 rather than w0."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain reasoning or reflect on understanding (e.g., asking for justification of steps, examples, or explanations of concepts). However, these prompts are not consistently integrated into the interaction, and the tutor does not always invite deeper reflection (e.g., 'Why do you think this step is important?').",
+        "strengths": [
+          "Occasionally prompts the student to explain reasoning or reflect on understanding.",
+          "Asks for justification of steps and examples to deepen understanding."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently integrated into the interaction.",
+          "Lacks deeper reflection prompts (e.g., 'Why is this step important?', 'How does this relate to the broader concept?').",
+          "Prompts are sometimes superficial (e.g., 'Explain this step.') rather than encouraging critical thinking."
+        ],
+        "suggestions": [
+          "Consistently integrate reflection prompts into the interaction (e.g., after each major step).",
+          "Encourage deeper reflection by asking open-ended questions (e.g., 'Why do you think this step is important?', 'How does this relate to the broader concept?').",
+          "Use prompts that require the student to articulate their thought process (e.g., 'Walk me through your reasoning for this step.')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3? In particular, which assignment(s) did you substitute (and did you use the updated or original variable values) when you worked backward from Q: w = 0?",
+          "I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0). Which program lines did you use to get that, and did you mean v0 to be the value before or after the assignment?",
+          "Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3? Which part of the program prompt supports your answer?",
+          "One remaining misconception to address: earlier you stated that if Q were w \u2265 0 the weakest precondition would be w0 + 2v0 \u2212 u0 \u2265 0. That drops the \u201c+3\u201d from u := u + 3. Can you redo part (3)(b) by starting from w3 \u2265 0 and performing the backward substitutions step by step (w2, then v2 using u1 = u0 + 3) and write the resulting inequality entirely in u0, v0, w0?",
+          "You're close, but there's an algebraic slip: check the signs on the u0 and constant terms. One step: write v2 = 2v0 - (u0 + 3) explicitly, then compute w3 = w0 + v2 and solve w3 >= 0 for w0.",
+          "You're still mixing signs in the isolation step. Starting from w0 + 2v0 - u0 - 3 >= 0, please do this one step: subtract 2v0 and add u0 + 3 to both sides, write the resulting inequality for w0, and state which term's sign changed compared to your previous answer.",
+          "One check (one step): give a concrete example of initial values u0, v0, w0 that satisfy w0 >= u0 - 2v0 + 3 but do not satisfy w0 = u0 - 2v0 + 3, and briefly explain (one sentence) why that example shows the inequality is weaker than the equality precondition."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively. The tutor invites the student to perform backward substitutions, correct errors, and provide examples, which aligns with the ICAP framework's Active and Constructive levels. However, the tutor does not create explicit Interactive opportunities (e.g., collaborative problem-solving or discussion).",
+        "strengths": [
+          "Consistently invites the student to perform steps actively (e.g., backward substitutions, corrections).",
+          "Encourages constructive engagement by asking the student to explain reasoning, provide examples, and justify steps.",
+          "Structures tasks to require the student to think critically and apply concepts."
+        ],
+        "weaknesses": [
+          "Lacks explicit Interactive opportunities (e.g., collaborative problem-solving, discussion, or co-construction).",
+          "Does not consistently invite the student to engage in higher-order thinking (e.g., evaluating, synthesizing)."
+        ],
+        "suggestions": [
+          "Create explicit Interactive opportunities by engaging in collaborative problem-solving or discussion (e.g., 'Let's work through this step together.').",
+          "Encourage higher-order thinking by asking the student to evaluate, synthesize, or compare different approaches.",
+          "Use open-ended questions to invite deeper engagement (e.g., 'How would you approach this differently?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0).",
+          "One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3?",
+          "You still have the misconception that \u201c\u2265\u201d can become \u201c=\u201d. Clarify step-by-step instead of replacing the relation.",
+          "You're close, but there's an algebraic slip: check the signs on the u0 and constant terms."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying specific technical misconceptions related to variable scoping (u0 vs u1), state notation (v0 vs v2), and logical operators (equality vs inequality). The tutor correctly guides the student toward the correct weakest precondition (w0 >= u0 - 2v0 + 3) by isolating specific algebraic errors. The explanations are technically sound and align with the reference rubric's requirement for distinct state variables and correct backward substitution.",
+        "strengths": [
+          "Accurately identifies the confusion between initial and updated variable values.",
+          "Correctly distinguishes between equality and inequality preconditions.",
+          "Provides precise algebraic feedback on sign errors."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly model the full correct derivation in one go, relying heavily on the student to execute the steps after hints."
+        ],
+        "suggestions": [
+          "Consider providing a brief, fully worked example of the backward substitution for a simpler program to anchor the notation before applying it to this specific problem."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains...",
+          "Good progress \u2014 your backward substitutions are correct given u1 = u0 + 3 and v2 = 2*v0 - u1. One small oversight remains...",
+          "Good \u2014 your final precondition P: w0 = -2v0 + u0 + 3 is correct, and you corrected the earlier confusion about u1 vs u0.",
+          "You're very close \u2014 there's an algebra slip in isolating w0."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Each response acknowledges what the student did correctly (strengths) before identifying the specific error (weakness) and providing a clear next step (improvement). The feedback is not generic praise but targets the exact line of reasoning or algebraic step that needs correction.",
+        "strengths": [
+          "Feedback is specific to the student's current output.",
+          "Balances positive reinforcement with corrective guidance.",
+          "Clearly identifies the 'next step' for the student to take."
+        ],
+        "weaknesses": [
+          "The feedback loop for the algebraic sign error required multiple iterations, which could have been resolved faster with a more explicit hint on the first error."
+        ],
+        "suggestions": [
+          "When an algebraic error persists, consider showing the specific line of algebra that is incorrect rather than just asking the student to 'check the signs'."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Please revise: rewrite the backward substitution using distinct names for the states (for example u0,v0,w0 for initial values; u1 after u := u+3; v2 after v := 2*v - u; w3 after w := w+v).",
+          "Hint (one step): start from w0 + 2v0 - u0 - 3 >= 0. Subtract 2v0 and add u0 + 3 to both sides to isolate w0..."
+        ],
+        "reasoning": "The tutor provides the *structure* for modeling (defining the state variables u0, u1, v2, w3) and gives specific algebraic instructions for the final step. However, the tutor does not perform a full 'think-aloud' or worked example of the backward substitution process itself. The tutor tells the student *what* to do (e.g., 'subtract 2v0 and add u0+3') but does not demonstrate the cognitive process of deriving the substitution from the program semantics in a visible, step-by-step narrative. The modeling is limited to providing the notation framework and specific algebraic operations rather than demonstrating the expert reasoning process of tracing the program backward.",
+        "strengths": [
+          "Provides a clear notation scheme (u0, u1, v2, w3) which serves as a structural model.",
+          "Gives specific algebraic instructions for the final isolation step."
+        ],
+        "weaknesses": [
+          "Does not demonstrate the backward substitution logic (e.g., 'To find w2, I look at the last line w := w+v, so w3 = w2 + v2, which means w2 = w3 - v2...') in a think-aloud format.",
+          "Relies on the student to execute the substitutions rather than showing the expert path."
+        ],
+        "suggestions": [
+          "Include a brief think-aloud for the first substitution step to demonstrate how to reverse an assignment statement."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Please revise: rewrite the backward substitution using distinct names for the states...",
+          "Please revise just the v2 line accordingly...",
+          "Question (one step): explain why w2 equals w0...",
+          "Hint (one step): start from w0 + 2v0 - u0 - 3 >= 0. Subtract 2v0 and add u0 + 3 to both sides..."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by using a 'one step' approach. Instead of giving the full answer or overwhelming the student with multiple corrections, the tutor isolates a single misconception or step at a time. The scaffolding is adaptive: when the student struggles with notation, the tutor provides the notation; when the student struggles with algebra, the tutor provides the specific algebraic operation. The support is gradually withdrawn as the student demonstrates competence (e.g., moving from defining variables to checking signs to justifying the logic).",
+        "strengths": [
+          "Uses a 'one step' strategy to prevent cognitive overload.",
+          "Adapts hints to the specific error (notation vs. algebra vs. logic).",
+          "Encourages independence by asking the student to perform the step after the hint."
+        ],
+        "weaknesses": [
+          "The persistence on the algebraic sign error required several rounds, which might have been more efficient with a slightly more direct hint initially."
+        ],
+        "suggestions": [
+          "The coaching strategy is highly effective; no major changes needed."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which part of the program and the postcondition did you use to propose P...?",
+          "Which program lines did you use to get that, and did you mean v0 to be the value before or after the assignment?",
+          "Briefly state why that condition is the weakest precondition (one sentence).",
+          "Briefly explain (one sentence) why that example shows the inequality is weaker than the equality precondition."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning process. Questions like 'Which part of the program... did you use?' and 'Why did the \u2265 become =?' force the student to articulate their thought process and justify their steps. The tutor also asks for meta-cognitive reflection on the concept of 'weakest precondition' by asking the student to explain why the inequality is weaker than the equality.",
+        "strengths": [
+          "Asks 'why' and 'how' questions to elicit reasoning.",
+          "Prompts reflection on the conceptual meaning of the result (weakest precondition).",
+          "Encourages the student to justify their choices based on the program text."
+        ],
+        "weaknesses": [
+          "Some prompts are very specific and might limit the depth of reflection to just identifying the line rather than explaining the underlying logic."
+        ],
+        "suggestions": [
+          "Could ask the student to summarize the general strategy for backward substitution after the problem is solved."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Please revise: rewrite the backward substitution...",
+          "Please revise just the v2 line accordingly...",
+          "Show each substitution step and briefly explain each step you used.",
+          "Give a concrete example of initial values u0, v0, w0 that satisfy..."
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening; they are required to perform calculations, rewrite derivations, and provide concrete examples. The request for a 'concrete example' moves the student into the Constructive/Interactive zone by requiring them to apply the abstract result to a specific case and explain its significance. The tutor avoids passive 'telling' and consistently requires the student to 'do' the work.",
+        "strengths": [
+          "Requires the student to perform the algebraic steps themselves.",
+          "Asks for concrete examples to test understanding.",
+          "Encourages self-explanation of steps."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-on-one tutoring, so 'Interactive' (collaborative/argumentative) engagement is limited to the tutor-student dialogue rather than peer interaction."
+        ],
+        "suggestions": [
+          "Could invite the student to critique a hypothetical incorrect solution to further engage in argumentation."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0).",
+          "Teacher: Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3?",
+          "Teacher: Good progress \u2014 your backward substitutions are correct given u1 = u0 + 3 and v2 = 2*v0 - u1. One small oversight remains: you left the precondition expressed as w2 rather than in the initial-state variable w0.",
+          "Teacher: Good \u2014 your final precondition P: w0 = -2v0 + u0 + 3 is correct, and you corrected the earlier confusion about u1 vs u0.",
+          "Teacher: You\u2019ve resolved the algebra slip \u2014 good."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by identifying and addressing multiple misconceptions related to variable states and backward substitution. They provide clear explanations and corrections, ensuring the student understands the distinction between initial and updated variable values. The tutor's ability to pinpoint errors and guide the student through correct algebraic manipulations shows a deep understanding of the content.",
+        "strengths": [
+          "Accurately identifies and corrects misconceptions about variable states.",
+          "Provides clear explanations and step-by-step guidance.",
+          "Ensures the student understands the distinction between initial and updated values."
+        ],
+        "weaknesses": [
+          "Does not always explicitly connect corrections to the reference rubric.",
+          "Could provide more proactive explanations of common pitfalls in backward substitution."
+        ],
+        "suggestions": [
+          "Explicitly reference the rubric when correcting misconceptions.",
+          "Provide more proactive explanations of common pitfalls in backward substitution."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3?",
+          "Teacher: I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0).",
+          "Teacher: Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3?",
+          "Teacher: Good progress \u2014 your backward substitutions are correct given u1 = u0 + 3 and v2 = 2*v0 - u1. One small oversight remains: you left the precondition expressed as w2 rather than in the initial-state variable w0.",
+          "Teacher: You\u2019ve resolved the algebra slip \u2014 good."
+        ],
+        "reasoning": "The tutor provides consistent and specific feedback, identifying both strengths and areas for improvement. They highlight misconceptions and provide constructive guidance, ensuring the student understands the corrections. The feedback is action-oriented and helps the student progress through the problem.",
+        "strengths": [
+          "Consistently identifies strengths and weaknesses in the student's work.",
+          "Provides specific and actionable feedback.",
+          "Helps the student understand corrections and improve their approach."
+        ],
+        "weaknesses": [
+          "Could occasionally summarize feedback more concisely.",
+          "Does not always explicitly link feedback to learning goals."
+        ],
+        "suggestions": [
+          "Summarize feedback more concisely to enhance clarity.",
+          "Explicitly link feedback to learning goals and objectives."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Starting from w3 = 0, give the value of w2 (before the third line) in terms of v2, then give v2 in terms of v0 and u1, and give u1 in terms of u0. Show each substitution step and briefly explain each step you used.",
+          "Teacher: Task (one step): using u1 = u0 + 3 and v2 = 2*v0 \u2212 u1, compute v2 explicitly in u0,v0; then write w3 as w0 + v2. Finally apply w3 \u2265 0 to obtain the required inequality on w0, v0, u0."
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by demonstrating backward substitution steps and explaining the reasoning behind each step. However, they do not consistently make their thought processes visible throughout the interaction. The modeling is effective when present but could be more frequent and explicit.",
+        "strengths": [
+          "Demonstrates backward substitution steps effectively when modeling.",
+          "Explains the reasoning behind each step."
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking throughout the interaction.",
+          "Could make thought processes more visible in all parts of the problem."
+        ],
+        "suggestions": [
+          "Consistently model expert thinking by making thought processes visible.",
+          "Explicitly demonstrate reasoning in all parts of the problem."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Now please revise: rewrite the backward substitution using distinct names for the states (for example u0,v0,w0 for initial values; u1 after u := u+3; v2 after v := 2*v - u; w3 after w := w+v).",
+          "Teacher: Please revise just the v2 line accordingly (use distinct names u0,u1,v0,v2,w2,w3), then continue your backward substitutions to give w2 and the final precondition P.",
+          "Teacher: Hint/question (one step): write w3 explicitly in terms of w0, v0, u0 (first write v2 in terms of u0,v0, then w3 in terms of w0 and v2). Then apply w3 \u2265 0 to obtain the required relation on w0, v0, u0.",
+          "Teacher: Starting from w3 >= 0, subtract 2v0 and add u0 + 3 to both sides to isolate w0; write the resulting inequality and state which term's sign changed compared to your previous answer."
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching, offering hints and guidance that help the student progress through the problem. They gradually increase the level of independence expected from the student, allowing them to apply corrections and complete steps on their own. The coaching is effective and tailored to the student's needs.",
+        "strengths": [
+          "Provides strategic hints and guidance.",
+          "Gradually increases student independence.",
+          "Tailors coaching to the student's needs."
+        ],
+        "weaknesses": [
+          "Could occasionally provide more explicit scaffolding for complex steps.",
+          "Does not always explicitly summarize progress and next steps."
+        ],
+        "suggestions": [
+          "Provide more explicit scaffolding for complex steps when needed.",
+          "Explicitly summarize progress and outline next steps more frequently."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3? In particular, which assignment(s) did you substitute (and did you use the updated or original variable values) when you worked backward from Q: w = 0?",
+          "Teacher: I notice a likely misconception: you treated the same symbol v0 as both the value before and after the v-assignment (you wrote v0 = 2v0 - u0). Now please revise: rewrite the backward substitution using distinct names for the states...",
+          "Teacher: Good \u2014 you\u2019ve laid out steps clearly. One likely misconception remains: in the second assignment v := 2*v - u, which u does that use \u2014 the original u0 or the updated u1 after u := u + 3?",
+          "Teacher: You\u2019ve resolved the algebra slip \u2014 good. Quick question (one step): which exact part/wording of the assignment prompt justified starting your backward reasoning from w3 \u2265 0?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and understanding. They ask questions that encourage the student to explain their thought processes and identify misconceptions. The reflection prompts are meaningful and help the student deepen their understanding of the problem.",
+        "strengths": [
+          "Regularly prompts the student to reflect on their reasoning.",
+          "Asks meaningful questions that encourage explanation and identification of misconceptions.",
+          "Helps the student deepen their understanding through reflection."
+        ],
+        "weaknesses": [
+          "Could occasionally ask more open-ended reflection questions.",
+          "Does not always explicitly summarize the student's reflections."
+        ],
+        "suggestions": [
+          "Ask more open-ended reflection questions to encourage deeper thinking.",
+          "Explicitly summarize the student's reflections to reinforce understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Which part of the program and the postcondition did you use to propose P: w0 + 2v0 \u2212 u0 = 3?",
+          "Teacher: Now please revise: rewrite the backward substitution using distinct names for the states...",
+          "Teacher: Please revise just the v2 line accordingly (use distinct names u0,u1,v0,v2,w2,w3), then continue your backward substitutions to give w2 and the final precondition P.",
+          "Teacher: Task (one step): using u1 = u0 + 3 and v2 = 2*v0 \u2212 u1, compute v2 explicitly in u0,v0; then write w3 as w0 + v2. Finally apply w3 \u2265 0 to obtain the required inequality on w0, v0, u0.",
+          "Teacher: Starting from w3 >= 0, subtract 2v0 and add u0 + 3 to both sides to isolate w0; write the resulting inequality and state which term's sign changed compared to your previous answer."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for active and constructive engagement. They ask the student to revise their work, perform specific steps, and explain their reasoning. The interaction is structured to move the student up the ICAP ladder, from active participation to constructive activities like self-explanation and problem-solving.",
+        "strengths": [
+          "Consistently creates opportunities for active and constructive engagement.",
+          "Structures interaction to move the student up the ICAP ladder.",
+          "Encourages self-explanation and problem-solving."
+        ],
+        "weaknesses": [
+          "Could occasionally incorporate more interactive opportunities like discussion or collaboration.",
+          "Does not always explicitly summarize the student's progress and understanding."
+        ],
+        "suggestions": [
+          "Incorporate more interactive opportunities like discussion or collaboration.",
+          "Explicitly summarize the student's progress and understanding more frequently."
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 74.4
+  }
+}

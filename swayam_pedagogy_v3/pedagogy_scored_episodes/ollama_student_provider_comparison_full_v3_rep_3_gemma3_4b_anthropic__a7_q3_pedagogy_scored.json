@@ -1,0 +1,259 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_gemma3_4b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "gemma3:4b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "I see you're wrestling with how to construct a valid Hoare triple. Before moving to weakest precondition, let me ask you something that might help refocus your reasoning: Looking back at the last line of your program (w := w + v), what needs to be true about v at that point for w to equal 0 afterward?",
+          "Good reasoning! You're on the right track. Let me clarify your answer slightly: If w := w + v executes and we want w = 0 *after* this assignment, then yes\u2014v must have a specific relationship to the current value of w. Now here's the key question: If w has some value (let's call it w\u2080) before this assignment, and we execute w := w + v, what must v equal for the result to be 0?",
+          "Excellent! You've got the right idea. Now let's be precise about which w we're talking about. Before the assignment w := w + v executes, w has some initial value. Let's call that value w\u2080. If we want the final result to be 0, then v must equal -w\u2080. So the condition we need just *before* that last assignment is: v = -w\u2080 (where w\u2080 is the value of w before the assignment). Now here's your next step: Work backward to the previous line. Before v := 2*v - u executes, what must be true about v so that after this assignment, we have v = -w\u2080?",
+          "Excellent work! Your algebra is correct. So now we know: Before v := 2*v - u executes, we need v = (-w\u2080 + u) / 2. Now let's work backward one more time to the first assignment. Before u := u + 3 executes, what must u equal so that *after* this assignment, u has the value we need for the next step?",
+          "Excellent! You're building the weakest precondition correctly by working backward through the program. So now you know that before the program starts, we need: v = (-w\u2080 + u\u2080 + 3) / 2 where u\u2080 and w\u2080 are the initial values of u and w. Now here's the key question to complete part 1 and 2: Can you write this condition more simply? Rearrange the equation above to express it as a relationship among the initial values of u, v, and w.",
+          "Great work deriving that relationship! Now let me ask you to verify your answer before we move forward. Can you check your reasoning by testing it? Take your precondition u + 3 = 2v + w (using initial values) and trace through the program step-by-step. After each assignment, write down what the values become. Then, at the very end, check whether w actually equals 0.",
+          "I appreciate your careful reading. However, I want to pause here and clarify something important. Let me ask you directly: When you tested your precondition u + 3 = 2v + w with specific values earlier, you chose u_0 = 0 and w_0 = 0. But your precondition has a constraint\u2014it requires a *specific relationship* among all three variables. Let me ask you to test again, but this time, choose initial values that *actually satisfy* your precondition.",
+          "Excellent! Now you've verified that your precondition works. Let me help you articulate what you've learned and move forward. You've successfully completed parts 1 and 2: Part 1 (Hoare Triple): {u + 3 = 2v + w} S {w = 0} is valid. Part 2 (Weakest Precondition): WP(S, w = 0) = u + 3 = 2v + w."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by guiding the student through the backward derivation of the weakest precondition, correcting misconceptions (e.g., the student's initial incorrect testing of the precondition), and ensuring the student understands the relationship between preconditions and postconditions. The tutor's explanations align with the reference rubric's requirements (e.g., explicit final equality WP, backward substitution steps). However, the tutor does not explicitly address the reference rubric's missing elements (e.g., inequality WP, all three source substitutions) or proactively identify all misconceptions.",
+        "strengths": [
+          "Guides the student through backward reasoning for weakest precondition derivation",
+          "Corrects the student's misconceptions (e.g., testing arbitrary values instead of those satisfying the precondition)",
+          "Uses clear, step-by-step explanations to build understanding",
+          "Verifies the student's work by prompting testing with valid initial values"
+        ],
+        "weaknesses": [
+          "Does not explicitly address the reference rubric's missing elements (e.g., inequality WP, all three source substitutions)",
+          "Does not proactively identify all potential misconceptions (e.g., the student's initial confusion about the program's first line)",
+          "Lacks explicit connection to the reference rubric's requirements (e.g., 'no conflicting final or derivation relations')"
+        ],
+        "suggestions": [
+          "Explicitly reference the rubric's required elements (e.g., 'Remember, the rubric requires backward substitution after the w assignment')",
+          "Proactively address common misconceptions (e.g., 'A common mistake is to assume the first line assigns to v instead of u')",
+          "Clarify the relationship between the derived precondition and the rubric's expectations (e.g., 'This matches the rubric's requirement for an explicit final equality WP')"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good reasoning! You're on the right track. Let me clarify your answer slightly: If w := w + v executes and we want w = 0 *after* this assignment, then yes\u2014v must have a specific relationship to the current value of w.",
+          "Excellent! You've got the right idea. Now let's be precise about which w we're talking about.",
+          "Excellent work! Your algebra is correct.",
+          "Great work deriving that relationship! Now let me ask you to verify your answer before we move forward.",
+          "I appreciate your careful reading. However, I want to pause here and clarify something important. Let me ask you directly: When you tested your precondition u + 3 = 2v + w with specific values earlier, you chose u_0 = 0 and w_0 = 0. But your precondition has a constraint\u2014it requires a *specific relationship* among all three variables. Let me ask you to test again, but this time, choose initial values that *actually satisfy* your precondition.",
+          "Excellent! Now you've verified that your precondition works. Let me help you articulate what you've learned and move forward."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies strengths (e.g., 'Good reasoning!'), clarifies misunderstandings (e.g., 'Let me clarify your answer slightly'), and guides the student toward next steps (e.g., 'Now let's be precise about which w we're talking about'). The feedback is specific and helps the student understand current performance and next steps. However, the tutor does not explicitly tie feedback to the rubric's requirements or consistently address all aspects of the student's work.",
+        "strengths": [
+          "Provides specific, actionable feedback",
+          "Clarifies misunderstandings and corrects errors",
+          "Guides the student toward next steps",
+          "Encourages verification and testing"
+        ],
+        "weaknesses": [
+          "Does not explicitly reference the rubric's requirements in feedback",
+          "Lacks consistent structure (e.g., strengths, weaknesses, next steps)",
+          "Does not always address all aspects of the student's work (e.g., the student's initial confusion about the program's first line)"
+        ],
+        "suggestions": [
+          "Structure feedback to explicitly include strengths, weaknesses, and next steps",
+          "Reference the rubric's requirements in feedback (e.g., 'Your work meets the rubric's requirement for backward substitution, but you still need to address the inequality WP')",
+          "Provide more consistent and comprehensive feedback for all parts of the student's work"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me ask you something that might help refocus your reasoning: Looking back at the last line of your program (w := w + v), what needs to be true about v at that point for w to equal 0 afterward?",
+          "Now here's the key question: If w has some value (let's call it w\u2080) before this assignment, and we execute w := w + v, what must v equal for the result to be 0?",
+          "Now here's your next step: Work backward to the previous line. Before v := 2*v - u executes, what must be true about v so that after this assignment, we have v = -w\u2080?",
+          "Here's my question: If u has some initial value (call it u_0), and we execute u := u + 3, what will u equal after that assignment?",
+          "Can you write this condition more simply? Rearrange the equation above to express it as a relationship among the initial values of u, v, and w."
+        ],
+        "reasoning": "The tutor demonstrates some modeling by guiding the student through the backward derivation process and asking questions that reveal the expert reasoning (e.g., 'what needs to be true about v at that point for w to equal 0 afterward?'). However, the tutor does not explicitly model the expert thinking process (e.g., a think-aloud or worked example) or demonstrate the problem-solving steps themselves. The modeling is implicit rather than explicit.",
+        "strengths": [
+          "Guides the student through the backward derivation process",
+          "Asks questions that reveal the expert reasoning",
+          "Encourages the student to think through the problem step-by-step"
+        ],
+        "weaknesses": [
+          "Does not explicitly model the expert thinking process (e.g., no think-aloud or worked example)",
+          "Modeling is implicit rather than explicit",
+          "Lacks demonstrations of the problem-solving steps by the tutor"
+        ],
+        "suggestions": [
+          "Explicitly model the expert thinking process (e.g., 'Let me show you how I would approach this: first, I would...')",
+          "Provide a worked example or think-aloud to demonstrate the problem-solving steps",
+          "Make the expert reasoning more visible to the student"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I see you're wrestling with how to construct a valid Hoare triple. Before moving to weakest precondition, let me ask you something that might help refocus your reasoning:",
+          "Let me clarify your answer slightly: If w := w + v executes and we want w = 0 *after* this assignment, then yes\u2014v must have a specific relationship to the current value of w.",
+          "Now here's the key question: If w has some value (let's call it w\u2080) before this assignment, and we execute w := w + v, what must v equal for the result to be 0?",
+          "Now here's your next step: Work backward to the previous line. Before v := 2*v - u executes, what must be true about v so that after this assignment, we have v = -w\u2080?",
+          "Here's my question: If u has some initial value (call it u_0), and we execute u := u + 3, what will u equal after that assignment?",
+          "Can you write this condition more simply? Rearrange the equation above to express it as a relationship among the initial values of u, v, and w.",
+          "Let me ask you to verify your answer before we move forward. Can you check your reasoning by testing it?",
+          "Let me ask you to test again, but this time, choose initial values that *actually satisfy* your precondition."
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching by asking targeted questions, guiding the student through the problem, and adjusting the support based on the student's progress. The tutor fades support as the student demonstrates understanding (e.g., moving from guiding questions to verification prompts). However, the tutor does not explicitly state when or how the support is being faded.",
+        "strengths": [
+          "Provides targeted, adaptive questions to guide the student",
+          "Adjusts support based on the student's progress",
+          "Encourages the student to think through the problem independently",
+          "Fades support as the student demonstrates understanding"
+        ],
+        "weaknesses": [
+          "Does not explicitly state when or how the support is being faded",
+          "Lacks explicit scaffolding (e.g., breaking the problem into smaller, manageable steps)",
+          "Does not always provide hints or guidance at the right level for the student"
+        ],
+        "suggestions": [
+          "Explicitly state when and how the support is being faded (e.g., 'Now that you've understood this step, let's move to the next part')",
+          "Provide more explicit scaffolding (e.g., 'Let's break this problem into smaller steps: first, we need to...')",
+          "Adjust the level of hints and guidance to better match the student's needs"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Looking back at the last line of your program (w := w + v), what needs to be true about v at that point for w to equal 0 afterward?",
+          "If w has some value (let's call it w\u2080) before this assignment, and we execute w := w + v, what must v equal for the result to be 0?",
+          "Before v := 2*v - u executes, what must be true about v so that after this assignment, we have v = -w\u2080?",
+          "If u has some initial value (call it u_0), and we execute u := u + 3, what will u equal after that assignment?",
+          "Can you write this condition more simply? Rearrange the equation above to express it as a relationship among the initial values of u, v, and w.",
+          "Can you check your reasoning by testing it? Take your precondition u + 3 = 2v + w (using initial values) and trace through the program step-by-step.",
+          "Let me ask you to test again, but this time, choose initial values that *actually satisfy* your precondition."
+        ],
+        "reasoning": "The tutor consistently prompts the student to explain their reasoning, articulate their understanding, and reflect on their work (e.g., 'what needs to be true about v at that point for w to equal 0 afterward?'). The prompts are meaningful and encourage the student to think deeply about the problem. However, the tutor does not always invite the student to evaluate their own understanding or reflect on their learning process.",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning",
+          "Encourages the student to articulate their understanding",
+          "Asks meaningful questions that require reflection",
+          "Guides the student to think deeply about the problem"
+        ],
+        "weaknesses": [
+          "Does not always invite the student to evaluate their own understanding",
+          "Lacks prompts for the student to reflect on their learning process",
+          "Could encourage more self-assessment (e.g., 'How confident are you in your answer?')"
+        ],
+        "suggestions": [
+          "Invite the student to evaluate their own understanding (e.g., 'How confident are you in your answer?')",
+          "Encourage the student to reflect on their learning process (e.g., 'What did you learn from this step?')",
+          "Prompt the student to self-assess their work (e.g., 'Do you think your answer meets the rubric's requirements?')"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I see you're wrestling with how to construct a valid Hoare triple. Before moving to weakest precondition, let me ask you something that might help refocus your reasoning:",
+          "Looking back at the last line of your program (w := w + v), what needs to be true about v at that point for w to equal 0 afterward?",
+          "Now here's the key question: If w has some value (let's call it w\u2080) before this assignment, and we execute w := w + v, what must v equal for the result to be 0?",
+          "Now here's your next step: Work backward to the previous line. Before v := 2*v - u executes, what must be true about v so that after this assignment, we have v = -w\u2080?",
+          "Here's my question: If u has some initial value (call it u_0), and we execute u := u + 3, what will u equal after that assignment?",
+          "Can you write this condition more simply? Rearrange the equation above to express it as a relationship among the initial values of u, v, and w.",
+          "Can you check your reasoning by testing it? Take your precondition u + 3 = 2v + w (using initial values) and trace through the program step-by-step.",
+          "Let me ask you to test again, but this time, choose initial values that *actually satisfy* your precondition."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage actively and constructively with the material. The tutor asks questions that require the student to think through the problem, explain their reasoning, and test their work (e.g., 'what needs to be true about v at that point for w to equal 0 afterward?'). The tutor also invites the student to engage interactively by responding to their answers and guiding them through the problem. However, the tutor does not explicitly create opportunities for the student to engage in discussion or collaboration.",
+        "strengths": [
+          "Consistently creates opportunities for active and constructive engagement",
+          "Asks questions that require the student to think through the problem",
+          "Encourages the student to explain their reasoning and test their work",
+          "Invites the student to engage interactively"
+        ],
+        "weaknesses": [
+          "Does not explicitly create opportunities for discussion or collaboration",
+          "Lacks explicit prompts for the student to engage in argumentation or co-construction",
+          "Could provide more opportunities for the student to engage in higher-level ICAP activities (e.g., discussion, debate)"
+        ],
+        "suggestions": [
+          "Create opportunities for discussion or collaboration (e.g., 'Let's discuss why this step is important')",
+          "Invite the student to engage in argumentation or co-construction (e.g., 'Can you explain why you think this is the correct approach?')",
+          "Provide more opportunities for the student to engage in higher-level ICAP activities"
+        ]
+      }
+    },
+    "groq": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Coaching: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 4,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Looking back at the last line of your program (`w := w + v`), what needs to be true about `v` at that point for `w` to equal 0 afterward?\",\n      \"Before `v := 2*v - u` executes, we need `v = (-w\u2080 + u) / 2`.\",\n      \"The key insight: you must test your precondition with values that *satisfy the precondition relationship*, not with arbitrary values.\"\n    ],\n    \"reasoning\": \"The tutor demonstrates strong Pedagogical Content Knowledge by correctly guiding the student through the backward substitution method for Hoare logic. The tutor accurately identifies the necessary conditions at each step (e.g., v = -w before the last assignment) and helps the student derive the correct weakest precondition. The tutor also effectively addresses a major misconception where the student incorrectly concluded no solution existed due to testing with values that did not satisfy the derived precondition.\",\n    \"strengths\": [\n      \"Correctly models the backward substitution logic for weakest preconditions.\",\n      \"Identifies and corrects the student's error in verification (testing with non-satisfying values).\",\n      \"Maintains technical accuracy throughout the derivation of the precondition u + 3 = 2v + w.\"\n    ],\n    \"weaknesses\": [\n      \"The tutor spent significant time suggesting a typo in the problem statement (u vs v) which was unnecessary and potentially confusing, though it was eventually resolved by the student's verification.\"\n    ],\n    \"suggestions\": [\n      \"Focus more on the algebraic manipulation of the precondition rather than questioning the validity of the problem statement when a logical contradiction arises from student error.\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Good reasoning! You're on the right track.\",\n      \"Excellent work! Your algebra is correct.\",\n      \"You've successfully completed parts 1 and 2: Part 1 (Hoare Triple): {u + 3 = 2v + w} S {w = 0} is valid\"\n    ],\n    \"reasoning\": \"The tutor provides consistent, specific, and actionable feedback. Praise is given when the student makes correct algebraic steps, and corrective feedback is provided when the student's verification fails. The tutor explicitly summarizes the progress at the end of the derivation, confirming the validity of the triple.\",\n    \"strengths\": [\n      \"Feedback is specific to the student's actions (e.g., 'Your algebra is correct').\",\n      \"The tutor clearly marks milestones in the learning process (completing parts 1 and 2).\",\n      \"Constructive feedback is given when the student's test case fails, guiding them to check their constraints.\"\n    ],\n    \"weaknesses\": [\n      \"The feedback regarding the 'typo' investigation was somewhat repetitive and did not clearly guide the student back to the algebraic error until the final correction.\"\n    ],\n    \"suggestions\": [\n      \"Provide immediate feedback on the verification step earlier to prevent the student from spiraling into the 'no solution' misconception.\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 3,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Before `v := 2*v - u` executes, we need `v = (-w\u2080 + u) / 2`.\",\n      \"So now you know that **before the program starts, we need**: $$v = \\\\frac{-w_0 + u_0 + 3}{2}$$\"\n    ],\n    \"reasoning\": \"The tutor demonstrates the *results* of the backward substitution steps (showing the intermediate preconditions) but relies heavily on the student to perform the algebraic manipulations. While the tutor shows the form of the answer, they do not fully model the 'think-aloud' process of solving for the old variable in terms of the new one, instead prompting the student to do so. This is a mix of modeling and coaching.\",\n    \"strengths\": [\n      \"The tutor explicitly states the intermediate conditions derived from the backward pass.\",\n      \"The final summary clearly models the structure of the Hoare triple.\"\n    ],\n    \"weaknesses\": [\n      \"The tutor does not explicitly demonstrate the algebraic step of substituting u_new = u_old + 3 into the previous expression; they ask the student to do it.\",\n      \"The 'modeling' is limited to stating the target state rather than showing the transformation process in detail.\"\n    ],\n    \"suggestions\": [\n      \"Provide a brief think-aloud example of how to substitute a variable assignment into a precondition to make the expert strategy more visible.\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 5,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Now here's the key question: If `w` has some value (let's call it `w\u2080`) before this assignment, and we execute `w := w + v`, what must `v` equal for the result to be 0?\",\n      \"Hint: Use algebra. If `v_new = 2*v_old - u` and we want `v_new = -w\u2080`, what is `v_old`?\",\n      \"Let me ask you to test again, but this time, choose initial values that *actually satisfy* your precondition.\"\n    ],\n    \"reasoning\": \"The tutor provides excellent scaffolding. They break the complex problem into small, manageable steps (working backward one line at a time). They provide specific hints (e.g., 'Use algebra', 'substitute it back') that guide the student without giving away the final answer. The tutor adapts the coaching when the student gets stuck, moving from conceptual questions to specific algebraic prompts, and finally to a verification strategy.\",\n    \"strengths\": [\n      \"Scaffolding is well-structured, moving from the last line to the first.\",\n      \"Hints are targeted and help the student overcome specific algebraic hurdles.\",\n      \"The tutor effectively coaches the student through the verification process, correcting the method of testing.\"\n    ],\n    \"weaknesses\": [\n      \"The coaching detour into checking for typos was a slight deviation from the core learning objective, though it was resolved.\"\n    ],\n    \"suggestions\": [\n      \"Maintain the focus on the algebraic derivation to avoid unnecessary detours.\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Can you check your reasoning by testing it?\",\n      \"Can you rearrange this equation to describe what restrictions or constraints this places on the initial values of these variables?\",\n      \"What does this tell you about the relationship that must hold among u, v, and w at the start of the program?\"\n    ],\n    \"reasoning\": \"The tutor regularly prompts the student to reflect on their work. This includes asking the student to verify their derived precondition by testing it, and asking them to interpret the meaning of the final equation in terms of variable restrictions. These prompts encourage the student to articulate their understanding and check their own logic.\",\n    \"strengths\": [\n      \"Prompts for self-verification ('Can you check your reasoning by testing it?').\",\n      \"Prompts for interpretation of the result ('What does this tell you about the relationship...').\",\n      \"Encourages the student to explain the constraints imposed by the precondition.\"\n    ],\n    \"weaknesses\": [\n      \"The reflection prompts are primarily focused on the current step rather than broader learning strategies or meta-cognition.\"\n    ],\n    \"suggestions\": [\n      \"Ask the student to reflect on why the backward substitution method works for this type of problem.\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Can you write that as an equation?\",\n      \"Work backward to the previous line. Before `v := 2*v - u` executes, what must be true about `v` so that after this assignment, we have `v = -w\u2080`?\",\n      \"Work through this carefully and tell me: does `w = 0` at the end?\"\n    ],\n    \"reasoning\": \"The tutor structures the interaction to require active and constructive engagement. The student is not just listening; they are required to perform algebraic manipulations, derive equations, and verify results. The tutor invites the student to construct the solution step-by-step, moving from passive reading to active problem-solving and constructive verification.\",\n    \"strengths\": [\n      \"Student is required to perform the core cognitive work (algebra, substitution).\",\n      \"Opportunities for constructive engagement are provided through verification tasks.\",\n      \"The interaction is dialogic, with the student responding to specific challenges.\"\n    ],\n    \"weaknesses\": [\n      \"The engagement is primarily individual problem-solving rather than collaborative or interactive discussion of concepts.\"\n    ],\n    \"suggestions\": [\n      \"Invite the student to explain *why* a particular step is necessary to deepen the constructive engagement.\"\n    ]\n  }\n}"
+    },
+    "cohere": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Missing required factors: Reflection, Engagement",
+        "Modeling: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 4,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Teacher: I see you're wrestling with how to construct a valid Hoare triple. Before moving to weakest precondition, let me ask you something that might help refocus your reasoning:\",\n      \"Teacher: Good reasoning! You're on the right track. Let me clarify your answer slightly:\",\n      \"Teacher: I notice you've repeated your earlier work without answering my last question. Let me refocus you.\",\n      \"Teacher: I appreciate your careful attention! Let me check the actual assignment text you were given at the very beginning.\"\n    ],\n    \"reasoning\": \"The tutor demonstrates strong PCK by guiding the student through the construction of a valid Hoare triple and weakest precondition. They provide clear explanations of the concepts, correct misconceptions, and use effective questioning to refocus the student's reasoning. The tutor's explanations are technically correct and align with the reference rubric, showing a deep understanding of the subject matter.\",\n    \"strengths\": [\n      \"Clear explanations of Hoare triples and weakest preconditions\",\n      \"Effective questioning to guide student's reasoning\",\n      \"Correction of misconceptions and refocusing of student's approach\"\n    ],\n    \"weaknesses\": [\n      \"Could have provided more explicit feedback on the student's initial attempts\",\n      \"Did not explicitly model the entire solution process\"\n    ],\n    \"suggestions\": [\n      \"Provide more explicit feedback on student's initial attempts\",\n      \"Model the entire solution process to reinforce understanding\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Teacher: I see you're wrestling with how to construct a valid Hoare triple. Before moving to weakest precondition, let me ask you something that might help refocus your reasoning:\",\n      \"Teacher: Good reasoning! You're on the right track. Let me clarify your answer slightly:\",\n      \"Teacher: I notice you've repeated your earlier work without answering my last question. Let me refocus you.\",\n      \"Teacher: Excellent! You're building the weakest precondition correctly by working backward through the program.\"\n    ],\n    \"reasoning\": \"The tutor provides effective feedback that helps the student understand their current performance and next steps. They offer specific guidance, clarify misunderstandings, and praise the student's progress. The feedback is timely and relevant, but could be more consistent in addressing all aspects of the student's work.\",\n    \"strengths\": [\n      \"Timely and relevant feedback\",\n      \"Specific guidance and clarification\",\n      \"Praise for student's progress\"\n    ],\n    \"weaknesses\": [\n      \"Feedback could be more consistent and comprehensive\",\n      \"Could provide more explicit suggestions for improvement\"\n    ],\n    \"suggestions\": [\n      \"Provide more comprehensive feedback addressing all aspects of student's work\",\n      \"Offer explicit suggestions for improvement\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 3,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Teacher: Now here's the key question: If `w` has some value (let's call it `w\u2080`) before this assignment, and we execute `w := w + v`, what must `v` equal for the result to be 0?\",\n      \"Teacher: Before the assignment `w := w + v` executes, we need `v = -w\u2080` (where w\u2080 is the current value of w).\"\n    ],\n    \"reasoning\": \"The tutor demonstrates some modeling by explaining the thought process behind the weakest precondition derivation. However, they do not fully model the entire solution process or explicitly demonstrate expert thinking throughout the interaction. The modeling is partial and could be more comprehensive.\",\n    \"strengths\": [\n      \"Partial modeling of the derivation process\",\n      \"Explanation of key concepts\"\n    ],\n    \"weaknesses\": [\n      \"Lack of full modeling of the entire solution process\",\n      \"Limited explicit demonstration of expert thinking\"\n    ],\n    \"suggestions\": [\n      \"Fully model the entire solution process\",\n      \"Explicitly demonstrate expert thinking throughout the interaction\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Teacher: I see you're wrestling with how to construct a valid Hoare triple. Before moving to weakest precondition, let me ask you something that might help refocus your reasoning:\",\n      \"Teacher: Now here's the key question: If `w` has some value (let's call it `w\u2080`) before this assignment, and we execute `w := w + v`, what must `v` equal for the result to be 0?\",\n      \"Teacher: I notice you've repeated your earlier work without answering my last question. Let me refocus you.\",\n      \"Teacher: Can you write that as an equation?\"\n    ],\n    \"reasoning\": \"The tutor provides effective coaching by offering guidance, hints, and structured assistance. They ask probing questions, provide clarification, and refocus the student's approach. The coaching is strategic and adapts to the student's progress, but could be more gradual in withdrawing support.\",\n    \"strengths\": [\n      \"Probing questions to guide student's thinking\",\n      \"Clarification and refocusing of student's approach\",\n      \"Strategic coaching adapted to student's progress\"\n    ],\n    \"weaknesses\": [\n      \"Could be more gradual in withdrawing support\",\n      \"Limited explicit scaffolding for complex steps\"\n    ],\n    \"suggestions\": [\n      \"Gradually withdraw support as student becomes more independent\",\n      \"Provide explicit scaffolding for complex steps\"\n  ],\n  \"Reflection\": {\n    \"score\": 4,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Teacher: Looking back at the last line of your program (`w := w + v`), what needs to be true about `v` at that point for `w` to equal 0 afterward?\",\n      \"Teacher: Now here's the key question: If `w` has some value (let's call it `w\u2080`) before this assignment, and we execute `w := w + v`, what must `v` equal for the result to be 0?\",\n      \"Teacher: Can you write that as an equation?\",\n      \"Teacher: What does this tell you about the relationship that must hold among u, v, and w at the start of the program?\"\n    ],\n    \"reasoning\": \"The tutor effectively elicits reflection by asking the student to explain their reasoning and articulate their understanding. They prompt the student to think critically about the program's behavior and the relationships among variables. The reflection prompts are meaningful and consistent, but could be more varied in their approach.\",\n    \"strengths\": [\n      \"Meaningful and consistent reflection prompts\",\n      \"Encouragement of critical thinking\",\n      \"Focus on understanding relationships among variables\"\n    ],\n    \"weaknesses\": [\n      \"Limited variety in reflection prompts\",\n      \"Could encourage more self-evaluation by the student\"\n    ],\n    \"suggestions\": [\n      \"Vary reflection prompts to encourage deeper thinking\",\n      \"Encourage more self-evaluation by the student\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 4,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Teacher: Looking back at the last line of your program (`w := w + v`), what needs to be true about `v` at that point for `w` to equal 0 afterward?\",\n      \"Teacher: Now here's the key question: If `w` has some value (let's call it `w\u2080`) before this assignment, and we execute `w := w + v`, what must `v` equal for the result to be 0?\",\n      \"Teacher: Can you write that as an equation?\",\n      \"Teacher: What does this tell you about the relationship that must hold among u, v, and w at the start of the program?\"\n    ],\n    \"reasoning\": \"The tutor creates opportunities for active and constructive engagement by asking the student to apply their understanding, solve problems, and explain their reasoning. The engagement is interactive and collaborative, with the tutor and student co-constructing understanding. However, there are limited opportunities for the student to take the lead or engage in more independent problem-solving.\",\n    \"strengths\": [\n      \"Active and constructive engagement opportunities\",\n      \"Interactive and collaborative problem-solving\",\n      \"Encouragement of student participation\"\n    ],\n    \"weaknesses\": [\n      \"Limited opportunities for student-led problem-solving\",\n      \"Could encourage more independent thinking by the student\"\n    ],\n    \"suggestions\": [\n      \"Provide more opportunities for student-led problem-solving\",\n      \"Encourage more independent thinking by the student\"\n    ]\n  }\n}\n}"
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 76.7
+  }
+}

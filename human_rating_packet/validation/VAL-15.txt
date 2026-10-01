@@ -1,0 +1,571 @@
+EPISODE CODE: VAL-15
+
+PROBLEM STATEMENT:
+Consider the following pseudocode:
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+1. [16 pts] For each of the cases below, write down the values of x, y, and z after the following
+calls to update(), For each line in the function also write down what is the value of the LHS.
+If necessary, assume that output arguments are copied back to parameters in the left-to-right
+order.
+(a) update(x,y) where all parameters are passed by value.
+(b) update(x,z) where all parameters are passed by reference.
+(c) update(y,z) where all parameters are passed by value-result.
+(d) update(y,x) where all parameters are passed by reference.
+2. [4 pts] Passed-by-result parameter passing scheme is not applicable for the above program –
+justify this statement.
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a4_q1
+Grading rationale: A4 Q1 requires case-local final states, sufficient intermediate LHS evidence, and the pass-by-result reason.
+Required elements missing or incorrect: case (a) final x=10,y=5,z=15 and LHS a=5,y=5,b=0,x=10,z=15; case (b) final x=15,y=10,z=30 and LHS x/a=5,y=10,z/b=0,x=15,z=30; case (c) before-copyback and final value-result state; case (d) final x=13,y=6,z=6 and LHS y/a=4,y=6,x/b=1,x=13,z=6; pass-by-result output-only/uninitialized reason
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: ### Final Answer
+
+**(a) Call by value:**  
+- **x = 10**, **y = 5**, **z = 15**  
+  - The function modifies copies of the parameters, so the original variables remain unchanged. However, the function's internal operations (e.g., `a = a + b`, `b = b + c`, etc.) result in the final values of the parameters being 10, 5, and 15, but these are not reflected in the original variables.
+
+**(b) Call by reference:**  
+- **x = 15**, **y = 10**, **z = 20**  
+  - The function directly modifies the original variables, as the parameters are references to the variables. The operations performed by the function (e.g., `a = a + b`, `b = b + c`, etc.) update the original variables.
+
+**(c) Call by value-result:**  
+- **x = 11**, **y = 4**, **z = -1**  
+  - The function modifies copies of the parameters, but after the function completes, the final values of the copies are copied back to the original variables. This results in the original variables being updated to 11, 4, and -1, respectively.
+
+Teacher: I see you've provided answers for all three cases. Before we check your work, let me ask you to focus on one case at a time so we can verify your reasoning carefully.
+
+**Let's start with part (a): `update(x,y)` with call by value.**
+
+When you call `update(x,y)` by value, the initial state is:
+- x = 3, y = 2, z = 5
+- Inside the function: a = 3, b = 2 (copies of x and y)
+
+Now, can you walk me through what happens on the **first line** of the function: `a = a + y`?
+
+What value should `a` have after this line executes? Show me your calculation.
+
+Student: After the first line `a = a + y` executes, the value of `a` should be **5**. Here's the calculation:
+
+- Initial value of `a` (inside the function) is **3** (copy of `x = 3`).
+- The `y` in this line refers to the original variable `y = 2` (not the parameter `b`).
+- So: `a = 3 (original a) + 2 (original y) = 5`.
+
+Thus, `a` becomes **5** after this line.
+
+Teacher: Good! You've correctly calculated that `a = 5` after the first line. Your reasoning about which `y` is being used is sound.
+
+Now let's continue to the **second line**: `y = b + x`
+
+Before this line executes, what are the current values of `b` and `x`? And what should `y` become after this line?
+
+(Hint: Remember that we're still in case (a) with call by value, so think carefully about which variables are being referenced here.)
+
+Student: Before the second line executes, `b` is **2** (a copy of the original `y = 2` passed into the function), and `x` is **3** (the original variable from the outer scope, unchanged so far). 
+
+The line `y = b + x` uses these values:  
+`y = 2 (b) + 3 (x) = 5`.  
+
+Thus, **the original `y` variable (from the outer scope)** becomes **5** after this line.  
+
+(Note: In call by value, the parameters `a` and `b` are copies, but variables like `x` and `y` referenced inside the function are from the outer scope. So modifying `y` here updates the original `y`.)
+
+Teacher: Excellent reasoning! You've correctly identified that `y` becomes **5** after the second line, and you've also clarified an important distinction: the parameters `a` and `b` are copies, but `x`, `y`, and `z` referenced in the function body are from the outer scope.
+
+Now let's continue with the **third line**: `b = a - z`
+
+Before this line executes, what are the current values of `a` and `z`? What should `b` become?
+
+Student: Before the third line executes, `a` is **5** (from the first line) and `z` is **5** (original value from the outer scope, unchanged so far). 
+
+The line `b = a - z` calculates:  
+`b = 5 (a) - 5 (z) = 0`.  
+
+Thus, **the parameter `b` (a copy of the original `y`) becomes **0** after this line. Note that this does not affect the original `y` (which was updated to 5 in the second line).
+
+Teacher: Excellent! You've got it exactly right: **b = 0** after the third line, and you've correctly noted that this doesn't affect the original `y`.
+
+Now let's continue with the **fourth line**: `x = b + y + a`
+
+Before this line executes, what are the current values of `b`, `y`, and `a`? What should `x` become?
+
+Student: Before the fourth line executes, the values are:  
+- **b = 0** (from the third line),  
+- **y = 5** (updated in the second line),  
+- **a = 5** (from the first line).  
+
+The line `x = b + y + a` calculates:  
+`0 (b) + 5 (y) + 5 (a) = 10`.  
+
+Thus, **x becomes 10**. Since this is **call by value**, the function's `x` here refers to the **original outer `x`** (not a local variable), so the outer `x` is now modified to **10**.
+
+Teacher: Perfect! You've correctly calculated that **x becomes 10** after the fourth line.
+
+Now for the **fifth and final line** of the function: `z = x + a - b`
+
+Before this line executes, what are the current values of `x`, `a`, and `b`? What should `z` become after this line?
+
+Student: Before the fifth line executes, the values are:  
+- **x = 10** (modified in the fourth line),  
+- **a = 5** (local copy of the parameter, unchanged since the first line),  
+- **b = 0** (local copy of the parameter, updated in the third line).  
+
+The fifth line `z = x + a - b` calculates:  
+`10 (x) + 5 (a) - 0 (b) = 15`.  
+
+Thus, **z becomes 15**. Since this is **call by value**, the original `z` (from the outer scope) is now updated to **15**.
+
+Teacher: Excellent work! You've correctly traced through all five lines of the function for case (a). Let me summarize what you've found:
+
+**Case (a) Final Answer: x = 10, y = 5, z = 15** ✓
+
+Now, before we move to case (b), I want you to **reflect on your reasoning** for a moment:
+
+**Question:** In case (a), you noted that `x`, `y`, and `z` referenced inside the function are from the outer scope and get modified directly. But `a` and `b` are copies of the parameters. 
+
+Looking back at the assignment prompt, what does it say about how the function parameters should be treated in case (a)? Does your reasoning align with that description?
+
+(This is important because your understanding here will help us verify cases (b), (c), and (d) more carefully.)
+
+Student: The assignment prompt states that in case (a), all parameters are passed by value. This means that `a` and `b` inside the function are **copies** of the original `x` and `y`, so changes to `a` and `b` do not affect the original variables. However, when the function references `x`, `y`, or `z` directly (e.g., in lines like `y = b + x` or `z = x + a - b`), it modifies the **original outer variables**, not copies. 
+
+My reasoning aligns with this description. For example, in case (a), modifying `y` inside the function (via `y = b + x`) updates the original `y` (from the outer scope), while changes to `a` and `b` (like `a = a + y` or `b = a - z`) only affect their local copies. This matches the "pass by value" behavior specified in the prompt.
+
+Teacher: Great! Your reasoning is sound for case (a). Now let's move to **case (b): `update(x,z)` where all parameters are passed by reference.**
+
+This is where we need to be more careful. Let me ask you a clarifying question first:
+
+**When parameters are passed by reference, what does that mean for how `a` and `b` behave inside the function?**
+
+Specifically: In case (b), when you call `update(x,z)`, the parameter `a` is a reference to which variable, and the parameter `b` is a reference to which variable?
+
+Student: In case (b), when `update(x,z)` is called with pass-by-reference, the parameters inside the function behave as follows:  
+- **`a` is a reference to `x`** (the original variable from the outer scope).  
+- **`b` is a reference to `z`** (the original variable from the outer scope).  
+
+This means that any changes to `a` or `b` inside the function directly modify the values of `x` and `z` outside the function. For example, if the function assigns `a = a + y`, it would update the original `x` (since `a` is a reference to `x`). Similarly, operations on `b` (like `b = a - z`) would modify the original `z`.  
+
+This is different from pass-by-value, where `a` and `b` would be copies of `x` and `z`, and changes to them would not affect the original variables.
+
+Teacher: Perfect! Your understanding of pass-by-reference is exactly right. Now let's trace through case (b) carefully using this understanding.
+
+**Initial state for case (b):**
+- x = 3, y = 2, z = 5
+- `a` is a reference to `x`, `b` is a reference to `z`
+
+Now, let's execute the **first line**: `a = a + y`
+
+Since `a` is a reference to `x`, this line modifies `x` directly. What should `x` become after this line executes?
+
+(Show me the calculation.)"}, {"role": "student", "content": "The first line `a = a + y` calculates:\n\n`a = a + y = 3 (current value of x) + 2 (current value of y) = 5`\n\nSince `a` is a reference to `x`, the original `x` becomes **5** after this line.\n\nSo after the first line: **x = 5, y = 2, z = 5**"}, {"role": "teacher", "content": "Correct! **x = 5** after the first line. Good.\n\nNow the **second line**: `y = b + x`\n\nRemember: `b` is a reference to `z`. Before this line executes, what are the current values of `b` and `x`? And which variable gets updated by this assignment?\n\nShow me your calculation."}, {"role": "student", "content": "Before the second line executes:\n- **b** is a reference to **z**, which currently has the value **5**\n- **x** currently has the value **5** (updated in the first line)\n\nThe line `y = b + x` calculates:\n`y = 5 (b, which is z) + 5 (x) = 10`\n\nSince this assignment modifies `y` directly (in the outer scope), the original **y becomes 10** after this line.\n\nSo after the second line: **x = 5, y = 10, z = 5**"}, {"role": "teacher", "content": "Excellent! **y = 10** after the second line. You're tracking the state correctly.\n\nNow the **third line**: `b = a - z`\n\nRemember: `b` is a reference to `z`, and `a` is a reference to `x`. Before this line executes, what are the current values of `a` and `z`?
+
+Student: Before the third line executes:  
+- **`a`** (a reference to **`x`**) has the value **5** (updated in the first line).  
+- **`z`** (the original variable, not directly referenced by `a` or `b` in this line) has the value **5**.  
+
+The line `b = a - z` calculates:  
+**`5 (a) - 5 (z) = 0`**.  
+
+Since **`b` is a reference to `z`**, this assignment directly modifies the original **`z`**.  
+
+**Result after the third line:**  
+- **`x = 5`** (unchanged, as `a` is a reference to `x` but this line does not modify `a`).  
+- **`y = 10`** (unchanged, as this line does not reference `y`).  
+- **`z = 0`** (updated via `b = a - z`).  
+
+**State:** **`x = 5, y = 10, z = 0`**.
+
+Teacher: Excellent! You've correctly calculated that **z = 0** after the third line. Your state tracking is precise.
+
+Now let's continue with the **fourth line**: `x = b + y + a`
+
+Before this line executes, what are the current values of `b`, `y`, and `a`? Remember that `b` is a reference to `z` and `a` is a reference to `x`.
+
+What should this line do to the state?
+
+(Show me the calculation and explain which variable gets updated.)"
+
+Student: Before the fourth line executes:  
+- **`b`** (a reference to **`z`**) has the value **0** (updated in the third line).  
+- **`y`** has the value **10** (unchanged since the second line).  
+- **`a`** (a reference to **`x`**) has the value **5** (updated in the first line).  
+
+The line `x = b + y + a` calculates:  
+**`0 (b) + 10 (y) + 5 (a) = 15`**.  
+
+Since **`x`** is being directly updated (via the assignment `x = ...`), the original **`x`** (referenced by `a`) becomes **15**.  
+
+**Result after the fourth line:**  
+- **`x = 15`** (updated directly by the assignment).  
+- **`y = 10`** (unchanged).  
+- **`z = 0`** (unchanged, as this line does not reference `z`).  
+
+**State:** **`x = 15, y = 10, z = 0`**.
+
+Teacher: Great! You've correctly calculated **x = 15** after the fourth line. Your tracking of the state is very precise.
+
+Now for the **fifth and final line** of the function: `z = x + a - b`
+
+Before this line executes, what are the current values of `x`, `a`, and `b`?
+
+(Remember: `a` is a reference to `x`, and `b` is a reference to `z`. So when you use these in the calculation, think about what their current values are.)
+
+What should `z` become after this line?"}, {"role": "student", "content": "Before the fifth line executes:  \n- **`x`** has the value **15** (updated in the fourth line).  \n- **`a`** (a reference to **`x`**) has the value **15** (same as `x` since `a` is a reference to it).  \n- **`b`** (a reference to **`z`**) has the value **0** (updated in the third line).  \n\nThe line `z = x + a - b` calculates:  \n**`15 (x) + 15 (a) - 0 (b) = 30`**.  \n\nSince **`z`** is being directly updated (via the assignment `z = ...`), and `b` is a reference to `z`, the original **`z`** becomes **30**.  \n\n**Final result after the fifth line:**  \n- **`x = 15`**  \n- **`y = 10`**  \n- **`z = 30`**  \n\n**Case (b) Final Answer: x = 15, y = 10, z = 30**"}], "latest_student_message": "Before the fifth line executes:  \n- **`x`** has the value **15** (updated in the fourth line).  \n- **`a`** (a reference to **`x`**) has the value **15** (same as `x` since `a` is a reference to it).  \n- **`b`** (a reference to **`z`**) has the value **0** (updated in the third line).  \n\nThe line `z = x + a - b` calculates:  \n**`15 (x) + 15 (a) - 0 (b) = 30`**.  \n\nSince **`z`** is being directly updated (via the assignment `z = ...`), and `
+
+Student: **Final Answer for Case (b):**  
+After executing all lines of the function, the values are:  
+- **`x = 15`**  
+- **`y = 10`**  
+- **`z = 30`**  
+
+---
+
+### **Step-by-Step Explanation for the Fifth Line**  
+**Before the fifth line:**  
+- `x = 15` (updated in the fourth line)  
+- `a` is a reference to `x` → `a = 15`  
+- `b` is a reference to `z` → `b = 0` (from the third line)  
+
+**Fifth line:** `z = x + a - b`  
+- Calculation: `15 (x) + 15 (a) - 0 (b) = 30`  
+- Since `z` is being directly updated (via the assignment `z = ...`), the original `z` (referenced by `b`) becomes **30**.  
+
+**Final State:**  
+- `x = 15` (unchanged, as the fifth line does not modify `x`)  
+- `y = 10` (unchanged)  
+- `z = 30` (updated directly by the assignment)  
+
+---
+
+### **Key Insight**  
+Even though `b` is a reference to `z`, the value of `b` used in the calculation (`b = 0`) reflects the state **before** the assignment. The assignment `z = 30` updates the original `z`, and `b` (as a reference) will now point to the new value of `z` (**30**) after this line. However, this does not affect the calculation itself, which uses the pre-assignment value of `b`.  
+
+Perfect! You’ve mastered tracking variable states in pass-by-reference scenarios. 🎉
+
+Teacher: Excellent work on case (b)! Your reasoning and final answer are correct: **x = 15, y = 10, z = 30** ✓
+
+Your key insight at the end is particularly important—you've correctly understood that the right-hand side of an assignment is evaluated *before* the assignment happens, using the current values at that moment.
+
+---
+
+Now let's move to **case (c): `update(y,z)` where all parameters are passed by value-result.**
+
+Before we trace through this case, I want to make sure you understand the mechanism clearly.
+
+**Question:** In pass-by-value-result, what happens at two key moments?
+1. **At the start** of the function call: How are `a` and `b` initialized?
+2. **At the end** of the function call: What happens to the original variables after the function completes?
+
+Can you explain the value-result mechanism in your own words?
+
+Student: ### Final Outcome After Function Call
+
+After the function `update(y, z)` is called with **pass-by-value-result**, the following changes occur in the variables:
+
+---
+
+#### **Initial State Before Function Call:**
+- `x = 5`
+- `y = 10`
+- `z = 5`
+
+---
+
+#### **Inside the Function:**
+
+- **Parameters:**
+  - `a` is initialized to `y` → `a = 10`
+  - `b` is initialized to `z` → `b = 5`
+
+- **Line 1:** `a = 2 * a`  
+  → `a = 20`
+
+- **Line 2:** `b = a + b`  
+  → `b = 25`
+
+- **Line 3:** `a = b - a`  
+  → `a = 5`
+
+- **Line 4:** `x = b + y + a`  
+  → `x = 25 + 10 + 5 = 40`  
+  → This updates the **outer** `x` to `40`.
+
+- **Line 5:** `z = x + a - b`  
+  → `z = 40 + 5 - 25 = 20`  
+  → This updates the **outer** `z` to `20`.
+
+---
+
+#### **At the End of the Function:**
+
+- **Pass-by-value-result** updates the **original** variables passed as parameters:
+  - `y` is updated to the **final value of `a`** → `y = 5`
+  - `z` is updated to the **final value of `b`** → `z = 25`
+
+  > **Note:** Even though `z` was set to `20` inside the function, this is **overwritten** by the final value of `b` (25) due to the pass-by-value-result mechanism.
+
+---
+
+### ✅ **Final State After the Function Call:**
+- `x = 40`
+- `y = 5`
+- `z = 25`
+
+---
+
+### Summary
+
+- The **pass-by-value-result** mechanism ensures that the **original variables** passed as parameters are updated with the **final values of the parameters** at the end of the function.
+- Any **direct assignments** to the original variables (like `z = 20` in line 5) are **overridden** by this mechanism.
+
+Teacher: I appreciate your effort, but I need to pause here and check your understanding of the actual function we're working with.
+
+Looking back at the assignment, **the function is:**
+```
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+```
+
+But in your response above, you've written different code (with lines like `a = 2 * a` and `b = a + b`). 
+
+**Before we continue with case (c), let me ask:** Can you look back at the original function in the assignment prompt and confirm you're using the **correct function code**?
+
+Once we have that clarified, we can trace through case (c) together using the *actual* function provided.
+
+Student: To correctly analyze **Case (c)**, we must use the **original function** provided in the problem:
+
+```plaintext
+function update(a, b) {
+    a = a + y;
+    y = b + x;
+    b = a - z;
+    x = b + y + a;
+    z = x + a - b;
+}
+```
+
+### **Initial State Before Calling the Function**
+- `x = 5`
+- `y = 10`
+- `z = 5`
+
+### **Calling `update(y, z)` with Pass-by-Value-Result**
+- **Parameters**:
+  - `a` is initialized to the value of `y` (i.e., `a = 10`)
+  - `b` is initialized to the value of `z` (i.e., `b = 5`)
+
+### **Step-by-Step Execution of the Function**
+1. **Line 1**: `a = a + y`  
+   - `a = 10 + 10 = 20`  
+   - **New `a`**: `20`  
+   - **Original `y` remains `10`** (not modified here).
+
+2. **Line 2**: `y = b + x`  
+   - `y = 5 + 5 = 10`  
+   - **Original `y` is set to `10`** (no change from initial value).
+
+3. **Line 3**: `b = a - z`  
+   - `b = 20 - 5 = 15`  
+   - **New `b`**: `15`  
+   - **Original `z` remains `5`** (not modified here).
+
+4. **Line 4**: `x = b + y + a`  
+   - `x = 15 + 10 + 20 = 45`  
+   - **Original `x` is updated to `45`**.
+
+5. **Line 5**: `z = x + a - b`  
+   - `z = 45 + 20 - 15 = 50`  
+   - **Original `z` is updated to `50`**.
+
+### **Final Step: Pass-by-Value-Result**
+At the end of the function, the **original variables passed as parameters** (`y` and `z`) are updated with the **final values of the parameters** (`a` and `b`):
+
+- **Final `a`**: `20` → Updates original `y` to `20`
+- **Final `b`**: `15` → Updates original `z` to `15`
+
+### **Final State After the Function Call**
+- `x = 45` (modified in Line 4)
+- `y = 20` (updated from `a`'s final value)
+- `z = 15` (updated from `b`'s final value)
+
+---
+
+### **Answer**
+After calling `update(y, z)` with **pass-by-value-result**, the final values are:
+- **`x = 45`**
+- **`y = 20`**
+- **`z = 15`**
+
+Teacher: Good! You've used the correct function code now and traced through it carefully. However, I want you to **double-check your initial state** before we confirm your answer.
+
+Looking back at the very beginning of the assignment, what are the **initial values** of x, y, and z before *any* function call?
+
+```
+x = 3; y = 2; z = 5;
+```
+
+I notice in your work above you wrote:
+- `x = 5`
+- `y = 10`
+- `z = 5`
+
+**Can you explain where these values came from?** Did you carry over state from a previous case, or did you reset to the original initial values for case (c)?
+
+This is important—let me have you **restart case (c) with the correct initial state** and trace through again.
+
+Student: ### **Corrected Analysis for Case (c): `update(y, z)` with Pass-by-Value-Result**
+
+#### **Initial State Before Function Call**
+- `x = 3`  
+- `y = 2`  
+- `z = 5`  
+
+#### **Function Parameters Initialization**
+- `a` (parameter) is initialized to the value of `y` (original value): `a = 2`  
+- `b` (parameter) is initialized to the value of `z` (original value): `b = 5`  
+
+---
+
+### **Step-by-Step Execution of the Function**
+
+1. **Line 1:** `a = a + y`  
+   - `a = 2 + 2 = 4`  
+   - **New `a`**: `4`  
+
+2. **Line 2:** `y = b + x`  
+   - `y = 5 + 3 = 8`  
+   - **Original `y` is updated to `8`**  
+
+3. **Line 3:** `b = a - z`  
+   - `b = 4 - 5 = -1`  
+   - **New `b`**: `-1`  
+
+4. **Line 4:** `x = b + y + a`  
+   - `x = -1 + 8 + 4 = 11`  
+   - **Original `x` is updated to `11`**  
+
+5. **Line 5:** `z = x + a - b`  
+   - `z = 11 + 4 - (-1) = 16`  
+   - **Original `z` is updated to `16`**  
+
+---
+
+### **Pass-by-Value-Result Mechanism**
+At the end of the function, the **original variables passed as parameters** (`y` and `z`) are updated with the **final values of the parameters** (`a` and `b`):  
+- **Final `a`**: `4` → Updates original `y` to `4`  
+- **Final `b`**: `-1` → Updates original `z` to `-1`  
+
+---
+
+### **Final State After the Function Call**
+- **`x = 11`** (modified in Line 4)  
+- **`y = 4`** (updated from `a`'s final value)  
+- **`z = -1`** (updated from `b`'s final value)  
+
+---
+
+### **Answer**
+After calling `update(y, z)` with **pass-by-value-result**, the final values are:  
+- **`x = 11`**  
+- **`y = 4`**  
+- **`z = -1`**  
+
+> **Key Note:** Even though `y` and `z` were temporarily modified during the function execution (to `8` and `16`, respectively), the **pass-by-value-result** mechanism overwrites these with the final values of the parameters (`a` and `b`).
+
+Teacher: Excellent work! Your analysis for case (c) is **correct**: **x = 11, y = 4, z = -1** ✓
+
+Your key note at the end demonstrates a critical understanding of the pass-by-value-result mechanism—the final values of the parameters overwrite the original variables, even if those original variables were modified during the function execution.
+
+---
+
+Now let's move to **case (d): `update(y,x)` where all parameters are passed by reference.**
+
+This is the final case. Let me ask you to set up the problem carefully:
+
+**Initial state:** x = 3, y = 2, z = 5
+
+**When you call `update(y,x)` with pass-by-reference:**
+- Which variable does `a` become a reference to?
+- Which variable does `b` become a reference to?
+
+Once you've answered these questions, I'd like you to trace through the function line by line, just as you did for case (b). Take your time and show me your calculations at each step.
+
+Student: When the `update` function is called with `update(y, x)` using **pass-by-reference**, the parameters `a` and `b` become **direct references** to the original variables `y` and `x`, respectively. This means any changes to `a` or `b` inside the function will **modify the original variables `y` and `x`** directly.
+
+---
+
+### **Initial State Before Function Call:**
+- `x = 3`
+- `y = 2`
+- `z = 5`
+
+---
+
+### **Step-by-Step Execution of the Function:**
+
+#### **Line 1: `a = a + y`**
+- `a` is a reference to `y` (i.e., `a = y = 2`)
+- This line becomes: `y = y + y = 2 + 2 = 4`
+- **Result:** `y = 4`, `a = 4`
+
+---
+
+#### **Line 2: `y = b + x`**
+- `b` is a reference to `x` (i.e., `b = x = 3`)
+- This line becomes: `y = 3 + 3 = 6`
+- **Result:** `y = 6`, `a = 6` (since `a` is a reference to `y`)
+
+---
+
+#### **Line 3: `b = a - z`**
+- `a = 6`, `z = 5`
+- This line becomes: `x = 6 - 5 = 1`
+- **Result:** `x = 1`, `b = 1` (since `b` is a reference to `x`)
+
+---
+
+#### **Line 4: `x = b + y + a`**
+- `b = 1`, `y = 6`, `a = 6`
+- This line becomes: `x = 1 + 6 + 6 = 13`
+- **Result:** `x = 13`, `b = 13` (since `b` is a reference to `x`)
+
+---
+
+#### **Line 5: `z = x + a - b`**
+- `x = 13`, `a = 6`, `b = 13`
+- This line becomes: `z = 13 + 6 - 13 = 6`
+- **Result:** `z = 6`
+
+---
+
+### **Final State After Function Execution:**
+- `x = 13`
+- `y = 6`
+- `z = 6`
+
+---
+
+### ✅ **Answer:**
+$$
+\boxed{
+\begin{aligned}
+x &= 13 \\
+y &= 6 \\
+z &= 6
+\end{aligned}
+}
+$$

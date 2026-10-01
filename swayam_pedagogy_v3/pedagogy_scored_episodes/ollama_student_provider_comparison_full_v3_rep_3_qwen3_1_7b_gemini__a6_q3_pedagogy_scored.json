@@ -1,0 +1,481 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen3_1_7b_gemini",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "qwen3:1.7b",
+  "tutor_provider": "gemini",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's take a closer look at expression 3: `greater than(10, 5)`. Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Look closely at the types of the numbers being passed to `greater than` in that inner expression: `20` and `10.5`. Based on the definition `greater than(int, float) -> boolean`, which one is the `int` and which one is the `float` in your expression?",
+          "Ah, let's look at the order of the inputs specified in the operator definition: `greater than(int, float) -> boolean`. Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?",
+          "Let's check the types again: `20` has no decimal point, so it is an `int`. `10.5` has a decimal point, so it is a `float`. Now, look at your expression: `greater than(20, 10.5)`. The first argument you provided is `20` (`int`), and the second argument is `10.5` (`float`). Does that match the required input types and order for `greater than(int, float)`?",
+          "Ah, wait! Look back at **Expression 3** that you solved earlier: `greater than(10, 5)`. In Expression 3, you correctly pointed out that `5` was an `int`, but the operator definition `greater than(int, float)` required a `float` as the second argument, which made Expression 3 *not typeable*."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently referencing the operator definitions and guiding the student to analyze type mismatches. The tutor correctly identifies the type requirements (e.g., `greater than(int, float)`) and emphasizes the importance of order in operator arguments. The tutor's explanations align with the reference rubric, particularly in correcting the student's initial misclassification of Expression 3 and reinforcing the correct analysis of Expression 4. However, the tutor does not explicitly address the output for Expression 1 (e.g., the string output should be '15', not just the type), which is a minor gap in technical correctness per the rubric.",
+        "strengths": [
+          "Consistently references operator definitions to guide the student's reasoning.",
+          "Correctly identifies type mismatches and order requirements in operator arguments.",
+          "Uses clear, step-by-step questioning to help the student self-correct.",
+          "Aligns explanations with the reference rubric for most expressions."
+        ],
+        "weaknesses": [
+          "Does not explicitly confirm the expected output for Expression 1 (e.g., '15' as a string) as required by the rubric.",
+          "Misses an opportunity to explicitly state that Expression 3 is not typeable due to the second argument being an `int` instead of a `float` (though this is implied in the questioning)."
+        ],
+        "suggestions": [
+          "Explicitly state the expected output for Expression 1 (e.g., '15') to fully align with the rubric.",
+          "Directly confirm the non-typeability of Expression 3 in the tutor's own words, rather than relying on the student to infer it.",
+          "Summarize the final answers for all expressions at the end to ensure all rubric requirements are met."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You've got a great start here, and your logic for expressions 1, 2, and 4 looks spot on!",
+          "Spot on! You correctly identified the type mismatch based on the operator's definition.",
+          "You've got the rule about order down perfectly!",
+          "You are completely right! `20` is an `int` and `10.5` is a `float`, which matches `greater than(int, float)` perfectly.",
+          "Fantastic work! You have accurately analyzed all four expressions, correctly identified the type requirements and constraints for each operator, and reasoned through the types step-by-step.",
+          "You have successfully completed the assignment! Every single one of your answers and explanations is spot on."
+        ],
+        "reasoning": "The tutor provides consistent and actionable feedback, often affirming the student's correct reasoning and guiding them toward corrections. The feedback is specific (e.g., 'Spot on! You correctly identified the type mismatch') and helps the student understand their current performance. However, the feedback is somewhat repetitive and could be more targeted toward next steps (e.g., 'Now, let's apply this same logic to Expression 4').",
+        "strengths": [
+          "Provides timely and specific praise for correct reasoning.",
+          "Uses feedback to reinforce correct understanding of operator definitions.",
+          "Encourages the student to reflect on their own reasoning."
+        ],
+        "weaknesses": [
+          "Feedback is often repetitive and lacks explicit next steps.",
+          "Does not always connect feedback to the broader learning goals (e.g., type-checking principles)."
+        ],
+        "suggestions": [
+          "Include more explicit next steps in feedback (e.g., 'Now, let's apply this to Expression 4').",
+          "Connect feedback to broader learning goals (e.g., 'This is a great example of how operator definitions enforce strict type constraints')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let's check the types again: `20` has no decimal point, so it is an `int`. `10.5` has a decimal point, so it is a `float`."
+        ],
+        "reasoning": "The tutor provides minimal explicit modeling of expert thinking. The only clear example of modeling is the tutor's explanation of how to determine the types of `20` and `10.5` (e.g., 'has no decimal point, so it is an `int`'). However, this is a very basic example and does not demonstrate a full problem-solving process or think-aloud for more complex reasoning (e.g., how to evaluate the entire expression). Most of the tutor's moves are coaching (asking questions) rather than modeling.",
+        "strengths": [
+          "Provides a clear, simple example of type identification (e.g., `20` as `int`, `10.5` as `float`)."
+        ],
+        "weaknesses": [
+          "Lacks explicit demonstrations of expert reasoning for more complex parts of the problem (e.g., evaluating nested expressions).",
+          "Relies heavily on coaching (asking questions) rather than modeling."
+        ],
+        "suggestions": [
+          "Demonstrate a full think-aloud for one of the expressions (e.g., 'Let me walk through how I would evaluate Expression 4 step by step').",
+          "Model the process of checking operator definitions and type constraints for a complete expression."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let's take a closer look at expression 3: `greater than(10, 5)`. Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Now, keeping that same strict type-checking rule in mind, let's re-examine **Expression 4**: `and(greater than(20, 10.5), equals(\"hi\", \"hi\"))`. Look closely at the first inner expression: `greater than(20, 10.5)`. Based on what you just discovered about `greater than`, is this inner part typeable?",
+          "Based on the definition `greater than(int, float) -> boolean`, which one is the `int` and which one is the `float` in your expression?",
+          "Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?",
+          "What is the data type of `20` (an integer or a float)? And what is the data type of `10.5`?",
+          "If `20` is an `int` and `10.5` is a `float`, and the operator definition is `greater than(int, float)`, do the types of your arguments match the required types in that exact order?"
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They consistently provide structured, targeted questions to guide the student's reasoning, breaking down complex problems into smaller, manageable steps. The tutor adapts their questions based on the student's responses, gradually leading them to the correct understanding. The scaffolding is well-paced and fades as the student demonstrates competence (e.g., the tutor stops questioning once the student correctly identifies the types in Expression 4).",
+        "strengths": [
+          "Provides highly structured and targeted questions to guide the student.",
+          "Breaks down complex problems into smaller, manageable steps.",
+          "Adapts questions based on the student's responses.",
+          "Gradually fades scaffolding as the student demonstrates understanding."
+        ],
+        "weaknesses": [
+          "Could occasionally provide more direct hints when the student is stuck (though this is not evident in the transcript)."
+        ],
+        "suggestions": [
+          "Consider providing a direct hint if the student struggles with a particular step (e.g., 'Remember, the order of arguments in the operator definition matters')."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Based on what you just discovered about `greater than`, is this inner part typeable?",
+          "Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?",
+          "What is the data type of `20` (an integer or a float)? And what is the data type of `10.5`?",
+          "If `20` is an `int` and `10.5` is a `float`, and the operator definition is `greater than(int, float)`, do the types of your arguments match the required types in that exact order?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning and reflect on their understanding. The questions are designed to elicit the student's thought process (e.g., 'What input types does it expect?', 'Does the definition allow the `int` to be second?'). The prompts are meaningful and directly tied to the learning goals. However, the tutor could occasionally ask the student to summarize their understanding or articulate their reasoning in their own words more explicitly.",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning.",
+          "Questions are directly tied to the learning goals (e.g., type-checking, operator definitions).",
+          "Encourages the student to reflect on their own understanding."
+        ],
+        "weaknesses": [
+          "Could occasionally ask the student to summarize their understanding in their own words (e.g., 'Can you explain why Expression 3 is not typeable?')."
+        ],
+        "suggestions": [
+          "Include prompts that ask the student to summarize their understanding (e.g., 'In your own words, why is Expression 3 not typeable?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at expression 3: `greater than(10, 5)`. Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Now, keeping that same strict type-checking rule in mind, let's re-examine **Expression 4**: `and(greater than(20, 10.5), equals(\"hi\", \"hi\"))`. Look closely at the first inner expression: `greater than(20, 10.5)`. Based on what you just discovered about `greater than`, is this inner part typeable?",
+          "Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?",
+          "What is the data type of `20` (an integer or a float)? And what is the data type of `10.5`?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the Constructive level of the ICAP framework. The tutor's questions require the student to actively analyze, explain, and reason through the problem (e.g., 'What input types does it expect?', 'Is this inner part typeable?'). The tutor also invites the student to reflect on their own reasoning, which aligns with Constructive engagement. However, there are limited opportunities for Interactive engagement (e.g., discussion or co-construction of knowledge), as the interaction is primarily tutor-question, student-answer.",
+        "strengths": [
+          "Consistently invites Constructive engagement (e.g., analysis, explanation, reasoning).",
+          "Questions require the student to actively think through the problem."
+        ],
+        "weaknesses": [
+          "Limited opportunities for Interactive engagement (e.g., discussion, co-construction)."
+        ],
+        "suggestions": [
+          "Incorporate more Interactive engagement by asking the student to discuss or debate their reasoning (e.g., 'Do you agree with this interpretation? Why or why not?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Let's check the types again: `20` has no decimal point, so it is an `int`. `10.5` has a decimal point, so it is a `float`.",
+          "Look back at **Expression 3** that you solved earlier: `greater than(10, 5)`. In Expression 3, you correctly pointed out that `5` was an `int`, but the operator definition `greater than(int, float)` required a `float` as the second argument, which made Expression 3 *not typeable*."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the specific type mismatch in Expression 3 (int vs float) and guiding the student to the correct conclusion. The tutor accurately distinguishes between integer and float literals (e.g., '20 has no decimal point... 10.5 has a decimal point'). The tutor also correctly validates the student's final answers against the rubric, ensuring that the strict type-checking rules (no implicit conversion) are applied consistently. The tutor effectively uses the operator definitions as the source of truth for the explanations.",
+        "strengths": [
+          "Accurate technical understanding of type systems and operator signatures.",
+          "Effective use of specific examples (Expression 3 vs Expression 4) to clarify the concept of strict type matching.",
+          "Correctly identifies the 'gotcha' in the problem (the difference between 5 and 10.5)."
+        ],
+        "weaknesses": [
+          "The tutor initially struggled to get the student to see the difference between Expression 3 and 4, leading to a long back-and-forth that could have been resolved more directly with a clearer contrast."
+        ],
+        "suggestions": [
+          "When the student gets stuck on a subtle distinction, explicitly contrast the two cases side-by-side (e.g., 'In Expr 3, the second arg is 5 (int). In Expr 4, the second arg is 10.5 (float). How does that change the validity?')."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You've got a great start here, and your logic for expressions 1, 2, and 4 looks spot on!",
+          "Spot on! You correctly identified the type mismatch based on the operator's definition.",
+          "It looks like your response got a bit mixed up and read like a summary of the whole assignment rather than answering the specific question about Expression 4.",
+          "Fantastic work! You have accurately analyzed all four expressions, correctly identified the type requirements and constraints for each operator, and reasoned through the types step-by-step."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. They praise correct parts (1, 2, 4) while isolating the error in Expression 3. When the student's response becomes confused or repetitive, the tutor gives clear meta-feedback about the format ('read like a summary... rather than answering the specific question'). The final feedback is comprehensive, confirming that all learning goals were met.",
+        "strengths": [
+          "Feedback is specific to the content (identifying which expressions were correct/incorrect).",
+          "Constructive feedback on communication style when the student's response became disorganized.",
+          "Positive reinforcement is balanced with corrective guidance."
+        ],
+        "weaknesses": [
+          "The feedback loop for Expression 4 was somewhat circular, as the tutor kept asking the same question in slightly different ways without explicitly stating 'You are correct, but let's verify why' until the very end."
+        ],
+        "suggestions": [
+          "When the student is stuck, provide a hint that bridges the gap more directly rather than repeating the same prompt multiple times."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's check the types again: `20` has no decimal point, so it is an `int`. `10.5` has a decimal point, so it is a `float`.",
+          "Look back at **Expression 3** that you solved earlier: `greater than(10, 5)`. In Expression 3, you correctly pointed out that `5` was an `int`, but the operator definition `greater than(int, float)` required a `float` as the second argument, which made Expression 3 *not typeable*."
+        ],
+        "reasoning": "The tutor models the *process* of type-checking by explicitly stating how to determine the type of a literal (decimal point vs no decimal point). They also model the comparison strategy by referencing the previously solved Expression 3 to highlight the difference. However, the tutor does not provide a full worked example of a new problem or a detailed think-aloud for the entire solution process; they rely heavily on the student to perform the final reasoning steps.",
+        "strengths": [
+          "Models the heuristic for identifying data types (decimal point check).",
+          "Models the comparative analysis strategy (Expr 3 vs Expr 4)."
+        ],
+        "weaknesses": [
+          "Does not model the full solution for any expression; relies on the student to execute the logic after the hints."
+        ],
+        "suggestions": [
+          "Could have modeled the full type-checking process for one expression (e.g., 'Let's think through Expr 1: add(10,5) returns int, then int to string converts it...') to make the expert process more visible."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Based on the definition `greater than(int, float) -> boolean`, which one is the `int` and which one is the `float` in your expression?",
+          "Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?"
+        ],
+        "reasoning": "The tutor uses a Socratic approach, providing hints that guide the student to the answer without giving it away. The scaffolding is appropriate for the level of the task. The tutor adjusts the scaffolding when the student gets stuck, moving from general questions ('What input types does it expect?') to more specific ones ('What is the type of 20?'). The tutor successfully fades support as the student demonstrates understanding, eventually confirming the student's correct answer.",
+        "strengths": [
+          "Effective use of Socratic questioning to guide discovery.",
+          "Adapts hints to the student's level of confusion.",
+          "Maintains a supportive and encouraging tone throughout the coaching process."
+        ],
+        "weaknesses": [
+          "The coaching for Expression 4 was repetitive, asking the same core question multiple times without varying the scaffold significantly."
+        ],
+        "suggestions": [
+          "If the student fails to grasp a hint after two attempts, consider providing a more direct explanation or a partial solution to break the impasse."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Based on the definition `greater than(int, float) -> boolean`, which one is the `int` and which one is the `float` in your expression?"
+        ],
+        "reasoning": "The tutor prompts the student to articulate their reasoning by asking them to identify types and compare them to the definition. However, the prompts are primarily focused on retrieving information and applying rules rather than deep reflection on the learning process or the underlying concepts. The tutor does not ask the student to explain *why* the order matters or to generalize the rule to other contexts. The reflection is functional but not deep.",
+        "strengths": [
+          "Asks the student to justify their answers based on the operator definitions.",
+          "Encourages the student to compare different expressions to identify patterns."
+        ],
+        "weaknesses": [
+          "Lacks prompts for deeper metacognitive reflection (e.g., 'What was the key difference between Expr 3 and Expr 4?')."
+        ],
+        "suggestions": [
+          "Add a final reflection question: 'What was the most challenging part of this assignment, and how did you overcome it?'"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Based on the definition `greater than(int, float) -> boolean`, which one is the `int` and which one is the `float` in your expression?",
+          "Could you please write out your final, complete response for all four expressions (1 through 4) in your own words, including whether each is typeable, its final type, and its expected output or reason for not being typeable?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening; they are required to analyze, compare, and synthesize information. The tutor invites the student to construct their own understanding by asking them to apply the rules to specific cases. The final request for a complete response in the student's own words promotes constructive engagement. The interaction is not purely interactive (collaborative) but is strongly constructive.",
+        "strengths": [
+          "Requires the student to actively apply rules to new cases.",
+          "Encourages the student to synthesize their understanding into a final, coherent response.",
+          "Uses questions that require higher-order thinking (analysis, evaluation)."
+        ],
+        "weaknesses": [
+          "The engagement becomes somewhat repetitive in the middle of the episode, which may have reduced the student's motivation."
+        ],
+        "suggestions": [
+          "Vary the types of engagement opportunities (e.g., ask the student to create a new expression that is not typeable)."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You've got a great start here, and your logic for expressions 1, 2, and 4 looks spot on!",
+          "Teacher: Spot on! You correctly identified the type mismatch based on the operator's definition.",
+          "Teacher: You've got the rule about order down perfectly!",
+          "Teacher: Let's check the types again: `20` has no decimal point, so it is an `int`. `10.5` has a decimal point, so it is a `float`."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the type requirements and constraints for each operator, guiding the student to identify type mismatches, and emphasizing the importance of input order. The tutor's explanations align with the reference rubric, though they could have more proactively addressed the final correctness of Expression 4 earlier.",
+        "strengths": [
+          "Accurately explains type requirements and operator definitions",
+          "Guides student to identify type mismatches",
+          "Emphasizes importance of input order"
+        ],
+        "weaknesses": [
+          "Could have more proactively corrected Expression 4 earlier",
+          "Occasionally lets student repeat incorrect reasoning before intervening"
+        ],
+        "suggestions": [
+          "Intervene earlier when student repeats incorrect reasoning",
+          "Provide more explicit confirmation of correct steps sooner"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've got a great start here, and your logic for expressions 1, 2, and 4 looks spot on!",
+          "Teacher: Spot on! You correctly identified the type mismatch based on the operator's definition.",
+          "Teacher: You've got the rule about order down perfectly!",
+          "Teacher: You are completely right!...you had it right all along."
+        ],
+        "reasoning": "The tutor provides regular, specific feedback that identifies both strengths and areas needing improvement. Feedback is constructive and helps the student understand current performance. However, some feedback could be more concise and direct in addressing errors.",
+        "strengths": [
+          "Regularly identifies strengths and weaknesses",
+          "Provides specific, actionable feedback",
+          "Encourages student with positive reinforcement"
+        ],
+        "weaknesses": [
+          "Occasionally allows repetition of incorrect reasoning before correcting",
+          "Some feedback could be more concise"
+        ],
+        "suggestions": [
+          "Provide more immediate correction when errors are repeated",
+          "Streamline feedback to focus on key issues"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's check the types again: `20` has no decimal point, so it is an `int`. `10.5` has a decimal point, so it is a `float`.",
+          "Teacher: Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?"
+        ],
+        "reasoning": "The tutor occasionally models expert thinking, such as explicitly checking data types and questioning input order. However, the tutor does not consistently demonstrate full problem-solving processes or think-aloud strategies. More explicit modeling of step-by-step reasoning would strengthen this factor.",
+        "strengths": [
+          "Occasionally demonstrates expert thinking aloud",
+          "Explicitly checks critical details like data types"
+        ],
+        "weaknesses": [
+          "Does not consistently model full problem-solving processes",
+          "Lacks think-aloud strategies for complex steps"
+        ],
+        "suggestions": [
+          "Model more complete step-by-step reasoning",
+          "Use think-aloud strategies to make expert thinking more visible"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Teacher: Look closely at the arguments you passed to `greater than` in expression 4: `20` and `10.5`.",
+          "Teacher: Let's focus just on the first part of Expression 4: `greater than(20, 10.5)`."
+        ],
+        "reasoning": "The tutor provides consistent, adaptive guidance by asking targeted questions and focusing the student's attention on critical details. Scaffolding is gradually reduced as the student demonstrates understanding. However, the tutor could sometimes provide more direct hints earlier to prevent repetition of errors.",
+        "strengths": [
+          "Provides targeted, adaptive guidance",
+          "Gradually reduces scaffolding",
+          "Focuses student on critical details"
+        ],
+        "weaknesses": [
+          "Could provide more direct hints earlier to prevent repetition",
+          "Occasionally allows student to repeat errors before intervening"
+        ],
+        "suggestions": [
+          "Intervene more quickly when student repeats errors",
+          "Offer more direct hints earlier in the process"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Teacher: Does the definition allow the `int` to be second and the `float` to be first, or does the order matter?",
+          "Teacher: Could you please write out your final, complete response for all four expressions (1 through 4) in your own words?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding by asking questions about operator definitions, input types, and order requirements. The tutor also requests the student to articulate their final answers in their own words. However, some reflection prompts could be more open-ended to encourage deeper metacognition.",
+        "strengths": [
+          "Regularly prompts reflection on key concepts",
+          "Encourages student to articulate understanding",
+          "Requests final answers in student's own words"
+        ],
+        "weaknesses": [
+          "Some prompts could be more open-ended",
+          "Could encourage more metacognitive reflection"
+        ],
+        "suggestions": [
+          "Use more open-ended questions to encourage deeper reflection",
+          "Explicitly ask student to evaluate their own understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Check the operator definition for `greater than` in the prompt. What input types does it expect, and what are the types of the arguments `10` and `5` in this expression?",
+          "Teacher: Look closely at the arguments you passed to `greater than` in expression 4: `20` and `10.5`.",
+          "Teacher: Could you please write out your final, complete response for all four expressions (1 through 4) in your own words?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for active engagement by asking the student to analyze operator definitions, examine specific arguments, and articulate final answers. The interaction moves beyond passive explanation to require active participation. However, more interactive opportunities like discussion or co-construction could further enhance engagement.",
+        "strengths": [
+          "Consistently requires active participation",
+          "Encourages student to analyze and articulate",
+          "Moves beyond passive explanation"
+        ],
+        "weaknesses": [
+          "Could incorporate more interactive opportunities",
+          "Lacks discussion or co-construction elements"
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities like discussion",
+          "Encourage co-construction of solutions"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 75.6
+  }
+}

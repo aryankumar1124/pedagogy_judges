@@ -1,0 +1,474 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_gemma2_9b_gemini",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "gemma2:9b",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's check your precondition P against the actual program steps.",
+          "If we start with the postcondition Q: w = 0 and look at the last statement, w := w + v, what must be true *right before* that statement executes in order for w = 0 to hold afterward?",
+          "When the statement v := 2*v - u runs, which variable's value actually changes? Does w change in this step?",
+          "Since v and w don't change in this step, but u is updated to u + 3, how should you substitute the old value of u into your condition w = u - 2v to find the final precondition P?",
+          "Remember that in weakest precondition (or working backward through assignment), if a variable u is updated by u := u + 3, any occurrence of u in our condition represents the *new* value of u after the assignment."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by guiding the student through the backward substitution process for Hoare triples and weakest preconditions. The explanations are technically correct (aligned with the reference rubric's requirements for backward substitution and initial-value restrictions) and use clear, step-by-step reasoning. The tutor also addresses the student's initial misconception (P: w = -2v + u) by prompting reflection on the program steps.",
+        "strengths": [
+          "Technically accurate explanations of backward substitution for weakest preconditions.",
+          "Clear identification of variable changes during assignments (e.g., 'w does not change during that step').",
+          "Effective use of questioning to guide the student toward correct reasoning.",
+          "Addresses the student's initial misconception by prompting deeper analysis."
+        ],
+        "weaknesses": [
+          "Does not explicitly state the final weakest precondition for the inequality case (Q: w \u2265 0) in the tutor's own words, leaving it to the student to derive.",
+          "Could have provided a worked example or analogy to further solidify understanding."
+        ],
+        "suggestions": [
+          "Explicitly state the final weakest precondition for the inequality case to ensure the student has a clear model.",
+          "Provide a brief summary or recap of the backward substitution process to reinforce the method."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You've got the right idea by working backward to think about how the final value of w relates to the variables, but let's check your precondition P against the actual program steps.",
+          "That's a good way to test specific values, but since we want to be sure it holds generally for any valid initial state, let's look at how we can trace backward through the statements themselves.",
+          "Spot on! Right before w := w + v, we need w + v = 0, which means w = -v.",
+          "That is correct! You've successfully derived the weakest precondition and answered part 3(a).",
+          "That is exactly right!"
+        ],
+        "reasoning": "The tutor provides consistent and actionable feedback. They validate correct steps ('Spot on!', 'That is correct!') and redirect incorrect or incomplete reasoning ('let's check your precondition P against the actual program steps'). The feedback often includes next steps or prompts for deeper analysis.",
+        "strengths": [
+          "Provides specific, timely feedback on the student's reasoning.",
+          "Balances validation with constructive redirection.",
+          "Feedback often includes next steps or prompts for further analysis."
+        ],
+        "weaknesses": [
+          "Feedback is sometimes brief and could include more explicit guidance on how to improve (e.g., 'Your precondition is missing the effect of the first assignment').",
+          "Does not always explicitly state what the student did well or why a step was correct."
+        ],
+        "suggestions": [
+          "Include more explicit explanations of why a step was correct or incorrect.",
+          "Provide more detailed guidance on how to correct errors (e.g., 'Your precondition needs to account for the first assignment, u := u + 3')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "If we start with the postcondition Q: w = 0 and look at the last statement, w := w + v, what must be true *right before* that statement executes in order for w = 0 to hold afterward?",
+          "When the statement v := 2*v - u runs, which variable's value actually changes? Does w change in this step?",
+          "Remember that in weakest precondition (or working backward through assignment), if a variable u is updated by u := u + 3, any occurrence of u in our condition represents the *new* value of u after the assignment."
+        ],
+        "reasoning": "The tutor demonstrates some expert reasoning but does not consistently model the full problem-solving process. The tutor provides key insights (e.g., backward substitution logic) but often leaves the actual substitution or calculation to the student. There is no explicit think-aloud or worked example where the tutor performs the entire derivation step-by-step.",
+        "strengths": [
+          "Provides key insights into the backward substitution process.",
+          "Explains the logic behind variable changes during assignments."
+        ],
+        "weaknesses": [
+          "Does not perform a full think-aloud or worked example for the entire derivation.",
+          "Relies heavily on the student to perform the substitutions, limiting the visibility of expert reasoning."
+        ],
+        "suggestions": [
+          "Perform a full think-aloud or worked example for at least one part of the problem to model expert reasoning.",
+          "Demonstrate the backward substitution process step-by-step in the tutor's own words."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "What part of the assignment prompt or program fragment can we use to test whether your proposed P is correct for all three statements in S?",
+          "If we start with the postcondition Q: w = 0 and look at the last statement, w := w + v, what must be true *right before* that statement executes in order for w = 0 to hold afterward?",
+          "Working backward, what condition must hold right before v := 2*v - u executes so that w = -v holds afterward?",
+          "Since v and w don't change in this step, but u is updated to u + 3, how should you substitute the old value of u into your condition w = u - 2v to find the final precondition P?",
+          "Following that exact same backward substitution process starting with w \u2265 0 as your postcondition, what do you get for the new weakest precondition after working through all three statements?"
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They provide structured, step-by-step guidance that adapts to the student's progress. The tutor asks targeted questions to guide the student through the backward substitution process, and the support is gradually withdrawn as the student demonstrates understanding (e.g., the tutor provides less guidance for the inequality case).",
+        "strengths": [
+          "Provides highly structured, step-by-step guidance.",
+          "Adapts questions and prompts to the student's current understanding.",
+          "Gradually withdraws support as the student becomes more independent.",
+          "Uses questioning to scaffold the student's reasoning."
+        ],
+        "weaknesses": [
+          "Could occasionally provide more direct hints when the student struggles with a step."
+        ],
+        "suggestions": [
+          "Consider providing more direct hints or partial solutions when the student is stuck on a specific step."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "What part of the assignment prompt or program fragment can we use to test whether your proposed P is correct for all three statements in S?",
+          "If we start with the postcondition Q: w = 0 and look at the last statement, w := w + v, what must be true *right before* that statement executes in order for w = 0 to hold afterward?",
+          "Working backward, what condition must hold right before v := 2*v - u executes so that w = -v holds afterward?",
+          "Since v and w don't change in this step, but u is updated to u + 3, how should you substitute the old value of u into your condition w = u - 2v to find the final precondition P?",
+          "Following that exact same backward substitution process starting with w \u2265 0 as your postcondition, what do you get for the new weakest precondition after working through all three statements?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning and articulate their understanding. The questions are designed to elicit reflection on the problem-solving process (e.g., 'what must be true right before that statement executes'). The tutor does not simply ask for answers but for the reasoning behind them.",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning.",
+          "Questions are designed to elicit deeper understanding of the problem-solving process.",
+          "Encourages the student to articulate their thought process."
+        ],
+        "weaknesses": [
+          "Could occasionally ask the student to reflect on their own learning or understanding (e.g., 'How does this step relate to what you already know?')."
+        ],
+        "suggestions": [
+          "Include prompts that ask the student to reflect on their own learning or understanding, not just the problem-solving steps."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "What part of the assignment prompt or program fragment can we use to test whether your proposed P is correct for all three statements in S?",
+          "If we start with the postcondition Q: w = 0 and look at the last statement, w := w + v, what must be true *right before* that statement executes in order for w = 0 to hold afterward?",
+          "Working backward, what condition must hold right before v := 2*v - u executes so that w = -v holds afterward?",
+          "Following that exact same backward substitution process starting with w \u2265 0 as your postcondition, what do you get for the new weakest precondition after working through all three statements?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Constructive and Interactive). The tutor's questions require the student to actively reason, explain, and derive solutions (Constructive). The back-and-forth nature of the dialogue also fosters Interactive engagement, as the student and tutor co-construct the solution.",
+        "strengths": [
+          "Consistently invites the student to engage in constructive activities (e.g., reasoning, explaining, deriving).",
+          "Fosters interactive engagement through dialogue and co-construction of solutions.",
+          "Structures opportunities for the student to move up the ICAP ladder."
+        ],
+        "weaknesses": [
+          "Could occasionally include more passive or active engagement opportunities to vary the learning experience."
+        ],
+        "suggestions": [
+          "Include a mix of engagement levels (e.g., occasional passive or active tasks) to provide variety in the learning experience."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "If we start with the postcondition $Q: w = 0$ and look at the last statement, $w := w + v$, what must be true *right before* that statement executes in order for $w = 0$ to hold afterward?",
+          "Remember that in weakest precondition (or working backward through assignment), if a variable $u$ is updated by $u := u + 3$, any occurrence of $u$ in our condition represents the *new* value of $u$ after the assignment. To find the condition before the assignment, we replace every $u$ with the expression for its *old* value in terms of the new $u$ (which is $u + 3$).",
+          "That is correct! You've successfully derived the weakest precondition and answered part 3(a)."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly guiding the student through the backward substitution method for Hoare logic. The tutor accurately identifies the specific misconception regarding variable substitution (confusing old vs. new values) and provides a clear, technically correct explanation of how to handle the assignment $u := u + 3$. The tutor ensures the student arrives at the correct final precondition $w = u + 3 - 2v$ (equivalent to $w = u - 2v + 3$) and correctly validates the student's work against the reference rubric requirements for explicit final equality WP and backward substitution steps.",
+        "strengths": [
+          "Accurately identifies and corrects the student's confusion about variable substitution in backward reasoning.",
+          "Provides a clear conceptual explanation of the 'old value' vs 'new value' distinction in assignments.",
+          "Ensures the derivation follows the correct logical order (backward from postcondition)."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly verify the student's final answer for part 3(b) ($w \\ge -2v + u$) in the transcript, leaving the correctness of that specific inequality derivation unconfirmed by the tutor, although the logic implies it is correct."
+        ],
+        "suggestions": [
+          "Explicitly confirm the correctness of the student's final answer for part 3(b) to close the loop on the inequality case."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You've got the right idea by working backward to think about how the final value of $w$ relates to the variables, but let's check your precondition $P$ against the actual program steps.",
+          "Spot on! Right before $w := w + v$, we need $w + v = 0$, which means $w = -v$.",
+          "That is correct! You've successfully derived the weakest precondition and answered part 3(a)."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Instead of just saying 'wrong' or 'right', the tutor validates the student's strategy ('right idea') while redirecting them to verify the mechanics ('check your precondition... against the actual program steps'). The feedback is timely, reinforcing correct intermediate steps ('Spot on!') and guiding the student toward the next logical step. The feedback helps the student understand exactly where their reasoning was sound and where it needed adjustment.",
+        "strengths": [
+          "Feedback is specific and tied to the student's current performance.",
+          "Positive reinforcement is used effectively to build confidence ('Spot on!').",
+          "Constructive feedback redirects the student to the correct method without giving away the final answer."
+        ],
+        "weaknesses": [
+          "The feedback on the initial incorrect precondition could have been slightly more explicit about *why* it was insufficient (e.g., it didn't account for the change in u), though the subsequent coaching addressed this."
+        ],
+        "suggestions": [
+          "Continue using this balanced approach of validating strategy while correcting execution."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "If we start with the postcondition $Q: w = 0$ and look at the last statement, $w := w + v$, what must be true *right before* that statement executes in order for $w = 0$ to hold afterward?",
+          "Remember that in weakest precondition (or working backward through assignment), if a variable $u$ is updated by $u := u + 3$, any occurrence of $u$ in our condition represents the *new* value of $u$ after the assignment."
+        ],
+        "reasoning": "The tutor primarily uses a Socratic approach (Coaching) rather than full Modeling. However, the tutor does model the *process* of backward substitution by explicitly stating the rule for the first step ('what must be true right before...') and later providing the general rule for substitution ('replace every u with the expression for its old value'). The tutor does not perform a full worked example of the entire derivation but models the critical conceptual step of how to handle the assignment. This is a moderate level of modeling, as the tutor demonstrates the *method* but leaves the execution to the student.",
+        "strengths": [
+          "Models the conceptual rule for backward substitution clearly.",
+          "Demonstrates the first step of the backward trace to set the pattern."
+        ],
+        "weaknesses": [
+          "Does not provide a complete worked example of the entire derivation, relying heavily on the student to execute the steps after the initial prompt."
+        ],
+        "suggestions": [
+          "Could have briefly modeled the substitution for the second step ($v := 2v - u$) if the student had struggled, but the current level is appropriate for a student who is making progress."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "What part of the assignment prompt or program fragment can we use to test whether your proposed $P$ is correct for all three statements in $S$?",
+          "If we start with the postcondition $Q: w = 0$ and look at the last statement, $w := w + v$, what must be true *right before* that statement executes in order for $w = 0$ to hold afterward?",
+          "Working backward, what condition must hold right before $v := 2*v - u$ executes so that $w = -v$ holds afterward?",
+          "Following the same logic, what must be true *before* $u := u + 3$ executes so that $w = u - 2v$ holds afterward?"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching and scaffolding. The tutor breaks the complex problem into manageable steps (backward through each statement). The tutor uses targeted questions to guide the student through each step, providing hints when the student is stuck (e.g., asking which variable changes) and fading support as the student becomes more competent (asking the student to apply the 'same logic' to the final step). The scaffolding is well-structured and adapts to the student's responses.",
+        "strengths": [
+          "Breaks the problem into clear, sequential steps.",
+          "Uses targeted questions to guide the student's thinking.",
+          "Adapts support level based on student performance (more guidance when confused, less when confident).",
+          "Encourages the student to apply the learned strategy to the new problem (part 3b)."
+        ],
+        "weaknesses": [
+          "None significant; the coaching is highly effective."
+        ],
+        "suggestions": [
+          "Maintain this level of structured guidance for similar complex derivations."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "What part of the assignment prompt or program fragment can we use to test whether your proposed $P$ is correct for all three statements in $S$?",
+          "Now that you have the complete weakest precondition step by step, how would you write out the final precondition $P$ for part 1, and what initial-value restrictions does this place on $u$, $v$, and $w$ for part 3(a)?",
+          "How can you use the step-by-step logic we just used to find this new weakest precondition?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and apply it to new contexts. The tutor asks the student to justify their initial approach, to articulate the final result and its implications (restrictions), and to transfer the learned strategy to a modified problem (part 3b). These prompts encourage the student to think about the 'why' and 'how' of the solution, not just the 'what'.",
+        "strengths": [
+          "Prompts the student to justify their initial strategy.",
+          "Asks the student to articulate the implications of the derived precondition.",
+          "Encourages transfer of learning to a new but similar problem."
+        ],
+        "weaknesses": [
+          "Could have asked the student to reflect on *why* the backward substitution method works in general, not just for this specific problem."
+        ],
+        "suggestions": [
+          "Add a prompt asking the student to summarize the general rule for backward substitution to deepen conceptual understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "What part of the assignment prompt or program fragment can we use to test whether your proposed $P$ is correct for all three statements in $S$?",
+          "If we start with the postcondition $Q: w = 0$ and look at the last statement, $w := w + v$, what must be true *right before* that statement executes in order for $w = 0$ to hold afterward?",
+          "Working backward, what condition must hold right before $v := 2*v - u$ executes so that $w = -v$ holds afterward?",
+          "Following the same logic, what must be true *before* $u := u + 3$ executes so that $w = u - 2v$ holds afterward?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for high-level student engagement (Constructive and Interactive). The student is not passively receiving information but is actively constructing the solution by performing the backward substitutions, justifying their steps, and applying the method to a new problem. The interaction is a true dialogue where the student is doing the cognitive work, guided by the tutor's questions. This aligns with the highest levels of the ICAP framework.",
+        "strengths": [
+          "Student is actively constructing the solution through guided discovery.",
+          "Interaction is interactive, with the student responding to specific prompts and the tutor building on those responses.",
+          "Student is required to explain their reasoning and apply it to new contexts."
+        ],
+        "weaknesses": [
+          "None significant; the engagement is highly effective."
+        ],
+        "suggestions": [
+          "Continue using this Socratic, student-centered approach to promote deep learning."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've got the right idea by working backward to think about how the final value of $w$ relates to the variables, but let's check your precondition $P$ against the actual program steps.",
+          "Teacher: Spot on! Right before $w := w + v$, we need $w + v = 0$, which means $w = -v$.",
+          "Teacher: That is correct! Simplifying that gives $w = u - 2v$."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through the process of constructing the Hoare triple and deriving the weakest precondition. They correctly apply backward substitution and explain the impact of each program statement on the variables. The tutor's explanations are clear and technically accurate, aligning with the reference rubric.",
+        "strengths": [
+          "Accurate application of backward substitution",
+          "Clear explanations of variable relationships",
+          "Correct identification of intermediate conditions"
+        ],
+        "weaknesses": [
+          "Could have explicitly tied the final precondition to the reference rubric's requirements"
+        ],
+        "suggestions": [
+          "Explicitly reference the rubric's required elements when concluding the derivation"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: That's a good way to test specific values, but since we want to be sure it holds generally for any valid initial state, let's look at how we can trace backward through the statements themselves.",
+          "Teacher: Let's look closely at how the statement $v := 2*v - u$ affects the variables.",
+          "Teacher: That is correct! You've successfully derived the weakest precondition and answered part 3(a)."
+        ],
+        "reasoning": "The tutor provides effective feedback by acknowledging the student's ideas while steering them toward more generalizable methods. They highlight both strengths and areas needing refinement, such as the need to consider all initial states. The feedback is timely and constructive.",
+        "strengths": [
+          "Balances acknowledgment with redirection",
+          "Highlights generalizability concerns",
+          "Provides clear validation of correct steps"
+        ],
+        "weaknesses": [
+          "Could offer more explicit next steps after identifying misconceptions"
+        ],
+        "suggestions": [
+          "Incorporate more actionable guidance when redirecting the student"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: If we start with the postcondition $Q: w = 0$ and look at the last statement, $w := w + v$, what must be true *right before* that statement executes in order for $w = 0$ to hold afterward?",
+          "Teacher: Remember that in weakest precondition (or working backward through assignment), if a variable $u$ is updated by $u := u + 3$, any occurrence of $u$ in our condition represents the *new* value of $u$ after the assignment.",
+          "Teacher: To find the condition before the assignment, we replace every $u$ with the expression for its *old* value in terms of the new $u$ (which is $u + 3$)."
+        ],
+        "reasoning": "The tutor effectively models expert thinking by demonstrating the backward substitution process and explaining how variable updates affect conditions. They make their reasoning visible through step-by-step explanations and explicit strategy demonstrations.",
+        "strengths": [
+          "Clear demonstration of backward substitution",
+          "Explicit explanation of variable update logic",
+          "Visible expert reasoning throughout"
+        ],
+        "weaknesses": [
+          "Could provide a complete worked example for the inequality case"
+        ],
+        "suggestions": [
+          "Model the full derivation for the inequality postcondition"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's look closely at how the statement $v := 2*v - u$ affects the variables. When the statement $v := 2*v - u$ runs, which variable's value actually changes? Does $w$ change in this step?",
+          "Teacher: Since $v$ and $w$ don't change in this step, but $u$ is updated to $u + 3$, how should you substitute the old value of $u$ into your condition $w = u - 2v$ to find the final precondition $P$?",
+          "Teacher: Try substituting $(u + 3)$ into $w = u - 2v$."
+        ],
+        "reasoning": "The tutor provides strategic coaching by asking targeted questions that guide the student through the derivation process. They scaffold the student's thinking by breaking down complex steps and prompting them to apply specific substitutions. The support is gradually faded as the student gains confidence.",
+        "strengths": [
+          "Targeted questioning to guide thinking",
+          "Scaffolding through complex steps",
+          "Gradual release of responsibility"
+        ],
+        "weaknesses": [
+          "Could provide more explicit hints for the inequality case"
+        ],
+        "suggestions": [
+          "Offer more structured guidance for the inequality derivation"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: What part of the assignment prompt or program fragment can we use to test whether your proposed $P$ is correct for all three statements in $S$?",
+          "Teacher: Working backward, what condition must hold right before $v := 2*v - u$ executes so that $w = -v$ holds afterward?",
+          "Teacher: How can you use the step-by-step logic we just used to find this new weakest precondition?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their understanding by asking them to explain their reasoning and apply concepts to new situations. The reflection prompts are meaningful and encourage the student to connect their current work to broader principles.",
+        "strengths": [
+          "Consistent use of reflective prompts",
+          "Encourages application of learned strategies",
+          "Connects specific steps to general principles"
+        ],
+        "weaknesses": [
+          "Could ask for more explicit self-evaluation of the final precondition"
+        ],
+        "suggestions": [
+          "Incorporate prompts for the student to evaluate their own work against the rubric"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: What must be true *right before* that statement executes in order for $w = 0$ to hold afterward?",
+          "Teacher: Try substituting $(u + 3)$ into $w = u - 2v$.",
+          "Teacher: Following that exact same backward substitution process starting with $w \\>= 0$ as your postcondition, what do you get for the new weakest precondition?"
+        ],
+        "reasoning": "The tutor structures the interaction to promote active and constructive engagement. The student is consistently asked to apply concepts, perform substitutions, and derive conditions themselves. While full interactive discussion is limited, the tutor effectively moves the student up the ICAP ladder through targeted questioning and problem-solving tasks.",
+        "strengths": [
+          "Frequent active learning opportunities",
+          "Encourages student to perform key derivations",
+          "Balanced use of questioning and guidance"
+        ],
+        "weaknesses": [
+          "Limited opportunities for full interactive discussion"
+        ],
+        "suggestions": [
+          "Incorporate more collaborative problem-solving or peer explanation opportunities"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 82.2
+  }
+}

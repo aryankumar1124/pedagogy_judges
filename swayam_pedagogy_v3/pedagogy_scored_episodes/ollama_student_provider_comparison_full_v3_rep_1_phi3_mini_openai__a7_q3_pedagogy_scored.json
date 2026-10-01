@@ -1,0 +1,356 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_phi3_mini_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "phi3:mini",
+  "tutor_provider": "openai",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Quick note on misconceptions to note first (briefly): - You mixed up which program-state each variable occurrence refers to when substituting; after an assignment, later substitutions must use the expressions that were assigned earlier.",
+          "Two quick misconceptions to correct before the next step: - You substituted v = -w (a consequence of R) before computing the WP of the assignment; when applying WP for an assignment you must substitute the assignment's right-hand side for the assigned variable in R, not substitute consequences of R first.",
+          "Misconceptions (brief): you changed the program statements and mixed pre- and post\u2011assignment occurrences of variables (that caused the circular algebra). The original fragment is u := u + 3; v := 2*v - u; w := w + v; so be sure to use those exact lines when working backwards.",
+          "Two quick misconceptions to correct (brief): the sentence you've been quoting is not in the original prompt, and you keep mixing two different operations \u2014 (A) the syntactic WP substitution (replace the assigned variable by its RHS in the postcondition) and (B) using semantic consequences of the current formula (like v = -w). Do the syntactic substitution first; only after that you may reason about consequences.",
+          "Quick correction: the sentence you keep quoting isn't in the original prompt \u2014 that\u2019s a misconception. The prompt does contain an explicit instruction to start WP from the postcondition, and I want you to quote that exact line (word-for-word) from the original assignment text.",
+          "Brief correction: the sentence you've been quoting is not in the original prompt \u2014 that\u2019s a recurring misconception.",
+          "Brief correction first: you're still mixing two things\u2014(A) the syntactic WP rule (replace the assigned variable by its RHS in the postcondition) and (B) semantic consequences of the current formula (like v = -w or w = 0). Do the syntactic substitutions first; only after that you may reason about consequences.",
+          "Two quick misconceptions to correct (brief): the sentence you've been quoting is not in the original prompt, and you repeatedly mix two different operations \u2014 (A) the syntactic WP substitution (replace the assigned variable by its RHS in the postcondition) and (B) using semantic consequences of the current formula (like v = -w). Do the syntactic substitution first, then reason about consequences.",
+          "Two brief misconceptions to correct first: you keep pasting an invented sentence (it doesn\u2019t appear in the original prompt), and you repeatedly mix two different operations \u2014 (A) the syntactic WP substitution (replace the assigned variable by its RHS in the postcondition) and (B) using semantic consequences of the current formula (like v = -w). Do the syntactic substitution first, then reason about consequences."
+        ],
+        "reasoning": "The tutor repeatedly identifies student misconceptions (e.g., mixing pre/post-assignment states, circular algebra) but does not provide clear, technically correct explanations of Hoare logic or weakest precondition derivation. The tutor's corrections are reactive rather than proactive, and the explanations do not align with the reference rubric's requirements (e.g., missing explicit backward substitution steps, incorrect handling of variable states). The tutor fails to model correct WP steps or address the root cause of errors (e.g., not enforcing syntactic substitution before semantic reasoning).",
+        "strengths": [
+          "Identifies specific misconceptions in the student's work (e.g., mixing variable states, circular reasoning).",
+          "Attempts to guide the student toward the correct approach (e.g., working backwards, using WP rules)."
+        ],
+        "weaknesses": [
+          "Does not provide technically correct explanations of Hoare logic or WP derivation (e.g., no clear demonstration of backward substitution).",
+          "Fails to align explanations with the reference rubric (e.g., missing explicit steps for WP computation).",
+          "Reactive rather than proactive in addressing misconceptions (e.g., does not preemptively clarify variable states).",
+          "Repeatedly allows the student to quote incorrect or invented lines from the prompt, which exacerbates confusion."
+        ],
+        "suggestions": [
+          "Provide a clear, step-by-step demonstration of WP derivation for the given program fragment, starting from the postcondition Q: w = 0 and explicitly showing backward substitutions for each assignment.",
+          "Explain the syntactic WP rule (WP(v := E, R) = R[v := E]) with concrete examples, ensuring the student understands the difference between syntactic substitution and semantic reasoning.",
+          "Address the reference rubric's requirements directly (e.g., show all backward substitution steps, derive the final WP, and explain initial-value restrictions).",
+          "Avoid allowing the student to misquote the prompt; instead, provide the exact line from the assignment that instructs WP derivation from the postcondition."
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Quick note on misconceptions to note first (briefly): - You mixed up which program-state each variable occurrence refers to when substituting; after an assignment, later substitutions must use the expressions that were assigned earlier.",
+          "Two quick misconceptions to correct before the next step: - You substituted v = -w (a consequence of R) before computing the WP of the assignment; when applying WP for an assignment you must substitute the assignment's right-hand side for the assigned variable in R, not substitute consequences of R first.",
+          "Misconceptions (brief): you changed the program statements and mixed pre- and post\u2011assignment occurrences of variables (that caused the circular algebra). The original fragment is u := u + 3; v := 2*v - u; w := w + v; so be sure to use those exact lines when working backwards."
+        ],
+        "reasoning": "The tutor's feedback is limited to identifying misconceptions without providing actionable guidance for improvement. There is no explicit feedback on the student's performance relative to learning goals, strengths, or next steps. The feedback is reactive and does not help the student understand how to correct their errors or progress toward the solution.",
+        "strengths": [
+          "Identifies specific errors in the student's reasoning (e.g., mixing variable states, circular algebra)."
+        ],
+        "weaknesses": [
+          "Lacks actionable guidance (e.g., no clear steps for correction or improvement).",
+          "Does not address the student's current performance relative to learning goals.",
+          "Fails to provide next steps or a path forward for the student.",
+          "Feedback is inconsistent and does not build on previous corrections."
+        ],
+        "suggestions": [
+          "Provide explicit, actionable feedback that explains why the student's approach is incorrect and how to fix it (e.g., 'Your substitution of v = -w is incorrect because you must first apply the syntactic WP rule to the assignment v := 2*v - u.').",
+          "Include strengths in the feedback (e.g., 'You correctly identified the need to work backwards from the postcondition.').",
+          "Offer next steps (e.g., 'Next, apply the WP rule to the assignment u := u + 3 using the formula you derived for v.').",
+          "Ensure feedback is consistent and builds on previous corrections to guide the student toward the correct solution."
+        ]
+      },
+      "Modeling": {
+        "score": 1,
+        "confidence": 95,
+        "evidence": [
+          "Quick note on misconceptions to note first (briefly): - You mixed up which program-state each variable occurrence refers to when substituting; after an assignment, later substitutions must use the expressions that were assigned earlier.",
+          "Two quick misconceptions to correct before the next step: - You substituted v = -w (a consequence of R) before computing the WP of the assignment; when applying WP for an assignment you must substitute the assignment's right-hand side for the assigned variable in R, not substitute consequences of R first.",
+          "Misconceptions (brief): you changed the program statements and mixed pre- and post\u2011assignment occurrences of variables (that caused the circular algebra). The original fragment is u := u + 3; v := 2*v - u; w := w + v; so be sure to use those exact lines when working backwards."
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes. There are no worked examples, think-alouds, or explicit strategy demonstrations. The tutor's responses are entirely reactive (correcting misconceptions) without modeling the correct approach or reasoning aloud.",
+        "strengths": [],
+        "weaknesses": [
+          "No modeling of expert thinking or problem-solving processes.",
+          "No worked examples or think-alouds to demonstrate correct WP derivation.",
+          "No explicit strategy demonstrations (e.g., step-by-step backward substitution)."
+        ],
+        "suggestions": [
+          "Model the correct WP derivation process by working through the program fragment step-by-step, showing each backward substitution and simplification.",
+          "Use think-alouds to explain the reasoning behind each step (e.g., 'I start with the postcondition Q: w = 0. For the assignment w := w + v, the WP is w + v = 0. Now, I substitute this into the next assignment...').",
+          "Provide a worked example of WP derivation for a simpler program fragment to illustrate the process before tackling the given problem."
+        ]
+      },
+      "Coaching": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Quick note on misconceptions to note first (briefly): - You mixed up which program-state each variable occurrence refers to when substituting; after an assignment, later substitutions must use the expressions that were assigned earlier.",
+          "Two quick misconceptions to correct before the next step: - You substituted v = -w (a consequence of R) before computing the WP of the assignment; when applying WP for an assignment you must substitute the assignment's right-hand side for the assigned variable in R, not substitute consequences of R first.",
+          "Misconceptions (brief): you changed the program statements and mixed pre- and post\u2011assignment occurrences of variables (that caused the circular algebra). The original fragment is u := u + 3; v := 2*v - u; w := w + v; so be sure to use those exact lines when working backwards.",
+          "First task (one step): please quote exactly the line from the original assignment prompt that tells you to start WP from the postcondition (one short quotation). After you post that exact quotation I'll ask you to do the next syntactic WP substitution step.",
+          "Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition? After you answer that, do the first backward step: compute the weakest precondition of the final statement w := w + v with postcondition w = 0, and write the resulting condition that must hold immediately before that final assignment. Show that equation and explain your substitution briefly.",
+          "First, which exact line of the assignment prompt tells you to start WP from the postcondition? Quote that line.",
+          "First step (one thing): copy exactly, word-for-word, the line from the original assignment prompt that tells you to start the WP derivation from the postcondition Q : w = 0. Paste that exact line (no extra words). After you do that, we'll do the requested syntactic WP substitution."
+        ],
+        "reasoning": "The tutor provides some guidance and hints (e.g., asking the student to quote the prompt line, perform a backward step) but does not adapt the support to the student's progress or needs. The coaching is inconsistent and does not fade as the student's competence grows. The tutor often reverts to correcting misconceptions without providing structured assistance.",
+        "strengths": [
+          "Provides some structured tasks (e.g., asking the student to quote the prompt line or perform a backward step).",
+          "Attempts to guide the student toward the correct approach (e.g., working backwards, using WP rules)."
+        ],
+        "weaknesses": [
+          "Coaching is inconsistent and does not adapt to the student's progress.",
+          "Does not provide gradual or fading support (e.g., no scaffolding that reduces as the student improves).",
+          "Often reverts to correcting misconceptions without offering actionable hints or guidance.",
+          "Lacks structured assistance tailored to the student's current understanding."
+        ],
+        "suggestions": [
+          "Provide structured, step-by-step guidance that adapts to the student's progress (e.g., start with simpler tasks and gradually increase complexity).",
+          "Use scaffolding that fades as the student demonstrates competence (e.g., provide more hints initially, then reduce them as the student improves).",
+          "Offer actionable hints (e.g., 'To compute the WP for w := w + v with postcondition w = 0, substitute w + v for w in the postcondition.').",
+          "Ensure coaching is consistent and builds on previous steps to guide the student toward the solution."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Which part of the assignment tells you how to begin deriving the weakest precondition? After you answer that, do the first backward step: compute the weakest precondition of the final statement w := w + v with postcondition w = 0, and write the resulting condition that must hold immediately before that final assignment. Show that equation and explain your substitution briefly.",
+          "First task (one step): please quote exactly the line from the original assignment prompt that tells you to start WP from the postcondition (one short quotation). After you post that exact quotation I'll ask you to do the next syntactic WP substitution step.",
+          "Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition? After you answer that, do the first backward step..."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on the prompt or their reasoning (e.g., asking the student to quote the prompt line or explain their substitution). However, these prompts are superficial and do not consistently invite the student to articulate their understanding or evaluate their thought processes. The tutor does not meaningfully engage the student in reflection.",
+        "strengths": [
+          "Occasionally prompts the student to reflect on the prompt or their reasoning (e.g., asking for a quote or explanation)."
+        ],
+        "weaknesses": [
+          "Reflection prompts are superficial and do not consistently invite the student to articulate their understanding.",
+          "Does not ask the student to explain their reasoning or evaluate their thought processes.",
+          "Lacks meaningful engagement in reflection (e.g., no follow-up questions to deepen understanding)."
+        ],
+        "suggestions": [
+          "Ask the student to explain their reasoning or thought process explicitly (e.g., 'Why did you substitute v = -w? Explain your reasoning.').",
+          "Prompt the student to evaluate their understanding (e.g., 'How does the WP rule apply to this assignment? Walk me through your thought process.').",
+          "Use reflection prompts consistently to encourage the student to articulate their understanding and identify gaps in their reasoning."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Quick note on misconceptions to note first (briefly): - You mixed up which program-state each variable occurrence refers to when substituting; after an assignment, later substitutions must use the expressions that were assigned earlier.",
+          "Two quick misconceptions to correct before the next step: - You substituted v = -w (a consequence of R) before computing the WP of the assignment; when applying WP for an assignment you must substitute the assignment's right-hand side for the assigned variable in R, not substitute consequences of R first.",
+          "First task (one step): please quote exactly the line from the original assignment prompt that tells you to start WP from the postcondition (one short quotation). After you post that exact quotation I'll ask you to do the next syntactic WP substitution step.",
+          "Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition? After you answer that, do the first backward step..."
+        ],
+        "reasoning": "The tutor structures some opportunities for active participation (e.g., asking the student to quote the prompt line or perform a backward step). However, the engagement is inconsistent and does not consistently invite constructive or interactive activities. The tutor does not create opportunities for the student to move up the ICAP ladder (e.g., no discussion, collaboration, or co-construction of knowledge).",
+        "strengths": [
+          "Structures some opportunities for active participation (e.g., asking the student to perform tasks)."
+        ],
+        "weaknesses": [
+          "Engagement is inconsistent and does not consistently invite active participation.",
+          "Lacks opportunities for constructive activities (e.g., self-explaining, questioning, summarizing).",
+          "Does not create interactive opportunities (e.g., discussion, collaboration, co-construction of knowledge)."
+        ],
+        "suggestions": [
+          "Consistently invite the student to perform active tasks (e.g., 'Compute the WP for the next assignment and explain your steps.').",
+          "Create opportunities for constructive activities (e.g., 'Explain why your substitution is correct. What does this step tell you about the program's behavior?').",
+          "Encourage interactive engagement (e.g., 'Let's work through this together. What do you think the next step should be?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "You mixed up which program-state each variable occurrence refers to when substituting; after an assignment, later substitutions must use the expressions that were assigned earlier.",
+          "You're mixing two different operations: solving the equation for v (getting v = -w) vs. computing the weakest precondition for an assignment (you must substitute the assignment's right-hand side for the assigned variable).",
+          "using the rule WP(v := E, R) = R[v := E], take R \u2261 w + v = 0 and E \u2261 2*v - u. Show the substitution (write R with v replaced by 2*v - u) and simplify it"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the specific technical misconceptions the student is having (confusing semantic consequences with syntactic substitution). The tutor provides the correct formal rule for Weakest Precondition (WP) calculation and explicitly distinguishes between the two types of operations the student is conflating. The explanations are technically accurate and directly address the core difficulty of the problem.",
+        "strengths": [
+          "Correctly identifies the distinction between syntactic substitution and semantic reasoning.",
+          "Provides the precise formal rule WP(v := E, R) = R[v := E].",
+          "Accurately diagnoses the student's error of substituting consequences of the postcondition too early."
+        ],
+        "weaknesses": [
+          "The tutor does not provide a fully worked example of the correct substitution to model the process, relying instead on instructions for the student to perform it."
+        ],
+        "suggestions": [
+          "Provide a brief, correct worked example of the first WP step to anchor the student's understanding before asking them to repeat it."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you started working backwards, which is the right strategy.",
+          "A couple of misconceptions to note first (briefly): ...",
+          "Quick note on misconceptions: you changed the program statements and mixed pre- and post\u2011assignment occurrences of variables..."
+        ],
+        "reasoning": "The tutor provides consistent, specific feedback. They start with positive reinforcement for the correct strategy (working backwards) and then immediately pivot to specific, actionable corrections regarding the student's errors. The feedback is not generic; it points to exactly what went wrong (mixing operations, changing program statements) and what needs to be done differently.",
+        "strengths": [
+          "Balances praise with specific critique.",
+          "Feedback is actionable and directly tied to the student's recent output.",
+          "Consistently reiterates the core misconception to ensure it is addressed."
+        ],
+        "weaknesses": [
+          "The feedback becomes repetitive in later turns, which might be frustrating for the student, though it is necessary given the student's lack of progress."
+        ],
+        "suggestions": [
+          "Vary the phrasing of the correction slightly to maintain engagement while keeping the core message consistent."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Show the substitution (write R with v replaced by 2*v - u) and simplify it, and briefly state why this substitution is the correct rule to use.",
+          "take the formula you already had before v (w + 2*v - u = 0) and apply WP for the assignment u := u + 3. Using WP(u := E, R) = R[u := E], write the result of substituting u by u+3 into w + 2*v - u = 0, simplify that formula"
+        ],
+        "reasoning": "The tutor does not model the expert thinking process by performing the calculation themselves. Instead, they instruct the student to perform the steps. While they provide the rule and the specific inputs, they do not demonstrate the 'think-aloud' or worked example that would constitute strong modeling. They tell the student *what* to do, but not *how* to do it by example.",
+        "strengths": [
+          "Provides the exact formula and variables to use, which reduces cognitive load on the mechanics."
+        ],
+        "weaknesses": [
+          "Lacks a worked example or think-aloud demonstration of the substitution process.",
+          "Relies entirely on the student to execute the step without a visual or procedural model from the tutor."
+        ],
+        "suggestions": [
+          "Perform the first substitution step explicitly in the chat to show the transformation, then ask the student to do the next one."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition?",
+          "One small task now (point to the prompt line, then do one WP step): 1) Quote exactly... 2) Then take the formula... and apply WP..."
+        ],
+        "reasoning": "The tutor uses a strong scaffolding technique by breaking the complex problem into very small, manageable steps. They explicitly ask the student to identify the source of the instruction (quoting the prompt) before performing the calculation. This is a high-quality coaching move that forces the student to engage with the problem statement. The tutor consistently maintains this 'one step at a time' approach, adjusting the prompt to be even more specific when the student fails to comply.",
+        "strengths": [
+          "Effective use of micro-steps to manage complexity.",
+          "Requires the student to justify their next step by referencing the prompt.",
+          "Adapts the scaffolding by becoming more prescriptive when the student is stuck."
+        ],
+        "weaknesses": [
+          "The scaffolding does not fade; it remains highly structured throughout the episode, which is appropriate given the student's performance but limits independence."
+        ],
+        "suggestions": [
+          "Once the student successfully completes a step, gradually reduce the specificity of the instructions to encourage more independent reasoning."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "briefly state why this substitution is the correct rule to use.",
+          "explain in one sentence why that substitution is the correct WP step."
+        ],
+        "reasoning": "The tutor does prompt the student to reflect on *why* they are taking a specific action (stating why the substitution is the correct rule). However, the prompts are somewhat formulaic and focused on the mechanical justification rather than deeper conceptual reflection (e.g., 'What does this precondition tell us about the initial state?'). The student's responses to these prompts are often superficial or incorrect, but the tutor did make the request.",
+        "strengths": [
+          "Asks for justification of the method, not just the result.",
+          "Encourages the student to articulate the reasoning behind the WP rule."
+        ],
+        "weaknesses": [
+          "Reflection prompts are limited to the immediate mechanical step.",
+          "Does not ask the student to reflect on their overall strategy or learning progress."
+        ],
+        "suggestions": [
+          "Ask broader reflective questions, such as 'How does this step change our understanding of the initial values of u, v, and w?'"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "compute the weakest precondition of the final statement w := w + v with postcondition w = 0, and write the resulting condition...",
+          "Show the equation you obtain and briefly explain the substitution."
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation (Active/Constructive level of ICAP). The student is not just listening; they are required to perform calculations and write out equations. However, the engagement is constrained by the highly prescriptive nature of the prompts. The student is not invited to explore alternative strategies or engage in open-ended discussion (Interactive level). The student's engagement is largely reactive to the tutor's specific commands.",
+        "strengths": [
+          "Requires the student to produce work (equations, substitutions) rather than just listening.",
+          "Keeps the student focused on the specific task at hand."
+        ],
+        "weaknesses": [
+          "Lacks opportunities for open-ended exploration or discussion.",
+          "The student's engagement is limited to executing the tutor's specific instructions."
+        ],
+        "suggestions": [
+          "Allow the student to propose the next step or explain their strategy before providing the specific instruction."
+        ]
+      }
+    },
+    "cohere": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Modeling: evidence must be a non-empty list.",
+        "Coaching: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 2,\n    \"confidence\": 50,\n    \"evidence\": [\n      \"Teacher: You're mixing two different operations: solving the equation for v (getting v = -w) vs. computing the weakest precondition for an assignment (you must substitute the assignment's right-hand side for the assigned variable). That led to the incorrect steps.\"\n    ],\n    \"reasoning\": \"The tutor identifies a critical misconception in the student's approach, distinguishing between solving for a variable and computing the weakest precondition. However, the tutor does not provide a correct explanation or example of how to compute the weakest precondition, leaving the student without a clear understanding of the correct process.\",\n    \"strengths\": [\n      \"Identifies a key misconception in the student's approach.\"\n    ],\n    \"weaknesses\": [\n      \"Does not provide a correct explanation or example of computing the weakest precondition.\",\n      \"Fails to address the technical correctness of the student's work against the reference rubric.\"\n    ],\n    \"suggestions\": [\n      \"Provide a step-by-step example of computing the weakest precondition, aligning with the reference rubric.\",\n      \"Explicitly compare the student's work to the required elements in the rubric to highlight missing or incorrect components.\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 2,\n    \"confidence\": 60,\n    \"evidence\": [\n      \"Teacher: Quick note on misconceptions: you changed the program statements and mixed pre- and post\u2011assignment occurrences of variables (that caused the circular algebra).\"\n    ],\n    \"reasoning\": \"The tutor provides feedback on specific misconceptions, such as mixing pre- and post-assignment occurrences of variables, but does not offer actionable guidance on how to correct these errors or improve the student's understanding.\",\n    \"strengths\": [\n      \"Identifies specific misconceptions in the student's work.\"\n    ],\n    \"weaknesses\": [\n      \"Lacks actionable guidance for improvement.\",\n      \"Does not connect feedback to learning goals or future steps.\"\n    ],\n    \"suggestions\": [\n      \"Provide specific, actionable advice on how to avoid mixing pre- and post-assignment occurrences.\",\n      \"Link feedback to the overall goal of constructing a correct Hoare triple and weakest precondition.\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 1,\n    \"confidence\": 80,\n    \"evidence\": [],\n    \"reasoning\": \"The tutor does not demonstrate expert thinking or problem-solving processes aloud. There are no think-alouds, worked examples, or explicit strategy demonstrations provided by the tutor. The tutor primarily focuses on correcting the student's misconceptions without modeling the correct approach.\",\n    \"strengths\": [\n      \"Insufficient Evidence\"\n    ],\n    \"weaknesses\": [\n      \"Does not model expert thinking or problem-solving processes.\",\n      \"Relies on student's incorrect work without providing a correct model.\"\n    ],\n    \"suggestions\": [\n      \"Provide a think-aloud or worked example of computing the weakest precondition.\",\n      \"Demonstrate the correct process for substituting variables and simplifying expressions.\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 2,\n    \"confidence\": 70,\n    \"evidence\": [\n      \"Teacher: Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition?\"\n    ],\n    \"evidence\": [\n      \"Teacher: Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition?\"\n    ],\n    \"reasoning\": \"The tutor provides some guidance by prompting the student to identify the relevant part of the assignment, but does not offer specific hints or scaffolding to help the student proceed correctly. The tutor's support is inconsistent and does not meet the student's needs for understanding the weakest precondition derivation.\",\n    \"strengths\": [\n      \"Prompts the student to identify relevant information from the assignment.\"\n    ],\n    \"weaknesses\": [\n      \"Does not provide specific hints or scaffolding.\",\n      \"Support is inconsistent and does not address the student's core difficulties.\"\n    ],\n    \"suggestions\": [\n      \"Offer specific hints or partial steps to guide the student through the derivation.\",\n      \"Gradually reduce support as the student gains competence in the process.\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 2,\n    \"confidence\": 65,\n    \"evidence\": [\n      \"Teacher: Which part of the assignment prompt tells you to work backwards from the postcondition (quote the line)?\"\n    ],\n    \"reasoning\": \"The tutor occasionally prompts the student to reflect on specific aspects of the assignment, such as identifying the relevant line for working backwards from the postcondition. However, these prompts are superficial and do not encourage deep reflection on the student's understanding or problem-solving process.\",\n    \"strengths\": [\n      \"Occasionally prompts the student to reflect on specific aspects of the assignment.\"\n    ],\n    \"weaknesses\": [\n      \"Prompts are superficial and do not encourage deep reflection.\",\n      \"Does not consistently elicit reflection on the student's reasoning or understanding.\"\n    ],\n    \"suggestions\": [\n      \"Ask open-ended questions to encourage the student to explain their reasoning.\",\n      \"Prompt the student to evaluate their own understanding and identify areas of confusion.\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 3,\n    \"confidence\": 75,\n    \"evidence\": [\n      \"Teacher: Now one step at a time (and please point to the prompt text that supports this next step): which part of the assignment tells you how to begin deriving the weakest precondition?\"\n    ],\n    \"reasoning\": \"The tutor frequently structures active-learning opportunities by asking the student to identify relevant information and perform specific steps. However, the engagement remains primarily at the active level, with limited opportunities for constructive or interactive activities. The tutor does not invite the student to self-explain, question, or summarize their understanding.\",\n    \"strengths\": [\n      \"Frequently structures active-learning opportunities.\"\n    ],\n    \"weaknesses\": [\n      \"Limited opportunities for constructive or interactive engagement.\",\n      \"Does not invite the student to self-explain, question, or summarize.\"\n    ],\n    \"suggestions\": [\n      \"Incorporate constructive activities such as self-explanation or summarization.\",\n      \"Create interactive opportunities for discussion or collaboration on the problem.\"\n    ]\n  }\n}"
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          4
+        ],
+        "agreement_stdev": 1.0
+      },
+      "Feedback": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          4
+        ],
+        "agreement_stdev": 1.0
+      },
+      "Modeling": {
+        "mean": 1.5,
+        "individual_scores": [
+          1,
+          2
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          4
+        ],
+        "agreement_stdev": 1.0
+      },
+      "Reflection": {
+        "mean": 2.5,
+        "individual_scores": [
+          2,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Engagement": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 53.3
+  }
+}

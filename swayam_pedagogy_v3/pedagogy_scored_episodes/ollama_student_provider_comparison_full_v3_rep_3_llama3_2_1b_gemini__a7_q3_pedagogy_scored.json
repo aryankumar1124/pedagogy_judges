@@ -1,0 +1,528 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_gemini",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "llama3.2:1b",
+  "tutor_provider": "gemini",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "To find the correct weakest precondition for part 1 and 2, we need to work backward through the program statements using weakest precondition (WP) semantics (substitution).",
+          "Let's look at the last statement of the program: `w := w + v;` and the postcondition `Q: w = 0`. If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "Close! Let's look closely at the substitution: if we replace `w` with `w + v` in the expression `w = 0`, we get `w + v = 0`.",
+          "Does `w + v = 0` mean that `w = v`, or does it mean something else regarding their sum? How would you rewrite `w + v = 0` to express one variable in terms of the other?",
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "Spot on! $w = -v$ is the correct weakest precondition after the last statement.",
+          "Using our current intermediate condition $w = -v$ as the postcondition for this step, what do you get when you substitute the right-hand side of `v := 2*v - u` into that condition?",
+          "Remember, the assignment statement is `v := 2*v - u`, which means the variable **`v`** is being updated. In our current condition $w = -v$, which variable should we replace with the expression `2*v - u`?",
+          "In our condition $w = -v$, we want to replace the variable $v$ (on the right-hand side) with the expression assigned to it, which is `2*v - u`.",
+          "Excellent! You correctly substituted the expression into the condition to get $w = -2*v + u$ (or $w = -2v + u$).",
+          "Using your current condition $w = -2v + u$ as the postcondition for this final step, what do you get when you substitute the right-hand side of `u := u + 3` into that condition?",
+          "Look at the right side of your equation: $w = -2v + \\mathbf{u}$. If you replace the variable $\\mathbf{u}$ with the expression $(\\mathbf{u} + 3)$, what does that part of the equation become?",
+          "Spot on! That gives us $w = -2v + u + 3$. This final equation is our complete weakest precondition $P$ for the program.",
+          "For question 3(a), we want to know what restrictions or relationship the initial values of **all three variables** ($u$, $v$, and $w$) must satisfy together so that the program terminates with $w = 0$. Looking at $w = -2v + u + 3$, can any combination of initial values work as long as they satisfy this equation, or does it restrict one variable based on the others?"
+        ],
+        "reasoning": "The tutor demonstrates a functional understanding of weakest precondition (WP) semantics and backward substitution, guiding the student through each step of the derivation. The explanations are technically correct in terms of the substitution process, and the tutor consistently corrects the student's misconceptions (e.g., clarifying that `w + v = 0` does not imply `w = v`). However, the tutor does not explicitly address the reference rubric's requirements for the final WP (e.g., explicit final equality/inequality WP, backward substitution after `w` assignment, or initial-value restrictions). The tutor also does not proactively identify or correct all misconceptions (e.g., the student's incorrect final answer for 3(a) is not directly addressed). The explanations are clear but lack depth in connecting the WP derivation to the broader requirements of the problem (e.g., part 3(b) is not addressed at all).",
+        "strengths": [
+          "Provides clear, step-by-step guidance on backward substitution for WP derivation.",
+          "Correctly identifies and addresses student misconceptions during the substitution process.",
+          "Uses precise mathematical language and notation to explain concepts."
+        ],
+        "weaknesses": [
+          "Does not explicitly tie the WP derivation to the reference rubric's requirements (e.g., missing explicit final WP or initial-value restrictions).",
+          "Fails to address part 3(b) of the problem (changing the postcondition to `w \u2265 0`).",
+          "Does not proactively correct the student's incorrect final answer for 3(a) (e.g., the student's claim that `u = 0, v = 0, w = 0` is not challenged).",
+          "Lacks multiple representations or analogies to deepen understanding."
+        ],
+        "suggestions": [
+          "Explicitly reference the problem's requirements (e.g., part 3(b)) and ensure all steps align with the reference rubric.",
+          "Proactively correct the student's final misconceptions (e.g., the incorrect answer for 3(a)).",
+          "Provide a summary of the WP derivation process and its implications for initial-value restrictions.",
+          "Use additional examples or analogies to reinforce the concept of backward substitution."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Close! Let's look closely at the substitution: if we replace `w` with `w + v` in the expression `w = 0`, we get `w + v = 0`.",
+          "Does `w + v = 0` mean that `w = v`, or does it mean something else regarding their sum? How would you rewrite `w + v = 0` to express one variable in terms of the other?",
+          "Spot on! $w = -v$ is the correct weakest precondition after the last statement.",
+          "Not quite! Remember, we are substituting into the intermediate condition we found, which is $w = -v$.",
+          "Remember, the assignment statement is `v := 2*v - u`, which means the variable **`v`** is being updated.",
+          "In our condition $w = -v$, we want to replace the variable $v$ (on the right-hand side) with the expression `2*v - u`.",
+          "Excellent! You correctly substituted the expression into the condition to get $w = -2*v + u$ (or $w = -2v + u$).",
+          "Spot on! That gives us $w = -2v + u + 3$."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors and guides the student toward correction, but the feedback is often reactive (responding to the student's immediate mistakes) rather than proactive. The tutor does not consistently provide actionable next steps or tie feedback to broader learning goals. For example, the tutor does not explicitly address the student's incorrect final answer for 3(a) or the missing part 3(b). The feedback is functional but lacks depth and consistency in addressing all aspects of the problem.",
+        "strengths": [
+          "Provides immediate, specific feedback on the student's errors during the substitution process.",
+          "Uses questions to guide the student toward self-correction (e.g., 'How would you rewrite `w + v = 0` to express one variable in terms of the other?')."
+        ],
+        "weaknesses": [
+          "Feedback is reactive and does not consistently address all parts of the problem (e.g., part 3(b) is ignored).",
+          "Lacks explicit next steps or broader learning goals in the feedback.",
+          "Does not consistently tie feedback to the reference rubric or problem requirements."
+        ],
+        "suggestions": [
+          "Provide feedback that explicitly ties to the problem's requirements and the reference rubric.",
+          "Include actionable next steps in feedback (e.g., 'Now, let's use this to address part 3(a)').",
+          "Address all parts of the problem in feedback, not just the immediate error."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "To find the correct weakest precondition for part 1 and 2, we need to work backward through the program statements using weakest precondition (WP) semantics (substitution).",
+          "Let's look at the last statement of the program: `w := w + v;` and the postcondition `Q: w = 0`. If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "Close! Let's look closely at the substitution: if we replace `w` with `w + v` in the expression `w = 0`, we get `w + v = 0`."
+        ],
+        "reasoning": "The tutor provides some modeling of the WP derivation process (e.g., explaining backward substitution) but does not consistently make expert reasoning visible. The tutor often asks the student to perform the substitution rather than demonstrating it themselves. For example, the tutor does not explicitly model the entire WP derivation process step-by-step; instead, they guide the student through it with questions. There is limited evidence of the tutor thinking aloud or demonstrating expert problem-solving.",
+        "strengths": [
+          "Provides a high-level explanation of the WP derivation process (backward substitution).",
+          "Demonstrates the substitution process for the first step (`w := w + v`)."
+        ],
+        "weaknesses": [
+          "Does not consistently model expert reasoning (e.g., the tutor does not demonstrate the entire WP derivation process themselves).",
+          "Relies heavily on questioning the student rather than demonstrating the process.",
+          "Lacks think-aloud or explicit strategy demonstrations."
+        ],
+        "suggestions": [
+          "Demonstrate the entire WP derivation process step-by-step as a think-aloud.",
+          "Provide worked examples or explicit strategy demonstrations for each part of the problem.",
+          "Model the reasoning process for part 3(b) to show how the WP changes with a different postcondition."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "To find the correct weakest precondition for part 1 and 2, we need to work backward through the program statements using weakest precondition (WP) semantics (substitution).",
+          "Let's look at the last statement of the program: `w := w + v;` and the postcondition `Q: w = 0`. If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "Does `w + v = 0` mean that `w = v`, or does it mean something else regarding their sum? How would you rewrite `w + v = 0` to express one variable in terms of the other?",
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "What does the resulting equation look like once you subtract $v$ from both sides?",
+          "Using our current intermediate condition $w = -v$ as the postcondition for this step, what do you get when you substitute the right-hand side of `v := 2*v - u` into that condition?",
+          "Remember, the assignment statement is `v := 2*v - u`, which means the variable **`v`** is being updated. In our current condition $w = -v$, which variable should we replace with the expression `2*v - u`?",
+          "In our condition $w = -v$, we want to replace the variable $v$ (on the right-hand side) with the expression assigned to it, which is `2*v - u`.",
+          "Using your current condition $w = -2v + u$ as the postcondition for this final step, what do you get when you substitute the right-hand side of `u := u + 3` into that condition?",
+          "Look at the right side of your equation: $w = -2v + \\mathbf{u}$. If you replace the variable $\\mathbf{u}$ with the expression $(\\mathbf{u} + 3)$, what does that part of the equation become?"
+        ],
+        "reasoning": "The tutor consistently provides structured guidance and hints to scaffold the student's learning. The tutor breaks down the WP derivation process into manageable steps and adapts their questions to the student's progress. However, the tutor does not explicitly fade their support as the student becomes more independent (e.g., the tutor continues to provide detailed hints even after the student demonstrates understanding). The coaching is effective but could be more strategic in withdrawing support.",
+        "strengths": [
+          "Provides structured, step-by-step guidance for the WP derivation process.",
+          "Adapts questions and hints to the student's current understanding.",
+          "Uses questions to scaffold the student's thinking (e.g., guiding the student to substitute correctly)."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student demonstrates competence (e.g., continues to provide detailed hints even after the student shows understanding).",
+          "Lacks explicit strategies for withdrawing support (e.g., no gradual reduction in hints)."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of detail in hints as the student demonstrates understanding.",
+          "Encourage the student to attempt steps independently before providing hints.",
+          "Provide opportunities for the student to apply the WP derivation process to new problems without tutor guidance."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Does `w + v = 0` mean that `w = v`, or does it mean something else regarding their sum? How would you rewrite `w + v = 0` to express one variable in terms of the other?",
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "What does the resulting equation look like once you subtract $v$ from both sides?",
+          "Using our current intermediate condition $w = -v$ as the postcondition for this step, what do you get when you substitute the right-hand side of `v := 2*v - u` into that condition?",
+          "In our condition $w = -v$, we want to replace the variable $v$ (on the right-hand side) with the expression assigned to it, which is `2*v - u`.",
+          "Using your current condition $w = -2v + u$ as the postcondition for this final step, what do you get when you substitute the right-hand side of `u := u + 3` into that condition?",
+          "For question 3(a), we want to know what restrictions or relationship the initial values of **all three variables** ($u$, $v$, and $w$) must satisfy together so that the program terminates with $w = 0$. Looking at $w = -2v + u + 3$, can any combination of initial values work as long as they satisfy this equation, or does it restrict one variable based on the others?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning or reflect on their understanding (e.g., asking the student to rewrite equations or describe relationships). However, the prompts are often tied to immediate problem-solving steps rather than deeper reflection on the concepts or broader implications. The tutor does not consistently invite the student to articulate their thought processes or evaluate their understanding.",
+        "strengths": [
+          "Asks the student to explain their reasoning during the substitution process (e.g., 'How would you rewrite `w + v = 0` to express one variable in terms of the other?').",
+          "Encourages the student to describe relationships between variables (e.g., for part 3(a))."
+        ],
+        "weaknesses": [
+          "Reflection prompts are often tied to immediate problem-solving steps rather than deeper conceptual understanding.",
+          "Does not consistently invite the student to articulate their thought processes or evaluate their understanding.",
+          "Lacks prompts for the student to reflect on the broader implications of the WP derivation (e.g., part 3(b))."
+        ],
+        "suggestions": [
+          "Include prompts that encourage the student to reflect on the broader implications of their work (e.g., 'How does this WP derivation help us understand the program's behavior?').",
+          "Ask the student to explain their reasoning in their own words, not just perform calculations.",
+          "Encourage the student to evaluate their understanding (e.g., 'What do you think this means for the initial values of the variables?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's look at the last statement of the program: `w := w + v;` and the postcondition `Q: w = 0`. If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "Does `w + v = 0` mean that `w = v`, or does it mean something else regarding their sum? How would you rewrite `w + v = 0` to express one variable in terms of the other?",
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "What does the resulting equation look like once you subtract $v$ from both sides?",
+          "Using our current intermediate condition $w = -v$ as the postcondition for this step, what do you get when you substitute the right-hand side of `v := 2*v - u` into that condition?",
+          "In our condition $w = -v$, we want to replace the variable $v$ (on the right-hand side) with the expression assigned to it, which is `2*v - u`.",
+          "Using your current condition $w = -2v + u$ as the postcondition for this final step, what do you get when you substitute the right-hand side of `u := u + 3` into that condition?",
+          "Look at the right side of your equation: $w = -2v + \\mathbf{u}$. If you replace the variable $\\mathbf{u}$ with the expression $(\\mathbf{u} + 3)$, what does that part of the equation become?",
+          "For question 3(a), we want to know what restrictions or relationship the initial values of **all three variables** ($u$, $v$, and $w$) must satisfy together so that the program terminates with $w = 0$. Looking at $w = -2v + u + 3$, can any combination of initial values work as long as they satisfy this equation, or does it restrict one variable based on the others?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively. The tutor asks the student to perform substitutions, explain their reasoning, and describe relationships between variables, which aligns with the Constructive level of the ICAP framework. However, the tutor does not create opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge). The engagement is primarily Constructive, with some Active elements.",
+        "strengths": [
+          "Consistently invites the student to perform substitutions and explain their reasoning (Constructive engagement).",
+          "Encourages the student to describe relationships between variables (Constructive engagement).",
+          "Provides opportunities for the student to apply their understanding to new steps (Active engagement)."
+        ],
+        "weaknesses": [
+          "Lacks opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Does not explicitly invite the student to engage in argumentation or debate."
+        ],
+        "suggestions": [
+          "Create opportunities for Interactive engagement, such as asking the student to discuss their reasoning with the tutor or collaborate on solving part 3(b).",
+          "Encourage the student to co-construct knowledge by asking them to propose alternative approaches or solutions.",
+          "Invite the student to engage in argumentation (e.g., 'Why do you think this is the correct WP? Can you justify your answer?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "To find the correct weakest precondition for part 1 and 2, we need to work backward through the program statements using weakest precondition (WP) semantics (substitution).",
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "Remember, the assignment statement is `v := 2*v - u`, which means the variable **`v`** is being updated.",
+          "Look at the right side of your equation: $w = -2v + \\mathbf{u}$. If you replace the variable $\\mathbf{u}$ with the expression $(\\mathbf{u} + 3)$, what does that part of the equation become?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the core mechanism of Weakest Precondition (WP) calculation: backward substitution. The tutor accurately guides the student through each step of the derivation, ensuring the correct variable is substituted in each assignment. The tutor effectively addresses the student's persistent misconception about which variable to replace (confusing the assigned variable with the target variable in the postcondition) by explicitly highlighting the variable being updated. The final derived WP ($w = -2v + u + 3$) is technically correct according to the rubric's requirement for explicit final equality WP and backward substitution.",
+        "strengths": [
+          "Correctly applies WP semantics (backward substitution).",
+          "Accurately identifies and corrects the student's confusion regarding which variable to substitute.",
+          "Breaks down the complex derivation into manageable single-step substitutions."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly address Part 3(b) of the problem (changing postcondition to w >= 0), leaving that part of the assignment unaddressed in the transcript.",
+          "The tutor does not explicitly verify the final answer against the rubric's requirement for 'initial-value restriction explained' in a way that fully corrects the student's final incorrect summary (u=0, v=0, w=0)."
+        ],
+        "suggestions": [
+          "Explicitly address Part 3(b) by asking how the inequality would change the substitution process.",
+          "After the student gives the incorrect final summary for 3(a), provide a direct correction explaining that the WP is a relationship, not a set of zero values."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Close! Let's look closely at the substitution...",
+          "Not quite! Remember, we are substituting into the intermediate condition we found, which is $w = -v$.",
+          "Excellent! You correctly substituted the expression into the condition to get $w = -2*v + u$...",
+          "Spot on! That gives us $w = -2v + u + 3$."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. When the student makes an error, the tutor does not just say 'wrong' but explains why (e.g., 'Remember, we are substituting into the intermediate condition...'). When the student is correct, the tutor affirms the specific step ('Spot on!'). The feedback is tied directly to the learning goal of mastering WP substitution. However, the feedback loop breaks down at the very end when the student provides a completely incorrect final answer for 3(a); the tutor does not provide corrective feedback for this final error in the transcript.",
+        "strengths": [
+          "Feedback is specific to the error made (e.g., identifying the wrong variable substitution).",
+          "Positive reinforcement is used effectively to build confidence during the derivation steps.",
+          "Feedback is immediate and relevant to the current step."
+        ],
+        "weaknesses": [
+          "The tutor fails to provide corrective feedback for the student's final, incorrect answer to question 3(a).",
+          "The feedback does not explicitly connect the derived formula to the concept of 'restrictions' in a way that prevents the student's final misunderstanding."
+        ],
+        "suggestions": [
+          "Provide explicit corrective feedback for the final answer to 3(a), clarifying that the WP is a constraint equation, not a set of zero values.",
+          "Summarize the feedback at the end to reinforce the correct relationship between the variables."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's look at the last statement of the program: `w := w + v;` and the postcondition `Q: w = 0`. If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?"
+        ],
+        "reasoning": "The tutor demonstrates the *process* of WP derivation by guiding the student through the first step and the algebraic manipulation. However, the tutor does not perform a full 'think-aloud' or worked example of the entire derivation. Instead, the tutor relies heavily on Socratic questioning to lead the student to the answer. While this is a valid pedagogical strategy, it falls short of 'Modeling' in the strict sense of making expert thinking visible through a complete demonstration. The tutor models the *strategy* (backward substitution) but not the full *execution* of the strategy for all steps.",
+        "strengths": [
+          "The tutor models the initial setup of the WP problem (identifying the last statement and postcondition).",
+          "The tutor models the algebraic step of isolating a variable."
+        ],
+        "weaknesses": [
+          "The tutor does not provide a complete worked example of the WP derivation for any of the three statements.",
+          "The modeling is fragmented, relying on the student to execute the bulk of the reasoning."
+        ],
+        "suggestions": [
+          "Consider providing a brief think-aloud for the first step to fully demonstrate the substitution process before asking the student to try the next one.",
+          "Explicitly state the general rule for WP substitution (replace variable with RHS in the postcondition) as a model for the student to apply."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "Which variable is being updated in the statement `v := 2*v - u`? Look at where that variable appears in our current condition $w = -v$, and try replacing it with the expression `u + 3`.",
+          "Look at the right side of your equation: $w = -2v + \\mathbf{u}$. If you replace the variable $\\mathbf{u}$ with the expression $(\\mathbf{u} + 3)$, what does that part of the equation become?"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching and scaffolding. When the student is stuck or makes repeated errors (e.g., confusing which variable to substitute), the tutor provides increasingly specific hints. The tutor breaks down the problem into smaller, manageable chunks (one statement at a time) and provides targeted guidance to help the student overcome specific obstacles. The scaffolding is adaptive; when the student fails to identify the correct variable, the tutor explicitly points it out and asks the student to try again. This is a high level of effective coaching.",
+        "strengths": [
+          "The tutor provides specific, targeted hints that address the student's exact point of confusion.",
+          "The scaffolding is adaptive, becoming more explicit when the student struggles.",
+          "The tutor breaks down the complex problem into sequential, manageable steps."
+        ],
+        "weaknesses": [
+          "The coaching does not extend to the final interpretation of the WP (question 3a), where the student is left to struggle with the concept of 'restrictions' without further scaffolding."
+        ],
+        "suggestions": [
+          "Provide additional scaffolding for the interpretation of the WP as a constraint, perhaps by asking the student to plug in specific values to test the relationship."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Based on your derived formula $w = -2v + u + 3$, how would you describe the relationship these variables must satisfy initially?",
+          "Looking at $w = -2v + u + 3$, can any combination of initial values work as long as they satisfy this equation, or does it restrict one variable based on the others?"
+        ],
+        "reasoning": "The tutor prompts the student to reflect on the meaning of the derived formula in the context of the problem (question 3a). The tutor asks the student to describe the relationship between the variables, which is a form of reflection on the result of the derivation. However, the tutor does not ask the student to reflect on the *process* of deriving the WP (e.g., 'Why did we work backward?'). The reflection prompts are focused on the outcome rather than the learning process. The student's final answer shows that the reflection did not lead to a correct understanding, but the tutor did make the attempt to elicit it.",
+        "strengths": [
+          "The tutor asks the student to interpret the mathematical result in the context of the problem.",
+          "The tutor prompts the student to consider the implications of the derived formula."
+        ],
+        "weaknesses": [
+          "The reflection prompts are limited to the final interpretation and do not cover the process of WP derivation.",
+          "The tutor does not follow up on the student's incorrect reflection to guide them toward a correct understanding."
+        ],
+        "suggestions": [
+          "Ask the student to explain why backward substitution is necessary for WP calculation.",
+          "Prompt the student to verify their final answer by checking if it satisfies the original postcondition."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "If we substitute the right-hand side of the assignment into the postcondition for `w`, what do you get for the precondition of that single step?",
+          "Using our current intermediate condition $w = -v$ as the postcondition for this step, what do you get when you substitute the right-hand side of `v := 2*v - u` into that condition?",
+          "Using your current condition $w = -2v + u$ as the postcondition for this final step, what do you get when you substitute the right-hand side of `u := u + 3` into that condition?"
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is required to perform the substitutions and algebraic manipulations themselves, rather than just listening to the tutor. The tutor invites the student to construct the solution step-by-step. The engagement is at the 'Constructive' level of the ICAP framework, as the student is building the solution through their own reasoning. The tutor does not create 'Interactive' opportunities (e.g., discussion with peers, argumentation), but the level of engagement is high for a one-on-one tutoring session.",
+        "strengths": [
+          "The student is actively involved in deriving the WP at each step.",
+          "The tutor requires the student to perform the core cognitive work (substitution and algebra).",
+          "The interaction is structured to promote constructive learning."
+        ],
+        "weaknesses": [
+          "The engagement does not reach the 'Interactive' level (e.g., no discussion of alternative approaches or peer collaboration).",
+          "The student's repeated errors suggest that the engagement may have been too challenging without sufficient scaffolding at times."
+        ],
+        "suggestions": [
+          "Encourage the student to explain their reasoning for each step to deepen the constructive engagement.",
+          "Ask the student to consider alternative postconditions (as in 3b) to promote higher-order thinking."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: To find the correct weakest precondition for part 1 and 2, we need to work backward through the program statements using weakest precondition (WP) semantics (substitution).",
+          "Teacher: Spot on! $w = -v$ is the correct weakest precondition after the last statement.",
+          "Teacher: Excellent! You correctly substituted the expression into the condition to get $w = -2*v + u$ (or $w = -2v + u$)."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through the process of deriving the weakest precondition step-by-step, using substitution and backward reasoning. They correctly identify and explain the relationships between variables, ensuring the student understands the process.",
+        "strengths": [
+          "Accurate explanation of weakest precondition derivation",
+          "Clear step-by-step guidance through substitution",
+          "Correct identification of variable relationships"
+        ],
+        "weaknesses": [
+          "Does not explicitly address the postcondition change in part 3(b)",
+          "Could provide more context on the initial-value restrictions"
+        ],
+        "suggestions": [
+          "Explicitly discuss the impact of changing the postcondition to Q: w \u2265 0",
+          "Provide a clearer summary of initial-value restrictions at the end"
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Close! Let's look closely at the substitution...",
+          "Teacher: Not quite! Remember, we are substituting into the intermediate condition...",
+          "Teacher: Spot on! That gives us $w = -2v + u + 3$."
+        ],
+        "reasoning": "The tutor provides feedback that helps the student understand their current performance but does so inconsistently. While they offer corrections and affirmations, the feedback could be more structured and explicit in guiding the student toward the next steps.",
+        "strengths": [
+          "Provides corrective feedback when needed",
+          "Affirms correct steps with positive reinforcement"
+        ],
+        "weaknesses": [
+          "Feedback is sometimes implicit rather than explicit",
+          "Lacks consistent guidance on next steps"
+        ],
+        "suggestions": [
+          "Provide more explicit feedback on what the student should do next",
+          "Summarize key points after each major step"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "Teacher: If we have the equation $w + v = 0$ and we want to express $w$ in terms of $v$, what would we get if we subtracted $v$ from both sides?",
+          "Teacher: Spot on! $w = -v$ is the correct weakest precondition after the last statement."
+        ],
+        "reasoning": "The tutor effectively models expert thinking by demonstrating the substitution process and guiding the student through algebraic manipulations. They make their reasoning visible and provide clear examples of how to approach the problem.",
+        "strengths": [
+          "Demonstrates expert reasoning through substitution",
+          "Provides clear examples of algebraic manipulations",
+          "Makes thought processes visible"
+        ],
+        "weaknesses": [
+          "Could provide more explicit think-alouds for complex steps",
+          "Does not fully model the initial-value restriction derivation"
+        ],
+        "suggestions": [
+          "Explicitly verbalize thought processes during complex steps",
+          "Fully model the derivation of initial-value restrictions"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Let's look closely at the substitution: if we replace `w` with `w + v` in the expression `w = 0`, we get `w + v = 0`.",
+          "Teacher: Remember, the assignment statement is `v := 2*v - u`, which means the variable **`v`** is being updated.",
+          "Teacher: Which variable is being updated in the statement `u := u + 3`? Look at where that variable appears in our current condition $w = -2v + u$, and try replacing it with the expression `u + 3`."
+        ],
+        "reasoning": "The tutor provides consistent and appropriate guidance, scaffolding the student's learning by asking leading questions and providing hints. They adapt their support based on the student's responses, ensuring the student stays on track.",
+        "strengths": [
+          "Provides clear and targeted hints",
+          "Adapts support based on student responses",
+          "Encourages student to think independently"
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support more strategically",
+          "Sometimes repeats hints without escalating scaffolding"
+        ],
+        "suggestions": [
+          "Gradually reduce hints as the student gains confidence",
+          "Escalate scaffolding when the student struggles repeatedly"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Does `w + v = 0` mean that `w = v`, or does it mean something else regarding their sum? How would you rewrite `w + v = 0` to express one variable in terms of the other?",
+          "Teacher: What does the resulting equation look like once you subtract $v$ from both sides?",
+          "Teacher: Based on your derived formula $w = -2v + u + 3$, how would you describe the relationship these variables must satisfy initially?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and articulate their reasoning. However, these prompts are not consistent throughout the interaction and could be more deeply integrated into the conversation.",
+        "strengths": [
+          "Occasionally prompts reflection on variable relationships",
+          "Encourages student to articulate their reasoning"
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently integrated",
+          "Could ask more open-ended questions to deepen reflection"
+        ],
+        "suggestions": [
+          "Incorporate reflection prompts more consistently",
+          "Ask more open-ended questions to encourage deeper thinking"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: If we substitute the right-hand side of the assignment into the postcondition for `w`, what do we get for the precondition of that single step?",
+          "Teacher: What does the resulting equation look like once you subtract $v$ from both sides?",
+          "Teacher: Based on your derived formula $w = -2v + u + 3$, how would you describe the relationship these variables must satisfy initially?"
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active and constructive engagement by asking the student to perform substitutions, manipulate equations, and reflect on variable relationships. However, there are limited opportunities for interactive or collaborative engagement.",
+        "strengths": [
+          "Frequently invites active participation",
+          "Encourages constructive activities like self-explaining and summarizing"
+        ],
+        "weaknesses": [
+          "Limited opportunities for interactive or collaborative engagement",
+          "Could incorporate more discussion or co-construction"
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities like co-construction or discussion",
+          "Encourage the student to explain their reasoning more frequently"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 71.1
+  }
+}

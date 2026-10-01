@@ -1,0 +1,267 @@
+EPISODE CODE: VAL-30
+
+PROBLEM STATEMENT:
+Consider the following pseudocode:
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+1. [16 pts] For each of the cases below, write down the values of x, y, and z after the following
+calls to update(), For each line in the function also write down what is the value of the LHS.
+If necessary, assume that output arguments are copied back to parameters in the left-to-right
+order.
+(a) update(x,y) where all parameters are passed by value.
+(b) update(x,z) where all parameters are passed by reference.
+(c) update(y,z) where all parameters are passed by value-result.
+(d) update(y,x) where all parameters are passed by reference.
+2. [4 pts] Passed-by-result parameter passing scheme is not applicable for the above program –
+justify this statement.
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a4_q1
+Grading rationale: A4 Q1 requires case-local final states, sufficient intermediate LHS evidence, and the pass-by-result reason.
+Required elements missing or incorrect: case (a) final x=10,y=5,z=15 and LHS a=5,y=5,b=0,x=10,z=15; case (b) final x=15,y=10,z=30 and LHS x/a=5,y=10,z/b=0,x=15,z=30; case (c) before-copyback and final value-result state; case (d) final x=13,y=6,z=6 and LHS y/a=4,y=6,x/b=1,x=13,z=6; pass-by-result output-only/uninitialized reason
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: Okay, let's tackle this. I'll try to work through each part of the question before asking for help.
+
+**(a) update(x, y) passed by value:**
+
+First, let's write down the initial values: x = 3, y = 2, z = 5.
+
+Now, let's trace the `update` function:
+
+*   `a = x; b = y;`  So, inside the function, `a` becomes 3 and `b` becomes 2.
+*   `a = a + y;`  `a` becomes 3 + 2 = 5.
+*   `y = b + x;`  `y` becomes 2 + 3 = 5. (This is the *local* `y` inside the function, not the global `y` yet).
+*   `b = a - z;`  `b` becomes 5 - 5 = 0.
+*   `x = b + y + a;`  `x` becomes 0 + 5 + 5 = 10. (Again, the *local* `x`.)
+*   `z = x + a - b;`  `z` becomes 10 + 5 - 0 = 15.
+
+Since they are passed by value, the changes *inside* the function don't affect the original `x`, `y`, and `z`.
+
+So, after the call: x = 3, y = 2, z = 5.
+
+**(b) update(x, z) passed by reference:**
+
+Initial values: x = 3, y = 2, z = 5.
+
+*   `a = x; b = z;`  `a` becomes 3, `b` becomes 5.
+*   `a = a + y;`  `a` becomes 3 + 2 = 5.  `x` is now 5.
+*   `y = b + x;`  `y` becomes 5 + 5 = 10.
+*   `b = a - z;`  `b` becomes 5 - 5 = 0.  `z` is now 0.
+*   `x = b + y + a;`  `x` becomes 0 + 10 + 5 = 15.
+*   `z = x + a - b;`  `z` becomes 15 + 5 - 0 = 20.
+
+So, after the call: x = 15, y = 10, z = 20.
+
+**(c) update(y, z) passed by value-result:**
+
+Initial values: x = 3, y = 2, z = 5.
+
+*   `a = y; b = z;`  `a` becomes 2, `b` becomes 5.
+*   `a = a + y;`  `a` becomes 2 + 2 = 4.  `y` is updated to 4.
+*   `y = b + x;`  `y` becomes 5 + 3 = 8.  `y` is updated to 8.
+*   `b = a - z;`  `b` becomes 4 - 5 = -1.  `z` is updated to -1.
+*   `x = b + y + a;`  `x` becomes -1 + 8 + 4 = 11.  `x` is updated to 11.
+*   `z = x + a - b;`  `z` becomes 11 + 4 - (-1) = 16.  `z` is updated to 16.
+
+So, after the call: x = 11, y = 8, z = 16.
+
+**(d) update(y, x) passed by reference:**
+
+Initial values: x = 3, y = 2, z = 5.
+
+*   `a = y; b = x;`  `a` becomes 2, `b` becomes 3.
+*   `a = a + y;`  `a` becomes 2 + 2 = 4.  `y` is now 4.
+*   `y = b + x;`  `y` becomes 3 + 3 = 6.  `y` is now 6.
+*   `b = a - z;`  `b` becomes 4 - 5 = -1.  `x` is now -1.
+*   `x = b + y + a;`  `x` becomes -1 + 6 + 4 = 9.  `x` is now 9.
+*   `z = x + a - b;`  `z` becomes 9 + 4 - (-1) = 14.  `z` is now 14.
+
+So, after the call: x = 9, y = 6, z = 14.
+
+Okay, I've done my best attempt. I'm ready for feedback or hints if needed! I'm especially unsure about part (2), the justification.
+
+Teacher: You've done a thorough job working through the traces! Let's take it one step at a time, starting with part 2 since you mentioned being unsure about it.
+
+For part 2, the question asks why the *pass-by-result* parameter passing scheme is not applicable for this program. Think about what happens when parameters are passed by result: when are the values actually copied back to the actual arguments?
+
+Student: Okay, I've been thinking about what "pass-by-result" means and how it differs from "pass-by-value" and "pass-by-reference." It sounds like with pass-by-result, the values aren't copied back to the original arguments until the *entire function* has finished executing.
+
+Looking at the `update` function, there are multiple assignments happening to `a`, `b`, `x`, `y`, and `z` *within* the function. If pass-by-result were used, we'd have to wait until the very end of the function to copy any of those values back.
+
+But the problem is, the assignments *depend* on each other. For example, `y = b + x` needs the current values of `b` and `x` at that point in the function. If we waited until the end to update everything, we wouldn't have those intermediate values available when we needed them. The order of operations would be completely messed up.
+
+So, it seems like pass-by-result wouldn’t work because the function relies on intermediate values being available during its execution, and pass-by-result delays those updates until the very end, breaking the logic. It's like trying to build a house by waiting to put in the bricks until the whole blueprint is finished – you can't do it!
+
+
+
+Does that make sense?
+
+Teacher: You've got the right idea that pass-by-result copies values back at the very end of the function. However, think about *which* variables are passed as parameters to the function (`a` and `b`), and what happens inside the function to those parameters. 
+
+Look closely at the parameters `a` and `b`—are they input values, output values, or both? And what does the function do with `a` and `b` before they are ever assigned to?
+
+Student: Okay, you're asking me to really focus on what `a` and `b` *are* when they're passed as parameters. I was so caught up in tracing the values that I didn't think about their roles.
+
+Let's re-examine the `update` function:
+
+```
+function update (a , b ) {
+  a = a + y ;
+  y = b + x ;
+  b = a - z ;
+  x = b + y + a ;
+  z = x + a - b ;
+}
+```
+
+When we call `update(a, b)`, `a` inside the function is receiving a *copy* of the value of the variable we're passing in. The same is true for `b`.
+
+Now, the key is that the function *modifies* `a` and `b`. It's not just using them as inputs; it's changing their values.  But with pass-by-result, those changes wouldn't be reflected in the original variables until the very end.
+
+So, if we were using pass-by-result, the function would calculate all those intermediate values, but the original variables (like `x` or `y` that we passed in) wouldn't be updated until *after* the function is completely finished. That would mean the assignments inside the function would be based on potentially outdated values.
+
+I think I was overthinking it before. The reason pass-by-result doesn't work is because the function needs to modify the variables it receives *during* its execution, and pass-by-result prevents that from happening until the very end, which would break the logic of the function.
+
+
+
+Does that make more sense now? I think I understand it better now that I'm focusing on the roles of `a` and `b` as parameters.
+
+Teacher: Remember that under pass-by-result, no values are copied *into* the parameters when the function starts; the parameters start uninitialized. Look at the very first line of the function: `a = a + y;`. What is `a` being used for here—an input or an output?
+
+Student: Okay, let me think about that. The first line is `a = a + y;`.
+
+If `a` were an input parameter, it would have to have a value *before* the function even starts. But the problem states that with pass-by-result, the parameters don't get values until the function starts running. So, `a` can't be an input in this case.
+
+Since `a` doesn't have a value at the beginning, it must be being used as an output. The function is assigning a new value to it. It's not receiving a value; it's *producing* one.
+
+Teacher: Look at that first operation: `a = a + y`. On the right-hand side, it tries to read the current value of `a`. If `a` is uninitialized at the start of the function (which is how pass-by-result works), what happens when you try to read `a` before assigning to it?
+
+Student: Oh, wow! I see it now. You're right to point that out. 
+
+If `a` is uninitialized when the function starts because of pass-by-result, then the very first line, `a = a + y;`, is trying to read a value that doesn't exist yet. That's going to cause an error! It's like trying to use a variable before you've given it a value.
+
+So, pass-by-result doesn't work because the function tries to *read* the parameter's value before it has ever been assigned one. That makes perfect sense! Thanks for helping me see that.
+
+Teacher: You nailed it! The function tries to read `a` before any value has been written to it, which is invalid in a pass-by-result scheme. 
+
+Now that you've got part 2 figured out, let's look back at your traces in part 1. Would you like to review any of those specific cases (a, b, c, or d) to double-check your reasoning, or are you feeling confident about them?
+
+Student: I’m feeling pretty confident about the traces in part 1. I think I understood the different parameter passing schemes well enough to work through them. Unless you see something I missed, I’d rather move on to a new question!
+
+Teacher: Let's double-check your work on part (a) (pass by value) just to be completely sure. 
+
+In part (a), you traced the local variables inside `update` changing their values (like `y` becoming 5 and `x` becoming 10). Since it's pass-by-value, those changes don't affect the caller. But look at how the function uses the global `y` and `x` directly inside the body (for example, `y = b + x`). 
+
+Can you explain how the function accesses `x` and `y` when they aren't the parameters `a` and `b`?
+
+Student: Okay, let's tackle this. I'll try to work through each part of the question before asking for help.
+
+**(a) update(x, y) passed by value:**
+
+First, let's write down the initial values: x = 3, y = 2, z = 5.
+
+Now, let's trace the `update` function:
+
+*   `a = x; b = y;`  So, inside the function, `a` becomes 3 and `b` becomes 2.
+*   `a = a + y;`  `a` becomes 3 + 2 = 5.
+*   `y = b + x;`  `y` becomes 2 + 3 = 5. (This is the *local* `y` inside the function, not the global `y` yet).
+*   `b = a - z;`  `b` becomes 5 - 5 = 0.
+*   `x = b + y + a;`  `x` becomes 0 + 5 + 5 = 10. (Again, the *local* `x`.)
+*   `z = x + a - b;`  `z` becomes 10 + 5 - 0 = 15.
+
+Since they are passed by value, the changes *inside* the function don't affect the original `x`, `y`, and `z`.
+
+So, after the call: x = 3, y = 2, z = 5.
+
+**(b) update(x, z) passed by reference:**
+
+Initial values: x = 3, y = 2, z = 5.
+
+*   `a = x; b = z;`  `a` becomes 3, `b` becomes 5.
+*   `a = a + y;`  `a` becomes 3 + 2 = 5.  `x` is now 5.
+*   `y = b + x;`  `y` becomes 5 + 5 = 10.
+*   `b = a - z;`  `b` becomes 5 - 5 = 0.  `z` is now 0.
+*   `x = b + y + a;`  `x` becomes 0 + 10 + 5 = 15.
+*   `z = x + a - b;`  `z` becomes 15 + 5 - 0 = 20.
+
+So, after the call: x = 15, y = 10, z = 20.
+
+**(c) update(y, z) passed by value-result
+
+Teacher: It looks like your message got cut off while you were re-typing part (c). 
+
+For part (a), you correctly identified that with pass-by-value, the changes made to the parameters (`a` and `b`) don't affect the caller's variables (`x` and `y`). However, notice that inside the function, `y` and `x` are also used directly (like in `y = b + x` and `x = b + y + a`). Since `x` and `y` aren't *all* parameters here, how does the function access those non-parameter variables?
+
+Student: Okay, I see what I missed! I was so focused on the parameter changes that I didn't consider how the function was accessing the global `x` and `y`.
+
+Here's my updated explanation for part (a):
+
+**(a) update(x, y) passed by value:**
+
+Initial values: x = 3, y = 2, z = 5.
+
+*   `a = x; b = y;` So, inside the function, `a` becomes 3 and `b` becomes 2.
+*   `a = a + y;` `a` becomes 3 + 2 = 5.
+*   `y = b + x;`  This is where the issue lies. The function is accessing the *global* `x` (which is 3) and the local `b` (which is 2) to calculate the new value of the *local* `y` (which becomes 5).
+*   `b = a - z;` `b` becomes 5 - 5 = 0.
+*   `x = b + y + a;` `x` becomes 0 + 5 + 5 = 10. (Again, the *local* `x`.)
+*   `z = x + a - b;` `z` becomes 10 + 5 - 0 = 15.
+
+Since they are passed by value, the changes made to `a` and `b` don't affect the caller's `x` and `y`. However, the function *does* modify the global `x` and `y` because it directly uses them in the calculations.
+
+So, after the call: x = 10, y = 5, z = 15.
+
+I apologize for the previous incomplete response. I understand now that the function's direct access to the global `x` and `y` is what makes it different from a true pass-by-value scenario, where the parameters should be completely isolated.
+
+
+
+I'm ready for the next question!
+
+Teacher: Wait a moment—look closely at what `x`, `y`, and `z` are in the context of this pseudocode. Are they global variables, or are they the names of the local variables and parameters inside the function? 
+
+When the function assigns to `y = b + x`, which variable `y` is it modifying?
+
+Student: Okay, I need to re-examine my understanding of the scope of variables in this pseudocode. My previous explanation was incorrect because I was confusing the global variables with the local variables and parameters within the function.
+
+Let's break it down again, focusing on the scope:
+
+*   **Global Variables:** `x`, `y`, and `z` exist outside the `update` function.
+*   **Parameters:** The `update` function receives parameters named `x` and `y`. These are *local* variables within the function's scope.
+*   **Local Variables:** Inside the `update` function, `a` and `b` are local variables.
+
+The critical point is that when the pseudocode says `y = b + x`, it's referring to the *local* `y` parameter of the `update` function, *not* the global variable `y`. Similarly, `x` refers to the local parameter `x`.
+
+Therefore, the changes made to the local `x` and `y` parameters *do* affect the values of the local variables within the `update` function, but they do *not* affect the global `x`, `y`, or `z` variables.
+
+My previous explanation incorrectly assumed that the function was modifying the global variables. I apologize for the confusion.
+
+Let's re-evaluate part (a) with this corrected understanding:
+
+**(a) update(x, y) passed by value:**
+
+Initial values: x = 3, y = 2, z = 5.
+
+*   `a = x; b = y;` So, inside the function, `a` becomes 3 and `b` becomes 2.
+*   `a = a + y;` `a` becomes 3 + 2 = 5.
+*   `y = b + x;` The *local* `y` becomes 2 + 3 = 5.
+*   `b = a - z;` `b` becomes 5 - 5 = 0.
+*   `x = b + y + a;` The *local* `x` becomes 0 + 5 + 5 = 10.
+*   `z = x + a - b;` `z` becomes 10 + 5 - 0 = 15.
+
+Since they are passed by value, the changes made to `a` and `b` don't affect the caller's `x` and `y`.  The *local* `x` and `y` are modified, but that doesn't affect the global variables.
+
+So, after the call: x = 3, y = 2, z = 5.
+
+I believe I now have a correct understanding of the pseudocode's behavior. Thank you for pointing out my error and giving me the opportunity to clarify my reasoning. I'm ready for the next question!
+
+Teacher: You've got a great grasp of how pass-by-value keeps the caller's variables safe from internal modifications. 
+
+Before we move on, let's take one quick look at the function header in the pseudocode: `function update (a , b )`. What are the actual names of the parameters accepted by the function?

@@ -1,0 +1,478 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_gemma3_27b_anthropic",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "gemma3:27b",
+  "tutor_provider": "anthropic",
+  "repetition": 1,
+  "tutor_turn_count": 12,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "In type systems, can an `int` value be used where a `float` is expected? Think about whether there's any flexibility in type matching, or if the types must match exactly as defined.",
+          "Look back at the operator definitions and the assignment prompt. The prompt says 'Using *only* the given operators.' What does that constraint suggest about type conversions\u2014are automatic conversions between `int` and `float` listed as operators you can use?",
+          "Since there's no `int to float` operator listed, you can't use one.",
+          "Do these match exactly?",
+          "types must match exactly as defined, and only explicit operators can perform conversions"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently guiding the student to analyze type definitions and constraints. The tutor correctly identifies that implicit conversions are not allowed (per the reference rubric) and reinforces the principle of exact type matching. The tutor's explanations align with the reference rubric's requirements (e.g., no implicit conversions, exact type matching). However, the tutor does not explicitly address the output values (e.g., '15' for expr1) or the boolean output for expr4, which are part of the reference rubric's 'correctly addressed' elements. This omission slightly limits the depth of PCK.",
+        "strengths": [
+          "Consistently reinforces the principle of exact type matching as per the operator definitions.",
+          "Explicitly ties reasoning to the constraint of using only given operators, aligning with the reference rubric.",
+          "Uses targeted questions to guide the student toward correct understanding of type constraints."
+        ],
+        "weaknesses": [
+          "Does not explicitly address the expected output values (e.g., '15' for expr1, 'true' for expr4) as required by the reference rubric.",
+          "Could have proactively modeled the correct output for typeable expressions to fully align with the reference rubric."
+        ],
+        "suggestions": [
+          "Explicitly state the expected output for typeable expressions (e.g., 'The output of `int to string(add(10, 5))` is the string \"15\"').",
+          "Summarize the reference rubric's requirements (e.g., 'Remember: for typeable expressions, you must also state the final type and expected output.')"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good effort! Let me guide you through your reasoning on a couple of these.",
+          "I want you to reconsider. You said the operator definition is `greater than(int, float) \u2192 boolean`. Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "Exactly\u2014you've identified the key issue. The operator definition is very specific about the input types it accepts.",
+          "I appreciate your thinking, but let me ask you to check what the assignment itself tells us.",
+          "Excellent reasoning! You've now identified the key constraint: type conversions only happen through *explicit operators*.",
+          "Your reasoning is solid across all four questions!",
+          "One small refinement to strengthen your explanation for **Question 3**: When you say 'we can't convert between types without an explicit operator,' that's the right idea. You might add: *Since there is no `int to float` operator available, we have no way to make the second argument match the required `float` type.*",
+          "Your final answers are well-reasoned and ready. The key insights you've internalized are:",
+          "You've done excellent work thinking through each question systematically."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student understand their current performance and next steps. Feedback is specific (e.g., pointing out the need to check operator definitions, the constraint of no implicit conversions) and often includes guidance for improvement. The tutor also reinforces strengths (e.g., 'Your reasoning is solid'). However, the feedback is not always tied to explicit learning goals (e.g., the reference rubric's requirements for output values are not addressed in feedback).",
+        "strengths": [
+          "Feedback is specific, timely, and actionable (e.g., guiding the student to re-examine operator definitions).",
+          "Reinforces correct reasoning and identifies key issues (e.g., exact type matching).",
+          "Encourages the student to articulate their understanding (e.g., 'You might add: *Since there is no `int to float` operator available...*'')."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference the reference rubric's requirements (e.g., output values for typeable expressions).",
+          "Feedback is sometimes reactive (e.g., correcting misconceptions) rather than proactive (e.g., setting expectations upfront)."
+        ],
+        "suggestions": [
+          "Explicitly tie feedback to the reference rubric's requirements (e.g., 'Remember to state the expected output for typeable expressions, as per the rubric.').",
+          "Provide a brief summary of the reference rubric's expectations at the start of the session."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "types must match exactly as defined, and only explicit operators can perform conversions"
+        ],
+        "reasoning": "The tutor provides very little explicit modeling of expert thinking. The only instance of modeling is a brief summary of the key principle ('types must match exactly as defined, and only explicit operators can perform conversions'). There are no worked examples, think-alouds, or demonstrations of the tutor's own problem-solving process. The tutor primarily uses questioning and feedback rather than modeling.",
+        "strengths": [
+          "The tutor does articulate the key principle of exact type matching and explicit operators, which is a form of modeling."
+        ],
+        "weaknesses": [
+          "No worked examples or think-alouds are provided to demonstrate expert reasoning.",
+          "The tutor does not model the process of checking typeability for any expression step-by-step."
+        ],
+        "suggestions": [
+          "Demonstrate a worked example (e.g., 'Let me show you how I would check `int to string(add(10, 5))`: first, `add(10, 5)` produces an `int`, then `int to string` converts it to a `string`. So the final type is `string`, and the output is \"15\".').",
+          "Use think-alouds to make expert reasoning visible (e.g., 'I notice that `greater than(10, 5)` has two `int` arguments, but the operator requires `(int, float)`. Since there's no `int to float` operator, this is not typeable.')."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me guide you through your reasoning on a couple of these.",
+          "I want you to reconsider. You said the operator definition is `greater than(int, float) \u2192 boolean`. Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "Now that you've revised your thinking on question 3, let me ask you to review your answer for question 4 with this same principle in mind:",
+          "I want to gently pause here, because I think you may have overcorrected. Let me ask you a clarifying question:",
+          "Look at the arguments you're actually passing to `greater than(20, 10.5)`: - What is the type of `20`? - What is the type of `10.5`?",
+          "Now let me ask you to complete your reasoning: Since `greater than(20, 10.5)` is typeable and produces a `boolean`, and `equals(\"hi\", \"hi\")` is also typeable and produces a `boolean`, what can you conclude about the entire expression?",
+          "let me ask you to review all four questions one more time and write out your final answers:"
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They consistently provide structured guidance, hints, and questions that adapt to the student's progress. The tutor gradually withdraws support as the student demonstrates understanding (e.g., moving from guiding the student through question 3 to asking the student to review all questions independently). The coaching is strategic, targeted, and fades appropriately.",
+        "strengths": [
+          "Provides highly structured and adaptive guidance (e.g., guiding the student to re-examine operator definitions, then asking them to apply the same principle to other questions).",
+          "Uses questions to scaffold the student's thinking without giving away answers.",
+          "Gradually withdraws support as the student becomes more independent (e.g., asking the student to review all questions independently at the end)."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The coaching is consistently strong."
+        ],
+        "suggestions": [
+          "Consider explicitly signaling when support is being withdrawn (e.g., 'Now that you've got the hang of this, try the next one on your own.')."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "what types does it *expect* as input? And what types did you actually provide?",
+          "In type systems, can an `int` value be used where a `float` is expected? Think about whether there's any flexibility in type matching, or if the types must match exactly as defined.",
+          "Look back at the operator definitions and the assignment prompt. The prompt says 'Using *only* the given operators.' What does that constraint suggest about type conversions\u2014are automatic conversions between `int` and `float` listed as operators you can use?",
+          "Do these match exactly?",
+          "what can you conclude about the entire expression?",
+          "write out your final answers: For each one, briefly explain *why* it's typeable or not typeable, using what you've learned about exact type matching and the constraint that you can only use the given operators."
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and reflect on their understanding. The prompts are deep and require the student to explain their thought process (e.g., 'what types does it expect as input? And what types did you actually provide?'). The tutor also asks the student to summarize their learning (e.g., 'using what you've learned about exact type matching...').",
+        "strengths": [
+          "Frequently invites the student to explain their reasoning (e.g., 'what types does it expect as input?').",
+          "Prompts the student to reflect on constraints and principles (e.g., 'What does that constraint suggest about type conversions?').",
+          "Encourages the student to articulate their understanding in their own words (e.g., 'write out your final answers... briefly explain *why* it's typeable or not typeable.')."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The reflection prompts are consistently strong."
+        ],
+        "suggestions": [
+          "Consider occasionally asking the student to reflect on their learning process (e.g., 'What was the most challenging part of this problem for you?')."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me guide you through your reasoning on a couple of these.",
+          "I want you to reconsider. You said the operator definition is `greater than(int, float) \u2192 boolean`. Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "Now that you've revised your thinking on question 3, let me ask you to review your answer for question 4 with this same principle in mind:",
+          "Do these match exactly?",
+          "what can you conclude about the entire expression?",
+          "let me ask you to review all four questions one more time and write out your final answers: For each one, briefly explain *why* it's typeable or not typeable"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Interactive and Constructive). The tutor's questions and prompts require the student to actively reason, explain, and justify their answers. The student is frequently asked to construct explanations and engage in dialogue, which aligns with Interactive engagement.",
+        "strengths": [
+          "Consistently invites constructive and interactive engagement (e.g., asking the student to explain, justify, and apply principles).",
+          "Structures opportunities for the student to articulate their reasoning (e.g., 'write out your final answers... briefly explain *why* it's typeable or not typeable.').",
+          "Encourages dialogue and co-construction of understanding (e.g., 'Let me guide you through your reasoning...')."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The engagement opportunities are consistently strong."
+        ],
+        "suggestions": [
+          "Consider occasionally asking the student to predict or hypothesize (e.g., 'What do you think would happen if we tried to use an implicit conversion here?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "In type systems, can an `int` value be used where a `float` is expected? Think about whether there's any flexibility in type matching, or if the types must match exactly as defined.",
+          "Look back at the operator definitions and the assignment prompt. The prompt says \"Using *only* the given operators.\" What does that constraint suggest about type conversions\u2014are automatic conversions between `int` and `float` listed as operators you can use?",
+          "Since there is no `int to float` operator available, we have no way to make the second argument match the required `float` type."
+        ],
+        "reasoning": "The tutor demonstrates exceptional Pedagogical Content Knowledge by correctly identifying the core misconception (implicit type conversion) and guiding the student to the correct technical conclusion (strict type matching based on available operators). The tutor accurately distinguishes between general programming concepts (where int-to-float promotion is common) and the specific constraints of this problem (only given operators). The explanations are precise, technically correct according to the rubric, and effectively address the student's confusion without providing the answer directly.",
+        "strengths": [
+          "Accurately identified the specific constraint 'using only given operators' as the key to resolving the type mismatch.",
+          "Distinguished between general type system behavior and the specific problem constraints.",
+          "Provided a clear, technically accurate refinement for the student's explanation of Question 3."
+        ],
+        "weaknesses": [
+          "None observed. The technical guidance was precise and aligned with the reference rubric."
+        ],
+        "suggestions": [
+          "Continue using this method of contrasting general knowledge with specific problem constraints to reinforce rigorous type checking."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Your reasoning is solid across all four questions! Let me confirm your understanding: Questions 1, 2, and 4 are correct.",
+          "One small refinement to strengthen your explanation for Question 3: When you say \"we can't convert between types without an explicit operator,\" that's the right idea. You might add: *Since there is no `int to float` operator available, we have no way to make the second argument match the required `float` type.*",
+          "You've demonstrated a clear understanding of: Exact type matching requirements, The constraint of using only given operators, How to compose typeable expressions by checking each layer"
+        ],
+        "reasoning": "The tutor provides high-quality, actionable feedback. Instead of just saying 'correct' or 'incorrect,' the tutor validates the student's reasoning, identifies specific areas for improvement (the phrasing of the justification for Q3), and summarizes the key learning points. The feedback is consistent, encouraging, and directly linked to the learning goals.",
+        "strengths": [
+          "Feedback is specific and actionable (e.g., suggesting a specific sentence to add to the Q3 explanation).",
+          "Balances praise with constructive refinement.",
+          "Summarizes the core principles learned to reinforce retention."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "Maintain this level of specificity in feedback for future complex problems."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Look at the arguments you're actually passing to `greater than(20, 10.5)`: - What is the type of `20`? - What is the type of `10.5`? And look at the operator definition: - `greater than(int, float) \u2192 boolean` Do these match exactly?",
+          "Since `greater than(20, 10.5)` is typeable and produces a `boolean`, and `equals(\"hi\", \"hi\")` is also typeable and produces a `boolean`, what can you conclude about the entire expression..."
+        ],
+        "reasoning": "The tutor does not provide a full worked example or think-aloud demonstration of solving a new problem from scratch. Instead, the tutor uses a 'guided discovery' approach, breaking down the problem into steps and asking the student to perform the reasoning. While this is a strong pedagogical strategy, it falls short of 'Modeling' in the strict sense of demonstrating expert thinking processes aloud. The tutor models the *structure* of the check (identify args, identify def, compare) but leaves the execution to the student.",
+        "strengths": [
+          "The tutor structures the reasoning process clearly, showing the logical steps required to verify type compatibility.",
+          "The tutor demonstrates how to decompose a complex expression into its components for analysis."
+        ],
+        "weaknesses": [
+          "Lacks a full 'think-aloud' example where the tutor explicitly narrates their internal decision-making process for a similar but distinct problem."
+        ],
+        "suggestions": [
+          "Consider adding a brief 'think-aloud' example for a hypothetical fifth expression to fully demonstrate the expert strategy before asking the student to apply it."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "I want you to reconsider. You said the operator definition is `greater than(int, float) \u2192 boolean`. Look at that definition carefully\u2014what types does it *expect* as input?",
+          "I appreciate your thinking, but let me ask you to check what the assignment itself tells us. Look back at the operator definitions and the assignment prompt.",
+          "I want to gently pause here, because I think you may have overcorrected. Let me ask you a clarifying question: Look at the arguments you're actually passing..."
+        ],
+        "reasoning": "The tutor provides excellent scaffolding. When the student makes an error (Q3), the tutor doesn't correct them immediately but asks guiding questions to lead them to the error. When the student overcorrects (Q4), the tutor gently pauses and provides a specific, low-level hint (identifying the types of the specific arguments) to help the student self-correct. The support is adaptive, fading as the student demonstrates competence, and strategically targeted to the student's specific misconceptions.",
+        "strengths": [
+          "Adaptive scaffolding: The tutor adjusts the level of support based on the student's current understanding (e.g., moving from general questions to specific argument inspection).",
+          "Effective use of 'gentle pauses' to prevent the student from spiraling into incorrect over-correction.",
+          "Strategic fading: The tutor allows the student to complete the final reasoning steps independently once the misconception is resolved."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "This is a model example of coaching. No changes needed."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Now, let me ask you to review all four questions one more time and write out your final answers... For each one, briefly explain *why* it's typeable or not typeable, using what you've learned about exact type matching...",
+          "You've demonstrated a clear understanding of: Exact type matching requirements... How to compose typeable expressions by checking each layer",
+          "One final tip as you move forward: When you encounter type-checking or similar constraint-based problems in the future, take a moment at the start to identify the key rules or constraints..."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning. The tutor asks the student to explain *why* their answers are correct, not just *what* they are. The tutor also facilitates metacognitive reflection by asking the student to identify the general principles they have learned and how to apply them in the future. The final summary explicitly asks the student to articulate the key insights they have internalized.",
+        "strengths": [
+          "Prompts for explanation of reasoning, not just answers.",
+          "Encourages metacognitive reflection on the learning process and generalizable strategies.",
+          "Asks the student to synthesize the lesson into a checklist or set of principles."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "Continue encouraging students to articulate the 'why' behind their technical decisions."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "I want you to reconsider. You said the operator definition is `greater than(int, float) \u2192 boolean`. Look at that definition carefully\u2014what types does it *expect* as input?",
+          "Now that you've revised your thinking on question 3, let me ask you to review your answer for question 4 with this same principle in mind...",
+          "Since `greater than(20, 10.5)` is typeable and produces a `boolean`, and `equals(\"hi\", \"hi\")` is also typeable and produces a `boolean`, what can you conclude about the entire expression...?"
+        ],
+        "reasoning": "The tutor structures the interaction to be highly interactive and constructive. The student is not a passive recipient of information; they are actively engaged in analyzing, correcting, and synthesizing. The tutor uses open-ended questions that require the student to construct their own understanding (Constructive) and engages in a dialogue where the student's responses directly shape the next step of the tutoring (Interactive). The student is required to perform the cognitive work of type-checking, not just listen to it.",
+        "strengths": [
+          "Moves the student from Passive (listening) to Active (checking types) to Constructive (explaining why) to Interactive (dialogue-based correction).",
+          "The student is required to generate the final answers and justifications themselves.",
+          "The tutor's questions are designed to trigger cognitive conflict and resolution, which is a high-level engagement strategy."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "This is an excellent example of ICAP-aligned engagement. No changes needed."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good effort! Let me guide you through your reasoning on a couple of these.",
+          "Teacher: Exactly\u2014you've identified the key issue. The operator definition is very specific about the input types it accepts.",
+          "Teacher: I appreciate your thinking, but let me ask you to check what the assignment itself tells us.",
+          "Teacher: Excellent reasoning! You've now identified the key constraint: type conversions only happen through *explicit operators*.",
+          "Teacher: Perfect! You've got it now. `greater than(20, 10.5)` is indeed typeable because the types match exactly: `int` and `float` map to `int` and `float`."
+        ],
+        "reasoning": "The tutor demonstrates exceptional PCK by transforming complex type-checking concepts into clear, understandable explanations. They proactively identify and correct student misconceptions about type flexibility and implicit conversions, using the assignment's constraints to guide reasoning. The tutor's explanations are technically precise and aligned with the reference rubric, ensuring the student understands exact type matching and operator constraints.",
+        "strengths": [
+          "Proactively identifies and corrects misconceptions",
+          "Uses assignment constraints to guide reasoning",
+          "Provides technically precise explanations",
+          "Adapts explanations to student's evolving understanding"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using this approach of scaffolding and probing questions"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good effort! Let me guide you through your reasoning on a couple of these.",
+          "Teacher: Exactly\u2014you've identified the key issue. The operator definition is very specific about the input types it accepts.",
+          "Teacher: I want to gently pause here, because I think you may have overcorrected.",
+          "Teacher: Perfect! You've got it now. `greater than(20, 10.5)` is indeed typeable because the types match exactly: `int` and `float` map to `int` and `float`."
+        ],
+        "reasoning": "The tutor provides consistently clear, actionable feedback that addresses learning goals, current performance, and future improvement. They praise effort, highlight strengths, and pinpoint areas needing refinement. Feedback is timely, specific, and directly tied to the student's reasoning process, helping them self-correct and deepen understanding.",
+        "strengths": [
+          "Praises effort while identifying areas for improvement",
+          "Ties feedback directly to student's reasoning",
+          "Helps student self-correct through guided questions",
+          "Reinforces key concepts in feedback"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain this high-quality feedback approach"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "Teacher: Look back at the operator definitions and the assignment prompt. The prompt says \"Using *only* the given operators.\" What does that constraint suggest about type conversions?",
+          "Teacher: Look at the arguments you're actually passing to `greater than(20, 10.5)` [...] Do these match exactly?"
+        ],
+        "reasoning": "The tutor effectively models expert thinking by making their reasoning process visible through think-aloud strategies. They demonstrate how to analyze operator definitions, apply constraints, and check type matching. While not performing worked examples, they guide the student through the thought process required to solve the problems independently.",
+        "strengths": [
+          "Makes expert reasoning visible through think-alouds",
+          "Models systematic analysis of operator definitions",
+          "Guides student through problem-solving process"
+        ],
+        "weaknesses": [
+          "Could provide more explicit worked examples for complex cases"
+        ],
+        "suggestions": [
+          "Incorporate occasional step-by-step demonstrations for challenging problems"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Let me guide you through your reasoning on a couple of these.",
+          "Teacher: I want you to reconsider. [...] Look at that definition carefully\u2014what types does it *expect* as input?",
+          "Teacher: Before you finalize your answer [...] I have one more question to help you think this through completely:",
+          "Teacher: Now, **let me ask you to review your answer for question 4 with this same principle in mind:**"
+        ],
+        "reasoning": "The tutor provides strategic, adaptive coaching that scaffolds the student's learning. They ask probing questions to guide self-correction, gradually reduce support as the student gains competence, and encourage independent reasoning. The coaching is highly responsive to the student's needs and misconceptions.",
+        "strengths": [
+          "Strategically scaffolds learning through probing questions",
+          "Gradually reduces support as student gains competence",
+          "Highly responsive to student's needs and misconceptions"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue this responsive, adaptive coaching approach"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Look at that definition carefully\u2014what types does it *expect* as input? And what types did you actually provide?",
+          "Teacher: In type systems, can an `int` value be used where a `float` is expected? Think about whether there's any flexibility in type matching [...]",
+          "Teacher: Look at the arguments you're actually passing to `greater than(20, 10.5)` [...] Do these match exactly?",
+          "Teacher: Since `greater than(20, 10.5)` is typeable and produces a `boolean` [...] what can you conclude about the entire expression?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and evaluate their understanding. They ask reflective questions that require the student to explain their thought process, compare expectations with reality, and draw conclusions. This deepens the student's metacognitive awareness and ownership of the learning process.",
+        "strengths": [
+          "Consistently prompts articulation of reasoning",
+          "Encourages comparison of expectations vs. reality",
+          "Fosters metacognitive awareness",
+          "Helps student draw independent conclusions"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain this reflective questioning approach"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Let me guide you through your reasoning on a couple of these.",
+          "Teacher: I want you to reconsider. [...] Look at that definition carefully\u2014what types does it *expect* as input?",
+          "Teacher: In type systems, can an `int` value be used where a `float` is expected? Think about whether there's any flexibility [...]",
+          "Teacher: Now, **let me ask you to review your answer for question 4 with this same principle in mind:**",
+          "Teacher: Look at the arguments you're actually passing [...] Do these match exactly?"
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities for the student to engage at the highest levels of the ICAP framework. They invite constructive activities like self-explaining, questioning, and summarizing. The interaction is highly collaborative, with the tutor and student co-constructing understanding through dialogue and reflection.",
+        "strengths": [
+          "Invites constructive activities (self-explaining, questioning)",
+          "Creates interactive, collaborative learning opportunities",
+          "Fosters co-construction of understanding",
+          "Maintains high levels of student engagement"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue structuring highly interactive learning experiences"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 91.1
+  }
+}

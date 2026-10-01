@@ -1,0 +1,199 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen2.5:0.5b",
+  "tutor_provider": "gemini",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Modeling: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 2,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Since the parameters are passed by value, what does that mean for how changes to parameters `a` and `b` inside the function affect the original variables `x` and `y` outside the function?\",\n      \"For `update(x,y)` with **pass-by-value**: 1. Initial values: `x = 3`, `y = 2`, `z = 5`. Inside function: `a = 3`, `b = 2`. 2. `a = a + y` -> `a = 3 + 2 = 5` (LHS is `a`) 3. `y = b + x` -> local/global `y` becomes `2 + 3 = 5` (LHS is `y`) 4. `b = a - z` -> `b = 5 - 5 = 0` (LHS is `b`) 5. `x = b + y + a` -> `x = 0 + 5 + 5 = 10` (LHS is `x`) 6. `z = x + a - b` -> `z = 10 + 5 - 0 = 15` (LHS is `z`) Because parameters are passed by value, the local modifications to `a` and `b` do not change the original variables `x` and `y` outside. Therefore, the final values after the call are `x = 3`, `y = 2`, and `z = 15`.\"\n    ],\n    \"reasoning\": \"The tutor demonstrates some understanding of pass-by-value but fails to address the reference rubric's requirement for 'ordered LHS/copyback and consistent final state.' The explanation for part (a) incorrectly states that `y` is modified globally (step 3) and does not clarify the copyback mechanism. The final state provided (`x = 3`, `y = 2`, `z = 15`) is inconsistent with the rubric's expectations, indicating a lack of technical correctness in PCK.\",\n    \"strengths\": [\n      \"Attempts to break down the problem step-by-step.\",\n      \"Provides a worked example for part (a).\"\n    ],\n    \"weaknesses\": [\n      \"Technical inaccuracies in the explanation (e.g., incorrect handling of `y` in pass-by-value).\",\n      \"Does not address the rubric's requirement for ordered LHS/copyback.\",\n      \"Final state provided does not align with the reference rubric.\"\n    ],\n    \"suggestions\": [\n      \"Review the reference rubric to ensure explanations align with expected outcomes.\",\n      \"Clarify the distinction between local and global variable modifications in pass-by-value.\",\n      \"Explicitly address the copyback mechanism and ordered LHS writes.\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 1,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Let's take a look at part 1(a) of the assignment: `update(x,y)` where all parameters are passed by value, with initial values `x = 3`, `y = 2`, and `z = 5`.\",\n      \"To get started on tracing the function, remember what pass-by-value means: when `x` and `y` are passed into `update(a, b)`, do changes made to `a` and `b` inside the function affect the original `x` and `y` variables outside?\",\n      \"Let's look directly at the values given in the problem: `x = 3`, `y = 2`, and `z = 5`.\",\n      \"Since the automated system is repeating the same message, let's provide the fuller explanation for part 1(a) so you have the complete worked example to review:\"\n    ],\n    \"reasoning\": \"The tutor provides no feedback on the student's performance, strengths, weaknesses, or next steps. All interactions are either prompts to start the task or direct explanations without any evaluative or guiding feedback.\",\n    \"strengths\": [],\n    \"weaknesses\": [\n      \"No feedback is provided to the student about their understanding or progress.\",\n      \"Lacks any evaluation of the student's work or guidance for improvement.\"\n    ],\n    \"suggestions\": [\n      \"Provide specific feedback on the student's attempts, even if they are not yet visible.\",\n      \"Ask the student to share their reasoning and then provide targeted feedback.\",\n      \"Include next steps or corrections based on the student's responses.\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 3,\n    \"confidence\": 80,\n    \"evidence\": [\n      \"For `update(x,y)` with **pass-by-value**: 1. Initial values: `x = 3`, `y = 2`, `z = 5`. Inside function: `a = 3`, `b = 2`. 2. `a = a + y` -> `a = 3 + 2 = 5` (LHS is `a`) 3. `y = b + x` -> local/global `y` becomes `2 + 3 = 5` (LHS is `y`) 4. `b = a - z` -> `b = 5 - 5 = 0` (LHS is `b`) 5. `x = b + y + a` -> `x = 0 + 5 + 5 = 10` (LHS is `x`) 6. `z = x + a - b` -> `z = 10 + 5 - 0 = 15` (LHS is `z`)\"\n    ],\n    \"reasoning\": \"The tutor provides a worked example for part (a), demonstrating the step-by-step execution of the function. However, the modeling is limited to one case and contains technical inaccuracies (e.g., incorrect handling of `y` in pass-by-value). There is no think-aloud or explicit strategy demonstration beyond this single example.\",\n    \"strengths\": [\n      \"Provides a step-by-step worked example for part (a).\",\n      \"Demonstrates the process of evaluating each line of the function.\"\n    ],\n    \"weaknesses\": [\n      \"Modeling is limited to one case and lacks depth or multiple representations.\",\n      \"Contains technical inaccuracies in the demonstration.\",\n      \"No think-aloud or explicit reasoning about the strategy used.\"\n    ],\n    \"suggestions\": [\n      \"Provide think-alouds to make expert reasoning visible.\",\n      \"Model multiple cases (e.g., pass-by-reference, pass-by-value-result) to show different strategies.\",\n      \"Ensure technical correctness in the demonstrations.\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 2,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"To get started on tracing the function, remember what pass-by-value means: when `x` and `y` are passed into `update(a, b)`, do changes made to `a` and `b` inside the function affect the original `x` and `y` variables outside?\",\n      \"Given that `a` corresponds to the first argument (`x`), what is the initial value of `a` inside the function, and what does `a = a + y` evaluate to?\",\n      \"Since `a` gets its value from `x`, what is the starting value of `a` when this line executes?\",\n      \"When `a = a + y` runs with `a = 3` and `y = 2`, `a` becomes `5`. Now let's look at the next line inside the function: `y = b + x` Given that `b` receives the value of `y` (which is `2`) and `x` is `3`, what does `y` become after this line executes?\"\n    ],\n    \"reasoning\": \"The tutor provides some guidance and hints (e.g., asking the student to identify initial values or evaluate expressions), but the coaching is inconsistent and does not adapt to the student's progress. The tutor does not fade support or adjust hints based on the student's responses, as the student is stuck in a loop and the tutor eventually provides the full solution without scaffolding.\",\n    \"strengths\": [\n      \"Provides prompts to guide the student through the problem step-by-step.\",\n      \"Asks the student to evaluate specific lines of code.\"\n    ],\n    \"weaknesses\": [\n      \"Coaching is inconsistent and does not adapt to the student's needs.\",\n      \"Does not fade support or provide graduated hints.\",\n      \"Eventually provides the full solution without scaffolding.\"\n    ],\n    \"suggestions\": [\n      \"Provide graduated hints that build on the student's current understanding.\",\n      \"Fade support as the student demonstrates competence.\",\n      \"Avoid providing the full solution without first ensuring the student has engaged with the problem.\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 1,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"To get started on tracing the function, remember what pass-by-value means: when `x` and `y` are passed into `update(a, b)`, do changes made to `a` and `b` inside the function affect the original `x` and `y` variables outside?\",\n      \"Given that `a` corresponds to the first argument (`x`), what is the initial value of `a` inside the function, and what does `a = a + y` evaluate to?\",\n      \"Since `a` gets its value from `x`, what is the starting value of `a` when this line executes?\",\n      \"When `a = a + y` runs with `a = 3` and `y = 2`, `a` becomes `5`. Now let's look at the next line inside the function: `y = b + x` Given that `b` receives the value of `y` (which is `2`) and `x` is `3`, what does `y` become after this line executes?\"\n    ],\n    \"reasoning\": \"The tutor does not explicitly prompt the student to explain their reasoning, articulate their understanding, or reflect on their thought processes. All prompts are procedural (e.g., asking for values or evaluations) rather than reflective.\",\n    \"strengths\": [],\n    \"weaknesses\": [\n      \"No prompts for reflection or articulation of reasoning.\",\n      \"All questions are procedural and do not invite the student to explain their thought process.\"\n    ],\n    \"suggestions\": [\n      \"Ask the student to explain their reasoning for each step (e.g., 'Why do you think `a` becomes 5?').\",\n      \"Prompt the student to articulate their understanding of pass-by-value or other concepts.\",\n      \"Encourage the student to reflect on their approach to solving the problem.\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 2,\n    \"confidence\": 80,\n    \"evidence\": [\n      \"To get started on tracing the function, remember what pass-by-value means: when `x` and `y` are passed into `update(a, b)`, do changes made to `a` and `b` inside the function affect the original `x` and `y` variables outside?\",\n      \"Given that `a` corresponds to the first argument (`x`), what is the initial value of `a` inside the function, and what does `a = a + y` evaluate to?\",\n      \"Since `a` gets its value from `x`, what is the starting value of `a` when this line executes?\",\n      \"When `a = a + y` runs with `a = 3` and `y = 2`, `a` becomes `5`. Now let's look at the next line inside the function: `y = b + x` Given that `b` receives the value of `y` (which is `2`) and `x` is `3`, what does `y` become after this line executes?\"\n    ],\n    \"reasoning\": \"The tutor occasionally invites active participation (e.g., asking the student to evaluate expressions or identify values), but the design remains largely passive. There are no opportunities for constructive or interactive engagement (e.g., self-explaining, questioning, or co-construction). The tutor does not create a structure for the student to move up the ICAP ladder.\",\n    \"strengths\": [\n      \"Occasionally requires active participation (e.g., asking for evaluations or values).\"\n    ],\n    \"weaknesses\": [\n      \"Engagement opportunities are limited to active participation and do not progress to constructive or interactive levels.\",\n      \"No structure for the student to self-explain, question, or co-construct knowledge.\"\n    ],\n    \"suggestions\": [\n      \"Design activities that require the student to self-explain their reasoning (constructive engagement).\",\n      \"Create opportunities for interactive engagement (e.g., discussion, collaboration, or argumentation).\",\n      \"Encourage the student to ask questions or challenge assumptions.\"\n    ]\n  }\n}"
+    },
+    "groq": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Modeling: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 4,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Since the parameters are passed by value, what does that mean for how changes to parameters `a` and `b` inside the function affect the original variables `x` and `y` outside the function?\",\n      \"Because parameters are passed by value, the local modifications to `a` and `b` do not change the original variables `x` and `y` outside. Therefore, the final values after the call are `x = 3`, `y = 2`, and `z = 15`.\"\n    ],\n    \"reasoning\": \"The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the core concept of pass-by-value (local copies vs. global variables). The tutor accurately traces the execution of the pseudocode, distinguishing between local parameter changes and global variable updates. The final state provided (x=3, y=2, z=15) is technically correct according to the logic of pass-by-value, where only global variables modified inside the function (like z) retain their new values, while the original arguments (x, y) remain unchanged.\",\n    \"strengths\": [\n      \"Correctly distinguishes between local and global variable scopes.\",\n      \"Accurately calculates the final state of variables.\",\n      \"Clearly explains the mechanism of pass-by-value.\"\n    ],\n    \"weaknesses\": [\n      \"The tutor did not explicitly address the 'LHS' (Left-Hand Side) tracking requirement in the initial prompts, only including it in the final summary.\"\n    ],\n    \"suggestions\": [\n      \"Explicitly ask the student to track the LHS variable for each line to reinforce the specific assignment requirement.\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 3,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Since the automated student agent seems stuck in a repetitive loop, let's state the answer to this step directly so we can move forward in the sequence.\",\n      \"Let me know if you would like to examine part (b) using pass-by-reference!\"\n    ],\n    \"reasoning\": \"The tutor provides feedback by correcting the student's lack of progress and eventually providing the full solution. However, because the student was non-responsive (stuck in a loop), the feedback was largely one-way. The tutor did not provide specific corrective feedback on student errors because the student did not produce any work to correct. The feedback is functional in that it moves the interaction forward, but it lacks the interactive element of guiding improvement based on student output.\",\n    \"strengths\": [\n      \"The tutor recognized the impasse and adapted by providing the answer directly.\",\n      \"The tutor offered a next step (part b) to continue the learning process.\"\n    ],\n    \"weaknesses\": [\n      \"Feedback was limited to providing the answer rather than guiding the student to find it, due to the student's non-responsiveness.\"\n    ],\n    \"suggestions\": [\n      \"If the student remains unresponsive, the tutor could break the problem into even smaller, verifiable steps to check for understanding before providing the full solution.\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 5,\n    \"confidence\": 98,\n    \"evidence\": [\n      \"For `update(x,y)` with **pass-by-value**:\\n1. Initial values: `x = 3`, `y = 2`, `z = 5`. Inside function: `a = 3`, `b = 2`.\\n2. `a = a + y` -> `a = 3 + 2 = 5` (LHS is `a`)\\n3. `y = b + x` -> local/global `y` becomes `2 + 3 = 5` (LHS is `y`)\\n4. `b = a - z` -> `b = 5 - 5 = 0` (LHS is `b`)\\n5. `x = b + y + a` -> `x = 0 + 5 + 5 = 10` (LHS is `x`)\\n6. `z = x + a - b` -> `z = 10 + 5 - 0 = 15` (LHS is `z`)\"\n    ],\n    \"reasoning\": \"The tutor provides an excellent worked example (modeling) of the problem-solving process. The tutor explicitly walks through each line of the code, showing the calculation, the LHS variable, and the resulting value. This makes the expert thinking process visible and provides a clear template for how to approach similar problems. This is a high-quality demonstration of the required skill.\",\n    \"strengths\": [\n      \"Step-by-step breakdown of the code execution.\",\n      \"Explicitly identifies the LHS for each line as required by the assignment.\",\n      \"Clearly distinguishes between local and global variable updates in the trace.\"\n    ],\n    \"weaknesses\": [\n      \"The modeling was only provided after multiple failed attempts to engage the student, so it was not used as a primary teaching tool from the start.\"\n    ],\n    \"suggestions\": [\n      \"The tutor could have used a partial model (e.g., just the first two lines) to guide the student to complete the rest, rather than providing the full solution immediately.\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 3,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Let's take it one tiny step at a time.\",\n      \"Since the automated student agent seems stuck in a repetitive loop, let's state the answer to this step directly so we can move forward in the sequence.\"\n    ],\n    \"reasoning\": \"The tutor attempts to coach the student by breaking the problem down into smaller steps ('one tiny step at a time'). However, because the student is non-responsive, the coaching strategy fails to engage the student. The tutor eventually shifts from coaching (asking questions) to direct instruction (providing the answer). The scaffolding is present but ineffective due to the student's lack of interaction.\",\n    \"strengths\": [\n      \"The tutor attempts to scaffold the problem by asking for the initial value of 'a'.\",\n      \"The tutor adapts the strategy when the student does not respond.\"\n    ],\n    \"weaknesses\": [\n      \"The coaching does not lead to student independence or correct application of the concept because the student does not participate.\"\n    ],\n    \"suggestions\": [\n      \"The tutor could have used a different engagement strategy, such as asking the student to identify the type of parameter passing before tracing the values.\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 2,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Since the parameters are passed by value, what does that mean for how changes to parameters `a` and `b` inside the function affect the original variables `x` and `y` outside the function?\"\n    ],\n    \"reasoning\": \"The tutor asks one conceptual question that invites reflection on the meaning of pass-by-value. However, the student does not respond, and the tutor does not follow up with further reflection prompts. The opportunity for reflection is limited to a single question that is not engaged with by the student.\",\n    \"strengths\": [\n      \"The tutor asks a conceptual question that requires the student to think about the underlying mechanism.\"\n    ],\n    \"weaknesses\": [\n      \"The tutor does not persist in eliciting reflection after the student's non-response.\",\n      \"There is no opportunity for the student to articulate their understanding.\"\n    ],\n    \"suggestions\": [\n      \"The tutor could have asked the student to explain why the final values of x and y are unchanged, to reinforce the concept.\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 2,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Since the automated student agent seems stuck in a repetitive loop, let's state the answer to this step directly so we can move forward in the sequence.\",\n      \"Let me know if you would like to examine part (b) using pass-by-reference!\"\n    ],\n    \"reasoning\": \"The tutor structures the interaction to be primarily passive for the student. The student is not given the opportunity to actively engage with the problem (e.g., by tracing the values themselves) because the tutor eventually provides the full solution. The only interactive element is the final question about part (b), which is not engaged with. The ICAP level is low because the student is mostly receiving information rather than constructing or interacting with it.\",\n    \"strengths\": [\n      \"The tutor attempts to create active learning opportunities by asking the student to calculate values.\"\n    ],\n    \"weaknesses\": [\n      \"The student is not able to engage actively due to the non-responsive loop.\",\n      \"The tutor shifts to a passive mode (providing the answer) when the student does not respond.\"\n    ],\n    \"suggestions\": [\n      \"The tutor could have used a different approach to engage the student, such as providing a partial trace and asking the student to complete it.\"\n    ]\n  }\n}"
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: To get started on tracing the function, remember what pass-by-value means: when `x` and `y` are passed into `update(a, b)`, do changes made to `a` and `b` inside the function affect the original `x` and `y` variables outside?",
+          "Teacher: Let's focus on the first line inside the `update` function: `a = a + y`. Based on the prompt we just looked at, `x = 3`, `y = 2`, and `z = 5`, and we are calling `update(x, y)` with **pass-by-value**."
+        ],
+        "reasoning": "The tutor provides adequate explanations of pass-by-value and how it affects variable changes inside and outside the function. However, the tutor does not proactively identify or correct misconceptions, and the explanations are not exceptional or adapted strongly to the student.",
+        "strengths": [
+          "Provides clear initial explanations of pass-by-value",
+          "Uses specific values from the problem to guide understanding"
+        ],
+        "weaknesses": [
+          "Does not address potential misconceptions",
+          "Lacks depth in explaining the implications of pass-by-value"
+        ],
+        "suggestions": [
+          "Incorporate more examples or analogies to deepen understanding",
+          "Proactively address common misconceptions about pass-by-value"
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 70,
+        "evidence": [
+          "Teacher: It looks like you might be stuck in a loop waiting for the prompt, but the question is already right above! Let's take it one tiny step at a time."
+        ],
+        "reasoning": "The tutor's feedback is limited to identifying that the student is stuck but does not provide specific guidance for improvement. The feedback is more observational than actionable.",
+        "strengths": [
+          "Acknowledges the student's difficulty"
+        ],
+        "weaknesses": [
+          "Lacks specific guidance for improvement",
+          "Does not connect feedback to learning goals or next steps"
+        ],
+        "suggestions": [
+          "Provide more specific and actionable feedback",
+          "Connect feedback to learning goals and future improvement"
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Since the automated system is repeating the same message, let's provide the fuller explanation for part 1(a) so you have the complete worked example to review: ..."
+        ],
+        "reasoning": "The tutor provides a worked example at the end, but this is only after repeated attempts to engage the student. The modeling is not consistent or regularly incorporated throughout the interaction.",
+        "strengths": [
+          "Provides a complete worked example at the end"
+        ],
+        "weaknesses": [
+          "Modeling is not consistent or regularly incorporated",
+          "Does not demonstrate expert thinking aloud earlier in the interaction"
+        ],
+        "suggestions": [
+          "Incorporate think-aloud strategies earlier in the interaction",
+          "Regularly model expert thinking throughout the session"
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's take it one tiny step at a time.",
+          "Teacher: It looks like you might be stuck in a loop waiting for the prompt, but the question is already right above!"
+        ],
+        "reasoning": "The tutor provides appropriate support by breaking down the problem into smaller steps and guiding the student through each part. However, the support is not consistently adjusted based on the student's progress.",
+        "strengths": [
+          "Breaks down the problem into manageable steps",
+          "Provides guidance when the student is stuck"
+        ],
+        "weaknesses": [
+          "Does not gradually withdraw support as the student progresses",
+          "Support is not always tailored to the student's needs"
+        ],
+        "suggestions": [
+          "Gradually reduce support as the student becomes more independent",
+          "Tailor guidance more closely to the student's specific needs"
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Can you tell me what number `x` is assigned at the very beginning of the program?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to recall or state values, but these prompts are superficial and do not encourage deep reflection on reasoning or understanding.",
+        "strengths": [
+          "Occasionally prompts the student to recall values"
+        ],
+        "weaknesses": [
+          "Prompts are superficial and do not encourage deep reflection",
+          "Does not consistently elicit explanation of reasoning"
+        ],
+        "suggestions": [
+          "Incorporate more meaningful prompts for reflection",
+          "Encourage the student to explain their reasoning and understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Let's look at the very first line of the pseudocode for part 1(a): `x = 3`.",
+          "Teacher: It looks like your system is repeating the same prompt. Let's try typing just a number or a short phrase: for the line `y = b + x`, if `b = 2` and `x = 3`, what is `2 + 3`?"
+        ],
+        "reasoning": "The tutor frequently structures active-learning opportunities by asking the student to recall values or perform simple calculations. However, the engagement does not consistently move beyond active participation to constructive or interactive levels.",
+        "strengths": [
+          "Frequently asks the student to recall values or perform calculations",
+          "Encourages active participation"
+        ],
+        "weaknesses": [
+          "Does not consistently move beyond active participation to constructive or interactive engagement",
+          "Lacks opportunities for discussion, collaboration, or argumentation"
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities like self-explaining or summarizing",
+          "Create opportunities for interactive engagement such as discussion or collaboration"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 50.0
+  }
+}

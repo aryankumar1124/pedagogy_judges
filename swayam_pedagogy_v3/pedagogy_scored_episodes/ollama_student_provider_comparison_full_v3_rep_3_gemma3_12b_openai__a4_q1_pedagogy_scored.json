@@ -1,0 +1,532 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_gemma3_12b_openai",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "gemma3:12b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?",
+          "Using that, state the values of x, y, and z immediately after line 1 (a = a + y), then compute the effect of line 2 (y = b + x). Give the LHS value for each of those lines and explain your reasoning.",
+          "Small slip: in line 4 you updated x (and thus a, since a aliases x), but in line 5 you still used the old value of a. Remember aliases reflect assignments immediately.",
+          "Question/hint: What are the values of x, y, and z immediately after line 4 (x = b + y + a)? Use those values to recompute line 5 (z = x + a - b) and give the final global state, plus one short sentence explaining why a changed for line 5.",
+          "Your step-by-step for (b) now correctly tracks aliases and the global state \u2014 nice fix.",
+          "Small misconception to fix first: under value-result (a.k.a. copy-in/copy-out), the formals a and b are local copies during the function body \u2014 they do NOT alias the actuals until the copy-back at function exit.",
+          "Good: you corrected the earlier misconception that a and b are local copies under value-result.",
+          "One small note before the next step: in your worked example you used intermediate globals (x = 5, y = 10, z = 0) from earlier parts. For the justification in the assignment you should use the original program state (x = 3, y = 2, z = 5) or explicitly state whatever initial state you choose.",
+          "Good work attempting the copy-back example, but one important slip: the statements you executed (a = a + x, z = b + a, x = a - b) do not match the given function body.",
+          "Reminder: the function is a = a + y; y = b + x; b = a - z; x = b + y + a; z = x + a - b;",
+          "Good. Now one step at a time: using your current locals (a = 5, b = 3) and globals (x = 3, y = 6, z = 5), compute the line b = a - z"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently identifying and correcting the student's misconceptions about parameter passing (e.g., aliases in pass-by-reference, local copies in value-result). The tutor also ensures the student adheres to the problem's requirements (e.g., tracking LHS values, left-to-right copy-back). However, the tutor does not explicitly reference the checking rubric's requirement for 'ordered effective LHS writes' or 'consistent final state' in their feedback, which are critical for correctness per the rubric. The tutor's explanations are technically accurate and address the student's errors, but they do not proactively align the student's work with the rubric's explicit expectations (e.g., ordered LHS writes).",
+        "strengths": [
+          "Consistently identifies and corrects misconceptions about parameter passing mechanisms (e.g., aliases in pass-by-reference).",
+          "Provides clear, step-by-step guidance to help the student track global state changes.",
+          "Ensures the student adheres to the problem's requirements (e.g., LHS values, copy-back order).",
+          "Uses concrete examples to illustrate abstract concepts (e.g., aliases, value-result semantics)."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or enforce the checking rubric's requirement for 'ordered effective LHS writes' or 'consistent final state' in feedback.",
+          "Occasionally allows the student to proceed with incorrect intermediate steps without immediate correction (e.g., the student's repeated slips with aliases).",
+          "Does not proactively align the student's work with the rubric's explicit expectations (e.g., ordered LHS writes)."
+        ],
+        "suggestions": [
+          "Explicitly reference the checking rubric's requirements (e.g., 'ordered effective LHS writes') when providing feedback to ensure the student's work meets all criteria.",
+          "Provide more immediate and direct corrections for misconceptions to prevent the student from repeating errors.",
+          "Model the correct approach for one case (e.g., pass-by-reference) to give the student a clear example to follow."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?",
+          "Using that, state the values of x, y, and z immediately after line 1 (a = a + y), then compute the effect of line 2 (y = b + x). Give the LHS value for each of those lines and explain your reasoning for each step.",
+          "Small slip: in line 4 you updated x (and thus a, since a aliases x), but in line 5 you still used the old value of a. Remember aliases reflect assignments immediately.",
+          "Question/hint: What are the values of x, y, and z immediately after line 4 (x = b + y + a)? Use those values to recompute line 5 (z = x + a - b) and give the final global state, plus one short sentence explaining why a changed for line 5.",
+          "Your step-by-step for (b) now correctly tracks aliases and the global state \u2014 nice fix.",
+          "Small misconception to fix first: under value-result (a.k.a. copy-in/copy-out), the formals a and b are local copies during the function body \u2014 they do NOT alias the actuals until the copy-back at function exit.",
+          "Good: you corrected the earlier misconception that a and b are local copies under value-result.",
+          "One small note before the next step: in your worked example you used intermediate globals (x = 5, y = 10, z = 0) from earlier parts. For the justification in the assignment you should use the original program state (x = 3, y = 2, z = 5) or explicitly state whatever initial state you choose.",
+          "Good work attempting the copy-back example, but one important slip: the statements you executed (a = a + x, z = b + a, x = a - b) do not match the given function body.",
+          "Reminder: the function is a = a + y; y = b + x; b = a - z; x = b + y + a; z = x + a - b;",
+          "Good. Now one step at a time: using your current locals (a = 5, b = 3) and globals (x = 3, y = 6, z = 5), compute the line b = a - z"
+        ],
+        "reasoning": "The tutor provides consistent and actionable feedback, identifying specific errors (e.g., misconceptions about aliases, incorrect LHS assignments) and guiding the student toward corrections. The feedback is timely and addresses the student's immediate needs. However, the tutor does not always explicitly connect the feedback to the learning goals (e.g., the rubric's requirements for ordered LHS writes or consistent final states). The feedback is more reactive than proactive in aligning the student's work with the assignment's expectations.",
+        "strengths": [
+          "Provides timely and specific feedback on errors (e.g., misconceptions about aliases, incorrect LHS assignments).",
+          "Guides the student through step-by-step corrections with clear reasoning.",
+          "Uses hints and questions to prompt the student to self-correct (e.g., 'What does a refer to?').",
+          "Acknowledges the student's progress (e.g., 'Good catch about aliases')."
+        ],
+        "weaknesses": [
+          "Does not explicitly connect feedback to the learning goals or rubric requirements (e.g., ordered LHS writes).",
+          "Feedback is reactive rather than proactive in aligning the student's work with the assignment's expectations.",
+          "Occasionally allows the student to proceed with incorrect intermediate steps without immediate correction."
+        ],
+        "suggestions": [
+          "Explicitly tie feedback to the assignment's learning goals and rubric requirements (e.g., 'Remember, the rubric requires ordered LHS writes for each line').",
+          "Provide more proactive feedback by anticipating common errors and addressing them before the student makes them.",
+          "Use a feedback framework (e.g., 'What you did well: ..., What needs improvement: ..., Next steps: ...') to structure responses."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor provides hints and corrections, they do not demonstrate their own reasoning aloud (e.g., a think-aloud or worked example). The tutor's feedback is primarily reactive and does not include explicit modeling of the correct approach. The only instance of modeling-like behavior is the hint for (b), which guides the student but does not demonstrate the tutor's own reasoning.",
+        "strengths": [
+          "Provides hints that guide the student toward the correct approach (e.g., 'In update(x,z) with pass-by-reference, what does a refer to?')."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or problem-solving processes (e.g., no think-aloud or worked example).",
+          "Feedback is primarily reactive and does not include demonstrations of the tutor's own reasoning.",
+          "Lacks explicit examples of how to track aliases or LHS values."
+        ],
+        "suggestions": [
+          "Demonstrate a worked example (e.g., solve one case of pass-by-reference step-by-step) to model expert thinking.",
+          "Use think-aloud strategies to make the tutor's reasoning visible (e.g., 'Let me show you how I track aliases...').",
+          "Provide a template or framework for the student to follow (e.g., a table for tracking LHS values and global states)."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?",
+          "Using that, state the values of x, y, and z immediately after line 1 (a = a + y), then compute the effect of line 2 (y = b + x). Give the LHS value for each of those lines and explain your reasoning for each step.",
+          "Small slip: in line 4 you updated x (and thus a, since a aliases x), but in line 5 you still used the old value of a. Remember aliases reflect assignments immediately.",
+          "Question/hint: What are the values of x, y, and z immediately after line 4 (x = b + y + a)? Use those values to recompute line 5 (z = x + a - b) and give the final global state, plus one short sentence explaining why a changed for line 5.",
+          "Your step-by-step for (b) now correctly tracks aliases and the global state \u2014 nice fix.",
+          "Small misconception to fix first: under value-result (a.k.a. copy-in/copy-out), the formals a and b are local copies during the function body \u2014 they do NOT alias the actuals until the copy-back at function exit.",
+          "Good: you corrected the earlier misconception that a and b are local copies under value-result.",
+          "One small note before the next step: in your worked example you used intermediate globals (x = 5, y = 10, z = 0) from earlier parts. For the justification in the assignment you should use the original program state (x = 3, y = 2, z = 5) or explicitly state whatever initial state you choose.",
+          "Good work attempting the copy-back example, but one important slip: the statements you executed (a = a + x, z = b + a, x = a - b) do not match the given function body.",
+          "Reminder: the function is a = a + y; y = b + x; b = a - z; x = b + y + a; z = x + a - b;",
+          "Good. Now one step at a time: using your current locals (a = 5, b = 3) and globals (x = 3, y = 6, z = 5), compute the line b = a - z"
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching, offering hints, corrections, and step-by-step guidance tailored to the student's errors. The tutor adjusts their support based on the student's progress (e.g., moving from general feedback to specific line-by-line corrections). However, the tutor does not explicitly fade their support as the student demonstrates competence, and the coaching is more reactive than proactive in some instances.",
+        "strengths": [
+          "Provides adaptive and timely coaching tailored to the student's errors.",
+          "Uses hints and questions to scaffold the student's learning (e.g., 'What does a refer to?').",
+          "Adjusts support based on the student's progress (e.g., moving from general feedback to specific corrections).",
+          "Encourages the student to self-correct (e.g., 'Please revise (b) showing the LHS value after each line')."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student demonstrates competence.",
+          "Coaching is more reactive than proactive in some instances (e.g., allowing the student to repeat errors before correcting them).",
+          "Lacks a structured approach to scaffolding (e.g., no clear progression from guided to independent practice)."
+        ],
+        "suggestions": [
+          "Explicitly fade support as the student demonstrates competence (e.g., 'Now try the next case on your own, and I'll check your work afterward').",
+          "Use a structured scaffolding approach (e.g., 'First, let's do this together. Next, you try with my hints. Finally, you do it independently').",
+          "Provide more proactive coaching by anticipating common errors and addressing them before the student makes them."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "Question/hint: What are the values of x, y, and z immediately after line 4 (x = b + y + a)? Use those values to recompute line 5 (z = x + a - b) and give the final global state, plus one short sentence explaining why a changed for line 5.",
+          "Good. Now one step at a time: using your current locals (a = 5, b = 3) and globals (x = 3, y = 6, z = 5), compute the line b = a - z"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning (e.g., 'What part of the assignment prompt tells you...?', 'Explain your reasoning for each step'). However, these prompts are not consistent or deeply integrated into the tutoring process. The tutor does not regularly invite the student to articulate their understanding or evaluate their own work.",
+        "strengths": [
+          "Occasionally prompts the student to explain their reasoning (e.g., 'Explain your reasoning for each step').",
+          "Uses questions to encourage the student to think critically (e.g., 'What part of the assignment prompt tells you...?')."
+        ],
+        "weaknesses": [
+          "Reflection prompts are inconsistent and not deeply integrated into the tutoring process.",
+          "Does not regularly invite the student to articulate their understanding or evaluate their own work.",
+          "Lacks prompts for the student to reflect on their learning process or progress."
+        ],
+        "suggestions": [
+          "Regularly invite the student to explain their reasoning (e.g., 'Why did you choose this approach?').",
+          "Encourage the student to evaluate their own work (e.g., 'How do you know your answer is correct?').",
+          "Use reflection prompts to deepen understanding (e.g., 'What did you learn from this mistake?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?",
+          "Using that, state the values of x, y, and z immediately after line 1 (a = a + y), then compute the effect of line 2 (y = b + x). Give the LHS value for each of those lines and explain your reasoning for each step.",
+          "Small slip: in line 4 you updated x (and thus a, since a aliases x), but in line 5 you still used the old value of a. Remember aliases reflect assignments immediately.",
+          "Question/hint: What are the values of x, y, and z immediately after line 4 (x = b + y + a)? Use those values to recompute line 5 (z = x + a - b) and give the final global state, plus one short sentence explaining why a changed for line 5.",
+          "Your step-by-step for (b) now correctly tracks aliases and the global state \u2014 nice fix.",
+          "Small misconception to fix first: under value-result (a.k.a. copy-in/copy-out), the formals a and b are local copies during the function body \u2014 they do NOT alias the actuals until the copy-back at function exit.",
+          "Good: you corrected the earlier misconception that a and b are local copies under value-result.",
+          "One small note before the next step: in your worked example you used intermediate globals (x = 5, y = 10, z = 0) from earlier parts. For the justification in the assignment you should use the original program state (x = 3, y = 2, z = 5) or explicitly state whatever initial state you choose.",
+          "Good work attempting the copy-back example, but one important slip: the statements you executed (a = a + x, z = b + a, x = a - b) do not match the given function body.",
+          "Reminder: the function is a = a + y; y = b + x; b = a - z; x = b + y + a; z = x + a - b;",
+          "Good. Now one step at a time: using your current locals (a = 5, b = 3) and globals (x = 3, y = 6, z = 5), compute the line b = a - z"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively. The tutor invites the student to revise their work, compute specific lines, and explain their reasoning, which aligns with the Constructive level of the ICAP framework. However, the tutor does not create many Interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge). The engagement is primarily driven by the tutor's prompts rather than collaborative problem-solving.",
+        "strengths": [
+          "Consistently invites the student to engage actively (e.g., 'Please revise (b) showing the LHS value after each line').",
+          "Structures opportunities for constructive engagement (e.g., 'Explain your reasoning for each step').",
+          "Encourages the student to compute and verify their work (e.g., 'Use those values to recompute line 5')."
+        ],
+        "weaknesses": [
+          "Lacks Interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Engagement is primarily driven by the tutor's prompts rather than collaborative problem-solving.",
+          "Does not create opportunities for the student to engage in argumentation or debate."
+        ],
+        "suggestions": [
+          "Create Interactive opportunities by engaging in collaborative problem-solving (e.g., 'Let's work through this together').",
+          "Encourage the student to engage in argumentation or debate (e.g., 'Why do you think your approach is correct? Let's discuss it').",
+          "Use a mix of engagement levels (Passive, Active, Constructive, Interactive) to cater to different learning needs."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Small misconception to fix first: under value-result (a.k.a. copy-in/copy-out), the formals a and b are local copies during the function body \u2014 they do NOT alias the actuals until the copy-back at function exit.",
+          "Reminder: the function is a = a + y; y = b + x; b = a - z; x = b + y + a; z = x + a - b;"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying and correcting specific technical misconceptions regarding parameter passing semantics (pass-by-reference vs. value-result). The tutor correctly distinguishes between aliasing (where changes are immediate) and local copying (where changes are isolated until copy-back). The tutor also ensures the student is using the correct function body, preventing errors based on misread code. The explanations are technically sound and aligned with the reference rubric's requirements for tracking state changes.",
+        "strengths": [
+          "Accurately identifies the core misconception about aliasing in pass-by-reference.",
+          "Clearly distinguishes between pass-by-reference and value-result semantics.",
+          "Corrects the student's use of the wrong function body."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly model the full correct solution for any part, relying heavily on the student to execute the steps after the conceptual correction."
+        ],
+        "suggestions": [
+          "Consider providing a brief, fully worked example of a single line under value-result to solidify the 'local copy' concept before asking the student to proceed."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y.",
+          "Quick note on a slip: in your corrected (b) you first computed x = 10, y = 10, z = 20, but then elsewhere said \u201cx is currently 3\u201d when doing line 2 \u2014 that's inconsistent.",
+          "Good work attempting the copy-back example, but one important slip: the statements you executed... do not match the given function body."
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback that pinpoints exactly where the student's reasoning went wrong (e.g., inconsistent variable values, wrong LHS variable). The feedback is not just 'wrong' but explains *why* it is wrong (e.g., 'Remember once you do a = a + y and a aliases x, x changes immediately'). This helps the student understand the gap between their current performance and the goal.",
+        "strengths": [
+          "Feedback is specific and references exact lines or values.",
+          "Explains the underlying cause of the error (aliasing immediacy).",
+          "Consistently identifies new errors as they arise."
+        ],
+        "weaknesses": [
+          "The feedback is often corrective rather than reinforcing; there is less emphasis on what the student did right in the intermediate steps."
+        ],
+        "suggestions": [
+          "Add brief positive reinforcement for the parts of the step-by-step that were correct before moving to the error."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2.",
+          "Question/hint: What is the value of a immediately after the line x = b + y + a? (State that value and then recompute z = x + a - b...)"
+        ],
+        "reasoning": "The tutor rarely models the expert thinking process. Instead of showing a worked example of how to track the global state line-by-line, the tutor asks the student to perform the computation. While the tutor provides hints about *what* to look for (e.g., 'what does a refer to'), they do not demonstrate *how* to execute the trace themselves. The 'Modeling' factor requires the tutor to make expert reasoning visible through a worked example or think-aloud, which is largely absent here.",
+        "strengths": [
+          "The tutor provides conceptual hints that guide the student's thinking direction."
+        ],
+        "weaknesses": [
+          "No full worked example is provided for any part of the problem.",
+          "The tutor relies on the student to perform the mechanical tracing without demonstrating the process."
+        ],
+        "suggestions": [
+          "Provide a fully worked example for the first two lines of one case to demonstrate the format and logic of tracking global state."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Now one step at a time: after line 1 (a = a + y) you already have x = 5, y = 2, z = 5. What is the LHS and the full global state immediately after the next line, y = b + x?",
+          "Good. Now one step at a time: using your current locals (a = 5, b = 3) and the original globals (x = 3, y = 2, z = 5), compute the next line y = b + x",
+          "Good \u2014 do the next step yourself. Using your current locals... compute the line b = a - z"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by breaking down a complex multi-step problem into manageable, single-line steps. The tutor provides scaffolding by giving the current state (locals and globals) and asking the student to compute only the next line. This scaffolding is gradually withdrawn as the student becomes more competent (e.g., 'do the next step yourself'). This approach effectively supports the student's learning by reducing cognitive load and ensuring accuracy at each step.",
+        "strengths": [
+          "Breaks down the problem into single-line steps.",
+          "Provides the current state to reduce cognitive load.",
+          "Gradually withdraws support as the student improves."
+        ],
+        "weaknesses": [
+          "The step-by-step approach can be time-consuming for a simple tracing problem, but it is highly effective for ensuring conceptual understanding."
+        ],
+        "suggestions": [
+          "None; the coaching is highly effective."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line?",
+          "Which exact phrase in the assignment prompt tells you to (a) write the LHS value for each line and (b) how value-result copies are ordered when copying back?",
+          "In that worked example, say exactly which actuals alias the same memory location and explain in one short sentence why the copy-back produces a conflict or ambiguity."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on the assignment requirements and their own reasoning. By asking the student to quote the prompt and explain the 'why' behind their steps (e.g., 'explain in one short sentence why that assignment produces those values'), the tutor encourages metacognition and ensures the student is not just mechanically computing but understanding the underlying concepts.",
+        "strengths": [
+          "Asks the student to reference the assignment prompt to clarify requirements.",
+          "Requires the student to explain the reasoning behind each step.",
+          "Prompts the student to articulate the conceptual conflict in value-result."
+        ],
+        "weaknesses": [
+          "The prompts are often very specific, which may limit the depth of the student's independent reflection."
+        ],
+        "suggestions": [
+          "Occasionally ask broader reflective questions, such as 'What was the most challenging part of tracking the aliases?'"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Now please revise part (b) only: show the LHS value and the full global state (x,y,z) immediately after each line of the function (line-by-line), and explain in one short sentence why each assignment changes those globals that way.",
+          "Pick one specific call... and show the value-result copy-back step-by-step... In that worked example, say exactly which actuals alias the same memory location and explain in one short sentence why the copy-back produces a conflict or ambiguity."
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening to a lecture but is actively performing the tracing, explaining their reasoning, and constructing an argument for why value-result is problematic. The tutor invites the student to 'show' and 'explain,' which moves the student up the ICAP ladder from passive to active/constructive. The interactive nature is high because the tutor responds to the student's specific attempts and guides them through corrections.",
+        "strengths": [
+          "Requires the student to perform the tracing themselves.",
+          "Asks for explanations of reasoning, promoting constructive engagement.",
+          "Creates an interactive dialogue where the student's errors are addressed in real-time."
+        ],
+        "weaknesses": [
+          "The engagement is heavily directed by the tutor's step-by-step instructions, which may limit the student's independent exploration."
+        ],
+        "suggestions": [
+          "Allow the student to attempt a full case without step-by-step guidance to test their independent application of the concepts."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "Teacher: One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Teacher: Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?"
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by identifying and correcting the student's misconceptions about aliases in pass-by-reference and the LHS assignments. They reference the assignment prompt to ensure the student understands the requirements and provide specific, accurate feedback on the student's work. The tutor's explanations are clear and directly tied to the problem's technical details, showing a deep understanding of the content.",
+        "strengths": [
+          "Accurately identifies and corrects misconceptions about aliases in pass-by-reference.",
+          "References the assignment prompt to ensure student understanding of requirements.",
+          "Provides clear, technically accurate explanations tied to the problem."
+        ],
+        "weaknesses": [
+          "Does not proactively identify all potential misconceptions before the student makes errors.",
+          "Could provide more explicit examples or analogies to deepen understanding."
+        ],
+        "suggestions": [
+          "Anticipate common misconceptions and address them proactively before errors occur.",
+          "Use additional examples or analogies to make abstract concepts more concrete."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "Teacher: One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Teacher: Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?"
+        ],
+        "reasoning": "The tutor provides effective feedback that identifies both strengths (e.g., ",
+        "Good work stepping through everything": "Good catch about aliases",
+        "strengths": [
+          "Identifies specific errors and provides clear explanations for corrections.",
+          "Balances positive reinforcement with constructive criticism.",
+          "Asks targeted questions to guide student reflection and correction."
+        ],
+        "weaknesses": [
+          "Feedback is sometimes reactive rather than proactive.",
+          "Could provide more explicit next steps or strategies for improvement."
+        ],
+        "suggestions": [
+          "Offer more proactive feedback to prevent errors before they occur.",
+          "Provide explicit strategies or steps for improvement in addition to identifying errors."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "While the tutor guides the student through the problem and provides corrections, there is limited evidence of the tutor explicitly modeling expert thinking or problem-solving processes. The tutor primarily asks questions and provides feedback rather than demonstrating their own reasoning aloud.",
+        "strengths": [
+          "Guides the student through the problem step-by-step."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or problem-solving processes.",
+          "Relies heavily on student responses rather than demonstrating their own reasoning."
+        ],
+        "suggestions": [
+          "Explicitly model expert thinking by demonstrating problem-solving processes aloud.",
+          "Use think-aloud strategies or worked examples to make expert reasoning visible."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Teacher: Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?",
+          "Teacher: Quick note on a slip: in your corrected (b) you first computed x = 10, y = 10, z = 20, but then elsewhere said \u201cx is currently 3\u201d when doing line 2 \u2014 that's inconsistent. Remember once you do a = a + y and a aliases x, x changes immediately for later lines."
+        ],
+        "reasoning": "The tutor provides effective coaching by offering targeted hints and guidance that help the student progress through the problem. They adapt their support based on the student's responses and errors, providing increasingly specific guidance as needed. The tutor also encourages the student to revise their work and explain their reasoning, fostering independence.",
+        "strengths": [
+          "Provides targeted hints and guidance tailored to the student's needs.",
+          "Adapts support based on student progress and errors.",
+          "Encourages student revision and explanation of reasoning."
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support more explicitly as the student gains competence.",
+          "Sometimes provides detailed corrections rather than letting the student discover errors independently."
+        ],
+        "suggestions": [
+          "Gradually reduce support as the student demonstrates understanding.",
+          "Encourage more student-led discovery of errors before providing corrections."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "Teacher: One thing I notice: for (b) and (d) you appear to have treated a and b as independent local copies. That\u2019s a misconception for pass-by-reference: a and b are aliases of the actual variables, so assignments to a or b immediately change the corresponding global variable.",
+          "Teacher: Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?"
+        ],
+        "reasoning": "The tutor effectively elicits reflection by asking targeted questions that prompt the student to explain their understanding and identify errors. They encourage the student to reference the assignment prompt and articulate their reasoning, fostering metacognition. The tutor's questions are specific and guide the student toward deeper understanding.",
+        "strengths": [
+          "Asks targeted questions to prompt student reflection and explanation.",
+          "Encourages students to reference the assignment prompt and articulate their reasoning.",
+          "Guides students toward deeper understanding through specific questioning."
+        ],
+        "weaknesses": [
+          "Could incorporate more open-ended reflection prompts to encourage student-led insights.",
+          "Sometimes focuses on error correction rather than broader conceptual reflection."
+        ],
+        "suggestions": [
+          "Incorporate more open-ended reflection prompts to encourage student-led insights.",
+          "Balance error correction with broader conceptual reflection questions."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good work stepping through everything. Before we redo anything, what part of the assignment prompt tells you how to handle copying back for value-result and that you should write the LHS value for each line? (Answer in one short phrase or sentence.)",
+          "Teacher: Hint for (b) only: In update(x,z) with pass-by-reference, what does a refer to and what does the line a = a + y do to the global variables? Use that to recompute the value of x after line 1, then step to line 2. Please revise (b) showing the LHS value after each line and explain your reasoning for each step.",
+          "Teacher: Good catch about aliases \u2014 but I see a slip: you treated line 2 as assigning to z instead of y. Which variable is on the LHS of line 2 in the function?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for active and constructive engagement by asking the student to revise their work, explain their reasoning, and reference the assignment prompt. The interaction is primarily constructive, with the student self-explaining and summarizing their understanding. While there are limited interactive or collaborative elements, the tutor effectively keeps the student actively engaged in the problem-solving process.",
+        "strengths": [
+          "Consistently structures opportunities for active and constructive engagement.",
+          "Encourages student revision, explanation, and reference to the assignment prompt.",
+          "Keeps the student actively engaged in the problem-solving process."
+        ],
+        "weaknesses": [
+          "Limited opportunities for interactive or collaborative engagement.",
+          "Could incorporate more discussion or co-construction of solutions."
+        ],
+        "suggestions": [
+          "Incorporate more interactive or collaborative activities, such as discussion or co-construction of solutions.",
+          "Encourage peer interaction or group problem-solving when appropriate."
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 74.4
+  }
+}

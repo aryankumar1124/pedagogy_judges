@@ -1,0 +1,502 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_llama3_1_8b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "llama3.1:8b",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "You've correctly identified that with pass-by-value, the original variables outside the function are not changed, meaning `x`, `y`, and `z` remain 3, 2, and 5.",
+          "Spot on! `x` and `y` are indeed global variables (or variables from the outer scope), not parameters of the function.",
+          "Spot on! It refers to the global variable `y`.",
+          "Spot on! `z` is indeed the global variable.",
+          "Spot on! It's the global variable `x` being updated."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently clarifying the distinction between global variables and local parameters, which is critical for understanding parameter passing mechanisms. The tutor corrects the student's misconceptions about variable scope and references the global variables accurately. However, the tutor does not explicitly address the reference rubric's requirement for 'ordered effective LHS writes' or the 'pass-by-result read-before-initialization justification' for part 2 of the problem, which are key technical correctness points.",
+        "strengths": [
+          "Accurately identifies and corrects misconceptions about global vs. local variables.",
+          "Provides clear, step-by-step explanations of variable scope and parameter passing.",
+          "Uses precise language to distinguish between parameters and global variables."
+        ],
+        "weaknesses": [
+          "Does not explicitly address the 'ordered effective LHS writes' requirement from the reference rubric.",
+          "Fails to address part 2 of the problem (justification for pass-by-result inapplicability).",
+          "Does not model or guide the student through the full trace for all cases (a-d) as required by the rubric."
+        ],
+        "suggestions": [
+          "Explicitly reference the rubric's requirements (e.g., ordered LHS writes) in explanations.",
+          "Address all parts of the problem, including the justification for pass-by-result inapplicability.",
+          "Guide the student through a complete trace for each case, ensuring all LHS values and final states are accounted for."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You've correctly identified that with pass-by-value, the original variables outside the function are not changed, meaning `x`, `y`, and `z` remain 3, 2, and 5.",
+          "Not quite! Look closely at the parameter list for `update(a, b)`: what are the names of the parameters defined for this function? Are `x` and `y` listed as parameters?",
+          "You are on the right track that `x` refers to the global variable. But what about the `y` on the left-hand side of that assignment (`y = b + x`)? Is there a local variable named `y`, or does it refer to the global `y`?",
+          "You've got the right idea about `y` and `x` referring to the global variables!",
+          "Spot on! It's the global variable `x` being updated."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors and guides the student toward correct understanding, but the feedback is often reactive (correcting misconceptions) rather than proactive (identifying strengths, weaknesses, and next steps). The tutor does not consistently tie feedback to learning goals or provide actionable next steps for improvement.",
+        "strengths": [
+          "Provides timely corrections to misconceptions.",
+          "Uses questions to guide the student toward self-correction.",
+          "Acknowledges correct understanding when it occurs."
+        ],
+        "weaknesses": [
+          "Feedback is primarily corrective and lacks explicit identification of strengths.",
+          "Does not consistently provide next steps or actionable guidance.",
+          "Feedback is not tied to the broader learning goals of the problem (e.g., understanding parameter passing mechanisms)."
+        ],
+        "suggestions": [
+          "Explicitly state what the student did well and what needs improvement.",
+          "Provide actionable next steps (e.g., 'Now, let's trace the next line to see how this affects the final state').",
+          "Tie feedback to the learning objectives of the problem (e.g., 'This helps you understand how pass-by-value affects global variables')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "You've correctly identified that with pass-by-value, the original variables outside the function are not changed, meaning `x`, `y`, and `z` remain 3, 2, and 5.",
+          "Spot on! `x` and `y` are indeed global variables (or variables from the outer scope), not parameters of the function.",
+          "Spot on! It refers to the global variable `y`.",
+          "Spot on! `z` is indeed the global variable.",
+          "Spot on! It's the global variable `x` being updated."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor provides corrective feedback and clarifies concepts, there is no evidence of the tutor demonstrating a worked example, think-aloud, or explicit strategy for tracing the function calls. The tutor's explanations are reactive rather than proactive demonstrations of expert reasoning.",
+        "strengths": [
+          "Clarifies concepts through questions and corrections."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert reasoning or problem-solving processes.",
+          "No worked examples or think-alouds to demonstrate how to trace the function calls.",
+          "No explicit strategy demonstration for addressing the problem."
+        ],
+        "suggestions": [
+          "Demonstrate a complete trace of one case (e.g., case a) as a worked example, thinking aloud through each step.",
+          "Model how to identify and correct misconceptions about variable scope and parameter passing.",
+          "Provide a think-aloud for how to approach part 2 of the problem (justification for pass-by-result inapplicability)."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Not quite! Look closely at the parameter list for `update(a, b)`: what are the names of the parameters defined for this function? Are `x` and `y` listed as parameters?",
+          "You are on the right track that `x` refers to the global variable. But what about the `y` on the left-hand side of that assignment (`y = b + x`)? Is there a local variable named `y`, or does it refer to the global `y`?",
+          "Take another look at the function header: `function update (a , b )`. If `y` is not listed in the parameter list and no local variable `y` is declared inside the function, which `y` (the global variable or a local one) does that name have to refer to?",
+          "Now, keeping in mind that `a` is our local parameter (currently holding 3) and `z` is the global variable (currently holding 5), what value will the local parameter `b` be assigned in the statement `b = a - z`?",
+          "Now, let's substitute the current values into that expression: `x = b + y + a`. Using the current values of local `b` (-2), global `y` (5), and local `a` (3), what new value does global `x` receive?"
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching through targeted questions that guide the student toward understanding. The tutor adjusts the level of support based on the student's responses, fading hints as the student progresses. However, the tutor does not explicitly withdraw support or encourage independence, as the interaction remains highly guided throughout.",
+        "strengths": [
+          "Provides targeted, adaptive hints and questions to guide the student.",
+          "Adjusts the level of support based on the student's responses.",
+          "Encourages the student to think critically about variable scope and parameter passing."
+        ],
+        "weaknesses": [
+          "Does not explicitly withdraw support or encourage the student to work independently.",
+          "Coaching is reactive rather than proactive (e.g., no initial scaffolding for the entire problem).",
+          "No evidence of fading support as the student's competence grows."
+        ],
+        "suggestions": [
+          "Encourage the student to attempt parts of the problem independently after providing initial guidance.",
+          "Gradually reduce the level of support as the student demonstrates understanding.",
+          "Provide a roadmap or scaffolding for the entire problem at the start, then fade support as the student progresses."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "What are the initial values of `a` and `b` inside the function based on the arguments `x` and `y`?",
+          "When evaluating `b + x` on that line, which `x` and `y` are being accessed\u2014the global variables, or something else?",
+          "Keeping that in mind, when the line `y = b + x` executes inside the function, which `x` (and which `y` on the left-hand side) is it modifying or accessing?",
+          "Based on our discussion about global versus local variables, which variables on the right-hand side (`b`, `y`, and `a`) are local parameters and which are global? And what is being assigned on the left-hand side (`x`)?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning or reflect on their understanding, but these prompts are not consistently integrated into the interaction. The tutor uses questions to guide reflection, but the prompts are often reactive (addressing misconceptions) rather than proactive (inviting the student to articulate their thought process).",
+        "strengths": [
+          "Uses questions to prompt the student to reflect on variable scope and parameter passing.",
+          "Encourages the student to articulate their understanding of global vs. local variables."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently integrated into the interaction.",
+          "Prompts are often reactive rather than proactive.",
+          "No evidence of the tutor inviting the student to evaluate their own understanding or reasoning."
+        ],
+        "suggestions": [
+          "Integrate reflection prompts more consistently (e.g., 'Can you explain why you think that?').",
+          "Encourage the student to evaluate their own reasoning (e.g., 'How confident are you in this answer?').",
+          "Use reflection prompts proactively, not just to correct misconceptions."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "What are the initial values of `a` and `b` inside the function based on the arguments `x` and `y`?",
+          "When evaluating `b + x` on that line, which `x` and `y` are being accessed\u2014the global variables, or something else?",
+          "Keeping that in mind, when the line `y = b + x` executes inside the function, which `x` (and which `y` on the left-hand side) is it modifying or accessing?",
+          "Based on our discussion about global versus local variables, which variables on the right-hand side (`b`, `y`, and `a`) are local parameters and which are global? And what is being assigned on the left-hand side (`x`)?",
+          "Now, let's substitute the current values into that expression: `x = b + y + a`. Using the current values of local `b` (-2), global `y` (5), and local `a` (3), what new value does global `x` receive?"
+        ],
+        "reasoning": "The tutor regularly invites the student to engage in constructive activities (e.g., explaining reasoning, evaluating variable scope) and occasionally in interactive activities (e.g., co-constructing the trace of the function). However, the tutor does not consistently create opportunities for the student to engage at the highest level of the ICAP framework (interactive). The engagement is primarily constructive, with some active participation.",
+        "strengths": [
+          "Regularly invites the student to engage in constructive activities (e.g., explaining reasoning).",
+          "Encourages the student to think critically about the problem.",
+          "Provides opportunities for the student to articulate their understanding."
+        ],
+        "weaknesses": [
+          "Does not consistently create interactive opportunities (e.g., discussion, collaboration).",
+          "Engagement is primarily constructive, with limited evidence of interactive activities.",
+          "No explicit design to move the student up the ICAP ladder."
+        ],
+        "suggestions": [
+          "Design activities that require the student to engage in discussion or collaboration (e.g., 'Let's work through this case together').",
+          "Encourage the student to co-construct solutions or explanations with the tutor.",
+          "Explicitly structure opportunities for the student to move up the ICAP ladder (e.g., from active to constructive to interactive)."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "Not quite! Look closely at the parameter list for `update(a, b)`: what are the names of the parameters defined for this function? Are `x` and `y` listed as parameters?",
+          "Spot on! `x` and `y` are indeed global variables (or variables from the outer scope), not parameters of the function.",
+          "You've got the right idea about `y` and `x` referring to the global variables! Just a quick check on one detail in your explanation: you mentioned \"the values of the local parameters `b` and `x`\". Earlier, we agreed that `x` is a global variable, not a parameter..."
+        ],
+        "reasoning": "The tutor correctly identified the core misconception regarding variable scope (confusing global variables with local parameters) and guided the student to correct it. The tutor's technical understanding of the specific problem (case a) was sound. However, the tutor failed to address the critical issue that the student's final submission contained identical, incorrect traces for all four cases (b, c, and d), which contradicted the specific parameter passing mechanisms (reference vs. value-result) and the global variable interactions established in the tutoring session. The tutor did not verify the final answer against the rubric requirements for distinct case outcomes.",
+        "strengths": [
+          "Correctly identified and addressed the scope misconception (global vs. local).",
+          "Accurately guided the student through the trace for case (a) with correct values."
+        ],
+        "weaknesses": [
+          "Failed to notice that the student's final answer for cases (b), (c), and (d) was a copy-paste of the incorrect trace from (a).",
+          "Did not ensure the student understood how pass-by-reference and pass-by-value-result differ from pass-by-value in terms of final state updates."
+        ],
+        "suggestions": [
+          "Explicitly ask the student to re-trace case (b) to see how the reference parameters change the global variables differently than in case (a).",
+          "Review the final submission to ensure each case has a unique and correct trace."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You've correctly identified that with pass-by-value, the original variables outside the function are not changed...",
+          "Not quite! Look closely at the parameter list...",
+          "Spot on! `z` is indeed the global variable.",
+          "That's correct! `b` becomes `-2`."
+        ],
+        "reasoning": "The tutor provided consistent, immediate feedback on the student's step-by-step reasoning for case (a). The feedback was specific (identifying exactly which variable was misidentified) and encouraging. However, the feedback loop ended prematurely. The tutor did not provide feedback on the final, comprehensive answer submitted by the student, which contained significant errors for cases (b)-(d). The feedback was effective for the immediate step but failed to address the overall learning goal of solving all four cases correctly.",
+        "strengths": [
+          "Feedback was specific and targeted to the immediate error.",
+          "Positive reinforcement was used effectively to build confidence."
+        ],
+        "weaknesses": [
+          "No feedback was given on the final, incorrect answers for cases (b), (c), and (d).",
+          "Feedback did not connect the specific corrections to the broader requirements of the assignment."
+        ],
+        "suggestions": [
+          "Provide a summary feedback at the end of the session comparing the student's final work to the rubric.",
+          "Point out the inconsistencies between the corrected trace for (a) and the uncorrected traces for (b)-(d)."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Now, let's re-examine your trace for the second line in the function: `y = b + x`.",
+          "Now, looking at the third line: `b = a - z`. What is `b` on the left-hand side, and what value does it receive?"
+        ],
+        "reasoning": "The tutor did not model the problem-solving process. Instead of demonstrating how to trace a line of code (e.g., 'Let me show you how I would evaluate this line...'), the tutor relied entirely on Socratic questioning. While questioning is a valid strategy, the rubric defines Modeling as the tutor making expert reasoning visible through demonstrations or think-alouds. The tutor never performed a worked example or explicitly verbalized the expert strategy for tracing pseudocode with mixed scopes. The tutor only pointed to the code and asked the student to do the work.",
+        "strengths": [
+          "The tutor knew the correct steps to take, even if they didn't demonstrate them."
+        ],
+        "weaknesses": [
+          "No worked examples were provided.",
+          "No think-aloud strategy was used to demonstrate how to approach the trace.",
+          "The tutor did not explicitly state the general strategy for handling global vs. local variables in pseudocode."
+        ],
+        "suggestions": [
+          "Demonstrate the trace for one line explicitly: 'I look at the LHS, I check if it's a parameter or global, then I evaluate the RHS...'",
+          "Use a think-aloud to show how to determine the initial values of parameters based on the calling convention."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "What are the initial values of `a` and `b` inside the function based on the arguments `x` and `y`?",
+          "Which `x` and `y` are being accessed\u2014the global variables, or something else?",
+          "Are there any local variables named `y` declared inside the function body?",
+          "What value will the local parameter `b` be assigned in the statement `b = a - z`?"
+        ],
+        "reasoning": "The tutor provided excellent scaffolding for case (a). The hints were well-calibrated, moving from broad conceptual questions (scope) to specific computational steps (value assignment). The tutor adjusted the level of support based on the student's responses, providing more specific prompts when the student was stuck on the scope issue. However, the coaching was limited to case (a) and did not extend to the other cases, which the student then attempted without further guidance.",
+        "strengths": [
+          "Scaffolding was effective in resolving the specific misconception.",
+          "Hints were progressive and supported the student's independent discovery of the correct trace for (a)."
+        ],
+        "weaknesses": [
+          "Coaching did not fade or extend to the remaining parts of the assignment.",
+          "The tutor did not coach the student on how to apply the learned strategy to cases (b)-(d)."
+        ],
+        "suggestions": [
+          "After correcting case (a), ask the student to apply the same strategy to case (b) with lighter scaffolding.",
+          "Provide a checklist or strategy guide for the student to use on the remaining cases."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Is this correct?",
+          "Based on this, what value does `y` get assigned on that second line (`y = b + x`), and how does that affect the next step?",
+          "Based on our discussion about global versus local variables, which variables on the right-hand side (`b`, `y`, and `a`) are local parameters and which are global?"
+        ],
+        "reasoning": "The tutor frequently asked the student to explain their reasoning and justify their answers. Questions like 'how does that affect the next step?' and 'which variables are local...?' prompted the student to articulate their understanding of the code's execution. However, the reflection was limited to the immediate step and did not encourage meta-cognitive reflection on the learning process or the general strategy for solving such problems. The student was asked to reflect on the code, but not on their own learning or the broader concepts.",
+        "strengths": [
+          "Regularly prompted the student to explain their reasoning for each step.",
+          "Encouraged the student to connect steps (e.g., how one assignment affects the next)."
+        ],
+        "weaknesses": [
+          "Lacked meta-cognitive prompts (e.g., 'What strategy did you use to figure that out?').",
+          "Did not ask the student to summarize the general rule for variable scope in functions."
+        ],
+        "suggestions": [
+          "Ask the student to summarize the key difference between pass-by-value and pass-by-reference after completing case (a).",
+          "Prompt the student to explain why their initial trace was incorrect and what they learned from the correction."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "What are the initial values of `a` and `b` inside the function based on the arguments `x` and `y`?",
+          "Which `x` and `y` are being accessed\u2014the global variables, or something else?",
+          "What value will the local parameter `b` be assigned in the statement `b = a - z`?"
+        ],
+        "reasoning": "The tutor structured the interaction to require active and constructive engagement. The student was not just listening to a lecture; they were required to perform the tracing, identify variables, and calculate values. The tutor's questions forced the student to construct their understanding by applying the rules of scope and parameter passing. The engagement was high for case (a), as the student had to actively work through the logic. However, the engagement dropped off for cases (b)-(d), where the student simply submitted a pre-written (and incorrect) answer without further interactive engagement.",
+        "strengths": [
+          "Created opportunities for active learning by requiring the student to perform the trace.",
+          "Used questions to force constructive engagement (applying rules to specific lines)."
+        ],
+        "weaknesses": [
+          "Engagement was limited to a single case.",
+          "Did not create interactive opportunities for the remaining cases."
+        ],
+        "suggestions": [
+          "Invite the student to co-construct the trace for case (b) to maintain engagement.",
+          "Use the corrected strategy from (a) as a basis for a collaborative discussion on (b)."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've correctly identified that with pass-by-value, the original variables outside the function are not changed, meaning `x`, `y`, and `z` remain 3, 2, and 5.",
+          "Teacher: Spot on! `x` and `y` are indeed global variables (or variables from the outer scope), not parameters of the function.",
+          "Teacher: Spot on! It refers to the global variable `y`."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the behavior of pass-by-value parameter passing, clarifying the distinction between global and local variables, and correcting the student's misconceptions about variable scope. The tutor's explanations align with the reference rubric, though there is no explicit discussion of ordered LHS writes or final states for all cases.",
+        "strengths": [
+          "Accurate explanation of pass-by-value semantics",
+          "Clear distinction between global and local variables",
+          "Effective correction of student misconceptions"
+        ],
+        "weaknesses": [
+          "Lack of explicit discussion of ordered LHS writes",
+          "No comprehensive final state analysis for all cases"
+        ],
+        "suggestions": [
+          "Provide explicit examples of ordered LHS writes",
+          "Summarize final states for all cases to ensure completeness"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You've correctly identified that with pass-by-value, the original variables outside the function are not changed, meaning `x`, `y`, and `z` remain 3, 2, and 5.",
+          "Teacher: Not quite! Look closely at the parameter list for `update(a, b)`: what are the names of the parameters defined for this function? Are `x` and `y` listed as parameters?",
+          "Teacher: Spot on! It refers to the global variable `y`."
+        ],
+        "reasoning": "The tutor provides specific and constructive feedback, identifying both correct understanding and areas needing clarification. The feedback is timely and helps guide the student toward accurate conclusions, though it could be more consistent in addressing all aspects of the problem.",
+        "strengths": [
+          "Specific praise for correct understanding",
+          "Constructive questions to guide thinking",
+          "Timely interventions"
+        ],
+        "weaknesses": [
+          "Inconsistent depth across all problem aspects",
+          "Lack of explicit next steps in some instances"
+        ],
+        "suggestions": [
+          "Provide more consistent feedback on all problem components",
+          "Explicitly outline next steps after identifying misconceptions"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or demonstrate problem-solving processes aloud. While the tutor guides the student through the problem, there is no clear instance of the tutor working through an example or thinking aloud to make their reasoning visible.",
+        "strengths": [
+          "Guides student through problem step-by-step"
+        ],
+        "weaknesses": [
+          "Lack of explicit modeling of expert thinking",
+          "No think-aloud or worked examples"
+        ],
+        "suggestions": [
+          "Incorporate think-aloud strategies to model reasoning",
+          "Provide worked examples to demonstrate problem-solving processes"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've correctly identified that with pass-by-value, the original variables outside the function are not changed, meaning `x`, `y`, and `z` remain 3, 2, and 5.",
+          "Teacher: Not quite! Look closely at the parameter list for `update(a, b)`: what are the names of the parameters defined for this function? Are `x` and `y` listed as parameters?",
+          "Teacher: Spot on! It refers to the global variable `y`."
+        ],
+        "reasoning": "The tutor provides effective coaching by asking guiding questions, offering hints, and adapting support based on the student's responses. The tutor gradually reduces support as the student gains understanding, though there is room for more explicit scaffolding in complex areas.",
+        "strengths": [
+          "Effective use of guiding questions",
+          "Adaptive support based on student responses",
+          "Gradual reduction of support"
+        ],
+        "weaknesses": [
+          "Lack of explicit scaffolding in complex areas",
+          "Could provide more structured hints"
+        ],
+        "suggestions": [
+          "Incorporate more structured scaffolding for complex topics",
+          "Provide explicit hints when student struggles"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Now, let's re-examine your trace for the second line in the function: `y = b + x`. When evaluating `b + x` on that line, which `x` and `y` are being accessed\u2014the global variables, or something else?",
+          "Teacher: Take another look at the function header: `function update (a , b )`. If `y` is not listed in the parameter list and no local variable `y` is declared inside the function, which `y` (the global variable or a local one) does that name have to refer to?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, particularly by asking questions about variable scope and function parameters. However, these prompts are not consistent throughout the interaction and could be more deeply integrated into the discussion.",
+        "strengths": [
+          "Occasional prompts for reflection",
+          "Targeted questions about understanding"
+        ],
+        "weaknesses": [
+          "Inconsistent use of reflection prompts",
+          "Lack of deep integration of reflection into discussion"
+        ],
+        "suggestions": [
+          "Incorporate more frequent reflection prompts",
+          "Encourage student to articulate reasoning more explicitly"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Student: I think I understand what you're getting at. When the line `y = b + x` executes inside the function, it's modifying or accessing the global variables `x` and `y`.",
+          "Teacher: Spot on! It refers to the global variable `y`. Now, with pass-by-value, the global variables themselves are not changed by modifying parameters, but here `y` is accessed and modified directly as a global variable.",
+          "Student: The local parameter `b` will be assigned the value of `a - z`, which is `3 - 5 = -2`."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for active and constructive engagement by asking the student to explain their thinking and apply concepts. While there is limited interactive discussion or collaboration, the tutor effectively moves the student up the ICAP ladder through guided questioning and problem-solving.",
+        "strengths": [
+          "Frequent active-learning opportunities",
+          "Encourages student to apply concepts",
+          "Guided questioning to promote understanding"
+        ],
+        "weaknesses": [
+          "Limited interactive or collaborative activities",
+          "Could incorporate more student-led exploration"
+        ],
+        "suggestions": [
+          "Incorporate more interactive and collaborative activities",
+          "Encourage student-led exploration of concepts"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 67.8
+  }
+}

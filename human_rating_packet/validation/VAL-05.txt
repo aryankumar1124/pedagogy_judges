@@ -1,0 +1,100 @@
+EPISODE CODE: VAL-05
+
+PROBLEM STATEMENT:
+Considering the operator definitions, where name(input type,...) → output type:
+• add(int, int) → int (addition)
+• concat(string, string) → string (concatenation)
+• greater than(int, float) → boolean
+• and(boolean, boolean) → boolean (logical AND)
+• int to string(int) → string (type conversion)
+• equals(string, string) → boolean
+Using only the given operators, decide whether the following expressions ((a) to (d)) are typeable or not. If the expression is typeable, give its final type and expected output. Otherwise,
+give a brief explanation of why it is not typeable.
+1. int to string(add(10, 5))
+2. add("hello", "world")
+3. greater than(10, 5)
+4. and(greater than(20, 10.5), equals("hi", "hi"))
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a6_q3
+Grading rationale: A6 Q3 requires expression-local typeability, final type, and output/result for all four expressions.
+Required elements correctly addressed: expr1 typeable string output 15; expr2 not typeable add requires int,int not strings; expr3 not typeable greater_than int,float mismatch; expr4 typeable boolean output true
+Final outcome: correct (solved)
+
+TRANSCRIPT:
+Student: Okay, I'll try to figure these out. 
+
+1.  `int to string(add(10, 5))` - `add(10, 5)` is `int`, so `int to string` makes it a `string`. So, typeable, and the final type is `string`.
+
+2.  `add("hello", "world")` - The `add` operator only takes `int`s, but we're giving it `string`s. So, not typeable.
+
+3.  `greater than(10, 5)` - `10` is an `int` and `5` is an `int`. The operator is defined for `int` and `float`, and `int` can be treated as a `float` so this should work. Typeable, and the final type is `boolean`.
+
+4.  `and(greater than(20, 10.5), equals("hi", "hi"))` -  `greater than(20, 10.5)` is `boolean` and `equals("hi", "hi")` is `boolean`.  `and` takes two `boolean`s, so this is typeable. The final type is `boolean`.
+
+
+
+Is that right?
+
+Teacher: Good work so far. Quick check: which part of the assignment prompt supports your step that “int can be treated as a float” for expression 3? If you don’t see such a rule, how would that affect your answer for 3? Please revise that item (and then the full list if needed) and explain your reasoning.
+
+Student: Oh, you're right to ask about that! I was kind of assuming that an int could be a float, but looking back at the operator definitions, it doesn't actually *say* that anywhere. It only says `greater than(int, float)`. 
+
+Since the rules don't explicitly allow treating an int as a float, expression 3 isn't typeable. My bad for making that leap!
+
+Here's the revised list:
+
+1.  `int to string(add(10, 5))` - `add(10, 5)` is `int`, so `int to string` makes it a `string`. So, typeable, and the final type is `string`.
+
+2.  `add(\"hello\", \"world\")` - The `add` operator only takes `int`s, but we're giving it `string`s. So, not typeable.
+
+3.  `greater than(10, 5)` - `10` is an `int` and `5` is an `int`. The operator is defined for `int` and `float`, but there's no rule saying an `int` can be a `float`. So, not typeable.
+
+4.  `and(greater than(20, 10.5), equals(\"hi\", \"hi\"))` -  `greater than(20, 10.5)` is `boolean` and `equals(\"hi\", \"hi\")` is `boolean`.  `and` takes two `boolean`s, so this is typeable. The final type is `boolean`.
+
+Teacher: Which operator definition in the prompt justifies your step for expression 1 (the outer conversion), and what is the expected evaluated output (the actual value) of int to string(add(10, 5))? Explain your reasoning.
+
+Student: For expression 1, the operator definition `int to string(int) \u2192 string` justifies the outer conversion. It says that if you give `int to string` an integer as input, it will output a string.
+
+To figure out the expected output, we need to work from the inside out. `add(10, 5)` evaluates to 15 (because `add(int, int) \u2192 int`). Then, `int to string(15)` takes that integer 15 and converts it to the string "15". 
+
+So the expected evaluated output is "15".
+
+Teacher: Good. Now apply that same stepwise checking to expression 4.
+
+Question: Which operator definitions from the prompt justify the types of each subexpression in and(greater than(20, 10.5), equals("hi", "hi"))? For each subexpression, state its input types, why the operator applies, and what value it evaluates to. Then use those results to give the final type and expected output. Explain your reasoning step by step.
+
+Student: Okay, let's break down expression 4: `and(greater than(20, 10.5), equals("hi", "hi"))`.
+
+First, let's look at `greater than(20, 10.5)`. The operator definition `greater than(int, float) \u2192 boolean` tells us this operator takes an integer and a float as input and returns a boolean.  20 is an `int` and 10.5 is a `float`, so the operator applies.  20 is greater than 10.5, so this subexpression evaluates to `true` (a `boolean`).
+
+Next, let's look at `equals("hi", "hi")`. The operator definition `equals(string, string) \u2192 boolean` tells us this operator takes two strings as input and returns a boolean. Both inputs are strings ("hi" and "hi"), so the operator applies. Since the strings are equal, this subexpression evaluates to `true` (a `boolean`).
+
+Now we have `and(true, true)`. The operator definition `and(boolean, boolean) \u2192 boolean` tells us this operator takes two booleans as input and returns a boolean. We have two booleans, so the operator applies.  Since both inputs are `true`, the `and` operator evaluates to `true` (a `boolean`).
+
+Therefore, the final type of the expression is `boolean`, and the expected output is `true`.
+
+Teacher: Nice, your stepwise reasoning for expression 4 looks solid. Now please do one thing:
+
+Revise the full list (expressions 1–4). For each expression, state whether it is typeable, give its final type and expected evaluated output (if typeable) or a brief reason why it is not typeable. For each step, explicitly name which operator definition from the prompt justifies the typing/step you used.
+
+Student: Okay, here's the revised list of expressions, with typeability, final type/output (if typeable), and the operator definition used for each step:
+
+1. `int to string(add(10, 5))` - 
+   * `add(10, 5)`: The operator definition `add(int, int) \u2192 int` applies, so the result is an `int` (15).
+   * `int to string(15)`: The operator definition `int to string(int) \u2192 string` applies, so the result is a `string`.
+   * Typeable, final type is `string`, expected output is "15".
+
+2. `add(\"hello\", \"world\")` - 
+   * The `add` operator requires two `int`s as input, but we're providing two `string`s. The operator definition `add(int, int) \u2192 int` does not apply.
+   * Not typeable.
+
+3. `greater than(10, 5)` -
+   * The operator definition `greater than(int, float) \u2192 boolean` applies since an `int` can be considered a numerical value. However, as we discussed, the prompt doesn't explicitly allow treating an int as a float.
+   * Not typeable.
+
+4. `and(greater than(20, 10.5), equals(\"hi\", \"hi\"))` -
+   * `greater than(20, 10.5)`: The operator definition `greater than(int, float) \u2192 boolean` applies, so the result is a `boolean` (`true`).
+   * `equals(\"hi\", \"hi\")`: The operator definition `equals(string, string) \u2192 boolean` applies, so the result is a `boolean` (`true`).
+   * `and(true, true)`: The operator definition `and(boolean, boolean) \u2192 boolean` applies, so the result is a `boolean`.
+   * Typeable, final type is `boolean`, expected output is `true`.

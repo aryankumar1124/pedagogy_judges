@@ -1,0 +1,507 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen3_30b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen3:30b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Your algebraic step is correct.",
+          "Teacher: Your forward simulation is correct.",
+          "Teacher: Good\u2014your counterexample correctly shows =3 is strictly needed rather than \u22653 for the original postcondition.",
+          "Teacher: Good. Now show the sufficiency step: for arbitrary initial values u0, v0, w0, compute u1, v1, w2 and simplify w2 to an expression in (w0 + 2v0 - u0); then state why that implies w2 \u2265 0 whenever w0 + 2v0 - u0 \u2265 3.",
+          "Teacher: Your solution is correct and complete.",
+          "Teacher: Your work is correct and complete."
+        ],
+        "reasoning": "The tutor consistently validates the student's technical correctness against the problem's requirements, confirming accurate derivations of weakest preconditions, Hoare triples, and counterexamples. The tutor also ensures the student clarifies variable states (pre/post-assignment) and justifies steps. However, the tutor does not proactively address potential misconceptions (e.g., the ambiguity of 'old' vs. 'new' u in backward substitution) until the student raises them, and does not provide alternative explanations or representations.",
+        "strengths": [
+          "Validates student's technical correctness thoroughly and consistently.",
+          "Ensures clarity in variable states and algebraic steps.",
+          "Confirms the weakest precondition derivation and counterexamples align with the reference rubric."
+        ],
+        "weaknesses": [
+          "Does not proactively address or anticipate common misconceptions (e.g., variable state ambiguity in backward substitution).",
+          "Lacks alternative explanations or multiple representations of the same concept.",
+          "Does not explicitly connect the student's work to the reference rubric's required elements (e.g., 'explicit final equality WP' or 'backward substitution after w assignment')."
+        ],
+        "suggestions": [
+          "Proactively identify and address potential misconceptions (e.g., clarify variable states in backward substitution before the student struggles).",
+          "Provide alternative explanations or analogies to reinforce understanding.",
+          "Explicitly reference the rubric's required elements (e.g., 'This step addresses the backward substitution after w assignment as required by the rubric.')."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: That phrase is a correct justification.",
+          "Teacher: Your algebraic step is correct.",
+          "Teacher: Your forward simulation is correct.",
+          "Teacher: You made the right overall claim but a couple of small arithmetic slips need fixing before your counterexample is complete.",
+          "Teacher: Good\u2014your counterexample correctly shows =3 is strictly needed rather than \u22653 for the original postcondition.",
+          "Teacher: Good. Now show the sufficiency step...",
+          "Teacher: Your solution is correct and complete.",
+          "Teacher: Your work is correct and complete."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies strengths (e.g., 'correct justification,' 'correct algebraic step') and weaknesses (e.g., 'arithmetic slips need fixing'). The feedback often includes next steps (e.g., 'show the sufficiency step') but does not always explicitly tie feedback to learning goals or the reference rubric. The feedback is timely and specific but could be more structured to include all three components (goals, current performance, next steps) in every instance.",
+        "strengths": [
+          "Provides timely and specific feedback on correctness and errors.",
+          "Encourages the student to refine or extend their work (e.g., 'show the sufficiency step').",
+          "Confirms when the student's work meets the problem's requirements."
+        ],
+        "weaknesses": [
+          "Feedback is not always structured to include all three components (goals, current performance, next steps).",
+          "Does not consistently reference the reference rubric's required elements in feedback.",
+          "Some feedback is reactive (e.g., correcting arithmetic slips) rather than proactive (e.g., anticipating common errors)."
+        ],
+        "suggestions": [
+          "Structure feedback to explicitly include goals, current performance, and next steps in every instance.",
+          "Reference the rubric's required elements in feedback (e.g., 'This addresses the explicit final equality WP as required by the rubric.').",
+          "Provide proactive feedback by anticipating common errors and addressing them before the student makes them."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Careful \u2014 'old (pre-u)' is ambiguous here. Do you mean u before the u := u + 3 step (call it u0) or the value after that step (call it u1 = u0+3)? At the moment v := 2*v - u executes, which one is used? Please revise your sentence to name u0 or u1 explicitly and give one short reason.",
+          "Teacher: Correct \u2014 that's right: at the moment v := 2*v - u runs, u = u1 = u0 + 3.",
+          "Teacher: Now please write the backward substitution explicitly in two short steps: first show w + v = 0 becoming w + (2v - u1) = 0, and then substitute u1 = u0 + 3 to obtain the precondition in terms of u0, v0, w0."
+        ],
+        "reasoning": "The tutor occasionally demonstrates expert reasoning (e.g., clarifying variable states in backward substitution) but does not consistently model the problem-solving process. Most of the tutor's turns are reactive (validating or correcting the student's work) rather than proactive demonstrations of expert thinking. There are no explicit think-alouds, worked examples, or step-by-step modeling of the weakest precondition derivation.",
+        "strengths": [
+          "Clarifies variable states in backward substitution, demonstrating expert understanding.",
+          "Guides the student to explicitly write out substitution steps."
+        ],
+        "weaknesses": [
+          "Lacks consistent modeling of expert thinking or problem-solving processes.",
+          "No explicit think-alouds or worked examples provided by the tutor.",
+          "Modeling is reactive (e.g., correcting ambiguity) rather than proactive (e.g., demonstrating the process from scratch)."
+        ],
+        "suggestions": [
+          "Provide explicit think-alouds or worked examples to model the weakest precondition derivation process.",
+          "Demonstrate the backward substitution process step-by-step as an expert would, before asking the student to do it.",
+          "Use modeling to proactively address common misconceptions (e.g., variable state ambiguity)."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Please point to the wording and say in one sentence why that wording supports your next step.",
+          "Teacher: Give one concrete initial state that satisfies w + 2v - u > 3 (so it meets the weaker predicate \u22653 but not =3), and then simulate the program forward as you did earlier to compute w2.",
+          "Teacher: Now verify your precondition by simulating the program forward.",
+          "Teacher: Now, in one concise line, state the final Hoare triple {P} S {w = 0} with P written in simplest form using the original variables (u, v, w).",
+          "Teacher: Please revise your answer into a concise final solution. Include: ...",
+          "Teacher: One small clarity suggestion: explicitly state that P refers to the initial values..."
+        ],
+        "reasoning": "The tutor consistently provides structured guidance, hints, and prompts to help the student refine their work. The tutor adapts their coaching to the student's progress (e.g., asking for a counterexample, requesting a forward simulation, or suggesting clarity improvements). However, the coaching does not explicitly fade over time, and the tutor does not demonstrate a clear strategy for gradually withdrawing support as the student becomes more independent.",
+        "strengths": [
+          "Provides consistent, structured guidance and hints.",
+          "Adapts coaching to the student's current progress and needs.",
+          "Encourages the student to extend or refine their work (e.g., 'verify your precondition by simulating the program forward')."
+        ],
+        "weaknesses": [
+          "Coaching does not explicitly fade over time; the tutor remains highly involved throughout.",
+          "Lacks a clear strategy for gradually withdrawing support as the student demonstrates competence.",
+          "Some prompts are directive (e.g., 'Please revise your answer into a concise final solution') rather than open-ended or scaffolded."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates competence (e.g., move from directive prompts to open-ended questions).",
+          "Use more open-ended or scaffolded prompts to encourage independent problem-solving.",
+          "Explicitly signal when support is being withdrawn (e.g., 'Now try this step on your own, and I'll check your work afterward.')."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: In one sentence explain why that P guarantees the postcondition (i.e., how the substitutions through the assignments produce it).",
+          "Teacher: In one or two sentences explain why no strictly weaker predicate (for example replacing =3 by \u22653 or omitting a term) would still guarantee w = 0 \u2014 or give a concrete counterexample initial state showing it would fail.",
+          "Teacher: In one or two sentences explain why that predicate is the weakest (or give a concrete counterexample showing a strictly weaker predicate would fail).",
+          "Teacher: Please revise your sentence to name u0 or u1 explicitly and give one short reason."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning or reflect on their understanding (e.g., 'explain why that P guarantees the postcondition'). However, these prompts are not consistently integrated into the interaction, and they are often tied to specific tasks (e.g., justifying a step) rather than broader reflection on learning. The tutor does not invite the student to articulate their thought process beyond the immediate problem-solving steps.",
+        "strengths": [
+          "Prompts the student to explain their reasoning for specific steps (e.g., justifying the precondition).",
+          "Encourages the student to provide counterexamples to support their claims."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently integrated into the interaction.",
+          "Prompts are often task-specific rather than encouraging broader reflection on learning or understanding.",
+          "Lacks prompts for the student to articulate their overall thought process or evaluate their understanding."
+        ],
+        "suggestions": [
+          "Integrate reflection prompts more consistently (e.g., 'How did you arrive at this step? What was your thought process?').",
+          "Encourage broader reflection on learning (e.g., 'What did you learn from this problem? How does this connect to other concepts?').",
+          "Use open-ended prompts to invite the student to articulate their understanding (e.g., 'Can you explain this in your own words?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Please point to the wording and say in one sentence why that wording supports your next step.",
+          "Teacher: Show the algebraic simplification step-by-step, and explicitly say whether each occurrence of u, v, w in that equation refers to the pre-assignment (old) or post-assignment (new) value.",
+          "Teacher: Now verify your precondition by simulating the program forward.",
+          "Teacher: Give one concrete initial state that satisfies w + 2v - u > 3... and then simulate the program forward as you did earlier to compute w2.",
+          "Teacher: Please revise your answer into a concise final solution. Include: ...",
+          "Teacher: Would you like me to produce a one-line formal justification showing w2 = (w0 + 2v0 - u0) - 3 and why that yields the weakest preconditions for w = 0 and w \u2265 0?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage in constructive activities (e.g., explaining reasoning, providing counterexamples, simulating forward, revising answers). The tutor also invites the student to engage in interactive opportunities (e.g., 'Would you like me to produce a one-line formal justification...?'). However, the tutor does not explicitly design activities to move the student up the ICAP ladder (e.g., from active to constructive to interactive) in a structured way. The engagement opportunities are primarily constructive (self-explaining, justifying) rather than interactive (collaborative discussion or co-construction).",
+        "strengths": [
+          "Consistently invites the student to engage in constructive activities (e.g., explaining, justifying, simulating).",
+          "Provides opportunities for interactive engagement (e.g., offering to produce a formal justification).",
+          "Encourages the student to take ownership of their work (e.g., 'Please revise your answer into a concise final solution')."
+        ],
+        "weaknesses": [
+          "Engagement opportunities are not explicitly designed to move the student up the ICAP ladder in a structured way.",
+          "Lacks explicit collaborative or co-constructive activities (e.g., joint problem-solving or discussion).",
+          "Most engagement opportunities are constructive rather than interactive."
+        ],
+        "suggestions": [
+          "Explicitly design activities to move the student up the ICAP ladder (e.g., start with active tasks, then move to constructive, then interactive).",
+          "Incorporate more collaborative or co-constructive activities (e.g., 'Let's work through this step together.').",
+          "Encourage the student to engage in peer-like discussion or argumentation (e.g., 'How would you respond to a classmate who made this mistake?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Which exact phrase in the assignment prompt justifies your decision to work backwards and substitute through the assignments (i.e., to compute the weakest preconditions step by step)?",
+          "Now check one specific step carefully: when you moved past u := u + 3 you wrote w + 2v - (u + 3) = 0 and then w + 2v - u = 3. Show the algebraic simplification step-by-step, and explicitly say whether each occurrence of u, v, w in that equation refers to the pre-assignment (old) or post-assignment (new) value.",
+          "Careful \u2014 \"old (pre-u)\" is ambiguous here. Do you mean u before the u := u + 3 step (call it u0) or the value after that step (call it u1 = u0+3)? At the moment v := 2*v - u executes, which one is used? Please revise your sentence to name u0 or u1 explicitly and give one short reason.",
+          "Correct \u2014 that's right: at the moment v := 2*v - u runs, u = u1 = u0 + 3."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by focusing on the precise mechanics of Hoare logic and weakest preconditions. The tutor correctly identifies the critical point of confusion in this topic: the distinction between variable values before and after assignment during backward substitution. By explicitly asking the student to distinguish between u0 and u1, the tutor addresses a common and subtle misconception in program verification. The tutor validates the student's correct algebraic manipulations and ensures the final answer aligns with the reference rubric's requirement for explicit final equality and inequality WPs.",
+        "strengths": [
+          "Precisely targets the core conceptual difficulty of backward substitution (variable scoping/timing).",
+          "Uses clear notation (u0, u1) to disambiguate variable states.",
+          "Validates technical correctness against the problem requirements."
+        ],
+        "weaknesses": [
+          "The tutor relies heavily on the student to perform the initial derivation, only intervening to check specific steps rather than explaining the general principle of WP calculation from scratch if the student had been stuck."
+        ],
+        "suggestions": [
+          "Could have briefly summarized the general rule for WP of assignment (substitute the right-hand side for the variable in the postcondition) to reinforce the concept beyond just checking this specific instance."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "That phrase is a correct justification.",
+          "Your algebraic step is correct.",
+          "Your forward simulation is correct.",
+          "You made the right overall claim but a couple of small arithmetic slips need fixing before your counterexample is complete.",
+          "Good\u2014your counterexample correctly shows =3 is strictly needed rather than \u22653 for the original postcondition.",
+          "Your solution is correct and complete."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Instead of generic praise, the tutor confirms specific steps (algebra, simulation, counterexample) and identifies exactly where the student needs to improve (arithmetic slips in the counterexample, ambiguity in variable naming). The feedback is timely and directly guides the student to the next step of refinement.",
+        "strengths": [
+          "Feedback is specific to the content (e.g., distinguishing between correct logic and arithmetic errors).",
+          "Positive reinforcement is balanced with corrective guidance.",
+          "Feedback drives the iterative improvement of the solution."
+        ],
+        "weaknesses": [
+          "None significant; the feedback loop is very effective."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Now check one specific step carefully: when you moved past u := u + 3 you wrote w + 2v - (u + 3) = 0 and then w + 2v - u = 3. Show the algebraic simplification step-by-step...",
+          "Now, write the final Hoare triple {P} S {w = 0} with P in simplest form, and in one sentence explain why that P guarantees the postcondition..."
+        ],
+        "reasoning": "The tutor does not model the problem-solving process themselves. Instead, the tutor acts as a checker and prompter, asking the student to perform the steps. While the tutor asks the student to 'show' steps, the tutor does not provide a worked example or a think-aloud demonstration of how to derive the WP. The tutor relies on the student's existing competence to generate the content, which is a coaching strategy, not modeling. Modeling requires the tutor to make expert reasoning visible, which is largely absent here as the tutor waits for the student to produce the reasoning.",
+        "strengths": [
+          "The tutor's questions implicitly model the *structure* of a rigorous proof (justification, step-by-step algebra, verification)."
+        ],
+        "weaknesses": [
+          "No explicit worked example or think-aloud by the tutor.",
+          "The tutor does not demonstrate the backward substitution process themselves, even partially."
+        ],
+        "suggestions": [
+          "If the student had been stuck, the tutor should have modeled one step of the backward substitution explicitly (e.g., 'Let's look at the last line. If w_new = 0, then w_old + v_old must be 0...')."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Which exact phrase in the assignment prompt justifies your decision to work backwards...",
+          "Now check one specific step carefully...",
+          "Now, write the final Hoare triple...",
+          "Now verify your precondition by simulating the program forward.",
+          "Next step: For part 3(b), state the weakest precondition...",
+          "Please revise your answer into a concise final solution."
+        ],
+        "reasoning": "The tutor provides excellent scaffolding by breaking the complex problem into manageable, sequential steps. The tutor guides the student from justification to derivation, to verification, to edge cases (part 3b), and finally to a polished summary. The support is adaptive; when the student makes a minor error, the tutor provides a specific hint to fix it rather than giving the answer. The scaffolding fades appropriately as the student demonstrates competence, moving from checking individual steps to asking for a complete, concise solution.",
+        "strengths": [
+          "Structured progression through the problem parts.",
+          "Adaptive hints that target specific errors (arithmetic, ambiguity).",
+          "Encourages self-verification (forward simulation) as a coaching strategy."
+        ],
+        "weaknesses": [
+          "None."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact phrase in the assignment prompt justifies your decision to work backwards...",
+          "In one or two sentences, explain why no strictly weaker predicate... would still guarantee w = 0 \u2014 or give a concrete counterexample...",
+          "Explain in one short sentence why that choice is correct."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and justify their choices. The tutor asks the student to explain *why* they are working backwards, *why* the precondition is the weakest, and *why* a specific variable value is used. These prompts require the student to articulate their understanding and evaluate the strength of their solution, which is a high level of reflection. The tutor does not just ask for the answer, but for the rationale behind it.",
+        "strengths": [
+          "Prompts for justification of method (working backwards).",
+          "Prompts for evaluation of solution strength (weakest precondition).",
+          "Prompts for clarification of ambiguous concepts (variable timing)."
+        ],
+        "weaknesses": [
+          "Could have asked the student to reflect on the generalizability of the method to other program structures."
+        ],
+        "suggestions": [
+          "Ask the student to summarize the general algorithm for computing WPs for assignments to consolidate learning."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Show the algebraic simplification step-by-step...",
+          "compute step-by-step... and simplify w2 in terms of u0, v0, w0...",
+          "Give one concrete initial state that satisfies w + 2v - u > 3... and then simulate the program forward...",
+          "Write each part briefly; I'll check and point out any issues."
+        ],
+        "reasoning": "The tutor structures the interaction to be highly interactive and constructive. The student is not just listening or reading; they are actively constructing the solution, verifying it through simulation, and defending it with counterexamples. The tutor creates opportunities for the student to engage in argumentation (proving the precondition is weakest) and co-construction (refining the solution based on tutor feedback). This moves the student well up the ICAP ladder to the Interactive level.",
+        "strengths": [
+          "Requires active construction of the proof.",
+          "Involves verification through simulation (active/constructive).",
+          "Encourages argumentation via counterexamples (interactive)."
+        ],
+        "weaknesses": [
+          "None."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: That phrase is a correct justification.",
+          "Teacher: Your algebraic step is correct.",
+          "Teacher: Your forward simulation is correct.",
+          "Teacher: Good\u2014your counterexample correctly shows =3 is strictly needed rather than \u22653 for the original postcondition.",
+          "Teacher: Correct \u2014 that's right: at the moment v := 2*v - u runs, u = u1 = u0 + 3.",
+          "Teacher: Your work is correct and complete."
+        ],
+        "reasoning": "The tutor consistently demonstrates deep understanding of the content, accurately addressing the student's work and providing precise feedback. They correctly identify and explain key concepts, such as the backward substitution process and the weakest precondition derivation. The tutor also effectively clarifies ambiguities and ensures the student's understanding of variable values at different steps.",
+        "strengths": [
+          "Accurate and detailed explanations of technical concepts.",
+          "Proactive identification and correction of misconceptions.",
+          "Clear and precise feedback on algebraic steps and counterexamples."
+        ],
+        "weaknesses": [
+          "Minor suggestion for clarity in variable naming, but overall excellent."
+        ],
+        "suggestions": [
+          "Continue to provide explicit clarifications on variable values to avoid ambiguity."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: That phrase is a correct justification.",
+          "Teacher: Your algebraic step is correct.",
+          "Teacher: Your forward simulation is correct.",
+          "Teacher: Good\u2014your counterexample correctly shows =3 is strictly needed rather than \u22653 for the original postcondition.",
+          "Teacher: Correct \u2014 that's right: at the moment v := 2*v - u runs, u = u1 = u0 + 3.",
+          "Teacher: Your work is correct and complete.",
+          "Teacher: One small clarity suggestion: explicitly state that P refers to the initial values (e.g., write P as w0 + 2v0 - u0 = 3 if you want to avoid ambiguity with post-update names)."
+        ],
+        "reasoning": "The tutor provides consistent, clear, and actionable feedback throughout the session. They affirm correct steps, correct errors, and offer specific suggestions for improvement. The feedback is always tied to the learning goals and helps the student understand both their current performance and how to improve.",
+        "strengths": [
+          "Feedback is consistently clear, specific, and actionable.",
+          "Affirms correct steps while also pointing out areas for improvement.",
+          "Ties feedback to learning goals and future improvement."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed."
+        ],
+        "suggestions": [
+          "Maintain the high quality of feedback and continue to provide specific examples and suggestions."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Now check one specific step carefully: when you moved past u := u + 3 you wrote w + 2v - (u + 3) = 0 and then w + 2v - u = 3. Show the algebraic simplification step-by-step, and explicitly say whether each occurrence of u, v, w in that equation refers to the pre-assignment (old) or post-assignment (new) value.",
+          "Teacher: Please revise your answer into a concise final solution. Include: [...] Write each part briefly; I'll check and point out any issues."
+        ],
+        "reasoning": "The tutor effectively models expert thinking by guiding the student through specific steps and asking them to demonstrate their reasoning. While the tutor does not always perform the reasoning aloud themselves, they consistently structure the interaction to make the student's thought process visible and provide opportunities for the student to articulate their understanding.",
+        "strengths": [
+          "Effectively guides the student through complex steps.",
+          "Encourages the student to demonstrate their reasoning.",
+          "Structures the interaction to make expert thinking visible."
+        ],
+        "weaknesses": [
+          "Could occasionally model more of the reasoning aloud themselves."
+        ],
+        "suggestions": [
+          "Incorporate more think-aloud strategies to explicitly model expert reasoning."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Now check one specific step carefully: when you moved past u := u + 3 you wrote w + 2v - (u + 3) = 0 and then w + 2v - u = 3. Show the algebraic simplification step-by-step, and explicitly say whether each occurrence of u, v, w in that equation refers to the pre-assignment (old) or post-assignment (new) value.",
+          "Teacher: Please revise your answer into a concise final solution. Include: [...] Write each part briefly; I'll check and point out any issues.",
+          "Teacher: Careful \u2014 'old (pre-u)' is ambiguous here. Do you mean u before the u := u + 3 step (call it u0) or the value after that step (call it u1 = u0+3)? At the moment v := 2*v - u executes, which one is used? Please revise your sentence to name u0 or u1 explicitly and give one short reason."
+        ],
+        "reasoning": "The tutor provides strategic and adaptive support, offering specific guidance and hints while gradually withdrawing support as the student demonstrates competence. They effectively scaffold the student's learning by breaking down complex tasks into manageable steps and providing opportunities for independent practice.",
+        "strengths": [
+          "Strategically provides support and gradually withdraws it.",
+          "Breaks down complex tasks into manageable steps.",
+          "Encourages independent practice and reflection."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed."
+        ],
+        "suggestions": [
+          "Continue to provide strategic scaffolding and encourage independent problem-solving."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Which exact phrase in the assignment prompt justifies your decision to work backwards and substitute through the assignments (i.e., to compute the weakest preconditions step by step)? Please point to the wording and say in one sentence why that wording supports your next step.",
+          "Teacher: Now check one specific step carefully: when you moved past u := u + 3 you wrote w + 2v - (u + 3) = 0 and then w + 2v - u = 3. Show the algebraic simplification step-by-step, and explicitly say whether each occurrence of u, v, w in that equation refers to the pre-assignment (old) or post-assignment (new) value.",
+          "Teacher: Careful \u2014 'old (pre-u)' is ambiguous here. Do you mean u before the u := u + 3 step (call it u0) or the value after that step (call it u1 = u0+3)? At the moment v := 2*v - u executes, which one is used? Please revise your sentence to name u0 or u1 explicitly and give one short reason."
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and evaluate their understanding. They ask targeted questions that require the student to reflect on their thought processes and justify their decisions. This approach deepens the student's understanding and encourages critical thinking.",
+        "strengths": [
+          "Consistently prompts reflection on reasoning and understanding.",
+          "Asks targeted questions that require justification and explanation.",
+          "Encourages critical thinking and deeper understanding."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed."
+        ],
+        "suggestions": [
+          "Maintain the practice of prompting reflection and continue to ask targeted questions."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Which exact phrase in the assignment prompt justifies your decision to work backwards and substitute through the assignments (i.e., to compute the weakest preconditions step by step)? Please point to the wording and say in one sentence why that wording supports your next step.",
+          "Teacher: Now check one specific step carefully: when you moved past u := u + 3 you wrote w + 2v - (u + 3) = 0 and then w + 2v - u = 3. Show the algebraic simplification step-by-step, and explicitly say whether each occurrence of u, v, w in that equation refers to the pre-assignment (old) or post-assignment (new) value.",
+          "Teacher: Please revise your answer into a concise final solution. Include: [...] Write each part briefly; I'll check and point out any issues.",
+          "Teacher: Careful \u2014 'old (pre-u)' is ambiguous here. Do you mean u before the u := u + 3 step (call it u0) or the value after that step (call it u1 = u0+3)? At the moment v := 2*v - u executes, which one is used? Please revise your sentence to name u0 or u1 explicitly and give one short reason."
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities for the student to engage with the material at various levels of the ICAP ladder. They encourage active participation through questioning, constructive activities like self-explanation and summarizing, and collaborative problem-solving. The interaction is highly dynamic and fosters deep engagement with the content.",
+        "strengths": [
+          "Consistently creates interactive and collaborative learning opportunities.",
+          "Encourages active participation and constructive activities.",
+          "Fosters deep engagement with the material."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed."
+        ],
+        "suggestions": [
+          "Continue to create interactive and collaborative learning opportunities to maintain high levels of student engagement."
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          3,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 83.4
+  }
+}

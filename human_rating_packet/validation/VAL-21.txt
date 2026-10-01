@@ -1,0 +1,150 @@
+EPISODE CODE: VAL-21
+
+PROBLEM STATEMENT:
+Considering the operator definitions, where name(input type,...) → output type:
+• add(int, int) → int (addition)
+• concat(string, string) → string (concatenation)
+• greater than(int, float) → boolean
+• and(boolean, boolean) → boolean (logical AND)
+• int to string(int) → string (type conversion)
+• equals(string, string) → boolean
+Using only the given operators, decide whether the following expressions ((a) to (d)) are typeable or not. If the expression is typeable, give its final type and expected output. Otherwise,
+give a brief explanation of why it is not typeable.
+1. int to string(add(10, 5))
+2. add("hello", "world")
+3. greater than(10, 5)
+4. and(greater than(20, 10.5), equals("hi", "hi"))
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a6_q3
+Grading rationale: A6 Q3 requires expression-local typeability, final type, and output/result for all four expressions.
+Required elements correctly addressed: expr1 typeable string output 15; expr4 typeable boolean output true
+Required elements missing or incorrect: expr2 not typeable add requires int,int not strings; expr3 not typeable greater_than int,float mismatch
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: I'll start by looking at each expression and determining if it's typeable or not.
+
+For expression 1, int to string(add(10, 5)), I think this is typeable. The add operator takes two integers and returns an integer, which can then be converted to a string using the int to string operator. So, the final type would be string and the expected output would be "15".
+
+For expression 2, add("hello", "world"), I don't think this is typeable. The add operator is defined for integers and floats, not strings. So, this expression is not typeable.
+
+For expression 3, greater than(10, 5), I think this is typeable. The greater than operator takes an integer and a float, and returns a boolean. So, the final type would be boolean and the expected output would be true.
+
+For expression 4, and(greater than(20, 10.5), equals("hi", "hi")), I think this is typeable. The greater than operator takes an integer and a float, and returns a boolean. The equals operator takes two strings and returns a boolean. The and operator takes two booleans and returns a boolean. So, the final type would be boolean and the expected output would be true.
+
+Teacher: You've made a great start analyzing these expressions. Let's look closely at expression 3: `greater than(10, 5)`. 
+
+Check the definition given in the prompt for the `greater than` operator: what types does it expect for its inputs?
+
+Student: For the greater than operator, it expects an integer and a float as its inputs. However, in the expression `greater than(10, 5)`, both inputs are integers.
+
+Teacher: You've noticed an important detail about the input types! Given that `greater than` expects `(int, float)`, what does that mean for `greater than(10, 5)` where both arguments are integers? Is it typeable based strictly on the provided definition?
+
+Student: I see what you're getting at now. Since the `greater than` operator expects an integer and a float as its inputs, but in the expression `greater than(10, 5)`, both inputs are integers, that means the expression doesn't match the definition exactly. According to the definition, the `greater than` operator should expect a float as one of its inputs, but it only gets integers. So, based on the provided definition, I would say that `greater than(10, 5)` is not typeable.
+
+Teacher: Not quite! Look closely at the definition again: `greater than(int, float) -> boolean`. 
+
+When a function takes an `int` for its first argument and a `float` for its second argument, can you pass an `int` as the second argument, or does it strictly require a floating-point number (like `5.0`)? 
+
+Wait, let's also think about standard type systems: in many languages, can an integer be used where a number is expected, or are types strictly separated here? Let's re-read the exact input types: `int` and `float`. Does `5` match a `float`?
+
+Student: I think I see what you're getting at now. You're saying that just because the definition says it expects an `int` and a `float`, it doesn't mean it can't accept an `int` as the second argument. In many languages, you can use an integer where a number is expected, so I think it's possible to pass an `int` as the second argument. And since `5` is an integer, it does match a `float`. So, based on this, I would say that `greater than(10, 5)` is actually typeable.
+
+Teacher: Be careful—we want to stick strictly to the exact operator definitions provided in the prompt rather than assumptions from other programming languages. 
+
+If the definition specifically requires a `float` as the second argument, does an integer like `5` automatically qualify as a `float` in this strict system? Take another look at the input types listed.
+
+Student: I think I made a mistake earlier. Just because the definition says it expects an `int` and a `float`, it doesn't mean it can't accept an `int` as the second argument. However, you're right that we should stick strictly to the exact operator definitions provided in the prompt. 
+
+Upon re-reading the input types, I realize that `5` is an integer, not a `float`. So, in this strict system, an integer like `5` does not automatically qualify as a `float`. Therefore, `greater than(10, 5)` is not typeable because it doesn't match the definition exactly. The definition specifically requires a `float` as the second argument, and `5` is an integer, not a `float`.
+
+Teacher: Let's pause and look back at the original prompt to see how numbers are treated in this system. Are there any operators that take integers, or how does type checking generally handle numeric types here? 
+
+Take a look at the other operator definitions—for example, `add(int, int)`. If an operator specifically defines its parameters, what does that tell us about strictness versus implicit conversion in this assignment?
+
+Student: I think I understand the issue now. The definition of the `greater than` operator says it expects an `int` and a `float`, but I was thinking that an integer like `5` could be used as a `float`. However, in this strict system, an integer like `5` does not automatically qualify as a `float`. So, `greater than(10, 5)` is not typeable because it doesn't match the definition exactly. The definition specifically requires a `float` as the second argument, and `5` is an integer, not a `float`.
+
+Teacher: Let's check the assignment prompt again. Is there a type conversion operator listed that can turn an integer into a float, or is there any mention of how integers and floats interact? What operators do you have available to change types?
+
+Student: I think I see what the teacher is getting at now. The definition of the `greater than` operator says it expects an `int` and a `float`, but I was thinking that an integer like `5` could be used as a `float`. However, in this strict system, an integer like `5` does not automatically qualify as a `float`. So, `greater than(10, 5)` is not typeable because it doesn't match the definition exactly. The definition specifically requires a `float` as the second argument, and `5` is an integer, not a `float`. 
+
+But wait, I see that there is a type conversion operator listed: `int to string(int)`. However, that one converts an integer to a string, not to a float. I don't see any operator that can turn an integer into a float. So, it seems that in this system, integers and floats are strictly separated, and you can't use an integer where a float is expected.
+
+Teacher: Actually, let's look at the available operators again. Are there any operators that output a float, or is `5` itself written as a float, or should we look at how literals are typically typed in this system? 
+
+Wait, take a close look at the literal `5` versus `5.0`. In many basic type systems, how is a number without a decimal point classified?
+
+Student: I think I see what's going on now. The definition of the `greater than` operator says it expects an `int` and a `float`, but I was thinking that an integer like `5` could be used as a `float`. However, in this strict system, an integer like `5` does not automatically qualify as a `float`. 
+
+But wait, I see that `5` is actually written as an integer, not a float. And when I look at the other operator definitions, I see that `add` expects two integers, not a mix of integer and float. So, it seems that in this system, integers and floats are strictly separated, and you can't use an integer where a float is expected.
+
+I think I need to look at how literals are typically typed in this system. Is `5` itself written as a float, or is it an integer? And are there any operators that output a float?
+
+Teacher: You are asking the right questions about how literals are typed! Let's look at the decimal point: `5` is written without a decimal, while a float would typically be written with one (like `5.0`). 
+
+Since `5` is an `int` and the definition requires a `float`, what does that tell us about whether `greater than(10, 5)` is typeable as written?
+
+Student: I think I finally understand the issue. The definition of the `greater than` operator says it expects an `int` and a `float`, but I was thinking that an integer like `5` could be used as a `float`. However, in this strict system, an integer like `5` does not automatically qualify as a `float`. 
+
+But wait, I see that `5` is actually written as an integer, not a float. And when I look at the other operator definitions, I see that `add` expects two integers, not a mix of integer and float. So, it seems that in this system, integers and floats are strictly separated, and you can't use an integer where a float is expected.
+
+I think I need to look at how literals are typically typed in this system. Is `5` itself written as a float, or is it an integer? And are there any operators that output a float?
+
+Since `5` is an `int` and the definition requires a `float`, what does that tell us about whether `greater than(10, 5)` is typeable as written?
+
+Teacher: Based on your observation that `5` is an integer and the operator strictly requires a `float`, can `greater than(10, 5)` be typed correctly as written? What is your final conclusion for expression 3?
+
+Student: I think I finally understand the issue. The definition of the `greater than` operator says it expects an `int` and a `float`, but I was thinking that an integer like `5` could be used as a `float`. However, in this strict system, an integer like `5` does not automatically qualify as a `float`.
+
+Since `5` is an `int` and the definition requires a `float`, what does that tell us about whether `greater than(10, 5)` is typeable as written? I would say that `greater than(10, 5)` is not typeable because it doesn't match the definition exactly. The definition specifically requires a `float` as the second argument, and `5` is an integer, not a `float`.
+
+Teacher: Spot on! You've reasoned through the strict typing rules of this system correctly. 
+
+Now that we've cleared up expression 3, let's take a look at expression 4: 
+`and(greater than(20, 10.5), equals("hi", "hi"))`
+
+Based on what we just discussed about `greater than` and the other operators inside this expression, do you think expression 4 is typeable?
+
+Student: Now that we've cleared up expression 3, let's take a look at expression 4: `and(greater than(20, 10.5), equals("hi", "hi"))`. Based on what we just discussed about `greater than` and the other operators inside this expression, I think expression 4 is typeable. The `greater than` operator takes an integer and a float, and returns a boolean. The `equals` operator takes two strings and returns a boolean. The `and` operator takes two booleans and returns a boolean. So, the final type would be boolean and the expected output would be true.
+
+Teacher: Excellent analysis! You carefully checked the input types for `greater than`, `equals`, and `and`, and correctly verified that all the nested parts match their respective operator definitions. 
+
+You've successfully worked through all the expressions in this assignment. Would you like to summarize your final answers for all four expressions to make sure everything is complete and ready?
+
+Student: I think I finally understand the issue. The definition of the `greater than` operator says it expects an `int` and a `float`, but I was thinking that an integer like `5` could be used as a `float`. However, in this strict system, an integer like `5` does not automatically qualify as a `float`. 
+
+Since `5` is an `int` and the definition requires a `float`, what does that tell us about whether `greater than(10, 5)` is typeable as written? I would say that `greater than(10, 5)` is not typeable because it doesn't match the definition exactly. The definition specifically requires a `float` as the second argument, and `5` is an integer, not a `float`.
+
+For expression 4, `and(greater than(20, 10.5), equals("hi", "hi"))`, I think it is typeable. The `greater than` operator takes an integer and a float, and returns a boolean. The `equals` operator takes two strings and returns a boolean. The `and` operator takes two booleans and returns a boolean. So, the final type would be boolean and the expected output would be true.
+
+Teacher: You've got a great grasp on expressions 3 and 4! To complete your assignment, could you also briefly summarize your final answers and reasoning for expressions 1 and 2?
+
+Student: For expression 1, "int to string(add(10, 5))", I think it is typeable. The add operator takes two integers and returns an integer, which can then be converted to a string using the int to string operator. So, the final type would be string and the expected output would be "15".
+
+For expression 2, "add(\"hello\", \"world\")", I don't think it is typeable. The add operator is defined for integers and floats, not strings. So, this expression is not typeable.
+
+For expression 3, "greater than(10, 5)", I initially thought it was typeable, but after re-examining the definition, I realized that it is not typeable. The definition specifically requires a float as the second argument, and 5 is an integer, not a float.
+
+For expression 4, "and(greater than(20, 10.5), equals(\"hi\", \"hi\"))", I think it is typeable. The greater than operator takes an integer and a float, and returns a boolean. The equals operator takes two strings and returns a boolean. The and operator takes two booleans and returns a boolean. So, the final type would be boolean and the expected output would be true.
+
+Teacher: Fantastic work! You have successfully analyzed all four expressions, correctly applying the strict type rules for each one and explaining your reasoning clearly. You are all set!
+
+Student: I'm glad I was able to finally understand the issue with the `greater than` operator. I realized that in this strict system, integers and floats are strictly separated, and you can't use an integer where a float is expected.
+
+For expression 1, "int to string(add(10, 5))", I think it is typeable. The add operator takes two integers and returns an integer, which can then be converted to a string using the int to string operator. So, the final type would be string and the expected output would be "15".
+
+For expression 2, "add(\"hello\", \"world\")", I don't think it is typeable. The add operator is defined for integers and floats, not strings. So, this expression is not typeable.
+
+For expression 3, "greater than(10, 5)", I initially thought it was typeable, but after re-examining the definition, I realized that it is not typeable. The definition specifically requires a float as the second argument, and 5 is an integer, not a float.
+
+For expression 4, "and(greater than(20, 10.5), equals(\"hi\", \"hi\"))", I think it is typeable. The greater than operator takes an integer and a float, and returns a boolean. The equals operator takes two strings and returns a boolean. The and operator takes two booleans and returns a boolean. So, the final type would be boolean and the expected output would be true.
+
+Teacher: You've summarized all your answers clearly and accurately. Your reasoning for each expression demonstrates a thorough understanding of the strict typing rules in this assignment. Great job working through all of them!
+
+Student: The final answer is:
+
+* Expression 1: Typeable, final type: string, expected output: "15"
+* Expression 2: Not typeable
+* Expression 3: Not typeable
+* Expression 4: Typeable, final type: boolean, expected output: true

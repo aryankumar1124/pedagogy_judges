@@ -1,0 +1,504 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_gemma3_27b_anthropic",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "gemma3:27b",
+  "tutor_provider": "anthropic",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good effort working through this systematically! I can see you're thinking carefully about which variables are being modified. Let me ask you a clarifying question before we move on. When you write `a = a + y;` at the start of the function, which `y` are you using\u2014the parameter `y` inside the function, or the global variable `y`?",
+          "Good\u2014you've identified the key issue! Now let's make sure you're applying this consistently throughout. Here's my next question: **In the line `y = b + x;`, which variables are you assigning to and reading from?** Are they parameters inside the function, or global variables outside it?",
+          "Excellent! You're making real progress. Now I want to make sure you're being consistent about one more critical distinction for part (a). **In part (a), all parameters are passed by value.** This means changes to the parameters inside the function should **not** affect the original global variables.",
+          "Perfect! You've got the core concept exactly right. Parameters passed by reference are **aliases**\u2014modifications to them affect the original variables immediately.",
+          "Excellent! You've now completed part (b) correctly. Your reasoning about aliases is solid, and you caught your own oversight about the final line\u2014that's exactly the kind of self-checking you need for this material.",
+          "Excellent summary! You've really internalized the distinction between these two mechanisms. Your explanation is clear and accurate.",
+          "Here's the key idea: - **At the start of the function:** The parameters receive *copies* of the arguments (like pass-by-value) - **At the end of the function:** Those copies are copied *back* to the original variables (the \"result\" part)",
+          "You're doing great! You've traced the first few lines correctly, but you've hit a snag on line 2. Let's break it down carefully. **Line 2: `y = b + x;`** You correctly calculated `b + x = 5 + 3 = 8`. However, you stated that this modifies the *global* `y`. **This is incorrect.** Remember, we are using pass-by-value-result. This means `y` inside the function is a *copy* of the global `y`."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently clarifying the distinctions between pass-by-value, pass-by-reference, and pass-by-value-result. The tutor corrects the student's misconceptions about variable scope and parameter passing mechanisms, and provides clear explanations of how each mechanism works. The tutor also ensures the student understands the order of execution and the implications of each parameter passing method. However, the tutor does not explicitly address the reference rubric's requirement for 'ordered effective LHS writes' or the justification for pass-by-result in part 2, which are part of the problem's requirements. The tutor's explanations are technically correct for the parts they cover, but the evaluation is limited to the parts the student attempted.",
+        "strengths": [
+          "Provides clear, accurate explanations of parameter passing mechanisms (value, reference, value-result).",
+          "Identifies and corrects student misconceptions about variable scope and aliasing.",
+          "Uses targeted questions to guide the student toward understanding key concepts.",
+          "Demonstrates deep understanding of how parameter passing affects variable modification."
+        ],
+        "weaknesses": [
+          "Does not explicitly address the reference rubric's requirement for 'ordered effective LHS writes' in the function execution.",
+          "Does not guide the student through part 2 of the problem (justification for pass-by-result inapplicability).",
+          "Could provide more explicit examples or analogies to reinforce understanding of parameter passing mechanisms."
+        ],
+        "suggestions": [
+          "Explicitly reference the problem's requirements (e.g., ordered LHS writes) when guiding the student.",
+          "Address all parts of the problem, including the justification for pass-by-result inapplicability.",
+          "Use analogies or additional examples to help the student generalize their understanding of parameter passing mechanisms."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good effort working through this systematically! I can see you're thinking carefully about which variables are being modified.",
+          "Good\u2014you've identified the key issue! Now let's make sure you're applying this consistently throughout.",
+          "Excellent! You're making real progress.",
+          "Great work stepping back and clarifying the distinction!",
+          "Excellent reasoning! You've identified the key insight: **order of execution matters**, and you need to track when global variables actually get modified.",
+          "Excellent! You've now completed part (b) correctly. Your reasoning about aliases is solid, and you caught your own oversight about the final line\u2014that's exactly the kind of self-checking you need for this material.",
+          "You're doing great! You've traced the first few lines correctly, but you've hit a snag on line 2. Let's break it down carefully."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student identify and correct misconceptions. The feedback is specific, addresses the student's current performance, and guides the student toward the next steps. However, the feedback is primarily corrective and does not always explicitly state what the student did well or what the next steps are in a structured way. The tutor could improve by more explicitly framing feedback in terms of goals, current performance, and next steps.",
+        "strengths": [
+          "Provides timely and specific feedback to correct misconceptions.",
+          "Uses feedback to guide the student toward deeper understanding.",
+          "Encourages the student to reflect on their reasoning and correct their own mistakes."
+        ],
+        "weaknesses": [
+          "Feedback is often embedded in questions rather than explicitly stated as feedback.",
+          "Does not always explicitly state what the student did well or what the next steps are.",
+          "Could provide more structured feedback that clearly separates strengths, weaknesses, and next steps."
+        ],
+        "suggestions": [
+          "Explicitly state what the student did well in addition to what needs improvement.",
+          "Provide feedback in a more structured format (e.g., 'What you did well: ..., What to improve: ..., Next steps: ...').",
+          "Use feedback to reinforce correct understanding, not just to correct mistakes."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Here's the key idea: - **At the start of the function:** The parameters receive *copies* of the arguments (like pass-by-value) - **At the end of the function:** Those copies are copied *back* to the original variables (the \"result\" part)",
+          "Let's continue the trace, correcting this point: Initially: x = 3, y = 2, z = 5 Parameter copies: a = 2, b = 5 **Line 1: `a = a + y;`** - `a` = 2 + 2 = 4 (using the global `y`, which is still 2) **Line 2: `a = b + x;`**  (Corrected - we're assigning to `a`, not `y`) - `a` = 5 + 3 = 8 (using the global `x`, which is 3) - Global `y` is still 2 **Line 3: `b = a - z;`** - `b` = 8 - 5 = 3 (using the global `z`, which is 5) **Line 4: `x = a * b;`** - `x` = 8 * 3 = 24 (modifying the global `x`) **Line 5: `z = x + y;`** - `z` = 24 + 2 = 26 (modifying the global `z`) Now, at the end of the function, the values of `a` and `b` are copied back to `y` and `z` respectively. - `y` (global) becomes `a` (8) - `z` (global) becomes `b` (3)"
+        ],
+        "reasoning": "The tutor demonstrates expert thinking in a few instances, such as when explaining the pass-by-value-result mechanism and when providing a corrected trace for part (c). However, these instances are limited and not consistently present throughout the episode. The tutor does not frequently model their own problem-solving process or think aloud. Most of the tutor's turns are questions or feedback rather than explicit demonstrations of expert reasoning.",
+        "strengths": [
+          "Provides a clear, structured explanation of the pass-by-value-result mechanism.",
+          "Demonstrates a corrected trace for part (c) to show the student how to approach the problem."
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking or problem-solving processes.",
+          "Most of the tutor's turns are questions or feedback, not demonstrations of reasoning.",
+          "Could provide more think-alouds or worked examples to make expert reasoning visible."
+        ],
+        "suggestions": [
+          "Incorporate more think-alouds to demonstrate expert reasoning, especially for complex concepts like parameter passing mechanisms.",
+          "Provide worked examples or step-by-step demonstrations of problem-solving processes.",
+          "Model the process of checking and verifying answers to encourage the student to do the same."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you a clarifying question before we move on. When you write `a = a + y;` at the start of the function, which `y` are you using\u2014the parameter `y` inside the function, or the global variable `y`?",
+          "Here's my next question: **In the line `y = b + x;`, which variables are you assigning to and reading from?** Are they parameters inside the function, or global variables outside it?",
+          "Now I want to make sure you're being consistent about one more critical distinction for part (a). **In part (a), all parameters are passed by value.** This means changes to the parameters inside the function should **not** affect the original global variables.",
+          "Before you dive into tracing through the pseudocode again, I want you to think about a fundamental difference: **What does it mean when parameters are passed by reference, and how will that change what happens inside the function compared to part (a)?**",
+          "Before you trace the code, answer this question: In part (c), we're calling `update(y, z)` with value-result passing. After the function executes all five lines internally, what do you think will happen to the global `y` and `z`? Will they be updated? If so, when\u2014before the function completes or after?",
+          "Let's break it down carefully. **Line 2: `y = b + x;`** You correctly calculated `b + x = 5 + 3 = 8`. However, you stated that this modifies the *global* `y`. **This is incorrect.** Remember, we are using pass-by-value-result. This means `y` inside the function is a *copy* of the global `y`."
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They consistently provide targeted questions and hints to guide the student's thinking, and they adapt their support based on the student's progress. The tutor's questions are designed to help the student identify and correct their own misconceptions, and they gradually reduce support as the student demonstrates understanding. The tutor's coaching is strategic, well-timed, and effectively fades as the student becomes more independent.",
+        "strengths": [
+          "Provides targeted, strategic questions to guide the student's thinking.",
+          "Adapts support based on the student's progress and understanding.",
+          "Encourages the student to reflect on and correct their own mistakes.",
+          "Gradually reduces support as the student demonstrates independence."
+        ],
+        "weaknesses": [
+          "Could occasionally provide more direct hints or examples when the student is struggling with a concept."
+        ],
+        "suggestions": [
+          "Consider providing more direct hints or examples when the student is repeatedly stuck on a concept.",
+          "Encourage the student to articulate their thought process more frequently to ensure they are internalizing the concepts."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me ask you a clarifying question before we move on. When you write `a = a + y;` at the start of the function, which `y` are you using\u2014the parameter `y` inside the function, or the global variable `y`?",
+          "Here's my next question: **In the line `y = b + x;`, which variables are you assigning to and reading from?** Are they parameters inside the function, or global variables outside it?",
+          "Now I want to make sure you're being consistent about one more critical distinction for part (a). **In part (a), all parameters are passed by value.** This means changes to the parameters inside the function should **not** affect the original global variables.",
+          "Before you dive into tracing through the pseudocode again, I want you to think about a fundamental difference: **What does it mean when parameters are passed by reference, and how will that change what happens inside the function compared to part (a)?**",
+          "Before you trace the code, answer this question: In part (c), we're calling `update(y, z)` with value-result passing. After the function executes all five lines internally, what do you think will happen to the global `y` and `z`? Will they be updated? If so, when\u2014before the function completes or after?",
+          "Can you summarize the final values of the global variables x, y, and z after `update(x, y)` with pass-by-value, and briefly explain *why* each one has that value?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning, articulate their understanding, and reflect on their thought processes. The tutor's questions are designed to elicit reflection and encourage the student to think critically about their approach. However, the tutor could occasionally ask the student to reflect on their learning process or strategies, not just their reasoning for specific problems.",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning and articulate their understanding.",
+          "Uses questions to encourage the student to reflect on their thought processes.",
+          "Encourages the student to justify their answers and think critically about their approach."
+        ],
+        "weaknesses": [
+          "Could occasionally ask the student to reflect on their learning process or strategies, not just their reasoning for specific problems."
+        ],
+        "suggestions": [
+          "Incorporate more prompts for the student to reflect on their learning process, strategies, or metacognition.",
+          "Encourage the student to articulate how they arrived at their understanding, not just the understanding itself."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you a clarifying question before we move on.",
+          "Here's my next question: **In the line `y = b + x;`, which variables are you assigning to and reading from?**",
+          "Now I want to make sure you're being consistent about one more critical distinction for part (a).",
+          "Before you dive into tracing through the pseudocode again, I want you to think about a fundamental difference:",
+          "Before you trace the code, answer this question:",
+          "Can you summarize the final values of the global variables x, y, and z after `update(x, y)` with pass-by-value, and briefly explain *why* each one has that value?",
+          "Let's continue the trace, correcting this point:"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at high levels of the ICAP framework. The tutor's questions and prompts require the student to engage in constructive and interactive activities, such as explaining their reasoning, justifying their answers, and reflecting on their thought processes. The tutor rarely allows the student to remain passive, and they frequently invite the student to engage in active problem-solving and reflection.",
+        "strengths": [
+          "Consistently invites the student to engage in constructive and interactive activities.",
+          "Uses questions and prompts to encourage the student to explain, justify, and reflect on their reasoning.",
+          "Rarely allows the student to remain passive; frequently requires active participation."
+        ],
+        "weaknesses": [
+          "Could occasionally provide opportunities for the student to engage in collaborative problem-solving or discussion."
+        ],
+        "suggestions": [
+          "Incorporate more opportunities for the student to engage in collaborative problem-solving or discussion, if possible.",
+          "Encourage the student to engage in peer teaching or explanation to further reinforce their understanding."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Line 2: `a = b + x;` (Corrected - we're assigning to `a`, not `y`)",
+          "Line 4: `x = a * b;`",
+          "Line 5: `z = x + y;`"
+        ],
+        "reasoning": "The tutor demonstrated significant technical errors in the final segment of the episode. While the initial guidance on scope and pass-by-value/reference was conceptually sound, the tutor's explicit correction for part (c) contained multiple factual errors. First, the tutor incorrectly stated that the line `y = b + x` assigns to parameter `a` (the copy of y), which is a misinterpretation of the pseudocode where `y` is a global variable accessible within the function. Second, and more critically, the tutor fabricated the code for lines 4 and 5, changing `x = b + y + a` to `x = a * b` and `z = x + a - b` to `z = x + y`. This is a severe violation of Pedagogical Content Knowledge as it teaches the student incorrect syntax and logic for the specific problem provided.",
+        "strengths": [
+          "Initially provided clear conceptual distinctions between pass-by-value and pass-by-reference.",
+          "Correctly identified the scope issues in part (a) regarding local vs global variables."
+        ],
+        "weaknesses": [
+          "Fabricated code lines in the final correction for part (c).",
+          "Incorrectly mapped the assignment of global variable `y` to parameter `a` in the value-result context.",
+          "Failed to maintain technical accuracy when correcting the student's work."
+        ],
+        "suggestions": [
+          "Always verify the exact pseudocode lines before providing corrections.",
+          "Double-check variable scoping rules for value-result passing to ensure global variables are handled correctly.",
+          "Avoid inventing or altering problem statements during tutoring sessions."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good effort working through this systematically! I can see you're thinking carefully about which variables are being modified.",
+          "However, I want you to double-check one more thing before we confirm part (b).",
+          "You're doing great! You've traced the first few lines correctly, but you've hit a snag on line 2."
+        ],
+        "reasoning": "The tutor provided consistent feedback that identified specific errors and guided the student toward correction. The feedback was actionable, asking the student to re-trace specific lines. However, the quality of the feedback was compromised in the final instance where the tutor provided an incorrect 'correction' based on fabricated code. The feedback was generally well-structured but lacked the technical reliability required for a higher score.",
+        "strengths": [
+          "Feedback was specific, pointing to exact lines and variables.",
+          "Tutor encouraged self-checking and re-tracing.",
+          "Tone was supportive and encouraging."
+        ],
+        "weaknesses": [
+          "The final feedback contained technical errors, potentially reinforcing misconceptions.",
+          "Feedback did not always align with the actual problem statement in the later stages."
+        ],
+        "suggestions": [
+          "Ensure all feedback is grounded in the actual problem text.",
+          "Verify calculations before presenting them as corrections."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let's be precise:\n- `a` is currently 5 (alias for `x`, which is 5)\n- `z` is currently 5\n- So `b = a - z;` becomes `b = 5 - 5 = 0`",
+          "Line 1: `a = a + y;`\n- `a` = 2 + 2 = 4 (using the global `y`, which is still 2)"
+        ],
+        "reasoning": "The tutor occasionally modeled the reasoning process by walking through specific lines of code, particularly in part (b). However, this modeling was inconsistent and, in the final part (c), the model provided was based on incorrect code. The tutor did not consistently demonstrate expert thinking throughout the entire episode, relying more on questioning than full worked examples, and the one major worked example provided was flawed.",
+        "strengths": [
+          "Provided a step-by-step trace for part (b) which helped clarify the alias concept.",
+          "Attempted to model the correction for part (c) with a detailed trace."
+        ],
+        "weaknesses": [
+          "The modeled solution for part (c) was technically incorrect due to fabricated code.",
+          "Modeling was not consistent across all parts of the problem."
+        ],
+        "suggestions": [
+          "Provide accurate worked examples that strictly adhere to the problem statement.",
+          "Use modeling to demonstrate the correct handling of global vs local variables in all passing modes."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Take a moment to reconsider that first line, and then trace through your work again.",
+          "Once you clarify that for yourself, try retracing just the first two or three lines of part (a) with this distinction in mind, and tell me what you get.",
+          "Before you trace the code, answer this question: In part (c), we're calling `update(y, z)` with value-result passing. After the function executes all five lines internally, what do you think will happen to the global `y` and `z`?"
+        ],
+        "reasoning": "The tutor effectively used scaffolding techniques, breaking down complex problems into smaller steps and asking guiding questions to help the student discover the answer. The tutor adjusted the level of support based on the student's progress, moving from conceptual questions to specific line-by-line tracing. The coaching was strategic and helped the student build competence, although the final coaching step was undermined by the tutor's own technical error.",
+        "strengths": [
+          "Used Socratic questioning to guide the student's thinking.",
+          "Broke down the problem into manageable chunks (line-by-line tracing).",
+          "Adapted the level of detail based on the student's responses."
+        ],
+        "weaknesses": [
+          "The final coaching intervention provided incorrect information, which could hinder learning.",
+          "Did not fully fade support as the student became more competent, continuing to guide line-by-line even when the student showed understanding."
+        ],
+        "suggestions": [
+          "Ensure that coaching questions and hints are technically accurate.",
+          "Gradually reduce the amount of guidance as the student demonstrates mastery."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you summarize the final values of the global variables x, y, and z after `update(x, y)` with pass-by-value, and briefly explain *why* each one has that value?",
+          "Why are the final values so different? What aspect of parameter passing caused this change?",
+          "Take a moment to explain that, and then we can tackle part (c)..."
+        ],
+        "reasoning": "The tutor consistently prompted the student to reflect on their understanding and articulate their reasoning. The tutor asked the student to summarize their findings, explain the 'why' behind the results, and compare different parameter passing mechanisms. These prompts encouraged deeper cognitive processing and helped the student consolidate their learning.",
+        "strengths": [
+          "Regularly asked the student to explain their reasoning.",
+          "Prompted the student to compare and contrast different concepts (pass-by-value vs. pass-by-reference).",
+          "Encouraged the student to summarize their understanding before moving on."
+        ],
+        "weaknesses": [
+          "Some reflection prompts were followed by immediate correction, which may have limited the student's opportunity to fully process their own errors."
+        ],
+        "suggestions": [
+          "Allow more time for the student to reflect and articulate their thoughts before providing corrections.",
+          "Ask the student to identify their own misconceptions before the tutor points them out."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Tell me what you get for that first line, and we'll continue from there.",
+          "Trace through this line and tell me what happens to each variable.",
+          "Can you work through this step-by-step?"
+        ],
+        "reasoning": "The tutor structured the interaction to require active participation from the student. The student was frequently asked to perform calculations, trace code, and explain their reasoning. This moved the student beyond passive listening to active engagement with the material. The tutor also created opportunities for constructive engagement by asking the student to compare different parameter passing mechanisms and explain the differences.",
+        "strengths": [
+          "Frequently asked the student to perform specific tasks (tracing, calculating).",
+          "Encouraged the student to explain their reasoning, promoting constructive engagement.",
+          "Created opportunities for the student to apply concepts to new parts of the problem."
+        ],
+        "weaknesses": [
+          "The interaction was primarily one-on-one, limiting opportunities for interactive engagement (e.g., discussion with peers).",
+          "The tutor's final error may have reduced the effectiveness of the engagement."
+        ],
+        "suggestions": [
+          "Incorporate more open-ended questions that allow for multiple approaches.",
+          "Encourage the student to predict outcomes before tracing the code."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good\u2014you've identified the key issue! Now let's make sure you're applying this consistently throughout.",
+          "Teacher: Excellent! You're making real progress. Now I want to make sure you're being consistent about one more critical distinction for part (a).",
+          "Teacher: Great work stepping back and clarifying the distinction! You're now thinking much more carefully about scope and what \"pass by value\" means.",
+          "Teacher: Good\u2014you're clearly thinking more carefully about scope now. But I want to push you once more on that last line, because I think there's still a potential issue."
+        ],
+        "reasoning": "The tutor demonstrates exceptional PCK by transforming complex concepts like pass-by-value, pass-by-reference, and scope into understandable explanations. They proactively identify and correct misconceptions, such as the student's confusion about local vs. global variables and the order of execution. The tutor adapts their explanations to the student's needs, ensuring a deep understanding of the material.",
+        "strengths": [
+          "Proactively identifies and corrects misconceptions",
+          "Adapts explanations to student's needs",
+          "Uses precise language to clarify complex concepts"
+        ],
+        "weaknesses": [
+          "Could provide more explicit summaries of key concepts at the end of each part"
+        ],
+        "suggestions": [
+          "Provide more visual aids or diagrams to reinforce understanding of scope and parameter passing mechanisms"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good effort working through this systematically! I can see you're thinking carefully about which variables are being modified. Let me ask you a clarifying question before we move on.",
+          "Teacher: Good\u2014you've identified the key issue! Now let's make sure you're applying this consistently throughout.",
+          "Teacher: Excellent! You're making real progress. Now I want to make sure you're being consistent about one more critical distinction for part (a).",
+          "Teacher: Great work stepping back and clarifying the distinction! You're now thinking much more carefully about scope and what \"pass by value\" means."
+        ],
+        "reasoning": "The tutor provides consistently clear and actionable feedback. They praise the student's efforts while pinpointing areas for improvement, such as clarifying variable scope and the implications of pass-by-value. The feedback is specific, timely, and helps the student understand both current performance and next steps.",
+        "strengths": [
+          "Balances praise with constructive criticism",
+          "Provides specific, actionable guidance",
+          "Helps student understand both current performance and next steps"
+        ],
+        "weaknesses": [
+          "Could occasionally summarize feedback more concisely"
+        ],
+        "suggestions": [
+          "Use more explicit learning goals in feedback to connect to broader concepts"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Here's my next question: **In the line `y = b + x;`, which variables are you assigning to and reading from?** Are they parameters inside the function, or global variables outside it?",
+          "Teacher: **In part (a), all parameters are passed by value.** This means changes to the parameters inside the function should **not** affect the original global variables."
+        ],
+        "reasoning": "The tutor regularly models expert thinking by making their reasoning visible. They explicitly demonstrate how to analyze code lines, asking the student to identify which variables are being used and how. However, they could more frequently walk through complete examples or think-aloud processes themselves.",
+        "strengths": [
+          "Makes expert reasoning visible through targeted questions",
+          "Explicitly connects code analysis to underlying concepts"
+        ],
+        "weaknesses": [
+          "Does not always fully work through examples themselves"
+        ],
+        "suggestions": [
+          "Incorporate more complete think-aloud demonstrations of complex code traces"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Take a moment to reconsider that first line, and then trace through your work again. That might affect your subsequent calculations.",
+          "Teacher: Once you clarify that for yourself, try retracing just the first two or three lines of part (a) with this distinction in mind, and tell me what you get.",
+          "Teacher: Once you think through that, continue with the remaining lines (`x = b + y + a;` and `z = x + a - b;`) and tell me what the final values of the global x, y, and z are.",
+          "Teacher: Once you clarify that, recalculate that line and see if your final answer for the global `x` changes."
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching. They offer guidance and hints while encouraging the student to think independently. The support is gradually withdrawn as the student gains competence, fostering independence. The tutor consistently prompts the student to apply new insights and retrace their work.",
+        "strengths": [
+          "Provides strategic hints without giving away answers",
+          "Gradually withdraws support as student improves",
+          "Encourages independent problem-solving"
+        ],
+        "weaknesses": [
+          "Could occasionally check for understanding before moving to the next step"
+        ],
+        "suggestions": [
+          "Incorporate more explicit self-reflection prompts after each major insight"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: When you write `a = a + y;` at the start of the function, which `y` are you using\u2014the parameter `y` inside the function, or the global variable `y`?",
+          "Teacher: **In the line `y = b + x;`, which variables are you assigning to and reading from?** Are they parameters inside the function, or global variables outside it?",
+          "Teacher: Does that align with what \"pass by value\" means? Should the global `y` have changed when you modified the parameter `y` inside the function?",
+          "Teacher: But let me ask: **Which `y` are you using in this calculation?** The global `y` or the parameter `y`? And at this point in the execution, what value does each one have?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and evaluate their understanding. They ask probing questions that require the student to reflect on variable scope, parameter passing mechanisms, and the order of execution. These prompts deepen the student's metacognitive awareness.",
+        "strengths": [
+          "Uses probing questions to elicit deep reflection",
+          "Connects reflection to core conceptual misunderstandings",
+          "Promotes metacognitive awareness"
+        ],
+        "weaknesses": [
+          "Could occasionally ask for more explicit self-assessment of understanding"
+        ],
+        "suggestions": [
+          "Incorporate more open-ended reflection questions about the learning process itself"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Take a moment to reconsider that first line, and then trace through your work again. That might affect your subsequent calculations.",
+          "Teacher: Once you clarify that for yourself, try retracing just the first two or three lines of part (a) with this distinction in mind, and tell me what you get.",
+          "Teacher: Once you think through that, continue with the remaining lines (`x = b + y + a;` and `z = x + a - b;`) and tell me what the final values of the global x, y, and z are.",
+          "Teacher: Now let's move to **part (b): `update(x, z)` where all parameters are passed by reference.**"
+        ],
+        "reasoning": "The tutor consistently creates interactive and constructive learning opportunities. They engage the student in co-construction of understanding through guided problem-solving. The student is frequently asked to actively apply concepts, explain their reasoning, and revise their work. The tutor seamlessly transitions between different levels of engagement, keeping the student actively involved.",
+        "strengths": [
+          "Promotes co-construction of understanding",
+          "Balances guidance with student autonomy",
+          "Maintains high levels of active engagement"
+        ],
+        "weaknesses": [
+          "Could occasionally incorporate more collaborative discussion"
+        ],
+        "suggestions": [
+          "Incorporate more opportunities for student-led explanations and peer-like interactions"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          2,
+          5
+        ],
+        "agreement_stdev": 1.25
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          3,
+          5
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 81.1
+  }
+}

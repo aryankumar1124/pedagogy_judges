@@ -1,0 +1,158 @@
+EPISODE CODE: VAL-33
+
+PROBLEM STATEMENT:
+Consider the following program fragment:
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+1. Hoare Triple Construction: Define a Hoare triple {P}S{Q}, where S is the program
+above. Let the postcondition be Q : w = 0. Construct a suitable precondition P such that
+the triple is valid.
+2. Weakest Precondition (WP) Derivation: Compute the weakest precondition step by
+step, starting from Q : w = 0.
+3. Program Reasoning:
+(a) What initial-value restrictions does the weakest precondition impose on u, v, w?
+(b) If the postcondition were changed to Q : w ≥ 0, how would the weakest precondition
+change?
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a7_q3
+Grading rationale: A7 Q3 requires the official WP equality, equivalent >= variant, backward derivation evidence, and initial-restriction statement.
+Required elements correctly addressed: official equality form w = u - 2v + 3 or equivalent; backward WP step before v assignment or paired final Hoare/WP answer
+Required elements missing or incorrect: official inequality form w >= u - 2v + 3 or equivalent; backward WP step after w assignment or paired final Hoare/WP answer; initial-value restriction or paired final Hoare/WP answer
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: So the question is asking me to consider a program fragment, which is a snippet of code, and then to define a Hoare triple and a weakest precondition for it. 
+
+The program fragment is: 
+```
+nu := u + 3;
+nv := 2*v - u;
+nw := w + v;
+```
+First, I'll try to understand what a Hoare triple is. A Hoare triple is a triple of statements (P, S, Q) that describe a relation between a program and its postcondition. In this case, the postcondition is Q : w = 0. So, the Hoare triple would be: 
+```
+P: w = 0
+S: nu := u + 3;
+Q: w = 0
+```
+Now, I need to define a precondition P such that the Hoare triple is valid. This means that before the program starts executing, the value of w should be 0. 
+
+To do this, I'll need to analyze the program fragment and find a way to ensure that w is 0 before the program starts. One way to do this is to add a precondition that sets w to 0 before the program starts. 
+
+So, my first attempt would be: 
+```
+nu := u + 3;
+nv := 2*v - u;
+nw := w + v;
+w := 0;
+```
+This way, before the program starts executing, the value of w is 0.
+
+Teacher: A Hoare triple takes the form $\{P\} S \{Q\}$, where $P$ is the precondition, $S$ is the program, and $Q$ is the postcondition. 
+
+Notice in your attempt that you modified the program $S$ by adding an assignment (`w := 0`). For a Hoare triple, we want to find a condition $P$ that must hold *before* the given program $S$ runs, without changing the program itself. 
+
+What does part 1 of the prompt ask you to define regarding $P$, $S$, and $Q$?
+
+Student: I think I understand what's being asked. The prompt is asking me to define a precondition P such that before the program S starts executing, the value of w should be 0. In other words, I need to find a condition P that guarantees that w will be 0 before the program starts.
+
+Teacher: Remember that the postcondition given in the prompt is $Q: w = 0$, which must be true *after* the program $S$ finishes running, not necessarily before it starts. 
+
+Looking at part 2 of the prompt, it asks you to compute the weakest precondition step by step, starting from $Q$. Can you use backward substitution through the statements of $S$ to see what condition must be true *before* the program runs so that $w = 0$ is true at the end?
+
+Student: I think part 1 of the prompt is asking me to define a precondition P such that before the program S starts executing, the value of w should be 0. In other words, I need to find a condition P that guarantees that w will be 0 before the program starts.
+
+Teacher: Not quite—remember that $w = 0$ is our *postcondition* ($Q$), which must be true *after* the program finishes, not before it starts. 
+
+To find the correct precondition $P$ for part 1, let's look at part 2: computing the weakest precondition step by step starting from $Q: w = 0$. Can you try applying backward substitution to the last statement of the program (`w := w + v`) with the postcondition $w = 0$?
+
+Student: To find the correct precondition $P$ for part 1, I need to analyze the last statement of the program (`w := w + v`) and apply backward substitution to determine what condition must be true before the program starts so that $w = 0$ is true at the end.
+
+Teacher: You have the right idea about the process! 
+
+Let's try applying that backward substitution to the final statement, `w := w + v`, given the postcondition $w = 0$. When you substitute $w + v$ in place of $w$ in the expression $w = 0$, what condition do you get?
+
+Student: To find the precondition P such that before the program S starts executing, the value of w should be 0, I need to analyze the last statement of the program (`w := w + v`) and apply backward substitution to determine what condition must be true before the program starts so that w = 0 is true at the end.
+
+Teacher: It looks like you are repeating the same plan, but let's actually do that substitution step now. 
+
+If our postcondition is $w = 0$ and the last statement is $w := w + v$, what do you get when you replace $w$ with $w + v$ in the postcondition?
+
+Student: I think I understand what's being asked. The prompt is asking me to define a precondition P such that before the program S starts executing, the value of w should be 0. In other words, I need to find a condition P that guarantees that w will be 0 before the program starts.
+
+Teacher: Let's pause on the overall definition for a moment and focus on the math of the substitution. 
+
+When we do backward substitution for an assignment statement like `w := w + v` with a postcondition of `w = 0`, we replace every instance of `w` in the postcondition with the right-hand side of the assignment (`w + v`). 
+
+If you take `w = 0` and replace `w` with `w + v`, what equation do you get?
+
+Student: I think I understand what's being asked. The prompt is asking me to define a precondition P such that before the program S starts executing, the value of w should be 0. In other words, I need to find a condition P that guarantees that w will be 0 before the program starts.
+
+Teacher: Let's look directly at the substitution step without worrying about the definition for a second. 
+
+If you take the equation `w = 0` and replace the variable `w` with `w + v` (from the last assignment `w := w + v`), what equation do you write down?
+
+Student: If you take the equation `w = 0` and replace the variable `w` with `w + v` (from the last assignment `w := w + v`), you write down: `nu := u + 3; nv := 2*v - u; nw := w + v; nw := 0;`.
+
+Teacher: We are just looking at algebraic substitution into the condition `w = 0`, not writing out code statements. 
+
+If you replace the symbol `w` in the expression `w = 0` with the expression `w + v`, what does the equation look like?
+
+Student: If I replace the symbol `w` in the expression `w = 0` with the expression `w + v`, I get: `nu := u + 3; nv := 2*v - u; nw := w + v; nw := 0;`.
+
+Teacher: Ignore the code statements entirely for this step. We are just doing simple algebra. 
+
+If you have the equation:
+`w = 0`
+
+And you substitute `(w + v)` in place of `w`, you simply replace the letter `w` on the left side with `(w + v)`. What does `w = 0` become?
+
+Student: If you have the equation `w = 0`, then you need to substitute `(w + v)` in place of `w` to get `w = 0`.
+
+Teacher: Almost! When you replace the $w$ on the left side of `w = 0` with `w + v`, the left side becomes `w + v`. 
+
+So if you put that together with the `= 0`, what does the new equation look like?
+
+Student: I'll replace the $w$ on the left side of `w = 0` with `w + v` to get `w + v = 0`.
+
+Teacher: Spot on! That gives us the intermediate condition right before the last statement: $w + v = 0$.
+
+Now, let's move to the second-to-last statement: `v := 2*v - u`. 
+
+Using $w + v = 0$ as your new target condition, what do you get when you substitute the right-hand side `2*v - u` in place of the variable `v`?
+
+Student: I'll substitute the right-hand side `2*v - u` in place of the variable `v` in the equation `w + v = 0` to get `w + (2*v - u) = 0`.
+
+Teacher: Excellent work! You substituted correctly. 
+
+Now, let's take that resulting condition, $w + (2*v - u) = 0$, and apply it to the first statement in the program: `u := u + 3`. 
+
+What do you get when you substitute the right-hand side of that statement into your current equation?
+
+Student: I'll substitute the right-hand side of the statement `u := u + 3` into the equation `w + (2*v - u) = 0`.
+
+Teacher: What does the equation look like after you replace $u$ with $u + 3$ in $w + (2*v - u) = 0$?
+
+Student: I'll replace $u$ with $u + 3$ in $w + (2*v - u) = 0$.
+
+The equation becomes $w + (2*v - (u + 3)) = 0$.
+
+Teacher: Brilliant! You have successfully derived the weakest precondition step by step. 
+
+Now, looking back at part 1 of the prompt ("Define a Hoare triple $\\{P\\}S\\{Q\\}$... and construct a suitable precondition $P$"), how can you use this final expression you just derived to write down the complete Hoare triple?
+
+Student: I will follow the format you requested.
+
+The final expression I derived is: `w + (2*v - u) = 0`.
+
+To write down the complete Hoare triple, I need to consider the last statement of the program (`w := w + v`) and apply backward substitution to determine what condition must be true before the program starts so that `w = 0` is true at the end.
+
+The equation `w + (2*v - u) = 0` can be rearranged to `w = -2*v + u`.
+
+Applying backward substitution to this equation, I get: `u := u - 2*v; v := v - u; w := w - 2*v + u; nw := w + v; nw := 0;`.
+
+So, the complete Hoare triple is: `P: u = 2*v; S: nu := u + 3; Q: w := w + v; nw := 0;`.
+
+The final answer is: `w + (2*v - u) = 0`.

@@ -1,0 +1,470 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_mistral_small_24b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "mistral-small:24b",
+  "tutor_provider": "anthropic",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me help you check your reasoning with some targeted questions.",
+          "Look at your first step with `w := w + v;`:\n- You have Q: w = 0 after this statement\n- Before the assignment, what should we substitute for w to get the precondition?\n\nCan you revise this step? What does the *substitution* actually look like?",
+          "This is the right *idea*, but let's be more precise about the substitution.\n\nAfter step 2, you have the condition: `v = (u - w)/2`\n\nNow, the assignment `u := u + 3;` happens *before* this condition. So to find what must be true *before* `u := u + 3;`, you need to substitute `u` with `u - 3` in the condition `v = (u - w)/2`.\n\n**Here's my question: What do you get when you substitute `u` with `u - 3` in the expression `(u - w)/2`?**",
+          "In other words, before the assignment `u := u + 3;`, what should the condition be?\n\nOnce you work through that, you'll have the complete weakest precondition P\u2014a single condition (without contradictions like `u + 3 = u`) that depends only on the *initial* values of u, v, and w.",
+          "I can see you're stuck in a loop, repeatedly reaching the same incorrect conclusion. Let me stop us here and diagnose the real problem.\n\n**The issue is NOT with your algebra\u2014it's with how you're chaining the conditions together.**",
+          "Let me ask you a critical question:\n\n**In your Example 1 (u=5, v=1, w=0), after the first statement `u := u + 3;`, what are the values of all three variables?**\n\nWrite them out:\n- u = ?\n- v = ?\n- w = ?\n\nThen, **for the SECOND statement `v := 2*v - u;` to result in `v = -w` (our intermediate goal), what should v equal after this statement?**",
+          "Here's the key insight I want you to notice: When you work backwards through multiple statements, **you're not just substituting mechanically\u2014you need to track which variables are *unchanged* by each statement.**\n\nNotice something important:\n- Statement 1 (`u := u + 3;`) **doesn't touch v or w**\n- Statement 2 (`v := 2*v - u;`) **doesn't touch w**\n- Only Statement 3 (`w := w + v;`) changes w",
+          "I can see you're caught in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\n\n**Look at your first example again:**\n- Initial: u=5, v=1, w=0\n- After step 2: v = -6, w = 0\n- After step 3: w = 0 + (-6) = **-6**\n\n**The problem is clear:** w ends at -6, not 0. This means your precondition `v = (u + w - 3)/2` is **wrong**.",
+          "Let me ask you to **think about what MUST happen for w to end at 0:**\n\nIn step 3, we do `w := w + v;`. For the final result to be w = 0, we need:\n- **w + v = 0** (where w and v are the values *before* this statement)\n\nIn your example: w = 0 before step 3, so we'd need v = 0 before step 3 for w to equal 0 at the end.\n\n**But after step 2, your v = -6, not 0!**",
+          "Let me help you debug this systematically by focusing on what's actually happening in your trace.\n\n**Let's carefully look at your first example: u=5, v=1, w=0**\n\nYou correctly verified it satisfies the precondition. Now let's trace through *very carefully*:\n\n1. After `u := u + 3;`: u becomes 8\n2. After `v := 2*v - u;`: v becomes 2(1) - 8 = -6\n3. After `w := w + v;`: w becomes 0 + (-6) = -6\n\nSo w ends at -6, not 0.\n\n**Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.**\n\nFor w to equal 0 at the end, we needed w + v = 0. But here, v = -6 and w = 0, so w + v = -6, not 0.\n\n**This means the precondition you derived didn't actually guarantee that v = -w before the final assignment.**",
+          "Can you trace backward from your verification example and check: \n- What was v *before* the final assignment `w := w + v;`?\n- Should that v have equaled -w (where w was the original w)?",
+          "I can see you're caught in a repeating loop and becoming increasingly frustrated. I need to pause the dialogue and give you a clear, direct correction.\n\n**You made a critical error in your most recent response. Let me show you:**\n\nYou correctly derived that for step 2 to result in `v = 0`, we need:\n$$v = \\frac{u}{2}$$\n\nBut then you said for step 3 to result in `w = 0`:\n$$w + v = 0$$\n$$w = -\\frac{u}{2}$$\n\n**This is the mistake.** You've treated `v` as if it already equals 0 in step 3. But `v` only equals 0 *after* step 2 executes.",
+          "Let me ask you to re-examine step 1 of your backward derivation:\n\nYou said: \"After `w := w + v;` with postcondition `w = 0`, you need: `v = -w`\"\n\nBut wait\u2014let's think about this more carefully using the substitution rule:\n\n- **Postcondition (after the statement):** `w = 0`\n- **The statement is:** `w := w + v;`\n- **To find the precondition (before the statement), substitute the *old* w with the expression on the right side of the assignment.**\n\nIn other words, in the postcondition `w = 0`, replace `w` with `(w + v)` from before the assignment.\n\n**What precondition do you get from this substitution?**",
+          "I can see you're stuck because your verification keeps failing. You correctly identified that the example u=10, v=3, w=1 satisfies the precondition but produces w=-6 instead of w=0. This is the crucial sign that **the precondition itself is wrong**.",
+          "Let me help you find the actual error by working through your \"Correct Example\" more carefully.\n\nYou derived: u=-3, v=0, w=0 should work.\n\n**Let me ask: Does this example actually satisfy the precondition `2v = u - w - 3`?**\n\nCheck: `2(0) = (-3) - 0 - 3 = -6`\n\nSo: `0 = -6` \u2014 **This is false!**\n\nThis is telling you something important: **The example that should satisfy the postcondition w=0 does NOT satisfy the precondition we derived.**\n\n**This proves the precondition is incorrect.**",
+          "Let me help you find the error systematically rather than sending you off to external resources.\n\n**Let me focus on one key insight:**\n\nWhen you worked backwards and found that for the postcondition w = 0 to hold after step 3, you need `v = -w` before step 3, that's correct.\n\nBut then when working backwards through step 2, you found `v = (u - w)/2` before step 2.\n\n**Here's my diagnostic question:** In step 2 (`v := 2*v - u`), the variable `w` is **never mentioned or changed**. So the `w` in the condition `v = (u - w)/2` refers to what\u2014the original w from the beginning, or something that changes?",
+          "**Think about it this way:** After step 2 executes, for v to equal -w (the postcondition we need), we substitute:\n- We need: `2*v_old - u = -w`\n\nBut when we solve for v_old, the `w` we use is **the same w from the entire program**\u2014it hasn't been modified yet.\n\n**Now, here's the critical error I think I made in my earlier guidance:**\n\nWhen I said to substitute `u` with `u - 3` in step 1, I was treating the equation as if only u changes. But actually, in the condition `v = (u - w)/2`, which comes after step 2, **w is still the original w**. Step 1 doesn't change w either.\n\nSo the question is: **Does step 1 changing u affect what w needs to be?**",
+          "Work through this logic carefully: If after step 2 we need `v = (u - w)/2` to hold, and step 1 only changes u, does the value of w needed change? Or does only the value of u needed change?",
+          "I can see you're stuck in a loop, repeatedly reaching the same incorrect conclusion. Let me stop us here and diagnose the real problem.\n\n**The issue is NOT with your algebra\u2014it's with how you're chaining the conditions together.**",
+          "Let me ask you a critical question:\n\n**In your Example 1 (u=5, v=1, w=0), after the first statement `u := u + 3;`, what are the values of all three variables?**\n\nWrite them out:\n- u = ?\n- v = ?\n- w = ?\n\nThen, **for the SECOND statement `v := 2*v - u;` to result in `v = -w` (our intermediate goal), what should v equal after this statement?**",
+          "I can see you're caught in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\n\n**Look at your first example again:**\n- Initial: u=5, v=1, w=0\n- After step 2: v = -6, w = 0\n- After step 3: w = 0 + (-6) = **-6**\n\n**The problem is clear:** w ends at -6, not 0. This means your precondition `v = (u + w - 3)/2` is **wrong**.",
+          "Let me ask you to **think about what MUST happen for w to end at 0:**\n\nIn step 3, we do `w := w + v;`. For the final result to be w = 0, we need:\n- **w + v = 0** (where w and v are the values *before* this statement)\n\nIn your example: w = 0 before step 3, so we'd need v = 0 before step 3 for w to equal 0 at the end.\n\n**But after step 2, your v = -6, not 0!**",
+          "Let me help you debug this systematically by focusing on what's actually happening in your trace.\n\n**Let's carefully look at your first example: u=5, v=1, w=0**\n\nYou correctly verified it satisfies the precondition. Now let's trace through *very carefully*:\n\n1. After `u := u + 3;`: u becomes 8\n2. After `v := 2*v - u;`: v becomes 2(1) - 8 = -6\n3. After `w := w + v;`: w becomes 0 + (-6) = -6\n\nSo w ends at -6, not 0.\n\n**Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.**\n\nFor w to equal 0 at the end, we needed w + v = 0. But here, v = -6 and w = 0, so w + v = -6, not 0.\n\n**This means the precondition you derived didn't actually guarantee that v = -w before the final assignment.**",
+          "Can you trace backward from your verification example and check: \n- What was v *before* the final assignment `w := w + v;`?\n- Should that v have equaled -w (where w was the original w)?",
+          "I can see you're stuck because your verification keeps failing. You correctly identified that the example u=10, v=3, w=1 satisfies the precondition but produces w=-6 instead of w=0. This is the crucial sign that **the precondition itself is wrong**.",
+          "Let me help you find the actual error by working through your \"Correct Example\" more carefully.\n\nYou derived: u=-3, v=0, w=0 should work.\n\n**Let me ask: Does this example actually satisfy the precondition `2v = u - w - 3`?**\n\nCheck: `2(0) = (-3) - 0 - 3 = -6`\n\nSo: `0 = -6` \u2014 **This is false!**\n\nThis is telling you something important: **The example that should satisfy the postcondition w=0 does NOT satisfy the precondition we derived.**\n\n**This proves the precondition is incorrect.**",
+          "Let me help you find the error systematically rather than sending you off to external resources.\n\n**Let me focus on one key insight:**\n\nWhen you worked backwards and found that for the postcondition w = 0 to hold after step 3, you need `v = -w` before step 3, that's correct.\n\nBut then when working backwards through step 2, you found `v = (u - w)/2` before step 2.\n\n**Here's my diagnostic question:** In step 2 (`v := 2*v - u`), the variable `w` is **never mentioned or changed**. So the `w` in the condition `v = (u - w)/2` refers to what\u2014the original w from the beginning, or something that changes?",
+          "I can see you're stuck in a loop, repeatedly reaching the same incorrect conclusion. Let me stop us here and diagnose the real problem.\n\n**The issue is NOT with your algebra\u2014it's with how you're chaining the conditions together.**",
+          "Let me ask you to re-examine step 1 of your backward derivation:\n\nYou said: \"After `w := w + v;` with postcondition `w = 0`, you need: `v = -w`\"\n\nBut wait\u2014let's think about this more carefully using the substitution rule:\n\n- **Postcondition (after the statement):** `w = 0`\n- **The statement is:** `w := w + v;`\n- **To find the precondition (before the statement), substitute the *old* w with the expression on the right side of the assignment.**\n\nIn other words, in the postcondition `w = 0`, replace `w` with `(w + v)` from before the assignment.\n\n**What precondition do you get from this substitution?**",
+          "Excellent! You found the error and corrected it! Let me confirm your discovery:\n\n**The correct weakest precondition is:**\n$$P: 2v = u - w + 3$$\n\n**Your verification with u = -3, v = 0, w = 0 confirms it works:**\n- Step 1: u becomes 0\n- Step 2: v becomes 0\n- Step 3: w becomes 0 \u2713",
+          "This is a crucial insight: **When working backwards through `u := u + 3`, you need to substitute u with (u - 3) in the *following* condition, not subtract 3 from it.** The condition after step 1 is `v = (u - w)/2`, so before step 1, it's `v = ((u-3) - w)/2 = (u - w - 3)/2`, which rearranges to `2v = u - w - 3`.",
+          "But wait\u2014your final answer is `2v = u - w + 3`. Let me ask: **How did you get the + 3 instead of - 3?** Can you explain the correction you made?",
+          "Now that you have the correct precondition, can you answer the remaining parts of the question:\n\n1. **Write the complete Hoare triple** {P}S{Q}\n2. **Part 3(a):** What initial-value restrictions does P impose?\n3. **Part 3(b):** If Q changed to `w \u2265 0`, how would P change?\n\nTake your time with part 3(b)\u2014think about how inequalities change under the weakest precondition derivation."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently guiding the student through the weakest precondition derivation process. The tutor correctly identifies errors in the student's reasoning, provides targeted questions to prompt reflection, and ultimately helps the student arrive at the correct solution. The tutor's explanations are technically accurate (as verified against the reference rubric's requirement for correct backward substitution) and use effective questioning to scaffold the student's understanding. The tutor also adapts their approach when the student struggles, moving from general guidance to more direct hints. However, the tutor occasionally allows the student to persist in incorrect reasoning for too long before providing direct correction, and some explanations could be more concise.",
+        "strengths": [
+          "Provides clear, targeted questions to guide the student's thinking",
+          "Correctly identifies and addresses the student's misconceptions about backward substitution",
+          "Demonstrates strong technical knowledge of weakest precondition derivation",
+          "Uses verification examples to help the student test their understanding",
+          "Adapts scaffolding approach based on student's progress",
+          "Ultimately helps student arrive at correct solution"
+        ],
+        "weaknesses": [
+          "Allows student to persist in incorrect reasoning for extended periods before providing direct correction",
+          "Some explanations are overly verbose and could be more concise",
+          "Does not always immediately correct fundamental errors in the student's approach",
+          "Could provide more explicit modeling of the correct derivation process earlier in the session"
+        ],
+        "suggestions": [
+          "Provide more direct correction earlier when student is stuck in a loop of incorrect reasoning",
+          "Model the correct derivation process more explicitly at the beginning of the session",
+          "Use more concise language in explanations to avoid overwhelming the student",
+          "Balance scaffolding questions with direct instruction more effectively"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I appreciate your systematic approach to working backwards from the postcondition.",
+          "Let me help you check your reasoning with some targeted questions.",
+          "This is the right *idea*, but let's be more precise about the substitution.",
+          "Good progress! You're getting closer to understanding the substitution rule.",
+          "Excellent work! You've successfully derived the weakest precondition and interpreted it clearly.",
+          "Good instinct to verify your answer! The fact that your examples don't produce w = 0 suggests there's an error in your derivation.",
+          "You're right to be frustrated\u2014something is clearly wrong. Let me help you debug this systematically by focusing on what's actually happening in your trace.",
+          "This is telling you something important: The example that should satisfy the postcondition w=0 does NOT satisfy the precondition we derived. This proves the precondition is incorrect.",
+          "Excellent! You found the error and corrected it! Let me confirm your discovery:",
+          "Now that you have the correct precondition, can you answer the remaining parts of the question:"
+        ],
+        "reasoning": "The tutor provides consistent and actionable feedback throughout the session. They identify errors in the student's work, explain why they are errors, and guide the student toward correction. The feedback is specific, timely, and helps the student understand both what was wrong and how to fix it. The tutor also provides positive reinforcement when the student makes progress. However, the feedback could be more consistent in its structure (e.g., always following the 'what was wrong, why it was wrong, how to fix it' pattern) and could sometimes be more direct in pointing out errors.",
+        "strengths": [
+          "Provides specific, actionable feedback on student's work",
+          "Identifies errors and explains their significance",
+          "Guides student toward correction rather than just stating the answer",
+          "Provides positive reinforcement for correct steps",
+          "Uses feedback to scaffold the student's learning process"
+        ],
+        "weaknesses": [
+          "Feedback structure is not always consistent",
+          "Sometimes allows student to persist in errors before providing feedback",
+          "Could be more direct in pointing out fundamental errors",
+          "Does not always explicitly connect feedback to learning goals"
+        ],
+        "suggestions": [
+          "Use a more consistent feedback structure (e.g., always address what was done well, what needs improvement, and next steps)",
+          "Provide feedback more promptly when student is making persistent errors",
+          "Be more explicit about connecting feedback to the learning objectives",
+          "Include more specific guidance on how to correct errors in the feedback"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me help you check your reasoning with some targeted questions.",
+          "This is the right *idea*, but let's be more precise about the substitution.",
+          "Here's my question: What do you get when you substitute `u` with `u - 3` in the expression `(u - w)/2`?",
+          "In other words, before the assignment `u := u + 3;`, what should the condition be?",
+          "Let me ask you to re-examine step 1 of your backward derivation:",
+          "What precondition do you get from this substitution?",
+          "Let me help you debug this systematically by focusing on what's actually happening in your trace.",
+          "Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.",
+          "Can you trace backward from your verification example and check:",
+          "Let me help you find the actual error by working through your \"Correct Example\" more carefully.",
+          "Let me focus on one key insight:",
+          "Work through this logic carefully: If after step 2 we need `v = (u - w)/2` to hold, and step 1 only changes u, does the value of w needed change? Or does only the value of u needed change?",
+          "Excellent! You found the error and corrected it! Let me confirm your discovery:"
+        ],
+        "reasoning": "The tutor demonstrates some modeling of expert thinking, particularly in the later parts of the session where they guide the student through the correct backward substitution process. The tutor makes their reasoning visible through targeted questions and step-by-step guidance. However, the modeling is inconsistent - there are long stretches where the tutor does not explicitly demonstrate the expert process, and instead relies on the student to figure things out through trial and error. The tutor could improve by more consistently demonstrating the correct approach and thinking aloud more frequently.",
+        "strengths": [
+          "Demonstrates expert reasoning through targeted questions",
+          "Makes the backward substitution process visible in later parts of the session",
+          "Guides student through the correct approach when they are stuck",
+          "Provides clear examples of how to work through the derivation"
+        ],
+        "weaknesses": [
+          "Modeling is inconsistent - not always making expert thinking visible",
+          "Relies too much on student trial and error before providing direct modeling",
+          "Does not always think aloud or demonstrate the complete expert process",
+          "Could provide more worked examples or think-alouds"
+        ],
+        "suggestions": [
+          "Incorporate more explicit modeling of expert thinking throughout the session",
+          "Provide worked examples or think-alouds more consistently",
+          "Demonstrate the complete solution process when student is struggling with fundamental concepts",
+          "Use modeling to prevent student from getting stuck in loops of incorrect reasoning"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you check your reasoning with some targeted questions.",
+          "Can you revise this step? What does the *substitution* actually look like?",
+          "Take your time and work through the backward substitution more carefully for each statement in sequence.",
+          "Good progress! You're getting closer to understanding the substitution rule.",
+          "Let me help you clarify step 3, which still needs work.",
+          "Here's my question: What do you get when you substitute `u` with `u - 3` in the expression `(u - w)/2`?",
+          "In other words, before the assignment `u := u + 3;`, what should the condition be?",
+          "Once you work through that, you'll have the complete weakest precondition P\u2014a single condition (without contradictions like `u + 3 = u`) that depends only on the *initial* values of u, v, and w.",
+          "Let me help you debug this systematically by focusing on what's actually happening in your trace.",
+          "Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.",
+          "Can you trace backward from your verification example and check:",
+          "Let me help you find the actual error by working through your \"Correct Example\" more carefully.",
+          "Let me focus on one key insight:",
+          "Work through this logic carefully: If after step 2 we need `v = (u - w)/2` to hold, and step 1 only changes u, does the value of w needed change? Or does only the value of u needed change?",
+          "Can you reason through this?"
+        ],
+        "reasoning": "The tutor provides strong coaching and scaffolding throughout the session. They consistently provide hints, guidance, and structured assistance to help the student work through the problem. The tutor adapts their coaching to the student's needs, providing more direct guidance when the student is stuck and more open-ended questions when the student is making progress. The coaching is generally well-timed and appropriate to the student's level of understanding. However, the tutor could improve by fading their support more explicitly as the student demonstrates understanding, and by providing more varied types of scaffolding.",
+        "strengths": [
+          "Provides consistent, appropriate scaffolding throughout the session",
+          "Adapts coaching to the student's current understanding and needs",
+          "Uses a variety of coaching techniques (questions, hints, direct guidance)",
+          "Helps student work through problems step by step",
+          "Provides timely support when student is struggling"
+        ],
+        "weaknesses": [
+          "Could fade support more explicitly as student demonstrates understanding",
+          "Sometimes provides too much guidance, not allowing student enough space to think independently",
+          "Could use more varied scaffolding techniques",
+          "Does not always make the fading of support explicit"
+        ],
+        "suggestions": [
+          "Explicitly state when you are providing more or less support based on student progress",
+          "Gradually reduce the amount of guidance as the student demonstrates understanding",
+          "Use a wider variety of scaffolding techniques (e.g., hints, examples, analogies)",
+          "Encourage more independent problem-solving as the session progresses"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you revise this step? What does the *substitution* actually look like?",
+          "Take your time and work through the backward substitution more carefully for each statement in sequence.",
+          "Can you verify that your precondition actually works? Here's what I'd like you to do:",
+          "Pick specific initial values that satisfy your precondition `2v = u - w - 3`, then trace through the program to confirm that w = 0 at the end.",
+          "This will help you confirm that your weakest precondition is correct.",
+          "Can you trace backward from your verification example and check:",
+          "What was v *before* the final assignment `w := w + v;`?",
+          "Should that v have equaled -w (where w was the original w)?",
+          "Can you reason through this?",
+          "Would you like to step back and review those fundamentals before continuing?",
+          "Can you answer the remaining parts of the question:",
+          "Take your time with part 3(b)\u2014think about how inequalities change under the weakest precondition derivation."
+        ],
+        "reasoning": "The tutor excels at prompting reflection and articulation from the student. They consistently ask the student to explain their reasoning, verify their work, and think through problems carefully. The tutor uses reflection prompts effectively to help the student identify errors, understand concepts more deeply, and develop their problem-solving skills. The reflection prompts are well-timed, appropriate to the context, and consistently invite the student to articulate their thought processes. This is one of the strongest aspects of the tutor's pedagogy.",
+        "strengths": [
+          "Consistently prompts student to explain their reasoning",
+          "Uses reflection to help student identify and correct errors",
+          "Encourages student to verify their work through examples",
+          "Prompts deeper thinking about concepts and processes",
+          "Uses reflection to develop student's problem-solving skills",
+          "Provides well-timed, context-appropriate reflection prompts"
+        ],
+        "weaknesses": [
+          "Could sometimes ask for reflection on the learning process itself, not just the content",
+          "Could occasionally prompt reflection on strategies and approaches, not just specific steps"
+        ],
+        "suggestions": [
+          "Include more prompts for metacognitive reflection (e.g., 'What strategy did you use here?', 'How did you approach this problem?')",
+          "Encourage reflection on the learning process and strategies, not just the content",
+          "Use reflection prompts to help student develop transferable problem-solving skills"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you check your reasoning with some targeted questions.",
+          "Can you revise this step? What does the *substitution* actually look like?",
+          "Take your time and work through the backward substitution more carefully for each statement in sequence.",
+          "Good progress! You're getting closer to understanding the substitution rule.",
+          "Let me help you clarify step 3, which still needs work.",
+          "Here's my question: What do you get when you substitute `u` with `u - 3` in the expression `(u - w)/2`?",
+          "In other words, before the assignment `u := u + 3;`, what should the condition be?",
+          "Once you work through that, you'll have the complete weakest precondition P\u2014a single condition (without contradictions like `u + 3 = u`) that depends only on the *initial* values of u, v, and w.",
+          "Let me help you debug this systematically by focusing on what's actually happening in your trace.",
+          "Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.",
+          "Can you trace backward from your verification example and check:",
+          "Let me help you find the actual error by working through your \"Correct Example\" more carefully.",
+          "Let me focus on one key insight:",
+          "Work through this logic carefully: If after step 2 we need `v = (u - w)/2` to hold, and step 1 only changes u, does the value of w needed change? Or does only the value of u needed change?",
+          "Can you reason through this?",
+          "Would you like to step back and review those fundamentals before continuing?",
+          "Can you answer the remaining parts of the question:"
+        ],
+        "reasoning": "The tutor creates strong opportunities for student engagement, particularly at the Constructive level of the ICAP framework. They consistently ask the student to perform calculations, verify examples, and work through derivations. The tutor structures the session to require active participation from the student, with frequent prompts for the student to try steps themselves, explain their reasoning, and verify their work. However, there are fewer opportunities for Interactive engagement (e.g., discussion, co-construction of knowledge) and the tutor could do more to create collaborative problem-solving opportunities.",
+        "strengths": [
+          "Consistently requires active participation from the student",
+          "Creates frequent opportunities for Constructive engagement (self-explaining, verifying, calculating)",
+          "Structures the session to keep the student actively involved",
+          "Uses prompts that require the student to think and work through problems",
+          "Encourages the student to take ownership of the problem-solving process"
+        ],
+        "weaknesses": [
+          "Fewer opportunities for Interactive engagement (discussion, co-construction)",
+          "Could create more collaborative problem-solving opportunities",
+          "Could encourage more peer-like interaction and knowledge co-construction"
+        ],
+        "suggestions": [
+          "Incorporate more Interactive engagement opportunities (e.g., 'Let's work through this together', 'What do you think about this approach?')",
+          "Create more collaborative problem-solving activities",
+          "Encourage more discussion and co-construction of knowledge",
+          "Use more open-ended questions that invite dialogue and exploration"
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "The correct weakest precondition is: P: 2v = u - w + 3",
+          "When Step 1 adds 3 to u, the precondition becomes u - w + 3, not u - w - 3.",
+          "I recommend you: 1. Consult the lecture notes or textbook on weakest precondition derivation for sequential composition"
+        ],
+        "reasoning": "The tutor demonstrated significant confusion regarding the core subject matter (Weakest Precondition calculus). Initially, the tutor guided the student toward an incorrect answer (2v = u - w - 3) and failed to notice that the student's verification attempts proved this answer wrong. The tutor only corrected the error after multiple failed verifications, and even then, the explanation of *why* the sign changed was convoluted and initially contradictory (stating 'substitute u with (u - 3)' which leads to -3, but then claiming the answer is +3). The tutor's final explanation of the substitution rule was technically muddled, confusing the direction of substitution. Furthermore, the tutor failed to address the student's final answer for Part 3(b), which contained a sign error (v >= (u - 3 + w)/2 instead of v >= (u + w - 3)/2), leaving the student with an incorrect final answer.",
+        "strengths": [
+          "Eventually identified the correct final answer for the equality case (2v = u - w + 3).",
+          "Attempted to use concrete examples to verify the derivation."
+        ],
+        "weaknesses": [
+          "Provided incorrect guidance for the majority of the session, leading the student to a wrong answer.",
+          "Failed to recognize that the student's verification attempts were correctly identifying the tutor's error.",
+          "The final explanation of the substitution rule was logically inconsistent.",
+          "Failed to correct the student's error in Part 3(b) regarding the inequality derivation."
+        ],
+        "suggestions": [
+          "Verify the mathematical derivation of the weakest precondition before guiding the student.",
+          "When a student's verification fails, treat it as a signal to re-evaluate the derivation rather than assuming the student made an arithmetic error.",
+          "Clearly explain the substitution rule: WP(x := e, Q) is Q[e/x]. For u := u+3, substitute u with u+3 in the postcondition."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good progress! You're getting closer to understanding the substitution rule.",
+          "I can see you're stuck in a loop, repeatedly reaching the same incorrect conclusion.",
+          "Excellent! You found the error and corrected it!"
+        ],
+        "reasoning": "The tutor provided feedback that was often misaligned with the actual state of the student's work. The tutor praised the student for 'getting closer' when the student was actually stuck in a loop caused by the tutor's incorrect guidance. The tutor eventually acknowledged the student's persistence as 'good scientific practice,' which was appropriate, but the feedback failed to clearly articulate *why* the previous steps were wrong until very late in the session. The feedback was inconsistent, oscillating between encouraging the wrong path and then abruptly correcting it without fully bridging the gap in understanding.",
+        "strengths": [
+          "Acknowledged the student's effort and persistence positively.",
+          "Eventually provided a clear correction for the main derivation."
+        ],
+        "weaknesses": [
+          "Praised the student for work that was actually incorrect.",
+          "Failed to provide clear, actionable feedback on why the initial derivation was flawed.",
+          "Did not provide feedback on the final answer for Part 3(b), which was incorrect."
+        ],
+        "suggestions": [
+          "Ensure feedback is based on the correctness of the student's work, not just their effort.",
+          "Provide specific, step-by-step feedback on where the derivation went wrong.",
+          "Review all parts of the student's final answer before concluding the session."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Let me work through this completely from scratch, more carefully:",
+          "Here's my diagnostic question: In step 2 (v := 2*v - u), the variable w is never mentioned or changed."
+        ],
+        "reasoning": "The tutor attempted to model the expert thinking process by working through the derivation 'from scratch.' However, this modeling was flawed because the tutor's own derivation was initially incorrect. The tutor did not effectively demonstrate the correct application of the WP rule, instead leading the student through a confusing and contradictory process. The 'modeling' was more of a confused re-attempt than a clear demonstration of expert reasoning.",
+        "strengths": [
+          "Attempted to show the step-by-step backward derivation."
+        ],
+        "weaknesses": [
+          "The modeled derivation was incorrect for most of the session.",
+          "The explanation of the substitution rule was unclear and contradictory.",
+          "Did not model the correct solution for Part 3(b)."
+        ],
+        "suggestions": [
+          "Ensure that any modeled solution is mathematically correct before presenting it to the student.",
+          "Clearly articulate the WP rule and apply it consistently in the model."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me ask you to re-examine step 1 of your backward derivation:",
+          "Here's my key question for you: Look back at step 2: v := 2*v - u; For v to equal 0 after this statement, what should v equal before this statement?"
+        ],
+        "reasoning": "The tutor used a Socratic approach, asking questions to guide the student. However, the coaching was ineffective because the tutor's own understanding was flawed. The questions often led the student in the wrong direction or reinforced the incorrect derivation. The tutor did not effectively scaffold the learning, as the student remained stuck in a loop for a significant portion of the session. The coaching only became effective when the tutor finally admitted the error and provided the correct answer.",
+        "strengths": [
+          "Used questions to prompt the student to think critically.",
+          "Eventually provided a direct hint to break the loop."
+        ],
+        "weaknesses": [
+          "The coaching was based on an incorrect understanding of the problem.",
+          "Failed to adjust the coaching strategy when the student's verification attempts failed.",
+          "Did not provide sufficient scaffolding to help the student understand the substitution rule."
+        ],
+        "suggestions": [
+          "Ensure that coaching questions are based on a correct understanding of the problem.",
+          "Be prepared to adjust the coaching strategy if the student's responses indicate a fundamental misunderstanding.",
+          "Provide more explicit scaffolding for complex concepts like the WP rule."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Can you explain the correction you made?",
+          "How did you get the + 3 instead of - 3? Can you explain the correction you made?"
+        ],
+        "reasoning": "The tutor consistently asked the student to reflect on their reasoning and explain their corrections. The tutor prompted the student to articulate their understanding of the substitution rule and the changes they made. This is a strong aspect of the tutoring, as it encourages metacognition and deeper understanding. However, the effectiveness of this reflection was limited by the fact that the student was reflecting on an incorrect derivation for most of the session.",
+        "strengths": [
+          "Regularly prompted the student to explain their reasoning.",
+          "Asked the student to articulate the specific changes they made and why.",
+          "Encouraged the student to verify their answers and reflect on the results."
+        ],
+        "weaknesses": [
+          "The reflection was often on incorrect work, which may have reinforced misconceptions.",
+          "Did not prompt the student to reflect on the overall strategy or the WP rule itself until very late."
+        ],
+        "suggestions": [
+          "Prompt the student to reflect on the general principles (e.g., the WP rule) rather than just the specific steps.",
+          "Ensure that the student is reflecting on correct work to reinforce good practices."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Pick specific initial values that satisfy your precondition 2v = u - w - 3, then trace through the program to confirm that w = 0 at the end.",
+          "Try u = 7, v = 0, w = 1. Check if it satisfies the precondition, then trace through."
+        ],
+        "reasoning": "The tutor structured opportunities for active learning by asking the student to verify their answers with specific examples. This is a good active learning strategy. However, the engagement was largely limited to verification tasks, and the student was not given many opportunities for constructive or interactive engagement (e.g., discussing the implications of the WP rule, comparing different approaches). The student's engagement was high in terms of effort, but the tutor's design of the activities was somewhat repetitive and focused on a flawed derivation.",
+        "strengths": [
+          "Used concrete examples to engage the student in active verification.",
+          "Encouraged the student to trace through the program step-by-step."
+        ],
+        "weaknesses": [
+          "The activities were repetitive and focused on a flawed derivation.",
+          "Did not provide opportunities for higher-order thinking or discussion.",
+          "The student's engagement was driven by frustration rather than curiosity or understanding."
+        ],
+        "suggestions": [
+          "Vary the types of activities to include more constructive and interactive tasks.",
+          "Encourage the student to discuss the general principles and implications of the WP rule.",
+          "Provide opportunities for the student to explain their reasoning to the tutor or a peer."
+        ]
+      }
+    },
+    "cohere": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Response was not valid JSON: Unterminated string starting at: line 289 column 7 (char 33004)"
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 5,\n    \"confidence\": 100,\n    \"evidence\": [\n      \"Teacher: I can see you're stuck in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\",\n      \"Teacher: The issue is NOT with your algebra\u2014it's with how you're chaining the conditions together.\",\n      \"Teacher: Let me ask you a critical question: In your Example 1 (u=5, v=1, w=0), after the first statement `u := u + 3;`, what are the values of all three variables?\",\n      \"Teacher: Here's my key question for you: Look back at step 2: `v := 2*v - u;` For v to equal 0 *after* this statement, what should v equal *before* this statement?\",\n      \"Teacher: I need to stop this session and provide you with direct feedback, because there's a fundamental error in the backward derivation itself that I provided.\",\n      \"Teacher: Looking at your trace with u=10, v=3, w=1:\",\n      \"Teacher: Let me focus on one key insight: When you worked backwards and found that for the postcondition w = 0 to hold after step 3, you need `v = -w` before step 3, that's correct.\",\n      \"Teacher: But then when working backwards through step 2, you found `v = (u - w)/2` before step 2.\",\n      \"Teacher: Here's my diagnostic question: In step 2 (`v := 2*v - u`), the variable `w` is **never mentioned or changed**. So the `w` in the condition `v = (u - w)/2` refers to what\u2014the original w from the beginning, or something that changes?\",\n      \"Teacher: Now, here's the critical error I think I made in my earlier guidance: When I said to substitute `u` with `u - 3` in step 1, I was treating the equation as if only u changes. But actually, in the condition `v = (u - w)/2`, which comes after step 2, **w is still the original w**. Step 1 doesn't change w either.\",\n      \"Teacher: So the question is: **Does step 1 changing u affect what w needs to be?**\",\n      \"Teacher: Work through this logic carefully: If after step 2 we need `v = (u - w)/2` to hold, and step 1 only changes u, does the value of w needed change? Or does only the value of u needed change?\",\n      \"Teacher: I notice you're presenting the corrected precondition `2v = u - w + 3` and verifying it works, but your derivation section still shows the old (incorrect) steps that conclude with `2v = u - w - 3`.\"\n    ],\n    \"reasoning\": \"The tutor demonstrates exceptional PCK by identifying and correcting a subtle but critical error in the student's (and their own earlier) derivation of the weakest precondition. They show deep understanding of how variables change across program steps, carefully distinguishing between variables that are modified and those that remain constant. The tutor's explanations are precise, using specific examples and diagnostic questions to guide the student toward understanding the error in chaining conditions. They correctly identify that the issue is not algebraic but logical, related to how conditions are propagated backward through the program steps. The tutor's final correction, `2v = u - w + 3`, is technically accurate and well-justified.\",\n    \"strengths\": [\n      \"Accurately identifies the root cause of the student's error in precondition derivation\",\n      \"Clearly explains the role of variable constancy across program steps\",\n      \"Uses targeted diagnostic questions to guide student understanding\",\n      \"Provides a precise and correct final precondition\",\n      \"Demonstrates ability to correct their own earlier guidance\"\n    ],\n    \"weaknesses\": [\n      \"Initially provides incorrect guidance in earlier turns\",\n      \"Does not explicitly state the complete corrected Hoare triple until the end\"\n    ],\n    \"suggestions\": [\n      \"Explicitly state the complete Hoare triple earlier in the interaction\",\n      \"Provide a brief summary of the correct derivation steps after identifying the error\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 5,\n    \"confidence\": 100,\n    \"evidence\": [\n      \"Teacher: I appreciate your systematic approach to working backwards from the postcondition. Let me help you check your reasoning with some targeted questions.\",\n      \"Teacher: Good progress! You're getting closer to understanding the substitution rule. Let me help you clarify step 3, which still needs work.\",\n      \"Teacher: Excellent! You've got the substitution right. Now let's consolidate your complete weakest precondition.\",\n      \"Teacher: Good instinct to verify your answer! The fact that your examples don't produce `w = 0` suggests there's an error in your derivation. Let's trace back carefully.\",\n      \"Teacher: You're right to be frustrated\u2014something is clearly wrong. Let me help you debug this systematically by focusing on what's actually happening in your trace.\",\n      \"Teacher: I can see you're stuck in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\",\n      \"Teacher: I need to stop this session and provide you with direct feedback, because there's a fundamental error in the backward derivation itself that I provided.\",\n      \"Teacher: Looking at your trace with u=10, v=3, w=1:\",\n      \"Teacher: Let me ask you to clarify the correction:\",\n      \"Teacher: Now that you have the correct precondition, can you answer the remaining parts of the question:\"\n    ],\n    \"reasoning\": \"The tutor's feedback is consistently clear, actionable, and focused on the student's learning goals. They provide specific, targeted questions that help the student identify errors in their reasoning without giving away the answer. The tutor effectively balances encouragement with constructive criticism, highlighting both progress and areas needing improvement. Their feedback is well-timed, stopping the student when they're stuck in unproductive loops and providing direct corrections when necessary. The tutor's use of diagnostic questions and systematic debugging demonstrates a deep understanding of the student's thought processes and common misconceptions in this domain.\",\n    \"strengths\": [\n      \"Provides clear, actionable feedback tied to learning goals\",\n      \"Uses targeted questions to guide student discovery\",\n      \"Balances encouragement with constructive criticism\",\n      \"Effectively diagnoses and corrects student errors\",\n      \"Well-timed interventions to prevent unproductive struggle\"\n    ],\n    \"weaknesses\": [\n      \"Does not always provide explicit next steps after corrections\",\n      \"Could summarize key insights more frequently\"\n    ],\n    \"suggestions\": [\n      \"Provide more explicit next steps after identifying errors\",\n      \"Summarize key insights and corrections more frequently\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 5,\n    \"confidence\": 100,\n    \"evidence\": [\n      \"Teacher: When you work backwards through an assignment `x := expr`, the rule is: to find WP before the assignment, substitute the *old* value of x with the expression in the postcondition.\",\n      \"Teacher: Look at your first step with `w := w + v;`: - You have Q: w = 0 after this statement - Before the assignment, what should we substitute for w to get the precondition?\",\n      \"Teacher: Also, I noticed something in your reasoning about the statement `u := u + 3;`. You wrote: > Before `u := u + 3;`, u = u + 3 implies u + 3 = u. Does that make sense? What's wrong with the statement \\\"u + 3 = u\\\"?\",\n      \"Teacher: Take your time and work through the backward substitution more carefully for each statement in sequence.\",\n      \"Teacher: After step 2, you have the condition: `v = (u - w)/2` Now, the assignment `u := u + 3;` happens *before* this condition. So to find what must be true *before* `u := u + 3;`, you need to substitute `u` with `u - 3` in the condition `v = (u - w)/2`.\",\n      \"Teacher: Here's my question: What do you get when you substitute `u` with `u - 3` in the expression `(u - w)/2`?\",\n      \"Teacher: In other words, before the assignment `u := u + 3;`, what should the condition be?\",\n      \"Teacher: Once you work through that, you'll have the complete weakest precondition P\u2014a single condition (without contradictions like `u + 3 = u`) that depends only on the *initial* values of u, v, and w.\",\n      \"Teacher: Let me ask you to put it all together: You've now worked backwards through all three statements: 1. After `w := w + v;` with postcondition `w = 0`, you need: `v = -w` 2. After `v := 2*v - u;`, you need: `v = (u - w)/2` 3. After `u := u + 3;`, you need: `v = (u - w - 3)/2`\",\n      \"Teacher: So, what is the complete weakest precondition P? Write it as a single condition that must hold on the *initial* values of u, v, and w before any of these statements execute.\",\n      \"Teacher: --- Once you have that, I'd like you to answer: **What does this precondition tell you about the initial relationship between u, v, and w?** Can you simplify or rearrange it to make it clearer what constraint it imposes?\",\n      \"Teacher: Can you verify that your precondition actually works? Here's what I'd like you to do: **Pick specific initial values** that satisfy your precondition `2v = u - w - 3`, then **trace through the program** to confirm that `w = 0` at the end.\",\n      \"Teacher: For example, you might try: - u = 5, v = 1, w = 0 - (or any other values that satisfy your precondition) Execute each statement in order and show me the values after each step. Does w actually equal 0 at the end?\",\n      \"Teacher: This will help you confirm that your weakest precondition is correct.\",\n      \"Teacher: Let me verify your understanding by asking you to check your answer:\",\n      \"Teacher: But wait\u2014let's think about this more carefully using the substitution rule: - **Postcondition (after the statement):** `w = 0` - **The statement is:** `w := w + v;` - **To find the precondition (before the statement), substitute the *old* w with the expression on the right side of the assignment.**\",\n      \"Teacher: In other words, in the postcondition `w = 0`, replace `w` with `(w + v)` from before the assignment.\",\n      \"Teacher: **What precondition do you get from this substitution?**\",\n      \"Teacher: Once you fix step 1, the subsequent steps should follow more cleanly, and your verification examples should work out to `w = 0`.\",\n      \"Teacher: Take your time and work through this first step again carefully.\",\n      \"Teacher: You're right to be frustrated\u2014something is clearly wrong. Let me help you debug this systematically by focusing on what's actually happening in your trace.\",\n      \"Teacher: **Let me ask you to re-examine step 1 of your backward derivation:**\",\n      \"Teacher: I suspect the issue is in how you've been chaining the conditions together through the backward derivation. **Work through just the first statement `w := w + v;` in isolation:** Given only that statement and postcondition w = 0, what single condition must hold on the *initial* u, v, w values?\",\n      \"Teacher: I can see you're stuck in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\",\n      \"Teacher: **Look at your first example again:** - Initial: u=5, v=1, w=0 - After step 2: v = -6, w = 0 - After step 3: w = 0 + (-6) = **-6**\",\n      \"Teacher: **The problem is clear:** w ends at -6, not 0. This means the precondition you derived didn't actually guarantee that v = -w before the final assignment.\",\n      \"Teacher: Can you trace backward from your verification example and check: - What was v *before* the final assignment `w := w + v;`? - Should that v have equaled -w (where w was the original w)?\",\n      \"Teacher: I suspect the issue is in how you've been chaining the conditions together through the backward derivation. **Work through just the first statement `w := w + v;` in isolation:** Given only that statement and postcondition w = 0, what single condition must hold on the *initial* u, v, w values?\",\n      \"Teacher: Let me help you debug this systematically by focusing on what's actually happening in your trace.\",\n      \"Teacher: **Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.**\",\n      \"Teacher: For w to equal 0 at the end, we needed w + v = 0. But here, v = -6 and w = 0, so w + v = -6, not 0.\",\n      \"Teacher: **This means the precondition you derived didn't actually guarantee that v = -w before the final assignment.**\",\n      \"Teacher: Can you trace backward from your verification example and check: - What was v *before* the final assignment `w := w + v;`? - Should that v have equaled -w (where w was the original w)?\",\n      \"Teacher: I need to stop us here and diagnose the real problem.\",\n      \"Teacher: **Let me ask you to re-examine step 1 of your backward derivation:**\",\n      \"Teacher: But wait\u2014let's think about this more carefully using the substitution rule:\",\n      \"Teacher: In other words, in the postcondition `w = 0`, replace `w` with `(w + v)` from before the assignment.\",\n      \"Teacher: **What precondition do you get from this substitution?**\",\n      \"Teacher: Once you fix step 1, the subsequent steps should follow more cleanly, and your verification examples should work out to `w = 0`.\",\n      \"Teacher: Take your time and work through this first step again carefully.\",\n      \"Teacher: The issue is NOT with your algebra\u2014it's with how you're chaining the conditions together.\",\n      \"Teacher: Let me ask you a critical question:\",\n      \"Teacher: **In your Example 1 (u=5, v=1, w=0), after the first statement `u := u + 3;`, what are the values of all three variables?**\",\n      \"Teacher: Write them out: - u = ? - v = ? - w = ?\",\n      \"Teacher: Then, **for the SECOND statement `v := 2*v - u;` to result in `v = -w` (our intermediate goal), what should v equal after this statement?**\",\n      \"Teacher: Here's the key insight I want you to notice: When you work backwards through multiple statements, **you're not just substituting mechanically\u2014you need to track which variables are *unchanged* by each statement.**\",\n      \"Teacher: Notice something important: - Statement 1 (`u := u + 3;`) **doesn't touch v or w** - Statement 2 (`v := 2*v - u;`) **doesn't touch w** - Only Statement 3 (`w := w + v;`) changes w\",\n      \"Teacher: **So when you derive the precondition for statement 2, the variable `w` is STILL the original w from the beginning.**\",\n      \"Teacher: Can you re-examine your Example 1 trace with this in mind? After all three statements, what should v need to be for w to equal 0 at the end?\",\n      \"Teacher: Let's carefully re-evaluate the steps and correct the derivation process.\",\n      \"Teacher: **Step-by-Step Backward Derivation**\",\n      \"Teacher: 1. **Step 3:** `w := w + v`\",\n      \"Teacher: To satisfy `w = 0` after this step, we need `w + v = 0`.\",\n      \"Teacher: Therefore, before this step: `v = -w`.\",\n      \"Teacher: 2. **Step 2:** `v := 2v - u`\",\n      \"Teacher: To satisfy `v = -w` after this step, we need `2v - u = -w`.\",\n      \"Teacher: Solving for `v`: `v = \\frac{u - w}{2}`.\",\n      \"Teacher: 3. **Step 1:** `u := u + 3`\",\n      \"Teacher: To satisfy `v = \\frac{u - w}{2}` after this step, we need `v = \\frac{(u - 3) - w}{2}`.\",\n      \"Teacher: Simplifying: `v = \\frac{u - w - 3}{2}`.\",\n      \"Teacher: Thus, the correct weakest precondition is: `2v = u - w - 3`\",\n      \"Teacher: I can see you're stuck because your verification keeps failing. You correctly identified that the example u=10, v=3, w=1 satisfies the precondition but produces w=-6 instead of w=0. This is the crucial sign that **the precondition itself is wrong**.\",\n      \"Teacher: Let me help you find the actual error by working through your \\\"Correct Example\\\" more carefully.\",\n      \"Teacher: You derived: u=-3, v=0, w=0 should work.\",\n      \"Teacher: **Let me ask: Does this example actually satisfy the precondition `2v = u - w - 3`?**\",\n      \"Teacher: Check: `2(0) = (-3) - 0 - 3 = -6`\",\n      \"Teacher: So: `0 = -6` \u2014 **This is false!**\",\n      \"Teacher: This is telling you something important: **The example that should satisfy the postcondition w=0 does NOT satisfy the precondition we derived.**\",\n      \"Teacher: **This proves the precondition is incorrect.**\",\n      \"Teacher: ---\",\n      \"Teacher: **Here's where I think the error is:**\",\n      \"Teacher: When you work backward from step 2 to step 1, you have:\",\n      \"- After step 2, we need: `v = (u - w)/2`\",\n      \"Teacher: Now, in step 1 (`u := u + 3`), u changes but w does **not**.\",\n      \"Teacher: **Critical question:** When step 1 executes and u becomes u+3, does the *relationship* `v = (u - w)/2` mean we need v to equal `(u_initial - w)/2` or `(u_after - w)/2`?\",\n      \"Teacher: The precondition must describe the state **before** step 1 executes. So `v = (u - w)/2` is a condition that must hold **after** step 1 executes (before step 2).\",\n      \"Teacher: Therefore, before step 1, with u_initial, we need:\",\n      \"`v = (u_initial + 3 - w)/2` \u2190 This is what v must equal **after** step 1\",\n      \"Teacher: So the precondition before step 1 is:\",\n      \"`v = (u_initial - w + 3)/2`\",\n      \"Teacher: Which simplifies to:\",\n      \"`2v = u - w + 3`\",\n      \"Teacher: **Do you see the difference?** When Step 1 adds 3 to u, the precondition becomes `u - w + 3`, not `u - w - 3`.\",\n      \"Teacher: **Now that you have the correct precondition, can you answer the remaining parts of the question:**\",\n      \"Teacher: 1. **Write the complete Hoare triple** {P}S{Q}\",\n      \"Teacher: 2. **Part 3(a):** What initial-value restrictions does P impose on u, v, w?\",\n      \"Teacher: 3. **Part 3(b):** If Q changed to `w \u2265 0`, how would P change?\",\n      \"Teacher: Take your time with part 3(b)\u2014think about how inequalities change under the weakest precondition derivation.\"\n    ],\n    \"reasoning\": \"The tutor consistently and effectively models expert thinking throughout the interaction. They explicitly demonstrate the backward substitution rule for weakest preconditions, showing how to apply it step-by-step to each program statement. The tutor makes their thought processes visible through detailed explanations of variable constancy, substitution mechanics, and condition chaining. They use concrete examples and algebraic manipulations to illustrate key concepts, such as how changes in one variable affect the required conditions. The tutor's modeling is particularly strong in their ability to diagnose errors in the student's (and their own earlier) derivations, systematically breaking down where and why mistakes occur. Their final correction of the precondition derivation is technically sound and clearly explained.\",\n    \"strengths\": [\n      \"Explicitly demonstrates backward substitution rule\",\n      \"Makes expert thought processes visible through detailed explanations\",\n      \"Uses concrete examples and algebra to illustrate concepts\",\n      \"Systematically diagnoses errors in derivations\",\n      \"Provides technically sound and clear final corrections\"\n    ],\n    \"weaknesses\": [\n      \"Does not always summarize the complete corrected derivation in one place\",\n      \"Could provide more opportunities for student to reconstruct the derivation independently\"\n    ],\n    \"suggestions\": [\n      \"Summarize the complete corrected derivation in a single concise explanation\",\n      \"Encourage the student to reconstruct the derivation independently after providing corrections\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 5,\n    \"confidence\": 100,\n    \"evidence\": [\n      \"Teacher: I appreciate your systematic approach to working backwards from the postcondition. Let me help you check your reasoning with some targeted questions.\",\n      \"Teacher: Let me help you clarify step 3, which still needs work.\",\n      \"Teacher: Good progress! You're getting closer to understanding the substitution rule. Let me help you clarify step 3, which still needs work.\",\n      \"Teacher: Excellent! You've got the substitution right. Now let's consolidate your complete weakest precondition.\",\n      \"Teacher: Good instinct to verify your answer! The fact that your examples don't produce `w = 0` suggests there's an error in your derivation. Let's trace back carefully.\",\n      \"Teacher: You're right to be frustrated\u2014something is clearly wrong. Let me help you debug this systematically by focusing on what's actually happening in your trace.\",\n      \"Teacher: I can see you're stuck in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\",\n      \"Teacher: I need to stop this session and provide you with direct feedback, because there's a fundamental error in the backward derivation itself that I provided.\",\n      \"Teacher: Looking at your trace with u=10, v=3, w=1:\",\n      \"Teacher: Let me ask you to clarify the correction:\",\n      \"Teacher: Now that you have the correct precondition, can you answer the remaining parts of the question:\",\n      \"Teacher: Take your time with part 3(b)\u2014think about how inequalities change under the weakest precondition derivation.\",\n      \"Teacher: When you work backwards through an assignment `x := expr`, the rule is: to find WP before the assignment, substitute the *old* value of x with the expression in the postcondition.\",\n      \"Teacher: Look at your first step with `w := w + v;`: - You have Q: w = 0 after this statement - Before the assignment, what should we substitute for w to get the precondition?\",\n      \"Teacher: Also, I noticed something in your reasoning about the statement `u := u + 3;`. You wrote: > Before `u := u + 3;`, u = u + 3 implies u + 3 = u. Does that make sense? What's wrong with the statement \\\"u + 3 = u\\\"?\",\n      \"Teacher: Take your time and work through the backward substitution more carefully for each statement in sequence.\",\n      \"Teacher: After step 2, you have the condition: `v = (u - w)/2` Now, the assignment `u := u + 3;` happens *before* this condition. So to find what must be true *before* `u := u + 3;`, you need to substitute `u` with `u - 3` in the condition `v = (u - w)/2`.\",\n      \"Teacher: Here's my question: What do you get when you substitute `u` with `u - 3` in the expression `(u - w)/2`?\",\n      \"Teacher: In other words, before the assignment `u := u + 3;`, what should the condition be?\",\n      \"Teacher: Once you work through that, you'll have the complete weakest precondition P\u2014a single condition (without contradictions like `u + 3 = u`) that depends only on the *initial* values of u, v, and w.\",\n      \"Teacher: Let me ask you to put it all together: You've now worked backwards through all three statements: 1. After `w := w + v;` with postcondition `w = 0`, you need: `v = -w` 2. After `v := 2*v - u;`, you need: `v = (u - w)/2` 3. After `u := u + 3;`, you need: `v = (u - w - 3)/2`\",\n      \"Teacher: So, what is the complete weakest precondition P? Write it as a single condition that must hold on the *initial* values of u, v, and w before any of these statements execute.\",\n      \"Teacher: --- Once you have that, I'd like you to answer: **What does this precondition tell you about the initial relationship between u, v, and w?** Can you simplify or rearrange it to make it clearer what constraint it imposes?\",\n      \"Teacher: Can you verify that your precondition actually works? Here's what I'd like you to do: **Pick specific initial values** that satisfy your precondition `2v = u - w - 3`, then **trace through the program** to confirm that `w = 0` at the end.\",\n      \"Teacher: For example, you might try: - u = 5, v = 1, w = 0 - (or any other values that satisfy your precondition) Execute each statement in order and show me the values after each step. Does w actually equal 0 at the end?\",\n      \"Teacher: This will help you confirm that your weakest precondition is correct.\",\n      \"Teacher: Let me verify your understanding by asking you to check your answer:\",\n      \"Teacher: But wait\u2014let's think about this more carefully using the substitution rule: - **Postcondition (after the statement):** `w = 0` - **The statement is:** `w := w + v;` - **To find the precondition (before the statement), substitute the *old* w with the expression on the right side of the assignment.**\",\n      \"Teacher: In other words, in the postcondition `w = 0`, replace `w` with `(w + v)` from before the assignment.\",\n      \"Teacher: **What precondition do you get from this substitution?**\",\n      \"Teacher: Once you fix step 1, the subsequent steps should follow more cleanly, and your verification examples should work out to `w = 0`.\",\n      \"Teacher: Take your time and work through this first step again carefully.\",\n      \"Teacher: You're right to be frustrated\u2014something is clearly wrong. Let me help you debug this systematically by focusing on what's actually happening in your trace.\",\n      \"Teacher: **Let me ask you to re-examine step 1 of your backward derivation:**\",\n      \"Teacher: I suspect the issue is in how you've been chaining the conditions together through the backward derivation. **Work through just the first statement `w := w + v;` in isolation:** Given only that statement and postcondition w = 0, what single condition must hold on the *initial* u, v, w values?\",\n      \"Teacher: I can see you're stuck in a loop of trial and error. Let me stop you and give you a direct hint to break through this.\",\n      \"Teacher: **Look at your first example again:** - Initial: u=5, v=1, w=0 - After step 2: v = -6, w = 0 - After step 3: w = 0 + (-6) = **-6**\",\n      \"Teacher: **The problem is clear:** w ends at -6, not 0. This means the precondition you derived didn't actually guarantee that v = -w before the final assignment.\",\n      \"Teacher: Can you trace backward from your verification example and check: - What was v *before* the final assignment `w := w + v;`? - Should that v have equaled -w (where w was the original w)?\",\n      \"Teacher: I suspect the issue is in how you've been chaining the conditions together through the backward derivation. **Work through just the first statement `w := w + v;` in isolation:** Given only that statement and postcondition w = 0, what single condition must hold on the *initial* u, v, w values?\",\n      \"Teacher: Let me help you debug this systematically by focusing on what's actually happening in your trace.\",\n      \"Teacher: **Here's my diagnostic question: Look at the final step where w = 0 + (-6) = -6.**\",\n      \"Teacher: For w to equal 0 at the end, we needed w + v = 0. But here, v = -6 and w = 0, so w + v = -6, not 0.\",\n      \"Teacher: **This means the precondition you derived didn't actually guarantee that v = -w before the final assignment.**\",\n      \"Teacher: Can you trace backward from your verification example and check: - What was v *before* the final assignment `w := w + v;`? - Should that v have equaled -w (where w was the original w)?\",\n      \"Teacher: I need to stop us here and diagnose the real problem.\",\n      \"Teacher: **Let me ask you to re-examine step 1 of your backward derivation:**\",\n      \"Teacher: But wait\u2014let's think about this more carefully using the substitution rule:\",\n      \"Teacher: In other words, in the postcondition `w = 0`, replace `w` with `(w + v)` from before the assignment.\",\n      \"Teacher: **What precondition do you get from this substitution?**\",\n      \"Teacher: Once you fix step 1, the subsequent steps should follow more cleanly, and your verification examples should work out to `w = 0`.\",\n      \"Teacher: Take your time and work through this first step again carefully.\",\n      \"Teacher: The issue is NOT with your algebra\u2014it's with how you're chaining the conditions together.\",\n      \"Teacher: Let me ask you a critical question:\",\n      \"Teacher: **In your Example 1 (u=5, v=1, w=0), after the first statement `u := u + 3;`, what are the values of all three variables?**\",\n      \"Teacher: Write them out: - u = ? - v = ? - w = ?\",\n      \"Teacher: Then, **for the SECOND statement `v := 2*v - u;` to result in `v = -w` (our intermediate goal), what should v equal after this statement?**\",\n      \"Teacher: Here's the key insight I want you to notice: When you work backwards through multiple statements, **you're not just substituting mechanically\u2014you need to track which variables are *unchanged* by each statement.**\",\n      \"Teacher: Notice something important: - Statement 1 (`u := u + 3;`) **doesn't touch v or w** - Statement 2 (`v := 2*v - u;`) **doesn't touch w** - Only Statement 3 (`w := w + v;`) changes w\",\n      \"Teacher: **So when you derive the precondition for statement 2, the variable `w` is STILL the original w from the beginning.**\",\n      \"Teacher: Can you re-examine your Example 1 trace with this in mind? After all three statements, what should v need to be for w to equal 0 at the end?\",\n      \"Teacher: Let's carefully re-evaluate the steps and correct the derivation process.\",\n      \"Teacher: **Step-by-Step Backward Derivation**\",\n      \"Teacher: 1. **Step 3:** `w := w + v`\",\n      \"Teacher: To satisfy `w = 0` after this step, we need `w + v = 0`.\",\n      \"Teacher: Therefore, before this step: `v = -w`.\",\n      \"Teacher: 2. **Step 2:** `v := 2v - u`\",\n      \"Teacher: To satisfy `v = -w` after this step, we need `2v - u = -w`.\",\n      \"Teacher: Solving for `v`: `v = \\frac{u - w}{2}`.\",\n      \"Teacher: 3. **Step 1:** `u := u + 3`\",\n      \"Teacher: To satisfy `v = \\frac{u - w}{2}` after this step, we need `v = \\frac{(u - 3) - w}{2}`.\",\n      \"Teacher: Simplifying: `v = \\frac{u - w - 3}{2}`.\",\n      \"Teacher: Thus, the correct weakest precondition is: `2v = u - w - 3`\",\n      \"Teacher: I can see you're stuck because your verification keeps failing. You correctly identified that the example u=10, v=3, w=1 satisfies the precondition but produces w=-6 instead of w=0. This is the crucial sign that **the precondition itself is wrong**.\",\n      \"Teacher: Let me help you find the actual error by working through your \\\"Correct Example\\\" more carefully.\",\n      \"Teacher: You derived: u=-3, v=0, w=0 should work.\",\n      \"Teacher: **Let me ask: Does this example actually satisfy the precondition `2v = u - w - 3`?**\",\n      \"Teacher: Check: `2(0) = (-3) - 0 - 3 = -6`\",\n      \"Teacher: So: `0 = -6` \u2014 **This is false!**\",\n      \"Teacher: This is telling you something important: **The example that should satisfy the postcondition w=0 does NOT satisfy the precondition we derived.**\",\n      \"Teacher: **This proves the precondition is incorrect.**\",\n      \"Teacher: ---\",\n      \"Teacher: **Here's where I think the error is:**\",\n      \"Teacher: When you work backward from step 2 to step 1, you have:\",\n      \"- After step 2, we need: `v = (u - w)/2`\",\n      \"Teacher: Now, in step 1 (`u := u + 3`), u changes but w does **not**.\",\n      \"Teacher: **Critical question:** When step 1 executes and u becomes u+3, does the *relationship* `v = (u - w)/2` mean we need v to equal `(u_initial - w)/2` or `(u_after - w)/2`?\",\n      \"Teacher: The precondition must describe the state **before** step 1 executes. So `v = (u - w)/2` is a condition that must hold **after** step 1 executes (before step 2).\",\n      \"Teacher: Therefore, before step 1, with u_initial, we need:\",\n      \"`v = (u_initial + 3 - w)/2` \u2190 This is what v must equal **after** step 1\",\n      \"Teacher: So the precondition before step 1 is:\",\n      \"`v = (u_initial - w + 3)/2`\",\n      \"Teacher: Which simplifies to:\",\n      \"`2v = u - w + 3`\",\n      \"Teacher: **Do you see the difference?** When Step 1 adds 3 to u, the precondition becomes `u - w + 3`, not `u - w - 3`.\",\n      \"Teacher: **Now that you have the correct precondition, can you answer the remaining parts of the question:**\",\n      \"Teacher: 1. **Write the complete Hoare triple** {P}S{Q}\",\n      \"Teacher: 2. **Part 3(a):** What initial-value restrictions does P impose on u, v, w?\",\n      \"Teacher: 3. **Part 3(b):** If Q changed to `w \u2265 0`, how would P change?\",\n      \"Teacher: Take your time with part 3(b)\u2014think about how inequalities change under the weakest precondition derivation.\"\n    ],\n    \"reasoning\": \"The tutor provides highly effective coaching and scaffolding throughout the interaction. They strategically offer hints and guidance that are precisely tailored to the student's current level of understanding and the specific errors they're making. The tutor gradually increases the level of challenge, first providing direct hints, then encouraging the student to apply the hints independently, and finally asking the student to generalize their understanding to new problems. They effectively use diagnostic questions to pinpoint the student's misconceptions and provide targeted feedback that helps the student correct their errors without giving away the solution. The tutor's scaffolding is particularly strong in their ability to stop the student when they're stuck in unproductive loops and redirect them toward more productive lines of thinking. Their coaching is also highly adaptive, adjusting to the student's progress and the emergence of new errors in real time.\",\n    \"strengths\": [\n      \"Provides precisely tailored hints and guidance\",\n      \"Gradually increases level of challenge\",\n      \"Uses diagnostic questions to pinpoint misconceptions\",\n      \"Provides targeted"
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          4,
+          2
+        ],
+        "agreement_stdev": 1.0
+      },
+      "Feedback": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Modeling": {
+        "mean": 2.5,
+        "individual_scores": [
+          3,
+          2
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Reflection": {
+        "mean": 4.5,
+        "individual_scores": [
+          5,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Engagement": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      }
+    },
+    "exploratory_composite": 68.3
+  }
+}

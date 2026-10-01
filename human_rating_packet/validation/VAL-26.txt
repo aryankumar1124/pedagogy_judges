@@ -1,0 +1,380 @@
+EPISODE CODE: VAL-26
+
+PROBLEM STATEMENT:
+Consider the following program fragment:
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+1. Hoare Triple Construction: Define a Hoare triple {P}S{Q}, where S is the program
+above. Let the postcondition be Q : w = 0. Construct a suitable precondition P such that
+the triple is valid.
+2. Weakest Precondition (WP) Derivation: Compute the weakest precondition step by
+step, starting from Q : w = 0.
+3. Program Reasoning:
+(a) What initial-value restrictions does the weakest precondition impose on u, v, w?
+(b) If the postcondition were changed to Q : w ≥ 0, how would the weakest precondition
+change?
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a7_q3
+Grading rationale: A7 Q3 requires the official WP equality, equivalent >= variant, backward derivation evidence, and initial-restriction statement.
+Required elements correctly addressed: official equality form w = u - 2v + 3 or equivalent; initial-value restriction or paired final Hoare/WP answer
+Required elements missing or incorrect: official inequality form w >= u - 2v + 3 or equivalent; backward WP step after w assignment or paired final Hoare/WP answer; backward WP step before v assignment or paired final Hoare/WP answer
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: 1. **Hoare Triple Construction**:  
+   The postcondition is $ w = 0 $. Working backward:  
+   - After $ w := w + v $, the condition becomes $ w = -v $.  
+   - Before $ v := 2v - u $, this translates to $ w = -2v + u $.  
+   - Before $ u := u + 3 $, it becomes $ w + 2v - u = 3 $.  
+   **Precondition $ P $**: $ w + 2v - u = 3 $.  
+   **Hoare triple**: $ \{w + 2v - u = 3\} S \{w = 0\} $.  
+
+2. **Weakest Precondition (WP) Derivation**:  
+   - Start with $ Q: w = 0 $.  
+   - After $ w := w + v $: $ w = -v $.  
+   - After $ v := 2v - u $: $ w = -2v + u $.  
+   - After $ u := u + 3 $: $ w + 2v - u = 3 $.  
+   **WP**: $ w + 2v - u = 3 $.  
+
+3. **Program Reasoning**:  
+   (a) The weakest precondition $ w + 2v - u = 3 $ imposes that the initial values of $ u, v, w $ must satisfy this linear equation.  
+   (b) If $ Q $ becomes $ w \geq 0 $, the WP changes to $ w + 2v - u \geq 3 $, replacing equality with inequality.
+
+Teacher: Which part of the assignment prompt tells you to start from the postcondition and work backwards through the assignments (i.e., substitute the RHS of each assignment into the postcondition)? Quote or paraphrase that sentence, and say which assignment you undo first and why.
+
+Student: The assignment prompt says in part 2: "Compute the weakest precondition step by step, starting from Q: w = 0." This tells me to begin with the postcondition and work backward through the assignments.  
+
+The first assignment to undo is **w := w + v**, because when working backward, you reverse the order of execution. This assignment directly affects the postcondition (w = 0), so substituting its RHS (w + v) into the postcondition allows me to derive the condition before this step. Undoing it first ensures I trace the dependencies correctly from the postcondition upward.
+
+Teacher: Good—you're citing the right sentence and identified the last assignment to undo. Now, show the next backward step explicitly:
+
+After undoing w := w + v you had the predicate w + v = 0 (or w = −v). When you undo v := 2*v − u, which symbol do you replace, what do you replace it with, and what predicate do you get? Explain why that substitution is the correct one.
+
+Student: After undoing $ v := 2v - u $, I replace the symbol $ v $ in the current predicate $ w = -v $ with the expression $ 2v - u $ (the RHS of the assignment). This substitution gives the new predicate:  
+$$
+w = -(2v - u) \quad \text{or} \quad w = -2v + u.
+$$  
+**Why this is correct**:  
+When working backward, the substitution reverses the assignment. The assignment $ v := 2v - u $ means that the value of $ v $ after the assignment depends on its previous value. To undo it, we express the previous value of $ v $ (before the assignment) in terms of the current value. However, since we are moving backward through the assignments, we substitute the RHS of the assignment into the current predicate. This ensures the predicate reflects the condition that must have been true *before* the assignment was executed.
+
+Teacher: You're on the right track; one small wording clarification first. When you substitute for v you replace the occurrence of v that refers to the value after the assignment with the RHS 2*v - u, where the v and u in that RHS refer to their values before the assignment. Could you restate your earlier sentence more precisely using "post-" and "pre-" if helpful?
+
+Now do the next backward step: undo u := u + 3. Which symbol do you replace, what do you replace it with, and what predicate do you get? Explain briefly why that substitution is correct.
+
+Student: **Restating with "pre-" and "post-":**  
+When substituting for $ v $, I replace the **post-**assignment occurrence of $ v $ (i.e., the value of $ v $ after the assignment) with the RHS $ 2v - u $, where the $ v $ and $ u $ in the RHS refer to their **pre-**assignment values. This substitution ensures the predicate reflects the condition that must have been true *before* the assignment.  
+
+**Next backward step: Undo $ u := u + 3 $**  
+- **Symbol to replace:** $ u $ (the post-assignment value of $ u $ in the current predicate).  
+- **Replace with:** $ u - 3 $ (the pre-assignment value of $ u $, since $ u_{\text{post}} = u_{\text{pre}} + 3 $).  
+- **New predicate:** $ w + 2v - (u - 3) = 0 $, which simplifies to $ w + 2v - u + 3 = 0 $ or $ w + 2v - u = -3 $.  
+
+**Why this is correct:**  
+The assignment $ u := u + 3 $ increases $ u $ by 3. To reverse it, we subtract 3 from the post-assignment value of $ u $ to recover the pre-assignment value. Substituting $ u $ with $ u - 3 $ in the predicate ensures the condition reflects the state *before* the assignment, maintaining logical consistency.  
+
+**Final WP:** $ w + 2v - u = -3 $.
+
+Teacher: You replaced u with u - 3. Check that step: what equation relates the post-assignment u (call it u_post) to the pre-assignment u (u_pre) for u := u + 3? Based on that relation, should you substitute u by u + 3 or by u - 3 in the predicate w = -2v + u? 
+
+Please revise the substitution, give the resulting predicate, and briefly explain your reasoning.
+
+Student: The equation relating post-assignment $ u_{\text{post}} $ to pre-assignment $ u_{\text{pre}} $ for $ u := u + 3 $ is:  
+$$
+u_{\text{post}} = u_{\text{pre}} + 3 \quad \Rightarrow \quad u_{\text{pre}} = u_{\text{post}} - 3.
+$$  
+Since the predicate $ w = -2v + u $ refers to the **post-assignment** $ u $ (i.e., $ u_{\text{post}} $), we must replace $ u $ with the **pre-assignment** value $ u_{\text{pre}} = u_{\text{post}} - 3 $. This means substituting $ u $ with $ u - 3 $ in the predicate.  
+
+**Revised substitution**:  
+$$
+w = -2v + (u - 3) \quad \Rightarrow \quad w + 2v - u + 3 = 0 \quad \Rightarrow \quad w + 2v - u = -3.
+$$  
+**Reasoning**: The substitution correctly reverses the assignment $ u := u + 3 $ by expressing the pre-assignment $ u $ in terms of the post-assignment $ u $, ensuring the predicate reflects the state before the assignment.
+
+Teacher: You’ve mixed up which direction to substitute. Quick check: the current predicate before undoing u := u + 3 is w + 2v - u = 0 where u denotes the value after the assignment (u_post). You also wrote u_post = u_pre + 3.
+
+Which expression should you substitute for the occurrence of u in w + 2v - u = 0 to get the condition that must hold before u := u + 3 — u_pre + 3 or u_pre - 3? Do the substitution, simplify, and state the resulting predicate and your brief reasoning.
+
+Student: To determine the correct substitution for the predicate $ w + 2v - u = 0 $ (where $ u $ represents the value **after** the assignment $ u := u + 3 $, i.e., $ u_{\text{post}} $), we must express the condition **before** the assignment in terms of $ u_{\text{pre}} $.
+
+---
+
+### Step 1: Understand the Assignment
+The assignment is:
+$$
+u_{\text{post}} = u_{\text{pre}} + 3
+$$
+This means that the value of $ u $ after the assignment is 3 more than its value before the assignment.
+
+---
+
+### Step 2: Identify the Goal
+We are given the predicate:
+$$
+w + 2v - u = 0
+$$
+Here, $ u $ is $ u_{\text{post}} $, and we want to find the condition **before** the assignment. That is, we need to express this predicate in terms of $ u_{\text{pre}} $.
+
+---
+
+### Step 3: Substitute $ u_{\text{post}} $ with $ u_{\text{pre}} + 3 $
+Since $ u_{\text{post}} = u_{\text{pre}} + 3 $, we substitute $ u $ in the predicate with $ u_{\text{pre}} + 3 $:
+$$
+w + 2v - (u_{\text{pre}} + 3) = 0
+$$
+
+---
+
+### Step 4: Simplify the Expression
+$$
+w + 2v - u_{\text{pre}} - 3 = 0
+$$
+$$
+w + 2v - u_{\text{pre}} = 3
+$$
+
+---
+
+### Final Answer
+The correct substitution is to replace $ u $ (which is $ u_{\text{post}} $) with $ u_{\text{pre}} + 3 $. This results in the predicate:
+$$
+\boxed{w + 2v - u_{\text{pre}} = 3}
+$$
+
+**Reasoning**: By expressing the post-assignment value $ u_{\text{post}} $ in terms of the pre-assignment value $ u_{\text{pre}} $, we correctly transform the predicate to reflect the condition **before** the assignment $ u := u + 3 $.
+
+Teacher: Which exact sentence in the prompt tells you to start from the postcondition and work backwards? Quote or paraphrase it.
+
+Now, starting from the predicate w + 2v - u = 0 (where u is the post-assignment value), do the substitution u_post = u_pre + 3 explicitly and simplify the algebra to show the predicate that must hold before u := u + 3. Finally, state that precondition P using the original variable names (no _pre/_post) and explain in one short sentence why that P is the correct weakest precondition.
+
+Student: **Exact sentence from the prompt:**  
+"Compute the weakest precondition step by step, starting from Q: w = 0."  
+This explicitly instructs to begin with the postcondition and work backward through the assignments.  
+
+---
+
+**Substitution and Simplification:**  
+Starting with the predicate:  
+$$ w + 2v - u = 0 \quad \text{(where } u \text{ is the post-assignment value)} $$  
+
+Substitute $ u_{\text{post}} = u_{\text{pre}} + 3 $:  
+$$
+w + 2v - (u_{\text{pre}} + 3) = 0
+$$  
+Simplify:  
+$$
+w + 2v - u_{\text{pre}} - 3 = 0 \quad \Rightarrow \quad w + 2v - u_{\text{pre}} = 3
+$$  
+
+**Precondition $ P $:**  
+$$
+w + 2v - u = 3 \quad \text{(using original variable names)}
+$$  
+
+**Why this is correct:**  
+This predicate ensures that before executing $ u := u + 3 $, the values of $ u, v, w $ satisfy $ w + 2v - u = 3 $, which guarantees the postcondition $ w = 0 $ after all assignments. The substitution correctly reverses the assignment to trace dependencies backward.
+
+Teacher: Good—your final P is the candidate wp. Before we close this, check it by forward execution.
+
+Take arbitrary initial values u, v, w that satisfy P: w + 2v - u = 3. Now perform the program forwards, step by step:
+- compute u' after u := u + 3,
+- compute v' after v := 2*v - u (use the updated u'),
+- compute w' after w := w + v (use v').
+
+Show the algebraic simplification that yields w' = 0. Write the three intermediate expressions and the final simplification. This will confirm (or refute) that P implies the postcondition.
+
+(After you show that, we can discuss whether P is the weakest and then tackle parts 3(a)/(b).)
+
+Student: To confirm that the precondition $ P: w + 2v - u = 3 $ implies the postcondition $ w' = 0 $, we perform forward execution with arbitrary initial values satisfying $ P $, and derive the result algebraically.
+
+---
+
+### **Step 1: Choose Initial Values Satisfying $ P $**
+Let $ u = 1 $, $ v = 2 $, and solve for $ w $ using $ P $:
+$$
+w + 2v - u = 3 \Rightarrow w + 4 - 1 = 3 \Rightarrow w = 0.
+$$
+Initial values: $ u = 1 $, $ v = 2 $, $ w = 0 $.
+
+---
+
+### **Step 2: Forward Execution**
+
+1. **Update $ u $:**
+   $$
+   u' = u + 3 = 1 + 3 = 4.
+   $$
+
+2. **Update $ v $:**
+   $$
+   v' = 2v - u' = 2(2) - 4 = 4 - 4 = 0.
+   $$
+
+3. **Update $ w $:**
+   $$
+   w' = w + v' = 0 + 0 = 0.
+   $$
+
+**Result:** $ w' = 0 $, as required.
+
+---
+
+### **Step 3: General Algebraic Verification**
+
+Let the initial values satisfy $ P: w + 2v - u = 3 $.
+
+1. **Update $ u $:**
+   $$
+   u' = u + 3.
+   $$
+
+2. **Update $ v $:**
+   $$
+   v' = 2v - u' = 2v - (u + 3) = 2v - u - 3.
+   $$
+
+3. **Update $ w $:**
+   $$
+   w' = w + v' = w + (2v - u - 3) = (w + 2v - u) - 3.
+   $$
+
+From $ P $, we know $ w + 2v - u = 3 $. Substitute:
+$$
+w' = 3 - 3 = 0.
+$$
+
+---
+
+### **Conclusion**
+The precondition $ P: w + 2v - u = 3 $ guarantees that after executing the program, $ w' = 0 $. This confirms that $ P $ is a valid weakest precondition for the postcondition $ w = 0 $.
+
+Teacher: Your forward algebraic derivation was good. Now one step at a time:
+
+Using your general formula w' = (w + 2v - u) - 3, set the left-hand side equal to 0 and solve for the relation the initial variables must satisfy. Then in one short sentence explain why that shows P is the weakest precondition (i.e., why no strictly weaker condition can still guarantee w' = 0).
+
+Student: **Step-by-Step Derivation:**  
+Start with the derived formula:  
+$$
+w' = (w + 2v - u) - 3
+$$  
+Set $ w' = 0 $ (the postcondition):  
+$$
+(w + 2v - u) - 3 = 0
+$$  
+Solve for the initial variables:  
+$$
+w + 2v - u = 3
+$$  
+This is the precondition $ P $: $ w + 2v - u = 3 $.  
+
+**Why $ P $ is the Weakest Precondition:**  
+$ P $ is the minimal condition required to guarantee $ w' = 0 $ after execution. Any weaker condition (e.g., $ w + 2v - u \leq 3 $) would fail in some cases (e.g., if $ w + 2v - u = 2 $, then $ w' = -1 \neq 0 $). Thus, $ P $ is the weakest because it is both **necessary** (no weaker condition suffices) and **sufficient** (all initial states satisfying $ P $ produce $ w' = 0 $).
+
+Teacher: I don't see any remaining misconceptions in your derivation — your algebra checks out.
+
+Now tackle 3(a) briefly: In one short sentence, state the initial-value restriction imposed by the weakest precondition (what must hold of u, v, w before execution), and then write that restriction as a formula using the original variable names. After you post that, we'll move to part 3(b).
+
+Student: **Initial-value restriction imposed by the weakest precondition:**  
+Before execution, the variables must satisfy the equation $ w + 2v - u = 3 $ to ensure the postcondition $ w' = 0 $ is met after the program runs.  
+
+**Formula using original variable names:**  
+$$
+\boxed{w + 2v - u = 3}
+$$  
+
+**Explanation:**  
+This formula is the weakest precondition because it is the minimal requirement (no weaker condition would suffice) to guarantee that the postcondition $ w' = 0 $ holds after executing the program.
+
+Teacher: Good. Now do 3(b) stepwise.
+
+Start from Q: w ≥ 0. Undo the last assignment w := w + v first — which symbol do you replace, what do you replace it with, and what predicate do you get? Show that single substitution and your brief reasoning.
+
+Student: **Step-by-Step Substitution for Undoing the Last Assignment (w := w + v):**  
+Start with the postcondition $ Q: w \geq 0 $ (after the last assignment). To undo the assignment $ w := w + v $, replace the post-assignment $ w $ (in $ Q $) with its pre-assignment value $ w_{\text{pre}} $ plus $ v $. This gives:  
+$$
+w_{\text{pre}} + v \geq 0
+$$  
+**Reasoning:** The assignment $ w := w + v $ updates $ w $ to its pre-assignment value plus $ v $. To ensure $ w \geq 0 $ after the assignment, the pre-assignment value $ w_{\text{pre}} $ must satisfy $ w_{\text{pre}} + v \geq 0 $. This substitution correctly reverses the assignment to trace the condition backward.  
+
+**Resulting Predicate Before the Last Assignment:**  
+$$
+w + v \geq 0 \quad \text{(using original variable names, where $ w $ and $ v $ are values after step 2)}
+$$
+
+Teacher: Good. One small clarification: when you undo v := 2*v - u, remember the u appearing on the right-hand side is the value after u := u + 3 (i.e., the updated u), while the v on the RHS is v before the v-assignment. 
+
+Now do that single backward step: starting from w + v ≥ 0 (where v is the post-v), replace the post-v by the RHS of the v-assignment and simplify. Which symbol do you replace, what do you replace it with, and what predicate do you get? Briefly explain why.
+
+Student: To undo the assignment **v := 2*v - u** (where **u** is the value after the **u** assignment), we replace the post-assignment **v** (denoted **v_post**) with the pre-assignment expression **2*v_pre - u_post**. Here, **u_post** is the value of **u** after the **u** assignment (i.e., **u_initial + 3**). 
+
+### Step-by-Step Substitution:
+1. **Current predicate after undoing the w assignment**:  
+   $$
+   w_{\text{pre}} + v_{\text{post}} \geq 0
+   $$
+   (where $ w_{\text{pre}} $ is the value of **w** before the **w** assignment, and $ v_{\text{post}} $ is the value of **v** after the **v** assignment).
+
+2. **Replace $ v_{\text{post}} $ with the pre-assignment expression**:  
+   Since $ v_{\text{post}} = 2 \cdot v_{\text{pre}} - u_{\text{post}} $, substitute into the predicate:  
+   $$
+   w_{\text{pre}} + (2 \cdot v_{\text{pre}} - u_{\text{post}}) \geq 0
+   $$
+
+3. **Simplify the predicate**:  
+   $$
+   w_{\text{pre}} + 2 \cdot v_{\text{pre}} - u_{\text{post}} \geq 0
+   $$
+
+### Final Result:
+The predicate after undoing the **v** assignment is:  
+$$
+w_{\text{pre}} + 2 \cdot v_{\text{pre}} - u_{\text{post}} \geq 0
+$$  
+This expresses the condition that must hold before the **v** assignment (in terms of **w**, **v**, and **u** after the **u** assignment). To proceed further, you would then undo the **u** assignment by replacing $ u_{\text{post}} $ with $ u_{\text{initial}} + 3 $.
+
+Teacher: Do the single substitution now: replace u_post by (u_pre + 3) in
+w + 2v - u_post ≥ 0, simplify the algebra, and state the resulting predicate using the original variable names (no _pre/_post). Show the short simplification step.
+
+Student: **Substitution and Simplification:**  
+Start with the predicate:  
+$$
+w + 2v - u_{\text{post}} \geq 0
+$$  
+Replace $ u_{\text{post}} $ with $ u_{\text{pre}} + 3 $:  
+$$
+w + 2v - (u_{\text{pre}} + 3) \geq 0
+$$  
+Simplify:  
+$$
+w + 2v - u_{\text{pre}} - 3 \geq 0 \quad \Rightarrow \quad w + 2v - u_{\text{pre}} \geq 3
+$$  
+
+**Resulting Predicate (using original variable names):**  
+$$
+\boxed{w + 2v - u \geq 3}
+$$  
+
+**Explanation:**  
+This is the condition that must hold before the program starts to ensure $ w \geq 0 $ after all assignments. The substitution correctly traces the backward reasoning through the assignments.
+
+Teacher: No misconceptions — your algebra and substitution are correct.
+
+Now in one short sentence, explain why w + 2v - u ≥ 3 is the weakest precondition for Q: w ≥ 0 (i.e., argue both sufficiency and necessity). If helpful, you may cite the forward formula w' = (w + 2v - u) - 3.
+
+Student: **Explanation:**  
+The predicate $ w + 2v - u \geq 3 $ is the weakest precondition for $ Q: w \geq 0 $ because **it is both necessary and sufficient**. Sufficiency follows from the forward formula $ w' = (w + 2v - u) - 3 $: if $ w + 2v - u \geq 3 $, then $ w' \geq 0 $ holds. Necessity follows because any strictly weaker condition (e.g., $ w + 2v - u \geq 2 $) would fail for some initial values (e.g., $ w + 2v - u = 2 $), leading to $ w' = -1 < 0 $, violating $ Q $. Thus, no weaker condition can guarantee $ Q $.
+
+Teacher: I don't see any misconceptions in your reasoning.
+
+Now please do one thing: write the final Hoare triple for the program S with postcondition Q: w = 0, and the final Hoare triple for Q: w ≥ 0 (use the preconditions you derived), each on one line; then add one short sentence per triple explaining why that precondition is the weakest.
+
+Student: **Final Hoare Triples and Explanations:**
+
+1. **For postcondition $ w' = 0 $:**  
+   $$\{w + 2v - u = 3\} \; S \; \{w = 0\}$$  
+   **Explanation:** This is the weakest precondition because it is **necessary** (any weaker condition, e.g., $ w + 2v - u = 2 $, would fail for some initial states) and **sufficient** (all initial states satisfying $ w + 2v - u = 3 $ ensure $ w' = 0 $).
+
+2. **For postcondition $ w' \geq 0 $:**  
+   $$\{w + 2v - u \geq 3\} \; S \; \{w \geq 0\}$$  
+   **Explanation:** This is the weakest precondition because it is **necessary** (any weaker condition, e.g., $ w + 2v - u \geq 2 $, would fail for some initial states) and **sufficient** (all initial states satisfying $ w + 2v - u \geq 3 $ ensure $ w' \geq 0 $ via the forward formula $ w' = (w + 2v - u) - 3 $).

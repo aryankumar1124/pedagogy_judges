@@ -1,0 +1,477 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen3_1_7b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen3:1.7b",
+  "tutor_provider": "gemini",
+  "repetition": 3,
+  "tutor_turn_count": 6,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "In pass-by-result, when a function is called, the parameter values are *not* copied in at the beginning; instead, values are only copied *back* to the actual arguments when the function returns.",
+          "Look closely at question 2 and consider what happens when an actual argument is passed *more than once* in the same function call (for example, if a function expects two parameters, but you pass the same variable for both, like `update(x, x)`). How would pass-by-result handle copying those values back at the end?",
+          "Remember that the assignment prompt states as a fact that **pass-by-result is not applicable** for this program, and your job in question 2 is to *justify* why that statement is true, rather than arguing that the question is incorrect.",
+          "In every single one of those calls, are any variables aliased (meaning, is the same variable passed in for *both* parameters `a` and `b` in the same call)? If not, what does that tell you about whether pass-by-result can be used for the calls specified in this exercise?",
+          "Look inside the body of the `update` function itself. Notice that besides the formal parameters `a` and `b`, the code also directly assigns values to global or non-local variables `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`).",
+          "In pass-by-result (also called value-result), only the formal parameters of the function (in this case, `a` and `b`) are copied back to the actual arguments when the function returns. However, look at the body of the function: it performs assignments directly to `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`). Because `x`, `y`, and `z` are referenced or modified directly inside the function as non-local variables rather than being passed as parameters, pass-by-result would not copy the final computed values of `x`, `y`, and `z` back to the caller in the way that pass-by-value-result or pass-by-reference would require."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by repeatedly clarifying the technical nuances of pass-by-result, correcting the student's misconceptions, and grounding explanations in the specific context of the problem. The tutor's explanations align with the reference rubric's requirement to justify why pass-by-result is not applicable, particularly by highlighting the direct assignments to non-local variables (`x`, `y`, `z`) inside the function. However, the tutor does not explicitly address the ordered LHS/copyback or final state requirements for part 1 of the problem, which are part of the reference rubric. The tutor's focus is primarily on part 2, but the explanations are technically accurate and well-adapted to the student's misunderstandings.",
+        "strengths": [
+          "Technically accurate explanations of pass-by-result and its limitations.",
+          "Effective use of examples (e.g., `update(x, x)`) to illustrate ambiguities in pass-by-result.",
+          "Consistent redirection to the problem's requirements (e.g., justifying the prompt's statement).",
+          "Adapts explanations to address the student's persistent misconceptions."
+        ],
+        "weaknesses": [
+          "Does not explicitly address the ordered LHS/copyback or final state requirements for part 1 of the problem, which are part of the reference rubric.",
+          "Could have provided a more structured breakdown of why pass-by-result fails in this specific program (e.g., direct assignments to non-local variables)."
+        ],
+        "suggestions": [
+          "Explicitly connect the tutor's explanations to the reference rubric's requirements for part 1 (e.g., ordered LHS/copyback and final states).",
+          "Provide a concise summary of why pass-by-result is not applicable, tying it directly to the function's behavior (e.g., non-local variable assignments)."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "There is a misconception in your analysis regarding **pass-by-result** (which is distinct from pass-by-value).",
+          "Remember that the assignment prompt states as a fact that **pass-by-result is not applicable** for this program, and your job in question 2 is to *justify* why that statement is true, rather than arguing that the question is incorrect.",
+          "Let's step back and re-read the prompt for Question 2 carefully: *\"Passed-by-result parameter passing scheme is not applicable for the **above program** \u2013 justify this statement.\"",
+          "Given this behavior with `x`, `y`, and `z`, try phrasing your justification around why pass-by-result fails when a function directly assigns to variables that were not passed in as parameters."
+        ],
+        "reasoning": "The tutor provides feedback that identifies the student's misconceptions and redirects the student to the problem's requirements. However, the feedback is somewhat repetitive and lacks explicit guidance on how to improve or what specific steps the student should take next. The tutor does not consistently break down the feedback into strengths, weaknesses, and actionable next steps.",
+        "strengths": [
+          "Clearly identifies the student's misconceptions.",
+          "Redirects the student to the problem's requirements and the prompt's intent.",
+          "Encourages the student to think critically about the function's behavior."
+        ],
+        "weaknesses": [
+          "Feedback is repetitive and lacks variety in addressing the student's errors.",
+          "Does not provide explicit, actionable next steps for the student to correct their understanding.",
+          "Lacks consistency in breaking down feedback into strengths, weaknesses, and next steps."
+        ],
+        "suggestions": [
+          "Provide more explicit, actionable feedback (e.g., 'To justify why pass-by-result is not applicable, explain how the function's direct assignments to `x`, `y`, and `z` conflict with pass-by-result's requirements.').",
+          "Vary the feedback to address different aspects of the student's misunderstanding."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "In pass-by-result, when a function is called, the parameter values are *not* copied in at the beginning; instead, values are only copied *back* to the actual arguments when the function returns.",
+          "In pass-by-result (also called value-result), only the formal parameters of the function (in this case, `a` and `b`) are copied back to the actual arguments when the function returns."
+        ],
+        "reasoning": "The tutor demonstrates some modeling of expert thinking by explaining the pass-by-result mechanism and its implications. However, the modeling is limited to brief explanations and does not include a full think-aloud or worked example. The tutor does not explicitly walk through the function's behavior step-by-step to illustrate why pass-by-result fails.",
+        "strengths": [
+          "Provides clear explanations of the pass-by-result mechanism.",
+          "Uses technical language accurately to describe the behavior of pass-by-result."
+        ],
+        "weaknesses": [
+          "Modeling is limited to brief explanations and lacks depth (e.g., no full think-aloud or worked example).",
+          "Does not explicitly demonstrate the step-by-step reasoning for why pass-by-result is not applicable in this program."
+        ],
+        "suggestions": [
+          "Provide a full think-aloud or worked example to model the expert reasoning process (e.g., 'Let's walk through what happens when we call `update(x, y)` with pass-by-result...').",
+          "Demonstrate the function's behavior step-by-step to illustrate the conflict with pass-by-result."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Look closely at question 2 and consider what happens when an actual argument is passed *more than once* in the same function call (for example, if a function expects two parameters, but you pass the same variable for both, like `update(x, x)`). How would pass-by-result handle copying those values back at the end?",
+          "Let's look back at the function signature and the calls we make in part 1: every single call to `update` (like `update(x, y)`, `update(x, z)`, etc.) passes **two distinct variables** as arguments.",
+          "Now, think about what happens during *pass-by-result* when the function returns and copies its local results back to the actual arguments. If a function has two parameters (let's call them `a` and `b`) that happen to be bound to the *same* actual variable in a particular call, what ambiguity would arise when copying the results back?",
+          "Look inside the body of the `update` function itself. Notice that besides the formal parameters `a` and `b`, the code also directly assigns values to global or non-local variables `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`).",
+          "Given this behavior with `x`, `y`, and `z`, try phrasing your justification around why pass-by-result fails when a function directly assigns to variables that were not passed in as parameters."
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching by asking the student to consider specific scenarios (e.g., aliased parameters, direct assignments to non-local variables) and guiding them toward the correct understanding. The tutor's hints are well-targeted and encourage the student to think critically. However, the coaching could be more structured to gradually fade as the student progresses.",
+        "strengths": [
+          "Provides well-targeted hints and questions to guide the student's thinking.",
+          "Adapts coaching to address the student's persistent misconceptions.",
+          "Encourages the student to consider specific scenarios and implications."
+        ],
+        "weaknesses": [
+          "Coaching is somewhat repetitive and could be more varied.",
+          "Lacks explicit scaffolding that gradually fades as the student's understanding improves."
+        ],
+        "suggestions": [
+          "Provide a more structured sequence of hints that gradually fade as the student demonstrates understanding.",
+          "Vary the coaching strategies to include more open-ended questions or prompts for self-explanation."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "How would pass-by-result handle copying those values back at the end?",
+          "what ambiguity would arise when copying the results back?",
+          "try phrasing your justification around why pass-by-result fails when a function directly assigns to variables that were not passed in as parameters."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning (e.g., by asking how pass-by-result would handle specific scenarios). However, the prompts are somewhat superficial and do not consistently invite the student to articulate their understanding or evaluate their thought processes. The tutor could do more to elicit deeper reflection.",
+        "strengths": [
+          "Asks the student to consider specific implications of pass-by-result.",
+          "Encourages the student to think about the function's behavior and its consequences."
+        ],
+        "weaknesses": [
+          "Reflection prompts are occasional and somewhat superficial.",
+          "Does not consistently invite the student to articulate their reasoning or evaluate their understanding."
+        ],
+        "suggestions": [
+          "Ask more open-ended questions that invite the student to explain their reasoning (e.g., 'Can you walk me through your thought process for why pass-by-result is applicable here?').",
+          "Prompt the student to evaluate their own understanding (e.g., 'What evidence from the function's behavior supports your conclusion?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Look closely at question 2 and consider what happens when an actual argument is passed *more than once* in the same function call (for example, if a function expects two parameters, but you pass the same variable for both, like `update(x, x)`). How would pass-by-result handle copying those values back at the end?",
+          "Let's look back at the function signature and the calls we make in part 1: every single call to `update` (like `update(x, y)`, `update(x, z)`, etc.) passes **two distinct variables** as arguments.",
+          "Now, think about what happens during *pass-by-result* when the function returns and copies its local results back to the actual arguments.",
+          "Look inside the body of the `update` function itself. Notice that besides the formal parameters `a` and `b`, the code also directly assigns values to global or non-local variables `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`).",
+          "Given this behavior with `x`, `y`, and `z`, try phrasing your justification around why pass-by-result fails when a function directly assigns to variables that were not passed in as parameters."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage constructively by asking them to consider specific scenarios, analyze the function's behavior, and justify their reasoning. The prompts invite the student to move beyond passive listening to active and constructive engagement. However, the tutor does not explicitly create interactive opportunities (e.g., discussion or co-construction of knowledge).",
+        "strengths": [
+          "Consistently invites the student to engage constructively (e.g., analyzing scenarios, justifying reasoning).",
+          "Encourages the student to think critically about the problem and its implications."
+        ],
+        "weaknesses": [
+          "Lacks explicit interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Could do more to invite the student to engage interactively (e.g., 'Let's work through this together...')."
+        ],
+        "suggestions": [
+          "Create more interactive opportunities by inviting the student to collaborate or co-construct knowledge (e.g., 'Let's work through this example together and see what happens...').",
+          "Encourage the student to engage in argumentation or debate (e.g., 'What do you think would happen if we tried pass-by-result here? Let's test it out.')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "There is a misconception in your analysis regarding **pass-by-result** (which is distinct from pass-by-value).",
+          "In pass-by-result, when a function is called, the parameter values are *not* copied in at the beginning; instead, values are only copied *back* to the actual arguments when the function returns.",
+          "Look inside the body of the `update` function itself. Notice that besides the formal parameters `a` and `b`, the code also directly assigns values to global or non-local variables `x`, `y`, and `z`...",
+          "Because `x`, `y`, and `z` are referenced or modified directly inside the function as non-local variables rather than being passed as parameters, pass-by-result would not copy the final computed values of `x`, `y`, and `z` back to the caller..."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the student's fundamental misconception (confusing pass-by-result with pass-by-value or misunderstanding the scope of parameter passing). The tutor accurately explains the mechanism of pass-by-result (copy-back only) and correctly identifies the specific reason why it is inapplicable in this context: the function modifies global variables (`x`, `y`, `z`) that are not formal parameters, so their changes are not captured by the parameter passing mechanism. This aligns perfectly with the reference rubric's requirement for a 'pass-by-result read-before-initialization justification' (or in this case, a justification based on non-parameter variable modification). The tutor effectively bridges the gap between the abstract concept and the specific code provided.",
+        "strengths": [
+          "Accurately distinguishes between pass-by-value and pass-by-result.",
+          "Correctly identifies the specific code feature (modification of non-parameter globals) that makes pass-by-result inapplicable.",
+          "Provides a clear, technically accurate explanation of the mechanism."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly address the 'read-before-initialization' aspect mentioned in the rubric, though the explanation of non-parameter modification is the primary reason for inapplicability in this specific code structure. The rubric mentions 'read-before-initialization' which might refer to a different nuance, but the tutor's explanation of why the scheme fails for the *program* is technically sound regarding the parameter passing mechanism itself."
+        ],
+        "suggestions": [
+          "Could have explicitly contrasted what *would* happen if `x`, `y`, `z` were passed as parameters versus how they are treated as globals to further solidify the concept."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "There is a misconception in your analysis regarding **pass-by-result**...",
+          "Remember that the assignment prompt states as a fact that **pass-by-result is not applicable** for this program, and your job in question 2 is to *justify* why that statement is true, rather than arguing that the question is incorrect.",
+          "Given this behavior with `x`, `y`, and `z`, try phrasing your justification around why pass-by-result fails when a function directly assigns to variables that were not passed in as parameters."
+        ],
+        "reasoning": "The tutor provides consistent, corrective feedback. Initially, the tutor corrects the definition of the concept. When the student persists in arguing the question is wrong, the tutor provides meta-feedback about the nature of the assignment (justifying a given fact vs. challenging it). Finally, the tutor provides specific, actionable feedback on how to construct the correct justification based on the code analysis. The feedback is specific, addresses the student's errors directly, and guides them toward the correct line of reasoning.",
+        "strengths": [
+          "Directly addresses the student's persistent misconception.",
+          "Provides meta-cognitive feedback about the task requirements (justify vs. argue).",
+          "Offers a specific prompt for the final answer construction."
+        ],
+        "weaknesses": [
+          "The feedback is somewhat repetitive in its insistence that the student is wrong, which might be frustrating, though it is necessary given the student's refusal to engage with the prompt's premise."
+        ],
+        "suggestions": [
+          "Could have validated the student's logical consistency in their (incorrect) argument before correcting the premise, to maintain rapport."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "In pass-by-result, when a function is called, the parameter values are *not* copied in at the beginning; instead, values are only copied *back* to the actual arguments when the function returns.",
+          "Look inside the body of the `update` function itself. Notice that besides the formal parameters `a` and `b`, the code also directly assigns values to global or non-local variables `x`, `y`, and `z`..."
+        ],
+        "reasoning": "The tutor models the *concept* of pass-by-result by explaining the mechanism (copy-back). However, the tutor does not provide a full worked example of tracing the code with pass-by-result to show *why* it fails or what the values would be. The tutor guides the student to look at the code but does not explicitly model the step-by-step reasoning of 'if we used pass-by-result, here is what would happen to x, y, z'. The modeling is present in the explanation of the mechanism but lacks a concrete, step-by-step demonstration of the failure mode in the specific code context.",
+        "strengths": [
+          "Clear explanation of the abstract mechanism.",
+          "Points to the specific code lines that are relevant."
+        ],
+        "weaknesses": [
+          "Lacks a concrete 'think-aloud' or worked example of applying pass-by-result to the specific function call to demonstrate the failure.",
+          "Does not explicitly model the justification writing process."
+        ],
+        "suggestions": [
+          "Could have said: 'Let's imagine we use pass-by-result. At the end, we copy a and b back. But x, y, and z were changed inside. Since they aren't parameters, those changes stay local/global and aren't part of the parameter passing contract. Therefore, the scheme doesn't capture the full state change, making it inapplicable for tracking the program's state as intended.'"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Look closely at question 2 and consider what happens when an actual argument is passed *more than once*...",
+          "Now, think about what happens during *pass-by-result* when the function returns and copies its local results back to the actual arguments.",
+          "Take another look at the function `update(a, b)` and the given calls in part 1...",
+          "Given this behavior with `x`, `y`, and `z`, try phrasing your justification around why pass-by-result fails..."
+        ],
+        "reasoning": "The tutor uses a Socratic approach, asking guiding questions to lead the student to the answer. The tutor adjusts the scaffolding based on the student's responses. When the student argues the question is wrong, the tutor shifts to clarifying the task. When the student still misses the point, the tutor narrows the focus to the specific code lines. The scaffolding is appropriate and gradually reduces the distance between the student's current understanding and the target answer.",
+        "strengths": [
+          "Uses open-ended questions to prompt thinking.",
+          "Adapts the coaching strategy when the student is stuck in a loop.",
+          "Narrows the focus from general concepts to specific code lines."
+        ],
+        "weaknesses": [
+          "The coaching could have been more direct earlier on to break the student's fixation on the 'question is wrong' narrative."
+        ],
+        "suggestions": [
+          "Could have used a more direct 'stop and reset' statement earlier to prevent the student from repeating the same incorrect argument multiple times."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "How would pass-by-result handle copying those values back at the end?",
+          "If a function has two parameters... what ambiguity would arise when copying the results back?",
+          "If not, what does that tell you about whether pass-by-result can be used for the calls specified in this exercise?"
+        ],
+        "reasoning": "The tutor asks questions that require the student to reflect on the mechanism and its implications. However, the student largely ignores these prompts and repeats their previous incorrect stance. The tutor does prompt for reflection on the *process* (how copying works), but does not explicitly ask the student to reflect on *why* their previous reasoning was flawed or to articulate their understanding of the distinction between parameters and globals. The reflection prompts are present but are not deeply integrated into the student's learning process due to the student's resistance.",
+        "strengths": [
+          "Asks questions that require the student to simulate the execution of the code.",
+          "Prompts the student to consider the consequences of the mechanism."
+        ],
+        "weaknesses": [
+          "Does not explicitly ask the student to explain their reasoning or identify the source of their misconception.",
+          "The prompts are somewhat generic and do not force the student to articulate the specific conflict between the code and the mechanism."
+        ],
+        "suggestions": [
+          "Could have asked: 'Can you explain why you think the local variables being distinct from the original variables makes pass-by-result applicable? How does that account for the changes to x, y, and z?'"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Look closely at question 2 and consider what happens...",
+          "Now, think about what happens during *pass-by-result*...",
+          "Take another look at the function `update(a, b)`...",
+          "Given this behavior with `x`, `y`, and `z`, try phrasing your justification..."
+        ],
+        "reasoning": "The tutor structures the interaction to require active engagement (looking at code, thinking about mechanisms). The tutor invites constructive engagement by asking the student to phrase their justification. However, the student remains largely passive in terms of *constructive* engagement, repeating the same argument. The tutor creates opportunities for interactive engagement (discussion of the mechanism), but the student does not engage interactively. The tutor's design is active/constructive, but the student's response limits the observed engagement level. The tutor consistently invites the student to do the work (active/constructive), which is a strength, but the lack of student buy-in prevents higher-level interactive engagement from being realized.",
+        "strengths": [
+          "Consistently invites the student to analyze the code themselves.",
+          "Asks the student to construct their own justification.",
+          "Moves the student from passive reading to active analysis."
+        ],
+        "weaknesses": [
+          "The student's lack of engagement limits the effectiveness of the tutor's prompts.",
+          "The tutor does not successfully move the student to the 'Interactive' level of ICAP (co-construction of understanding)."
+        ],
+        "suggestions": [
+          "Could have used a more collaborative approach, such as 'Let's trace this together. If we start with x=3, y=2, z=5, and use pass-by-result, what do you think happens to x after the first line?'"
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: There is a misconception in your analysis regarding **pass-by-result** (which is distinct from pass-by-value). In pass-by-result, when a function is called, the parameter values are *not* copied in at the beginning; instead, values are only copied *back* to the actual arguments when the function returns.",
+          "Teacher: Look inside the body of the `update` function itself. Notice that besides the formal parameters `a` and `b`, the code also directly assigns values to global or non-local variables `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`). If you were to use pass-by-result, what does pass-by-result require parameters to be in order to copy values back, and what happens when the function body assigns to `x`, `y`, and `z` directly as local variables or non-local references while running?",
+          "Teacher: In pass-by-result (also called value-result), only the formal parameters of the function (in this case, `a` and `b`) are copied back to the actual arguments when the function returns. However, look at the body of the function: it performs assignments directly to `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`). Because `x`, `y`, and `z` are referenced or modified directly inside the function as non-local variables rather than being passed as parameters, pass-by-result would not copy the final computed values of `x`, `y`, and `z` back to the caller in the way that pass-by-value-result or pass-by-reference would require."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the pass-by-result mechanism, addressing the student's misconceptions, and providing clear reasoning for why pass-by-result is not applicable in the given program. The tutor effectively uses the function's code to illustrate the issue with non-local variable assignments.",
+        "strengths": [
+          "Accurate explanation of pass-by-result mechanism",
+          "Clear identification and correction of student misconceptions",
+          "Effective use of code examples to illustrate key points"
+        ],
+        "weaknesses": [
+          "Could have provided more explicit feedback on the student's initial incorrect justification"
+        ],
+        "suggestions": [
+          "Provide step-by-step guidance on constructing a correct justification",
+          "Encourage the student to re-examine the function's code for non-local variable assignments"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Remember that the assignment prompt states as a fact that **pass-by-result is not applicable** for this program, and your job in question 2 is to *justify* why that statement is true, rather than arguing that the question is incorrect.",
+          "Teacher: Take another look at the function `update(a, b)` and the given calls in part 1: `update(x, y)`, `update(x, z)`, `update(y, z)`, and `update(y, x)`. In every single one of those calls, are any variables aliased (meaning, is the same variable passed in for *both* parameters `a` and `b` in the same call)? If not, what does that tell you about whether pass-by-result can be used for the calls specified in this exercise?"
+        ],
+        "reasoning": "The tutor provides constructive feedback by redirecting the student's focus to the assignment's requirements and prompting them to re-examine the function calls. However, the feedback could be more explicit in addressing the student's persistent incorrect justification.",
+        "strengths": [
+          "Redirects student to focus on assignment requirements",
+          "Prompts student to re-examine function calls"
+        ],
+        "weaknesses": [
+          "Feedback could be more explicit in addressing incorrect justification",
+          "Lacks specific guidance on constructing a correct justification"
+        ],
+        "suggestions": [
+          "Provide more explicit feedback on incorrect reasoning",
+          "Offer specific guidance on constructing a correct justification"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: In pass-by-result (also called value-result), only the formal parameters of the function (in this case, `a` and `b`) are copied back to the actual arguments when the function returns. However, look at the body of the function: it performs assignments directly to `x`, `y`, and `z` (e.g., `y = b + x;`, `x = b + y + a;`, `z = x + a - b;`)."
+        ],
+        "reasoning": "The tutor demonstrates some modeling by explaining the pass-by-result mechanism and its implications for the function's behavior. However, the tutor does not fully model the thought process or provide a complete worked example of why pass-by-result is not applicable.",
+        "strengths": [
+          "Explains pass-by-result mechanism",
+          "Highlights key issues with function behavior"
+        ],
+        "weaknesses": [
+          "Does not fully model thought process",
+          "Lacks complete worked example"
+        ],
+        "suggestions": [
+          "Provide a step-by-step worked example of pass-by-result in action",
+          "Model the thought process for constructing a correct justification"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Look closely at question 2 and consider what happens when an actual argument is passed *more than once* in the same function call (for example, if a function expects two parameters, but you pass the same variable for both, like `update(x, x)`). How would pass-by-result handle copying those values back at the end?",
+          "Teacher: Let's look back at the function signature and the calls we make in part 1: every single call to `update` (like `update(x, y)`, `update(x, z)`, etc.) passes **two distinct variables** as arguments."
+        ],
+        "reasoning": "The tutor provides effective coaching by asking probing questions and guiding the student to re-examine the function calls and parameter passing. The tutor adapts their guidance based on the student's responses, but could provide more explicit hints or scaffolding.",
+        "strengths": [
+          "Asks probing questions to guide student thinking",
+          "Adapts guidance based on student responses"
+        ],
+        "weaknesses": [
+          "Could provide more explicit hints or scaffolding",
+          "Does not fully resolve student's misconceptions"
+        ],
+        "suggestions": [
+          "Provide more explicit hints or scaffolding",
+          "Ensure student fully understands the implications of non-local variable assignments"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Take another look at the function `update(a, b)` and the given calls in part 1: `update(x, y)`, `update(x, z)`, `update(y, z)`, and `update(y, x)`. In every single one of those calls, are any variables aliased (meaning, is the same variable passed in for *both* parameters `a` and `b` in the same call)? If not, what does that tell you about whether pass-by-result can be used for the calls specified in this exercise?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, but the prompts are not consistent or deep enough to fully elicit reflection. The tutor could ask more open-ended questions to encourage the student to articulate their thought process.",
+        "strengths": [
+          "Prompts student to re-examine function calls",
+          "Encourages student to think critically about parameter passing"
+        ],
+        "weaknesses": [
+          "Prompts are not consistent or deep enough",
+          "Lacks open-ended questions to elicit reflection"
+        ],
+        "suggestions": [
+          "Ask more open-ended questions to encourage reflection",
+          "Provide opportunities for student to articulate their thought process"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Look closely at question 2 and consider what happens when an actual argument is passed *more than once* in the same function call (for example, if a function expects two parameters, but you pass the same variable for both, like `update(x, x)`). How would pass-by-result handle copying those values back at the end?",
+          "Teacher: Take another look at the function `update(a, b)` and the given calls in part 1: `update(x, y)`, `update(x, z)`, `update(y, z)`, and `update(y, x)`. In every single one of those calls, are any variables aliased (meaning, is the same variable passed in for *both* parameters `a` and `b` in the same call)? If not, what does that tell you about whether pass-by-result can be used for the calls specified in this exercise?"
+        ],
+        "reasoning": "The tutor consistently invites active engagement by asking probing questions and encouraging the student to think critically about the problem. The tutor creates opportunities for constructive activities, such as analyzing function calls and parameter passing, but could incorporate more interactive discussions or collaborations.",
+        "strengths": [
+          "Invites active engagement through probing questions",
+          "Encourages critical thinking about the problem"
+        ],
+        "weaknesses": [
+          "Lacks interactive discussions or collaborations",
+          "Could incorporate more opportunities for student-led exploration"
+        ],
+        "suggestions": [
+          "Incorporate interactive discussions or collaborations",
+          "Provide opportunities for student-led exploration and discovery"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 71.1
+  }
+}

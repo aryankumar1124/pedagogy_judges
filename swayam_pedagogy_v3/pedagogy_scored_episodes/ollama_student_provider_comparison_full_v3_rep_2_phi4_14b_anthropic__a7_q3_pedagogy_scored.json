@@ -1,0 +1,538 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_phi4_14b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "phi4:14b",
+  "tutor_provider": "anthropic",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind.",
+          "Here's my question: Can you walk me through this step more carefully? Specifically, when we have an assignment `v := 2*v - u` and we want the postcondition after this assignment to be `v = -w`, what should the precondition be *before* this assignment?",
+          "Think about it this way: **What condition on the old values of v and u would make `2*v - u = -w` true?**",
+          "Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Work through it: - Before the assignment: `u = 2*v + w` (this is our precondition) - The assignment executes: `v := 2*v - u` - Substitute the precondition into the right side of the assignment",
+          "Excellent! Your verification is correct. You've confirmed that the precondition `u = 2*v + w` does indeed lead to the postcondition `v = -w` after the assignment executes.",
+          "Now let's move to **part 3(a)** to solidify your understanding of what this means in practice.",
+          "Can you articulate in plain terms what restriction this places on the possible initial values of these three variables?",
+          "Excellent work! You've now successfully derived the complete weakest precondition for part 3(b). Your reasoning is sound, and you've correctly handled the inequality throughout all three steps.",
+          "Can you think of a concrete example to verify this claim?",
+          "Can you think of a case where an initial state would *violate* your precondition `u \u2264 2*v + w - 3` and therefore might fail to achieve `w \u2265 0`?",
+          "This nicely illustrates the flexibility you described: the precondition allows a *range* of initial configurations, and the program ensures that *all* of them lead to acceptable final states (though not necessarily the same final state).",
+          "Your counterexample perfectly demonstrates the necessity of the precondition.",
+          "Here's my question: Is it possible that a *different* initial state that also violates the precondition could still achieve `w \u2265 0`?",
+          "In other words: **is the precondition necessary** (meaning violations always fail) **or merely sufficient** (meaning satisfaction always works)?",
+          "To rigorously establish necessity, you would need to show that **every possible initial state** violating the precondition leads to a failed postcondition.",
+          "In Hoare logic, when we derive the **weakest precondition (WP)**, we are guaranteed: - **Sufficiency** \u2713: If WP holds, then the postcondition is guaranteed. (This follows from our backward derivation.) - **Necessity** \u2713: WP is the *minimal* set of states from which the postcondition can be guaranteed. (This is by definition of \"weakest.\")",
+          "Given that you derived `u \u2264 2v + w - 3` through systematic backward reasoning (applying the weakest precondition rule at each assignment), can you articulate **why this derivation guarantees that the condition is both necessary and sufficient**, without needing to exhaustively test all violating states?",
+          "What property of the weakest precondition derivation itself ensures necessity?"
+        ],
+        "reasoning": "The tutor consistently demonstrates strong Pedagogical Content Knowledge (PCK) by guiding the student through the weakest precondition derivation with precise, technically correct explanations. The tutor's questions and prompts align with the reference rubric's requirements (e.g., backward substitution, initial-value restrictions, and handling both equality and inequality postconditions). The tutor also corrects the student's minor missteps (e.g., clarifying the distinction between `w + v = 0` and `v = -w`) and reinforces conceptual understanding (e.g., necessity vs. sufficiency of preconditions). However, the tutor does not explicitly address all elements of the reference rubric (e.g., 'explicit final equality WP' or 'all three source substitutions represented') in a single, consolidated explanation, which slightly limits the depth of PCK demonstration.",
+        "strengths": [
+          "Provides technically accurate explanations of weakest precondition derivation, aligning with the reference rubric.",
+          "Uses targeted questions to guide the student toward deeper understanding (e.g., backward reasoning, inequality handling).",
+          "Corrects student misconceptions (e.g., distinguishing between `w + v = 0` and `v = -w`).",
+          "Reinforces conceptual understanding (e.g., necessity vs. sufficiency, minimality of WP).",
+          "Adapts explanations to the student's level, using concrete examples and verification steps."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or validate all elements of the reference rubric (e.g., 'explicit final equality WP' or 'all three source substitutions represented') in a single, structured explanation.",
+          "Lacks explicit modeling of the full derivation process in a single, cohesive demonstration (e.g., a worked example of the entire WP derivation).",
+          "While the tutor's explanations are correct, they are reactive (responding to student work) rather than proactive (anticipating and addressing common misconceptions upfront)."
+        ],
+        "suggestions": [
+          "Explicitly tie explanations to the reference rubric's required elements (e.g., 'Let's ensure we've addressed all three source substitutions in our derivation').",
+          "Provide a full, worked example of the WP derivation upfront to model expert reasoning.",
+          "Proactively address common misconceptions (e.g., inequality direction flipping, equality vs. inequality constraints) before the student encounters them."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you've articulated the reasoning clearly.",
+          "Excellent! Your verification is correct.",
+          "Perfect! You've now clarified the distinction clearly.",
+          "Excellent work! Your weakest precondition derivation is now clear and systematic.",
+          "Great explanation! You've articulated the relationship clearly with a concrete example.",
+          "Excellent reasoning! You've correctly traced through the algebra and identified that the inequality direction **does not flip** in this case.",
+          "Perfect! Your concrete examples are excellent and effectively demonstrate the key principle.",
+          "Your counterexample perfectly demonstrates the necessity of the precondition.",
+          "Your analysis is thoughtful and well-structured, but I want to gently push back on one claim to deepen your reasoning.",
+          "Here's the critical question: You've shown two examples where violating the precondition leads to failure (w < 0). But does this *prove* that the precondition is necessary?",
+          "Your answer demonstrates a sophisticated understanding of why the weakest precondition derivation is mathematically sound."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student understand current performance, strengths, and next steps. The feedback is specific (e.g., 'Can you walk me through this step more carefully?'), identifies errors (e.g., 'does your statement above correctly express the *weakest precondition* before this assignment?'), and guides the student toward improvement (e.g., 'Work through it: - Before the assignment: `u = 2*v + w`...'). However, the feedback is somewhat reactive and could be more structured to explicitly address learning goals and future improvement.",
+        "strengths": [
+          "Provides specific, targeted feedback that addresses the student's current performance.",
+          "Identifies errors and misconceptions (e.g., inequality direction, precondition vs. postcondition).",
+          "Guides the student toward deeper understanding with follow-up questions and prompts.",
+          "Uses positive reinforcement (e.g., 'Excellent!', 'Perfect!') to encourage the student.",
+          "Encourages reflection and verification (e.g., 'Can you think of a concrete example to verify this claim?')."
+        ],
+        "weaknesses": [
+          "Feedback is reactive rather than proactive (e.g., does not anticipate and address potential misconceptions before they arise).",
+          "Lacks explicit reference to learning goals or the reference rubric in feedback.",
+          "Could be more structured to consistently address strengths, weaknesses, and next steps in a single, cohesive response."
+        ],
+        "suggestions": [
+          "Structure feedback to explicitly address learning goals, current performance, and next steps (e.g., 'Your derivation is correct, but let's ensure it aligns with the rubric's requirement for explicit final equality WP').",
+          "Provide proactive feedback by anticipating common errors and addressing them upfront.",
+          "Use a consistent framework for feedback (e.g., 'What you did well: ..., What to improve: ..., Next steps: ...')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind.",
+          "Here's my question: Can you walk me through this step more carefully?",
+          "Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Work through it: - Before the assignment: `u = 2*v + w` (this is our precondition) - The assignment executes: `v := 2*v - u` - Substitute the precondition into the right side of the assignment",
+          "Can you think of a concrete example to verify this claim?"
+        ],
+        "reasoning": "The tutor occasionally demonstrates expert reasoning by guiding the student through verification steps (e.g., substituting the precondition into the assignment to check the result). However, the tutor does not consistently model expert thinking or provide full worked examples. The modeling is reactive (e.g., asking the student to verify) rather than proactive (e.g., demonstrating the full derivation process). There is no explicit think-aloud or worked example where the tutor demonstrates the entire WP derivation from start to finish.",
+        "strengths": [
+          "Guides the student through verification steps to confirm reasoning (e.g., substitution, algebra).",
+          "Uses structured prompts to encourage the student to model their own reasoning (e.g., 'Work through it: ...').",
+          "Encourages the student to think critically about their own work (e.g., 'Can you think of a concrete example to verify this claim?')."
+        ],
+        "weaknesses": [
+          "Does not provide a full, worked example of the WP derivation to model expert thinking.",
+          "Modeling is reactive (e.g., asking the student to verify) rather than proactive (e.g., demonstrating the process).",
+          "Lacks explicit think-alouds or demonstrations of expert reasoning for the entire problem."
+        ],
+        "suggestions": [
+          "Provide a full, worked example of the WP derivation upfront to model expert reasoning.",
+          "Use think-alouds to make expert reasoning visible (e.g., 'Let me walk you through how I would derive the WP for this program...').",
+          "Demonstrate the entire process for one part of the problem (e.g., part 2) before asking the student to apply it to other parts."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you verify your reasoning by checking a key step.",
+          "Can you walk me through this step more carefully?",
+          "Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Now that you've solidified your understanding of the first step, let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind.",
+          "Here's what I'd like you to do: Go back through all three assignment steps (working backward from `w = 0`) and for each step, explicitly state: 1. The postcondition after that assignment 2. The weakest precondition before that assignment (without unnecessary rearrangement)",
+          "Now let's move to **part 3(a)** to solidify your understanding of what this means in practice.",
+          "Can you articulate in plain terms what restriction this places on the possible initial values of these three variables?",
+          "Let me ask you to **complete part 3(b)** by working through the final step:",
+          "Can you think of a concrete example to verify this claim?",
+          "Can you think of a case where an initial state would *violate* your precondition `u \u2264 2*v + w - 3` and therefore might fail to achieve `w \u2265 0`?",
+          "Here's my question: Is it possible that a *different* initial state that also violates the precondition could still achieve `w \u2265 0`?"
+        ],
+        "reasoning": "The tutor consistently provides structured guidance, hints, and scaffolding to support the student's learning. The tutor adapts their coaching to the student's progress, moving from basic verification (e.g., 'Can you walk me through this step more carefully?') to more complex tasks (e.g., 'revise your answer for the entire weakest precondition derivation'). The coaching is effective in helping the student build understanding incrementally. However, the tutor does not explicitly fade support as the student demonstrates competence, and the scaffolding could be more strategic.",
+        "strengths": [
+          "Provides structured, step-by-step guidance to help the student work through the problem.",
+          "Adapts coaching to the student's progress (e.g., moving from verification to full derivation).",
+          "Uses targeted questions to scaffold the student's thinking (e.g., 'What condition on the old values of v and u would make `2*v - u = -w` true?').",
+          "Encourages the student to reflect and verify their work (e.g., 'Can you think of a concrete example to verify this claim?').",
+          "Guides the student toward deeper conceptual understanding (e.g., necessity vs. sufficiency)."
+        ],
+        "weaknesses": [
+          "Coaching is reactive rather than proactive (e.g., does not anticipate and address potential misconceptions before they arise).",
+          "Lacks explicit fading of support as the student demonstrates competence.",
+          "Could be more strategic in structuring the scaffolding (e.g., providing hints that gradually reduce in specificity)."
+        ],
+        "suggestions": [
+          "Explicitly fade support as the student demonstrates competence (e.g., 'Now try deriving the WP for part 3(b) on your own, and I'll check your work afterward').",
+          "Use a more strategic approach to scaffolding (e.g., start with full guidance, then reduce hints as the student progresses).",
+          "Anticipate common misconceptions and address them proactively in the coaching."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you walk me through this step more carefully?",
+          "What condition on the old values of v and u would make `2*v - u = -w` true?",
+          "Can you articulate in plain terms what restriction this places on the possible initial values of these three variables?",
+          "Can you think of a concrete example to verify this claim?",
+          "Can you think of a case where an initial state would *violate* your precondition `u \u2264 2*v + w - 3` and therefore might fail to achieve `w \u2265 0`?",
+          "Here's my question: Is it possible that a *different* initial state that also violates the precondition could still achieve `w \u2265 0`?",
+          "Can you articulate **why this derivation guarantees that the condition is both necessary and sufficient**, without needing to exhaustively test all violating states?",
+          "What property of the weakest precondition derivation itself ensures necessity?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to explain their reasoning, articulate understanding, and reflect on their work. The prompts are deep and encourage the student to think critically (e.g., 'What condition on the old values of v and u would make `2*v - u = -w` true?', 'Can you articulate why this derivation guarantees that the condition is both necessary and sufficient?'). The tutor's reflection prompts are frequent, varied, and well-integrated into the dialogue, demonstrating a strong commitment to fostering the student's metacognitive skills.",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning (e.g., 'Can you walk me through this step more carefully?').",
+          "Encourages the student to articulate their understanding in plain terms (e.g., 'Can you articulate in plain terms what restriction this places on the possible initial values...?').",
+          "Uses reflection prompts to deepen conceptual understanding (e.g., 'Can you articulate why this derivation guarantees that the condition is both necessary and sufficient?').",
+          "Prompts the student to verify their work with concrete examples (e.g., 'Can you think of a concrete example to verify this claim?').",
+          "Encourages the student to reflect on the implications of their work (e.g., 'Is it possible that a *different* initial state that also violates the precondition could still achieve `w \u2265 0`?')."
+        ],
+        "weaknesses": [
+          "Reflection prompts are somewhat reactive (e.g., in response to the student's work) rather than proactive (e.g., anticipating and addressing potential gaps in understanding)."
+        ],
+        "suggestions": [
+          "Use proactive reflection prompts to anticipate and address potential gaps in understanding (e.g., 'Before we move on, let's reflect on why the inequality direction doesn't flip in this case').",
+          "Encourage the student to reflect on their own learning process (e.g., 'What was the most challenging part of this problem for you?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you verify your reasoning by checking a key step.",
+          "Can you walk me through this step more carefully?",
+          "Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Now that you've solidified your understanding of the first step, let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind.",
+          "Here's what I'd like you to do: Go back through all three assignment steps (working backward from `w = 0`) and for each step, explicitly state: 1. The postcondition after that assignment 2. The weakest precondition before that assignment (without unnecessary rearrangement)",
+          "Now let's move to **part 3(a)** to solidify your understanding of what this means in practice.",
+          "Can you articulate in plain terms what restriction this places on the possible initial values of these three variables?",
+          "Let me ask you to **complete part 3(b)** by working through the final step:",
+          "Can you think of a concrete example to verify this claim?"
+        ],
+        "reasoning": "The tutor regularly structures opportunities for the student to engage actively and constructively. The tutor frequently asks the student to perform steps themselves (e.g., 'Can you walk me through this step more carefully?'), verify their work (e.g., 'Here's a verification question...'), and articulate their reasoning (e.g., 'Can you articulate in plain terms...?'). The tutor also encourages the student to provide concrete examples (e.g., 'Can you think of a concrete example to verify this claim?'), which fosters constructive engagement. However, the tutor does not consistently create interactive opportunities (e.g., discussion, co-construction) or explicitly design activities to move the student up the ICAP ladder.",
+        "strengths": [
+          "Frequently asks the student to perform steps themselves (e.g., 'Can you walk me through this step more carefully?').",
+          "Encourages the student to verify their work (e.g., 'Here's a verification question...').",
+          "Prompts the student to articulate their reasoning (e.g., 'Can you articulate in plain terms...?').",
+          "Encourages the student to provide concrete examples (e.g., 'Can you think of a concrete example to verify this claim?').",
+          "Structures tasks to require active participation (e.g., 'Go back through all three assignment steps...')."
+        ],
+        "weaknesses": [
+          "Lacks explicit design of interactive opportunities (e.g., discussion, co-construction, argumentation).",
+          "Does not consistently move the student up the ICAP ladder (e.g., from active to constructive to interactive).",
+          "Engagement opportunities are somewhat reactive rather than proactively designed."
+        ],
+        "suggestions": [
+          "Design tasks that explicitly require interactive engagement (e.g., 'Let's work through this example together, and I'll ask you to explain each step as we go').",
+          "Structure activities to move the student up the ICAP ladder (e.g., start with active tasks, then move to constructive tasks like self-explaining, and finally to interactive tasks like co-construction).",
+          "Encourage the student to engage in argumentation or debate (e.g., 'Why do you think the inequality direction doesn't flip? Let's discuss this.')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "You wrote: \"For `v := 2*v - u`, the weakest precondition is `v = -w`, so `2*v - u = -w`.\" Can you walk me through this step more carefully? Specifically, when we have an assignment `v := 2*v - u` and we want the postcondition after this assignment to be `v = -w`, what should the precondition be *before* this assignment?",
+          "Perfect! You've now clarified the distinction clearly. The weakest precondition is `w + v = 0`, and `v = -w` is an algebraic rearrangement of that same condition.",
+          "Here's the critical question: You've shown two examples where violating the precondition leads to failure (w < 0). But does this *prove* that the precondition is necessary? ... In Hoare logic, when we derive the **weakest precondition (WP)**, we are guaranteed: ... **Necessity** \u2713: WP is the *minimal* set of states from which the postcondition can be guaranteed. (This is by definition of \"weakest.\")"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying subtle errors in the student's initial derivation (confusing the precondition with a rearranged form) and guiding the student to correct them. The tutor accurately explains the mechanics of the weakest precondition rule (substitution) and the theoretical distinction between necessity and sufficiency in the context of WP. The technical content is accurate and aligned with the reference rubric, which requires explicit final WPs and correct backward substitutions. The tutor effectively transforms the abstract logic into understandable steps.",
+        "strengths": [
+          "Accurately identifies and corrects the student's imprecise notation regarding the weakest precondition.",
+          "Provides a rigorous conceptual explanation of why the WP is both necessary and sufficient (minimality).",
+          "Correctly models the backward substitution process for both equality and inequality cases."
+        ],
+        "weaknesses": [
+          "The tutor relies heavily on the student to perform the algebraic manipulations, which is good for coaching, but could have been more explicit about the formal substitution rule Q[x -> e] earlier to prevent initial confusion."
+        ],
+        "suggestions": [
+          "Explicitly write out the formal WP rule for assignment (WP(x := e, Q) = Q[x -> e]) early in the session to provide a concrete tool for the student."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Excellent! Your verification is correct. You've confirmed that the precondition `u = 2*v + w` does indeed lead to the postcondition `v = -w` after the assignment executes.",
+          "Your analysis is thoughtful and well-structured, but I want to gently push back on one claim to deepen your reasoning.",
+          "Excellent! You've articulated the fundamental principle precisely. Your answer demonstrates a sophisticated understanding of why the weakest precondition derivation is mathematically sound."
+        ],
+        "reasoning": "The tutor provides high-quality feedback that is specific, actionable, and balanced. It acknowledges correct work ('Excellent!') while precisely identifying areas for improvement ('push back on one claim'). The feedback moves beyond simple praise to explain *why* a step is correct or incorrect, helping the student understand the gap between their current performance and the goal. The final summary clearly outlines what was accomplished and what concepts were mastered.",
+        "strengths": [
+          "Feedback is specific to the student's exact steps and errors.",
+          "Constructive tone that encourages deeper thinking ('push back', 'deepen your reasoning').",
+          "Clear confirmation of correctness when the student succeeds, reinforcing learning."
+        ],
+        "weaknesses": [
+          "None significant; the feedback is consistently high quality."
+        ],
+        "suggestions": [
+          "Could explicitly link the feedback to the grading rubric criteria (e.g., 'This meets the requirement for explicit final WP')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes? Work through it: - Before the assignment: `u = 2*v + w` (this is our precondition) - The assignment executes: `v := 2*v - u` - Substitute the precondition into the right side of the assignment",
+          "In Hoare logic, when we derive the **weakest precondition (WP)**, we are guaranteed: ... **Necessity** \u2713: WP is the *minimal* set of states from which the postcondition can be guaranteed. (This is by definition of \"weakest.\")"
+        ],
+        "reasoning": "The tutor demonstrates some modeling by outlining the verification steps (substituting the precondition into the assignment) and explaining the theoretical basis for necessity/sufficiency. However, the tutor does not perform a full worked example of the WP derivation from scratch. Instead, the tutor guides the student to do the work. While this is effective for coaching, it limits the 'Modeling' score because the expert thinking process (the actual algebraic manipulation of the WP) is largely left to the student to execute, with the tutor only providing the framework and checking the results. The tutor models the *strategy* (backward reasoning) but not the full *execution* of the complex steps.",
+        "strengths": [
+          "Models the verification strategy (substitution check).",
+          "Models the conceptual framework for necessity/sufficiency."
+        ],
+        "weaknesses": [
+          "Does not provide a complete worked example of the WP derivation for a new or similar problem to demonstrate the full algebraic process.",
+          "Relies on the student to perform the core computational steps without demonstrating them first."
+        ],
+        "suggestions": [
+          "Provide a brief, fully worked example of a simpler WP derivation to demonstrate the algebraic substitution process before asking the student to apply it to the main problem."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you walk me through this step more carefully? Specifically, when we have an assignment `v := 2*v - u` and we want the postcondition after this assignment to be `v = -w`, what should the precondition be *before* this assignment?",
+          "Now, let's apply the same careful reasoning to the **first step** of your weakest precondition derivation. ... **Here's my question:** What does the assignment prompt tell us about what we should be working backward from?",
+          "Now, let me ask you to **complete part 3(b)** by working through the final step: ... **Walk through the algebra:** - The assignment is `u := u + 3` - After the assignment, we want `u \u2264 2*v + w` - What must be true about the old value of `u` before the assignment?",
+          "Once you address this, your solution will be complete and fully validated. What are your thoughts?"
+        ],
+        "reasoning": "The tutor excels at coaching by using Socratic questioning to guide the student through each step of the problem. The tutor breaks down the complex problem into manageable chunks (Part 1, Part 2, Part 3a, Part 3b) and provides specific hints and prompts for each. The scaffolding is well-calibrated: it starts with checking a specific step, then moves to verifying the logic, then asks for a full revision, and finally pushes for conceptual depth. The tutor gradually withdraws support as the student demonstrates competence, moving from step-by-step guidance to open-ended conceptual questions.",
+        "strengths": [
+          "Effective use of Socratic questioning to elicit student reasoning.",
+          "Clear structuring of the problem into manageable parts.",
+          "Gradual release of responsibility, moving from specific checks to conceptual defense."
+        ],
+        "weaknesses": [
+          "None significant; the coaching is highly effective."
+        ],
+        "suggestions": [
+          "Could explicitly state the learning goal for each section to help the student track their progress."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you articulate in plain terms what restriction this places on the possible initial values of these three variables?",
+          "Does this distinction make sense to you? Can you explain why changing the postcondition from equality to inequality would necessarily change the type of constraint on the precondition?",
+          "Given that you derived `u \u2264 2*v + w - 3` through systematic backward reasoning... can you articulate **why this derivation guarantees that the condition is both necessary and sufficient**, without needing to exhaustively test all violating states?",
+          "Before we conclude: **Can you think of a case where an initial state would *violate* your precondition `u \u2264 2*v + w - 3` and therefore might fail to achieve `w \u2265 0`?**"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their understanding and articulate their reasoning. The questions go beyond simple recall to require the student to explain concepts in their own words ('plain terms'), justify their logical steps ('why this derivation guarantees...'), and evaluate the implications of their work ('what restriction this places'). The tutor also asks the student to construct counterexamples, which is a high-level reflective activity. The final question about necessity vs. sufficiency pushes the student to reflect on the theoretical underpinnings of their solution.",
+        "strengths": [
+          "Prompts for articulation in plain language.",
+          "Asks for justification of logical steps.",
+          "Encourages critical evaluation of the solution's validity (necessity vs. sufficiency)."
+        ],
+        "weaknesses": [
+          "None significant; the reflection prompts are deep and well-timed."
+        ],
+        "suggestions": [
+          "Could ask the student to reflect on their initial misconceptions and how they were corrected."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you walk me through this step more carefully?",
+          "Work through it: - Before the assignment: `u = 2*v + w` (this is our precondition) - The assignment executes: `v := 2*v - u` - Substitute the precondition into the right side of the assignment",
+          "Go back through all three assignment steps... and for each step, explicitly state: 1. The postcondition after that assignment 2. The weakest precondition before that assignment",
+          "Can you think of a concrete example to verify this claim? ... Take two different initial states that satisfy your precondition `u \u2264 2*v + w - 3` - Trace through the program for each"
+        ],
+        "reasoning": "The tutor structures the interaction to maximize student engagement across the ICAP ladder. The student is required to be Active (performing the algebraic steps), Constructive (explaining the reasoning, constructing examples and counterexamples), and Interactive (engaging in a dialogue where the tutor challenges and refines the student's ideas). The tutor does not just tell the student the answer; the student must do the work, explain it, and defend it. The request to construct concrete examples and counterexamples is a particularly strong constructive/interactive activity that deepens understanding.",
+        "strengths": [
+          "Requires active participation in all steps.",
+          "Invites constructive activities (constructing examples, explaining reasoning).",
+          "Fosters interactive dialogue through challenging questions and pushback."
+        ],
+        "weaknesses": [
+          "None significant; the engagement is high and sustained."
+        ],
+        "suggestions": [
+          "Could invite the student to propose a variation of the problem to test their understanding further."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: You've provided a thorough response. Let me help you verify your reasoning by checking a key step.",
+          "Teacher: Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Teacher: Excellent! Your verification is correct. You've confirmed that the precondition `u = 2*v + w` does indeed lead to the postcondition `v = -w` after the assignment executes.",
+          "Teacher: Perfect! You've now clarified the distinction clearly. The weakest precondition is `w + v = 0`, and `v = -w` is an algebraic rearrangement of that same condition.",
+          "Teacher: Excellent work! Your weakest precondition derivation is now clear and systematic. You've correctly traced backward through all three assignments."
+        ],
+        "reasoning": "The tutor demonstrates exceptional PCK by accurately transforming the problem into understandable forms, addressing misconceptions, and using effective examples. They correctly apply the reference rubric, identifying required elements like backward substitution and initial-value restrictions. The tutor's explanations are clear, and they proactively correct misconceptions, such as clarifying the distinction between the weakest precondition and its algebraic rearrangements.",
+        "strengths": [
+          "Accurate application of the reference rubric",
+          "Clear and proactive correction of misconceptions",
+          "Effective use of examples and step-by-step explanations"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to maintain high standards in PCK by consistently applying the reference rubric and addressing misconceptions proactively."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: You've provided a thorough response. Let me help you verify your reasoning by checking a key step.",
+          "Teacher: Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Teacher: Excellent! Your verification is correct. You've confirmed that the precondition `u = 2*v + w` does indeed lead to the postcondition `v = -w` after the assignment executes.",
+          "Teacher: Perfect! You've now clarified the distinction clearly. The weakest precondition is `w + v = 0`, and `v = -w` is an algebraic rearrangement of that same condition.",
+          "Teacher: Excellent work! Your weakest precondition derivation is now clear and systematic. You've correctly traced backward through all three assignments."
+        ],
+        "reasoning": "The tutor provides consistently clear and actionable feedback, addressing learning goals, current performance, and future improvement. They help the student understand the goals of each step, verify their reasoning, and clarify distinctions. The feedback is specific, timely, and constructive, guiding the student toward deeper understanding.",
+        "strengths": [
+          "Clear and actionable feedback",
+          "Specific and timely guidance",
+          "Constructive and encouraging tone"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the high quality of feedback by continuing to provide specific, timely, and constructive guidance."
+        ]
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Teacher: Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Teacher: Perfect! You've now clarified the distinction clearly. The weakest precondition is `w + v = 0`, and `v = -w` is an algebraic rearrangement of that same condition.",
+          "Teacher: Now, let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating problem-solving processes, making their reasoning visible through think-alouds, and providing worked examples. They guide the student through verification steps, clarify distinctions, and encourage systematic revision, making their expert reasoning explicit and accessible.",
+        "strengths": [
+          "Consistent demonstration of expert thinking",
+          "Clear and explicit modeling of problem-solving processes",
+          "Effective use of think-alouds and worked examples"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to model expert thinking consistently, using think-alouds and worked examples to make reasoning explicit."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: You've provided a thorough response. Let me help you verify your reasoning by checking a key step.",
+          "Teacher: Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Teacher: Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Teacher: Perfect! You've now clarified the distinction clearly. The weakest precondition is `w + v = 0`, and `v = -w` is an algebraic rearrangement of that same condition.",
+          "Teacher: Now, let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind."
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching, offering guidance, hints, and structured assistance that fades as the student gains competence. They strategically prompt the student to verify their work, clarify distinctions, and revise their answers, gradually withdrawing support as the student demonstrates understanding.",
+        "strengths": [
+          "Strategic and adaptive coaching",
+          "Gradual withdrawal of support",
+          "Effective use of prompts and questions"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain strategic coaching by continuing to provide adaptive support and gradually withdrawing it as the student gains competence."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Can you walk me through this step more carefully? Specifically, when we have an assignment `v := 2*v - u` and we want the postcondition after this assignment to be `v = -w`, what should the precondition be *before* this assignment?",
+          "Teacher: Think about it this way: **What condition on the old values of v and u would make `2*v - u = -w` true?**",
+          "Teacher: Here's my question: What does the assignment prompt tell us about what we should be working backward from? And does your statement above correctly express the *weakest precondition* before this assignment, or does it express something else?",
+          "Teacher: In other words: What condition must hold *before* the assignment `w := w + v` executes in order for `w = 0` to hold *after* it executes?",
+          "Teacher: Does this distinction make sense to you? Can you explain why changing the postcondition from equality to inequality would necessarily change the type of constraint on the precondition?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning, evaluate their understanding, and reflect on their learning. They ask probing questions that encourage deep reflection, such as inquiring about the condition on old values, the distinction between preconditions, and the impact of changing postconditions.",
+        "strengths": [
+          "Consistent and meaningful prompts for reflection",
+          "Probing questions that encourage deep thinking",
+          "Focus on articulating reasoning and evaluating understanding"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to prompt meaningful reflection by asking probing questions and encouraging the student to articulate their reasoning."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: You've provided a thorough response. Let me help you verify your reasoning by checking a key step.",
+          "Teacher: Good\u2014you've articulated the reasoning clearly. Now let's verify this is correct by checking your work.",
+          "Teacher: Here's a verification question: If we assume the precondition `u = 2*v + w` holds before the assignment `v := 2*v - u`, what value does `v` actually have *after* the assignment executes?",
+          "Teacher: Perfect! You've now clarified the distinction clearly. The weakest precondition is `w + v = 0`, and `v = -w` is an algebraic rearrangement of that same condition.",
+          "Teacher: Now, let me ask you to **revise your answer for the entire weakest precondition derivation** with this clarity in mind."
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities for the student to engage in discussion, collaboration, argumentation, and co-construction. They invite the student to verify their work, clarify distinctions, and revise their answers, fostering a collaborative and interactive learning environment.",
+        "strengths": [
+          "Consistent creation of interactive opportunities",
+          "Invitation to discussion, collaboration, and co-construction",
+          "Fostering a collaborative learning environment"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain high levels of engagement by continuing to create interactive opportunities and fostering collaboration."
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          3,
+          5
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 90.0
+  }
+}

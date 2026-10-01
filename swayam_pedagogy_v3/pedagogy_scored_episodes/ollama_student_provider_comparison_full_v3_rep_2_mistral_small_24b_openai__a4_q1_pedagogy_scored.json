@@ -1,0 +1,524 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_mistral_small_24b_openai",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "mistral-small:24b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt led you to treat y, x, and z as not being modified inside the function? Point to the line(s) that justify your next step.",
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise. Given that, check your step 2 in part (a): does \"y = b + x\" change the global y or only a local copy? Revise part (a) (show the LHS value for each line in the function and the final x,y,z) and explain the reasoning you used for each line.",
+          "Teacher: Good \u2014 you caught the earlier misconception about globals. Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x). Explain how you got each one.",
+          "Teacher: Good \u2014 your values before line 2 are consistent. Now one step: what is the LHS for line 2, and what does executing y = b + x change? Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2. Explain briefly how you got each.",
+          "Teacher: Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters. Point to the exact code lines that justify treating x, y, z as globals (quote only those), and briefly explain why those lines suffice (for example, mention the absence of any local declarations that would shadow x, y, z). Revise your previous quoted answer accordingly.",
+          "Teacher: Your quoted line and explanation are on the right track \u2014 also note the function header (update(a, b)) shows x,y,z are not parameters, so they aren't shadowed.",
+          "Teacher: One step now: what is the LHS for line 4 (the statement x = b + y + a)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 4? Show briefly how you computed each.",
+          "Teacher: Good. One step now (just one question): what is the LHS for line 5 (z = x + a - b)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 5? Briefly show how you computed each value, and then give the final x, y, z for part (a).",
+          "Teacher: You corrected the earlier global/locals confusion \u2014 good catch. Quick check before moving on: Which exact phrase(s) in the prompt tell you parameters are passed by value for part (a)? In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables (whereas assignments to x, y, z do).",
+          "Teacher: Good. Now move to part (b). 1) Quote the exact prompt text that tells you parameters are passed by reference for part (b). 2) For update(x, z) with pass-by-reference: what is the LHS for line 1 (a = a + y)? After executing that line, give the concrete values of a, b, x, y, z and one-sentence reasoning for each.",
+          "Teacher: Two quick issues I notice: - Misconception: you used x=10, y=5, z=15 as the starting state for part (b). Each subpart is a separate call that starts from the original initial values x=3, y=2, z=5 unless the problem says otherwise. - Minor: when asked to quote the prompt for pass-by-reference, quote the exact subpart line (e.g., \"(b) update(x,z) where all parameters are passed by reference.\") rather than a generic phrase. Hint: for update(x, z) with pass-by-reference, a aliases the global x and b aliases the global z. Please revise your step for line 1 (a = a + y) using the original start x=3, y=2, z=5. State the LHS, then give the concrete values of a, b, x, y, z immediately after executing line 1, with one short sentence explaining each value.",
+          "Teacher: Good \u2014 you correctly fixed the starting-state and showed how line 1 updates x via a. Quick check first: which exact part of the prompt tells you each subpart starts from the original initial values (x=3,y=2,z=5)? Quote it (one short phrase). Now, for part (b) only: give the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x). Then say the LHS for line 2, compute the new value that statement assigns, and list the concrete values of a, b, x, y, z immediately after executing line 2 \u2014 each with one short sentence explaining how you got it.",
+          "Teacher: Small issue first: that exact quoted sentence (\"Each subpart is a separate call...\") does not appear in the prompt. Can you locate and quote the actual line(s) in the prompt that show the initial values and explain in one short sentence why those lines imply each subpart starts from x=3, y=2, z=5? (Hint: look at the top of the problem statement and the instructions for part 1.)",
+          "Teacher: Small issue: your quoted wording (\"Initially, x=3, y=2, z=5.\") does not exactly match the prompt. Please copy the exact lines from the given prompt that show the initial values and that instruct you to solve each subcase, for example the literal lines starting with the variable initializations and the part-1 instruction. Paste those exact lines here (no paraphrase), and in one short sentence explain why those lines imply each subpart starts from x=3, y=2, z=5.",
+          "Teacher: Small issue: your quoted wording (\"Initially, x = 3, y = 2, z = 5.\") does not exactly match the prompt. Please copy the exact lines from the prompt \u2014 verbatim \u2014 that show the initial values and the Part 1 instruction (for example, the code line that sets the variables and the Part 1 heading). Paste those exact lines here (no paraphrase), and in one short sentence explain why those lines imply each subpart starts from x=3, y=2, z=5."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently correcting the student's misconceptions about global vs. local variables, parameter passing mechanisms, and the implications of each. The tutor references the problem statement to justify reasoning, ensures the student understands the distinction between parameters and global variables, and guides the student through step-by-step execution of the function. The tutor's explanations align with the reference rubric's requirements for tracking LHS values and final states, though the transcript does not show the tutor explicitly addressing all cases (a-d) or the pass-by-result justification. However, the tutor's focus on part (a) and (b) demonstrates deep understanding of the concepts.",
+        "strengths": [
+          "Consistently corrects misconceptions about global vs. local variables and parameter passing.",
+          "Uses the problem statement to justify reasoning and guide the student.",
+          "Provides step-by-step guidance for executing the function, ensuring the student understands the implications of each line.",
+          "Demonstrates strong technical knowledge of parameter passing mechanisms (by value, by reference)."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all parts of the problem (e.g., parts (c), (d), and the pass-by-result justification) in the transcript.",
+          "Occasionally allows the student to misquote the prompt without immediate correction (e.g., the student's paraphrasing of the initial values).",
+          "Could more explicitly tie explanations to the reference rubric's requirements (e.g., ordered LHS writes and final states)."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the problem (a-d) and the pass-by-result justification to ensure full coverage.",
+          "Immediately correct misquotes of the prompt to reinforce precision in reasoning.",
+          "More explicitly reference the reference rubric's requirements (e.g., ordered LHS writes) in feedback to the student."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt led you to treat y, x, and z as not being modified inside the function? Point to the line(s) that justify your next step.",
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise. Given that, check your step 2 in part (a): does \"y = b + x\" change the global y or only a local copy? Revise part (a) (show the LHS value for each line in the function and the final x,y,z) and explain the reasoning you used for each line.",
+          "Teacher: Good \u2014 you caught the earlier misconception about globals. Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x). Explain how you got each one.",
+          "Teacher: Good \u2014 your values before line 2 are consistent. Now one step: what is the LHS for line 2, and what does executing y = b + x change? Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2. Explain briefly how you got each.",
+          "Teacher: Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters. Point to the exact code lines that justify treating x, y, z as globals (quote only those), and briefly explain why those lines suffice (for example, mention the absence of any local declarations that would shadow x, y, z). Revise your previous quoted answer accordingly.",
+          "Teacher: Your quoted line and explanation are on the right track \u2014 also note the function header (update(a, b)) shows x,y,z are not parameters, so they aren't shadowed.",
+          "Teacher: One step now: what is the LHS for line 4 (the statement x = b + y + a)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 4? Show briefly how you computed each.",
+          "Teacher: Good. One step now (just one question): what is the LHS for line 5 (z = x + a - b)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 5? Briefly show how you computed each value, and then give the final x, y, z for part (a).",
+          "Teacher: You corrected the earlier global/locals confusion \u2014 good catch. Quick check before moving on: Which exact phrase(s) in the prompt tell you parameters are passed by value for part (a)? In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables (whereas assignments to x, y, z do).",
+          "Teacher: Good. Now move to part (b). 1) Quote the exact prompt text that tells you parameters are passed by reference for part (b). 2) For update(x, z) with pass-by-reference: what is the LHS for line 1 (a = a + y)? After executing that line, give the concrete values of a, b, x, y, z and one-sentence reasoning for each.",
+          "Teacher: Two quick issues I notice: - Misconception: you used x=10, y=5, z=15 as the starting state for part (b). Each subpart is a separate call that starts from the original initial values x=3, y=2, z=5 unless the problem says otherwise. - Minor: when asked to quote the prompt for pass-by-reference, quote the exact subpart line (e.g., \"(b) update(x,z) where all parameters are passed by reference.\") rather than a generic phrase."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student understand their mistakes and correct them. The feedback is specific, references the problem statement, and guides the student toward the correct reasoning. However, the feedback could be more explicit about the learning goals (e.g., understanding parameter passing mechanisms) and next steps for improvement.",
+        "strengths": [
+          "Provides specific, targeted feedback that addresses the student's misconceptions.",
+          "Uses the problem statement to justify corrections and guide the student.",
+          "Encourages the student to revise their work and explain their reasoning.",
+          "Consistently identifies errors and provides guidance for improvement."
+        ],
+        "weaknesses": [
+          "Feedback could be more explicit about the learning goals (e.g., understanding parameter passing mechanisms).",
+          "Does not always provide clear next steps for the student to apply the feedback to other parts of the problem.",
+          "Occasionally allows the student to misquote the prompt without immediate correction."
+        ],
+        "suggestions": [
+          "Explicitly state the learning goals (e.g., understanding parameter passing mechanisms) in feedback.",
+          "Provide clearer next steps for the student to apply the feedback to other parts of the problem.",
+          "Immediately correct misquotes of the prompt to reinforce precision."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise."
+        ],
+        "reasoning": "The tutor provides minimal modeling of expert thinking. The only explicit modeling is a brief hint about global vs. local variables. There is no think-aloud, worked example, or explicit demonstration of the tutor's own problem-solving process. The tutor primarily asks questions and provides feedback rather than modeling expert reasoning.",
+        "strengths": [
+          "Provides a brief hint that clarifies the distinction between parameters and global variables."
+        ],
+        "weaknesses": [
+          "Lacks explicit modeling of expert thinking or problem-solving processes.",
+          "Does not demonstrate a think-aloud or worked example to show how an expert would approach the problem.",
+          "Relies heavily on questioning and feedback rather than modeling."
+        ],
+        "suggestions": [
+          "Incorporate think-alouds or worked examples to model expert reasoning.",
+          "Demonstrate the tutor's own problem-solving process for at least one part of the problem.",
+          "Show step-by-step execution of the function with explicit reasoning for each line."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt led you to treat y, x, and z as not being modified inside the function? Point to the line(s) that justify your next step.",
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise. Given that, check your step 2 in part (a): does \"y = b + x\" change the global y or only a local copy? Revise part (a) (show the LHS value for each line in the function and the final x,y,z) and explain the reasoning you used for each line.",
+          "Teacher: Good \u2014 you caught the earlier misconception about globals. Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x). Explain how you got each one.",
+          "Teacher: Good \u2014 your values before line 2 are consistent. Now one step: what is the LHS for line 2, and what does executing y = b + x change? Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2. Explain briefly how you got each.",
+          "Teacher: Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters. Point to the exact code lines that justify treating x, y, z as globals (quote only those), and briefly explain why those lines suffice (for example, mention the absence of any local declarations that would shadow x, y, z). Revise your previous quoted answer accordingly.",
+          "Teacher: Your quoted line and explanation are on the right track \u2014 also note the function header (update(a, b)) shows x,y,z are not parameters, so they aren't shadowed.",
+          "Teacher: One step now: what is the LHS for line 4 (the statement x = b + y + a)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 4? Show briefly how you computed each.",
+          "Teacher: Good. One step now (just one question): what is the LHS for line 5 (z = x + a - b)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 5? Briefly show how you computed each value, and then give the final x, y, z for part (a).",
+          "Teacher: You corrected the earlier global/locals confusion \u2014 good catch. Quick check before moving on: Which exact phrase(s) in the prompt tell you parameters are passed by value for part (a)? In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables (whereas assignments to x, y, z do).",
+          "Teacher: Good. Now move to part (b). 1) Quote the exact prompt text that tells you parameters are passed by reference for part (b). 2) For update(x, z) with pass-by-reference: what is the LHS for line 1 (a = a + y)? After executing that line, give the concrete values of a, b, x, y, z and one-sentence reasoning for each.",
+          "Teacher: Two quick issues I notice: - Misconception: you used x=10, y=5, z=15 as the starting state for part (b). Each subpart is a separate call that starts from the original initial values x=3, y=2, z=5 unless the problem says otherwise. - Minor: when asked to quote the prompt for pass-by-reference, quote the exact subpart line (e.g., \"(b) update(x,z) where all parameters are passed by reference.\") rather than a generic phrase."
+        ],
+        "reasoning": "The tutor provides consistent, structured coaching and scaffolding. The tutor guides the student through the problem step-by-step, corrects misconceptions, and provides hints to help the student understand the reasoning. The coaching is adaptive, as the tutor adjusts their guidance based on the student's responses. However, the coaching could be more explicit about fading support as the student's competence grows.",
+        "strengths": [
+          "Provides consistent, structured guidance and scaffolding.",
+          "Adapts coaching based on the student's responses and misconceptions.",
+          "Guides the student through the problem step-by-step with targeted questions and hints.",
+          "Corrects misconceptions and encourages the student to revise their work."
+        ],
+        "weaknesses": [
+          "Coaching could be more explicit about fading support as the student's competence grows.",
+          "Does not always provide clear next steps for the student to apply the coaching to other parts of the problem.",
+          "Could more explicitly encourage the student to take ownership of the problem-solving process."
+        ],
+        "suggestions": [
+          "Explicitly fade support as the student demonstrates competence (e.g., ask the student to solve a part independently after guiding them through a similar part).",
+          "Provide clearer next steps for the student to apply the coaching to other parts of the problem.",
+          "Encourage the student to take ownership of the problem-solving process by asking them to explain their reasoning independently."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt led you to treat y, x, and z as not being modified inside the function? Point to the line(s) that justify your next step.",
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise. Given that, check your step 2 in part (a): does \"y = b + x\" change the global y or only a local copy? Revise part (a) (show the LHS value for each line in the function and the final x,y,z) and explain the reasoning you used for each line.",
+          "Teacher: Good \u2014 you caught the earlier misconception about globals. Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x). Explain how you got each one.",
+          "Teacher: Good \u2014 your values before line 2 are consistent. Now one step: what is the LHS for line 2, and what does executing y = b + x change? Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2. Explain briefly how you got each.",
+          "Teacher: Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters. Point to the exact code lines that justify treating x, y, z as globals (quote only those), and briefly explain why those lines suffice (for example, mention the absence of any local declarations that would shadow x, y, z). Revise your previous quoted answer accordingly.",
+          "Teacher: Your quoted line and explanation are on the right track \u2014 also note the function header (update(a, b)) shows x,y,z are not parameters, so they aren't shadowed.",
+          "Teacher: One step now: what is the LHS for line 4 (the statement x = b + y + a)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 4? Show briefly how you computed each.",
+          "Teacher: Good. One step now (just one question): what is the LHS for line 5 (z = x + a - b)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 5? Briefly show how you computed each value, and then give the final x, y, z for part (a).",
+          "Teacher: You corrected the earlier global/locals confusion \u2014 good catch. Quick check before moving on: Which exact phrase(s) in the prompt tell you parameters are passed by value for part (a)? In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables (whereas assignments to x, y, z do)."
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning, articulate their understanding, and justify their steps. The prompts are specific and encourage the student to reflect on their thought process. However, the prompts could be more varied and could occasionally ask the student to evaluate their own understanding or connect their reasoning to broader concepts.",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning and articulate their understanding.",
+          "Encourages the student to justify their steps and reflect on their thought process.",
+          "Provides specific prompts that guide the student toward deeper understanding."
+        ],
+        "weaknesses": [
+          "Prompts could be more varied (e.g., asking the student to evaluate their own understanding or connect their reasoning to broader concepts).",
+          "Does not always ask the student to reflect on their learning process or progress."
+        ],
+        "suggestions": [
+          "Incorporate more varied reflection prompts (e.g., asking the student to evaluate their own understanding or connect their reasoning to broader concepts).",
+          "Encourage the student to reflect on their learning process or progress occasionally."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt led you to treat y, x, and z as not being modified inside the function? Point to the line(s) that justify your next step.",
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise. Given that, check your step 2 in part (a): does \"y = b + x\" change the global y or only a local copy? Revise part (a) (show the LHS value for each line in the function and the final x,y,z) and explain the reasoning you used for each line.",
+          "Teacher: Good \u2014 you caught the earlier misconception about globals. Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x). Explain how you got each one.",
+          "Teacher: Good \u2014 your values before line 2 are consistent. Now one step: what is the LHS for line 2, and what does executing y = b + x change? Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2. Explain briefly how you got each.",
+          "Teacher: Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters. Point to the exact code lines that justify treating x, y, z as globals (quote only those), and briefly explain why those lines suffice (for example, mention the absence of any local declarations that would shadow x, y, z). Revise your previous quoted answer accordingly.",
+          "Teacher: Your quoted line and explanation are on the right track \u2014 also note the function header (update(a, b)) shows x,y,z are not parameters, so they aren't shadowed.",
+          "Teacher: One step now: what is the LHS for line 4 (the statement x = b + y + a)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 4? Show briefly how you computed each.",
+          "Teacher: Good. One step now (just one question): what is the LHS for line 5 (z = x + a - b)? What exactly does executing that line change, and what are the concrete values of a, b, x, y, z immediately after executing line 5? Briefly show how you computed each value, and then give the final x, y, z for part (a).",
+          "Teacher: You corrected the earlier global/locals confusion \u2014 good catch. Quick check before moving on: Which exact phrase(s) in the prompt tell you parameters are passed by value for part (a)? In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables (whereas assignments to x, y, z do)."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage actively and constructively. The tutor asks the student to explain their reasoning, compute values, and justify their steps, which encourages the student to move up the ICAP ladder (from Active to Constructive). However, the tutor does not create many opportunities for interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge).",
+        "strengths": [
+          "Consistently creates opportunities for active and constructive engagement (e.g., asking the student to explain reasoning, compute values, and justify steps).",
+          "Encourages the student to move up the ICAP ladder from Active to Constructive.",
+          "Provides structured prompts that require the student to engage deeply with the material."
+        ],
+        "weaknesses": [
+          "Does not create many opportunities for interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Could incorporate more open-ended questions or discussions to encourage interactive engagement."
+        ],
+        "suggestions": [
+          "Incorporate more open-ended questions or discussions to encourage interactive engagement.",
+          "Create opportunities for the student to collaborate or co-construct knowledge (e.g., by asking the student to compare their reasoning with the tutor's or with a peer)."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise.",
+          "Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters.",
+          "Misconception: you used x=10, y=5, z=15 as the starting state for part (b). Each subpart is a separate call that starts from the original initial values x=3, y=2, z=5 unless the problem says otherwise."
+        ],
+        "reasoning": "The tutor demonstrated strong Pedagogical Content Knowledge by accurately identifying the core misconception regarding global vs. local variables in the context of parameter passing. The tutor correctly distinguished between the local copies of parameters (a, b) and the global variables (x, y, z) that are directly modified within the function. The tutor also correctly identified the student's error in carrying over state from one subpart to another, reinforcing the concept that each case is independent. The explanations were technically accurate and aligned with the reference rubric's requirement for understanding variable scope and state.",
+        "strengths": [
+          "Accurately identified and corrected the global/local variable misconception.",
+          "Correctly enforced the independence of each subpart's initial state.",
+          "Provided precise technical distinctions between parameter passing modes and global variable access."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly model the full trace for any part, relying instead on the student to perform the calculations after the conceptual correction."
+        ],
+        "suggestions": [
+          "Consider providing a brief worked example of a single line execution to further solidify the distinction between parameter aliases and global variables before asking the student to proceed."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good \u2014 you caught the earlier misconception about globals.",
+          "Two quick issues I notice: - Misconception: you used x=10, y=5, z=15 as the starting state for part (b)... - Minor: when asked to quote the prompt... quote the exact subpart line...",
+          "Small issue first: that exact quoted sentence... does not appear in the prompt."
+        ],
+        "reasoning": "The tutor provided consistent, specific, and actionable feedback. The feedback was not just praise but included specific corrections to misconceptions (global variables, initial state) and procedural errors (quoting the prompt). The tutor clearly identified what was wrong and what needed to be done to fix it, which helps the student understand their current performance and next steps.",
+        "strengths": [
+          "Feedback was specific and targeted to the exact errors made.",
+          "Tutor clearly distinguished between conceptual errors and procedural/formatting errors.",
+          "Positive reinforcement was used appropriately when the student corrected their mistakes."
+        ],
+        "weaknesses": [
+          "The repeated insistence on verbatim quoting of the prompt, which the student struggled with, may have been slightly more effective if the tutor had simply provided the quote or accepted a close paraphrase to keep the focus on the technical content."
+        ],
+        "suggestions": [
+          "When the student repeatedly failed to quote the prompt verbatim, the tutor could have provided the exact text to unblock the student and refocus the session on the computational logic."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise.",
+          "Hint: for update(x, z) with pass-by-reference, a aliases the global x and b aliases the global z."
+        ],
+        "reasoning": "The tutor provided hints and conceptual clarifications but did not demonstrate the expert thinking process of tracing the code. The tutor did not perform a worked example of the line-by-line execution, nor did they think aloud through the calculations. The modeling was limited to stating the rules (e.g., 'a aliases x') rather than showing how to apply those rules in a step-by-step trace.",
+        "strengths": [
+          "Provided conceptual hints that clarified the underlying mechanism (aliasing)."
+        ],
+        "weaknesses": [
+          "No worked example of the code trace was provided.",
+          "The tutor did not model the process of tracking variable states line-by-line."
+        ],
+        "suggestions": [
+          "The tutor should have modeled the first line or two of the trace for one of the parts to demonstrate the expected format and reasoning process."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2...",
+          "One step now: what is the LHS for line 3 (b = a - z), and what are the concrete values of a, b, x, y, z immediately after executing that line?",
+          "Please revise your step for line 1 (a = a + y) using the original start x=3, y=2, z=5."
+        ],
+        "reasoning": "The tutor employed excellent scaffolding by breaking the complex problem into small, manageable steps. The tutor guided the student through the trace line-by-line, asking for specific intermediate states (before and after each line). This structured support helped the student build competence gradually. The tutor adjusted the scaffolding based on the student's performance, providing more specific hints when the student made errors.",
+        "strengths": [
+          "Effective use of step-by-step scaffolding to guide the student through the trace.",
+          "Appropriate adjustment of support based on student errors.",
+          "Clear and specific instructions for each step."
+        ],
+        "weaknesses": [
+          "The scaffolding was very rigid, which might not be suitable for all students, but in this case, it was effective."
+        ],
+        "suggestions": [
+          "Consider allowing the student to attempt multiple lines at once once they demonstrate mastery of the single-line trace."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Explain how you got each one.",
+          "Explain briefly how you computed each value.",
+          "In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables..."
+        ],
+        "reasoning": "The tutor consistently asked the student to explain their reasoning for each step. The prompts for reflection were specific and required the student to articulate their understanding of the variable states and the logic behind each calculation. This encouraged the student to engage in metacognition and self-explanation.",
+        "strengths": [
+          "Consistent requests for the student to explain their reasoning.",
+          "Prompts were specific and tied to the immediate task.",
+          "Encouraged the student to articulate the 'why' behind their calculations."
+        ],
+        "weaknesses": [
+          "The reflection prompts were primarily focused on the immediate calculation rather than broader conceptual understanding."
+        ],
+        "suggestions": [
+          "Include prompts that ask the student to reflect on the overall strategy or the differences between the different parameter passing modes."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Please show the concrete values of a, b, x, y, z immediately before line 2...",
+          "Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2.",
+          "What is the LHS for line 3 (b = a - z), and what are the concrete values of a, b, x, y, z immediately after executing that line?"
+        ],
+        "reasoning": "The tutor structured the interaction to require active and constructive engagement from the student. The student was not just listening to an explanation but was actively performing the calculations and explaining their reasoning. The tutor created opportunities for the student to construct their understanding by working through the problem step-by-step. The interaction was highly interactive, with the tutor responding to the student's specific outputs.",
+        "strengths": [
+          "High level of active engagement required from the student.",
+          "Constructive activities such as self-explaining and computing intermediate states.",
+          "Interactive dialogue that responded to the student's specific inputs."
+        ],
+        "weaknesses": [
+          "The engagement was primarily focused on the mechanical aspects of the trace, with less opportunity for higher-order discussion."
+        ],
+        "suggestions": [
+          "Incorporate opportunities for the student to compare and contrast the different parameter passing modes to promote higher-order thinking."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt led you to treat y, x, and z as not being modified inside the function?",
+          "Teacher: Good \u2014 you caught the earlier misconception about globals.",
+          "Teacher: Small correction: the line about output-arguments is not evidence that x, y, z are globals \u2014 that line concerns copy-back order for value-result parameters."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by identifying and correcting the student's misconception about global variables, guiding them to understand the distinction between local and global variable modifications. The tutor also correctly identifies the lines in the prompt that justify treating x, y, and z as globals, showing a deep understanding of the problem context. However, the tutor occasionally provides incomplete or incorrect justifications, such as misquoting the prompt and requiring correction.",
+        "strengths": [
+          "Accurately identifies and corrects misconceptions about global variables.",
+          "Provides clear explanations of variable scope and parameter passing.",
+          "Guides the student to understand the problem context deeply."
+        ],
+        "weaknesses": [
+          "Occasionally misquotes or misinterprets the prompt, requiring correction.",
+          "Does not always provide complete justifications for certain steps."
+        ],
+        "suggestions": [
+          "Ensure all quoted lines from the prompt are verbatim and accurate.",
+          "Provide more comprehensive justifications for each step to reinforce understanding."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Quick hint: a and b are the parameters \u2014 x, y, z are defined before the function and thus refer to the same global variables inside the function unless stated otherwise.",
+          "Teacher: Good \u2014 your values before line 2 are consistent.",
+          "Teacher: Small issue: your quoted wording does not exactly match the prompt."
+        ],
+        "reasoning": "The tutor provides effective feedback by identifying specific issues, such as the student's misunderstanding of global variables, and offering clear hints to guide them toward the correct understanding. The feedback is timely and relevant, helping the student progress. However, the tutor sometimes points out minor issues without always providing a clear path to correction, which could be improved.",
+        "strengths": [
+          "Identifies specific issues and provides targeted hints.",
+          "Offers timely and relevant feedback to guide the student.",
+          "Encourages the student to revise and improve their work."
+        ],
+        "weaknesses": [
+          "Occasionally points out minor issues without clear corrective guidance.",
+          "Does not always ensure the student fully understands the feedback."
+        ],
+        "suggestions": [
+          "Provide more explicit corrective guidance when pointing out issues.",
+          "Ensure the student fully understands and applies the feedback before moving on."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Now one step: what is the LHS for line 2, and what does executing y = b + x change? Compute the new value of y and then list the concrete values of a, b, x, y, z immediately after line 2.",
+          "Teacher: Good. One step now (just one question): what is the LHS for line 5 (z = x + a - b)?"
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by breaking down complex steps and guiding the student through specific parts of the problem. However, the tutor does not consistently demonstrate a full thought process or make expert reasoning visible throughout the interaction. The modeling is functional but not deeply insightful or comprehensive.",
+        "strengths": [
+          "Breaks down complex steps into manageable parts.",
+          "Guides the student through specific problem-solving steps."
+        ],
+        "weaknesses": [
+          "Does not consistently demonstrate a full thought process.",
+          "Lacks comprehensive and insightful modeling of expert reasoning."
+        ],
+        "suggestions": [
+          "Consistently demonstrate the full thought process for each step.",
+          "Provide more comprehensive and insightful modeling of expert reasoning."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 87,
+        "evidence": [
+          "Teacher: Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x).",
+          "Teacher: Now one step: what is the LHS for line 3 (b = a - z), and what are the concrete values of a, b, x, y, z immediately after executing that line?",
+          "Teacher: Please revise your step for line 1 (a = a + y) using the original start x=3, y=2, z=5."
+        ],
+        "reasoning": "The tutor provides consistent and appropriate guidance, breaking down the problem into manageable steps and prompting the student to apply their understanding. The tutor adapts their support based on the student's progress, offering specific checks and revisions when needed. However, the tutor could further enhance their coaching by gradually withdrawing support as the student becomes more independent.",
+        "strengths": [
+          "Breaks down the problem into manageable steps.",
+          "Adapts support based on the student's progress.",
+          "Provides specific checks and revisions when needed."
+        ],
+        "weaknesses": [
+          "Does not always gradually withdraw support as the student becomes more independent.",
+          "Could provide more opportunities for the student to work independently."
+        ],
+        "suggestions": [
+          "Gradually withdraw support to encourage student independence.",
+          "Provide more opportunities for the student to apply their understanding independently."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Which exact line(s) in the prompt justify treating x, y, and z as globals inside update? Quote them.",
+          "Teacher: Explain how you got each one.",
+          "Teacher: In one or two sentences, explain how that phrase makes a and b local copies and why assignments to a or b inside update do not change the global variables (whereas assignments to x, y, z do)."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding by asking them to justify their steps, explain their reasoning, and articulate their thought processes. These prompts are meaningful and help the student deepen their understanding. However, the tutor could further enhance reflection by encouraging the student to evaluate their own understanding more critically and independently.",
+        "strengths": [
+          "Regularly prompts the student to justify their steps and explain their reasoning.",
+          "Encourages the student to articulate their thought processes.",
+          "Helps the student deepen their understanding through reflection."
+        ],
+        "weaknesses": [
+          "Does not always encourage the student to evaluate their own understanding critically.",
+          "Could provide more opportunities for independent reflection."
+        ],
+        "suggestions": [
+          "Encourage the student to evaluate their own understanding more critically.",
+          "Provide more opportunities for independent reflection and self-assessment."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Quick check: before we lock in the final values, please show the concrete values of a, b, x, y, z immediately before line 2 (the statement y = b + x).",
+          "Teacher: Now one step: what is the LHS for line 3 (b = a - z), and what are the concrete values of a, b, x, y, z immediately after executing that line?",
+          "Teacher: Please revise your step for line 1 (a = a + y) using the original start x=3, y=2, z=5."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active and constructive engagement by asking the student to apply their understanding, revise their work, and explain their reasoning. The interaction is largely active, with the student taking steps themselves under the tutor's guidance. However, the tutor could further enhance engagement by creating more interactive opportunities, such as discussions or collaborative problem-solving.",
+        "strengths": [
+          "Frequently structures active and constructive engagement opportunities.",
+          "Encourages the student to apply their understanding and revise their work.",
+          "Maintains an active learning environment."
+        ],
+        "weaknesses": [
+          "Does not always create interactive opportunities like discussions or collaboration.",
+          "Could further enhance engagement by incorporating more interactive elements."
+        ],
+        "suggestions": [
+          "Incorporate more interactive opportunities, such as discussions or collaborative problem-solving.",
+          "Encourage more interactive and collaborative engagement to deepen learning."
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 75.5
+  }
+}

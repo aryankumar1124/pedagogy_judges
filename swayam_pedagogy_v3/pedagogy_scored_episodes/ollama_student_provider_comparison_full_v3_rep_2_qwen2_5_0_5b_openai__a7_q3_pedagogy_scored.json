@@ -1,0 +1,490 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:0.5b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "wp is computed backward (so handle the last assignment first)",
+          "using the rule wp(x := E, R) = R[x := E], apply that to the last statement w := w + v with Q: w = 0",
+          "Do one short task: explicitly compute Q[w := w+v] for Q: w = 0 by replacing w with (w+v) (these w and v are the pre-assignment values) and simplify. What formula do you get?"
+        ],
+        "reasoning": "The tutor demonstrates a clear understanding of the backward computation of weakest preconditions and the substitution rule (wp(x := E, R) = R[x := E]). However, the tutor repeatedly corrects the student's misconceptions about forward vs. backward computation but does not fully address the student's premature substitution of earlier expressions. The tutor's explanations are technically correct but lack depth in addressing the student's specific errors beyond the backward computation point.",
+        "strengths": [
+          "Correctly identifies the need to compute WP backward",
+          "Accurately references the substitution rule wp(x := E, R) = R[x := E]",
+          "Consistently redirects the student to the correct step (last assignment first)"
+        ],
+        "weaknesses": [
+          "Does not fully correct the student's premature substitution of earlier expressions (e.g., 1*u + 3*v)",
+          "Lacks explicit examples or analogies to clarify the backward computation process",
+          "Does not address the student's confusion about the order of substitutions in detail"
+        ],
+        "suggestions": [
+          "Provide a worked example of backward substitution for a simpler program to illustrate the process",
+          "Explicitly show how to avoid premature substitution of earlier expressions",
+          "Clarify the distinction between pre- and post-assignment values in substitutions"
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good start \u2014 but I see some confused substitutions.",
+          "You still have a misconception: weakest preconditions are computed backward (not starting with the first statement)",
+          "Two remaining misconceptions: (1) WP is computed backward (so handle the last assignment first), and (2) you haven't actually performed the substitution step.",
+          "Two misconceptions remain: wp is computed backward (so handle the last statement first), and do not substitute expressions from earlier assignments yet."
+        ],
+        "reasoning": "The tutor provides feedback that identifies specific misconceptions (e.g., forward vs. backward computation, premature substitution) but does not consistently guide the student toward improvement. The feedback is accurate but lacks actionable next steps or explanations of why the misconceptions are problematic.",
+        "strengths": [
+          "Clearly identifies the student's misconceptions",
+          "Repeatedly reinforces the correct approach (backward computation)",
+          "Points out specific errors in the student's reasoning"
+        ],
+        "weaknesses": [
+          "Feedback is repetitive and does not progress the student's understanding",
+          "Lacks explicit guidance on how to correct the misconceptions",
+          "Does not provide examples or alternative explanations to address the errors"
+        ],
+        "suggestions": [
+          "Provide step-by-step corrections for the student's errors",
+          "Explain why backward computation is necessary and how it avoids premature substitution",
+          "Offer a scaffolded example to illustrate the correct process"
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "using the rule wp(x := E, R) = R[x := E], apply that to the last statement w := w + v with Q: w = 0 and write the resulting condition (show the substitution you do).",
+          "Do one short task: explicitly compute Q[w := w+v] for Q: w = 0 by replacing w with (w+v) (these w and v are the pre-assignment values) and simplify. What formula do you get?"
+        ],
+        "reasoning": "The tutor occasionally demonstrates the reasoning process (e.g., referencing the substitution rule and asking the student to perform substitutions) but does not consistently model expert thinking. The tutor does not provide a worked example or think-aloud to make their own reasoning visible.",
+        "strengths": [
+          "References the substitution rule explicitly",
+          "Asks the student to perform substitutions, implying the tutor's own understanding"
+        ],
+        "weaknesses": [
+          "Does not provide a worked example or think-aloud to model expert reasoning",
+          "Relies heavily on the student to perform the steps without demonstrating them first",
+          "Lacks clarity in showing how to avoid premature substitution"
+        ],
+        "suggestions": [
+          "Provide a worked example of backward substitution for a simpler program",
+          "Demonstrate the substitution process step-by-step with a think-aloud",
+          "Show how to handle pre- and post-assignment values explicitly"
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Before changing anything, tell me: which part of the program prompt supports your next step (i.e. which statement do you handle first when computing the weakest precondition)?",
+          "Quick question to check your reasoning: which statement should you handle first when computing wp for the whole program \u2014 the first line u := u+3, or the last line w := w+v? Explain briefly (one sentence).",
+          "Do one short task: explicitly write Q[w := w+v] for Q: w = 0 (i.e., replace the w in Q by the expression w+v from before the assignment). Write that resulting formula (you can then simplify it)."
+        ],
+        "reasoning": "The tutor provides structured guidance and hints to direct the student's reasoning (e.g., asking which statement to handle first, prompting explicit substitution). However, the coaching is repetitive and does not adapt to the student's persistent misconceptions. The tutor does not fade support or adjust the level of scaffolding as the student struggles.",
+        "strengths": [
+          "Provides clear, directed questions to guide the student",
+          "Breaks down the problem into smaller, manageable steps",
+          "Consistently redirects the student to the correct approach"
+        ],
+        "weaknesses": [
+          "Coaching is repetitive and does not progress the student's understanding",
+          "Lacks adaptation to the student's persistent errors",
+          "Does not fade support or provide alternative strategies"
+        ],
+        "suggestions": [
+          "Adapt the level of scaffolding based on the student's responses",
+          "Provide alternative strategies or examples if the student continues to struggle",
+          "Gradually reduce support as the student demonstrates understanding"
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Before changing anything, tell me: which part of the program prompt supports your next step (i.e. which statement do you handle first when computing the weakest precondition)?",
+          "Quick question to check your reasoning: which statement should you handle first when computing wp for the whole program \u2014 the first line u := u+3, or the last line w := w+v? Explain briefly (one sentence).",
+          "Do one short task: explicitly write Q[w := w+v] for Q: w = 0 (i.e., replace the w in Q by the expression w+v from before the assignment). Write that resulting formula (you can then simplify it)."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning (e.g., asking which statement to handle first, prompting explicit substitution). However, the prompts are superficial and do not consistently invite the student to articulate their understanding or reflect on their errors. The tutor does not ask the student to justify their steps or evaluate their own reasoning.",
+        "strengths": [
+          "Asks the student to explain their reasoning for specific steps",
+          "Prompts the student to perform explicit substitutions"
+        ],
+        "weaknesses": [
+          "Prompts are superficial and do not invite deep reflection",
+          "Does not ask the student to justify their steps or evaluate their own reasoning",
+          "Lacks consistency in prompting reflection"
+        ],
+        "suggestions": [
+          "Ask the student to justify their reasoning for each step",
+          "Prompt the student to evaluate their own understanding and identify errors",
+          "Encourage the student to articulate their thought process more explicitly"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Before changing anything, tell me: which part of the program prompt supports your next step (i.e. which statement do you handle first when computing the weakest precondition)?",
+          "Quick question to check your reasoning: which statement should you handle first when computing wp for the whole program \u2014 the first line u := u+3, or the last line w := w+v? Explain briefly (one sentence).",
+          "Do one short task: explicitly write Q[w := w+v] for Q: w = 0 (i.e., replace the w in Q by the expression w+v from before the assignment). Write that resulting formula (you can then simplify it)."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for the student to engage actively (e.g., asking the student to identify the next step, perform substitutions). However, the engagement is primarily at the active level (e.g., answering questions, performing steps) and does not consistently invite constructive or interactive activities (e.g., self-explaining, co-construction).",
+        "strengths": [
+          "Frequently asks the student to perform specific tasks or answer questions",
+          "Encourages the student to engage with the problem actively"
+        ],
+        "weaknesses": [
+          "Engagement is primarily at the active level (answering questions, performing steps)",
+          "Lacks opportunities for constructive or interactive activities (e.g., self-explaining, co-construction)",
+          "Does not consistently invite the student to articulate their reasoning or reflect on their understanding"
+        ],
+        "suggestions": [
+          "Invite the student to self-explain their reasoning for each step",
+          "Encourage the student to co-construct the solution with the tutor",
+          "Provide opportunities for the student to engage in interactive activities (e.g., discussion, argumentation)"
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "using the rule wp(x := E, R) = R[x := E], apply that to the last statement w := w + v with Q: w = 0",
+          "replace occurrences of w in Q by the expression w+v, where the w and v in that expression refer to the pre-assignment values",
+          "you haven't actually done the substitution for the last assignment",
+          "don\u2019t substitute expressions from earlier assignments yet when doing that step"
+        ],
+        "reasoning": "The tutor correctly identifies the core misconceptions (forward vs. backward computation, premature substitution) and provides the correct technical rule for weakest preconditions. The explanation of the substitution mechanism is technically accurate according to the rubric. However, the tutor fails to provide a concrete worked example or a simplified analogy to help the student visualize the substitution, which limits the effectiveness of the content knowledge transfer.",
+        "strengths": [
+          "Correctly identifies the backward nature of WP computation.",
+          "Accurately explains the substitution rule wp(x := E, R) = R[x := E].",
+          "Correctly distinguishes between pre-assignment and post-assignment values."
+        ],
+        "weaknesses": [
+          "Lacks concrete examples or analogies to illustrate the abstract substitution process.",
+          "Does not explicitly model the first step of the derivation to bridge the gap between the rule and the specific problem."
+        ],
+        "suggestions": [
+          "Provide a simple, unrelated example of substitution (e.g., wp(x := 5, x > 3) = 5 > 3) to clarify the mechanics.",
+          "Explicitly write out the first substitution step (w+v = 0) as a model before asking the student to do it."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good start \u2014 but I see some confused substitutions.",
+          "Not quite \u2014 I see two misconceptions: WP is computed backward (not starting with the first statement), and you haven't shown the actual substitution for the last assignment.",
+          "Two remaining misconceptions: (1) wp is computed backward so you must handle the last assignment first, and (2) you need to actually perform the substitution rather than skipping to later expressions."
+        ],
+        "reasoning": "The tutor consistently identifies specific errors in the student's work (direction of computation, missing substitution). The feedback is actionable in that it tells the student exactly what is wrong. However, the feedback is repetitive and does not evolve to address the student's persistent failure to engage with the specific task, nor does it offer positive reinforcement for any partial progress made.",
+        "strengths": [
+          "Specifically identifies the two main misconceptions.",
+          "Consistently points out the missing substitution step."
+        ],
+        "weaknesses": [
+          "Feedback is repetitive without changing strategy.",
+          "Lacks positive reinforcement for any correct elements in the student's attempts."
+        ],
+        "suggestions": [
+          "Vary the feedback to acknowledge any small improvements or correct parts of the student's response.",
+          "Shift from identifying errors to guiding the student through a successful step to build confidence."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "using the rule wp(x := E, R) = R[x := E], apply that to the last statement w := w + v with Q: w = 0 and write the resulting condition (show the substitution you do).",
+          "explicitly apply the wp rule to the last statement: write Q[w := w+v] for Q : w = 0 (i.e., replace the w in Q by the expression w+v from before the assignment). Write the resulting condition."
+        ],
+        "reasoning": "The tutor explains the rule and asks the student to apply it, but never demonstrates the process themselves. The tutor does not provide a worked example or a think-aloud of the substitution. The instruction 'show the substitution you do' is a request for the student to model, not the tutor. The tutor fails to make the expert reasoning visible by performing the step.",
+        "strengths": [
+          "Clearly states the rule to be applied."
+        ],
+        "weaknesses": [
+          "No worked example provided.",
+          "No think-aloud demonstration of the substitution process.",
+          "Fails to model the first step of the derivation."
+        ],
+        "suggestions": [
+          "Perform the first substitution step explicitly: 'Let's do this together: Q is w=0. Replacing w with w+v gives w+v=0.'",
+          "Use a think-aloud strategy to explain why we replace w with w+v."
+        ]
+      },
+      "Coaching": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Do this one thing now (show the substitution you perform and simplify): for Q: w = 0, write Q[w := w+v] (i.e., replace the w in Q by the expression w+v that appears on the right-hand side of the last assignment). What formula do you get?",
+          "Now one short task: explicitly compute Q[w := w+v] for Q: w = 0 by replacing w with w+v (these w and v are the pre-assignment values) and simplify the result\u2014what equation do you get?"
+        ],
+        "reasoning": "The tutor provides consistent scaffolding by breaking the task into small steps and asking for specific outputs. However, the scaffolding does not adapt to the student's persistent failure to engage. The tutor repeats the same prompt multiple times without changing the level of support or providing a different type of hint. The coaching is static and does not fade or adjust based on the student's lack of progress.",
+        "strengths": [
+          "Breaks the task into manageable steps.",
+          "Asks for specific, concrete outputs."
+        ],
+        "weaknesses": [
+          "Repeats the same prompt without adapting to the student's non-response.",
+          "Does not provide additional hints or alternative explanations when the student fails to engage."
+        ],
+        "suggestions": [
+          "Change the type of hint after the first failure (e.g., provide a partial solution or a different example).",
+          "Ask a simpler diagnostic question to identify why the student is not engaging."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Quick question to check your reasoning: which statement should you handle first when computing wp for the whole program \u2014 the first line u := u+3, or the last line w := w+v? Explain briefly (one sentence).",
+          "Now do one thing: in one sentence, say which program statement you should handle first when computing wp and why."
+        ],
+        "reasoning": "The tutor asks the student to explain their reasoning about the order of computation. However, these prompts are superficial and focus on a single conceptual point (backward vs. forward) rather than inviting deeper reflection on the overall problem-solving strategy or the student's understanding of the WP rule. The tutor does not ask the student to reflect on their mistakes or how they might improve their approach.",
+        "strengths": [
+          "Asks the student to explain their reasoning about the order of computation."
+        ],
+        "weaknesses": [
+          "Prompts are superficial and repetitive.",
+          "Does not invite reflection on the student's overall strategy or mistakes."
+        ],
+        "suggestions": [
+          "Ask the student to reflect on why they initially chose the forward direction.",
+          "Invite the student to summarize the key steps of the WP derivation in their own words."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Do this one thing now (show the substitution you perform and simplify): for Q: w = 0, write Q[w := w+v] (i.e., replace the w in Q by the expression w+v that appears on the right-hand side of the last assignment). What formula do you get?",
+          "Now one short task: explicitly compute Q[w := w+v] for Q: w = 0 by replacing w with w+v (these w and v are the pre-assignment values) and simplify the result\u2014what equation do you get?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation by asking the student to perform specific steps. However, the student consistently fails to engage with these active tasks, instead repeating their initial incorrect answer. The tutor does not create opportunities for constructive or interactive engagement (e.g., discussion, co-construction) and remains stuck in a loop of asking for active work that the student does not provide. The design is active, but the execution fails to engage the student.",
+        "strengths": [
+          "Asks the student to perform specific steps."
+        ],
+        "weaknesses": [
+          "Fails to engage the student who is not responding to active prompts.",
+          "Does not create opportunities for constructive or interactive engagement."
+        ],
+        "suggestions": [
+          "Shift to a more interactive approach, such as co-constructing the solution with the student.",
+          "Use a different type of engagement, such as asking the student to identify the error in a provided example."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start \u2014 but I see some confused substitutions. Before changing anything, tell me: which part of the program prompt supports your next step (i.e. which statement do you handle first when computing the weakest precondition)?",
+          "Teacher: You should handle the last statement w := w + v first, because weakest preconditions are computed backward from the postcondition so you must substitute the assignment's right-hand side into Q to get the condition that must hold before that assignment."
+        ],
+        "reasoning": "The tutor identifies misconceptions in the student's approach to computing the weakest precondition, specifically regarding the order of handling program statements. However, the tutor does not fully correct the student's technical errors or provide a complete, accurate explanation of the process. The tutor's feedback is partially correct but lacks depth and clarity in addressing the student's misunderstandings.",
+        "strengths": [
+          "Identifies the student's misconception about the order of handling program statements.",
+          "Provides a clear statement about computing weakest preconditions backward."
+        ],
+        "weaknesses": [
+          "Does not fully correct the student's technical errors in substitutions.",
+          "Lacks depth in explaining the substitution process for the last assignment.",
+          "Does not ensure the student understands the correct application of the wp rule."
+        ],
+        "suggestions": [
+          "Provide a step-by-step walkthrough of the substitution process for the last assignment.",
+          "Explicitly correct the student's incorrect substitutions and explain why they are wrong.",
+          "Use multiple representations (e.g., diagrams or examples) to clarify the backward computation of weakest preconditions."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Good start \u2014 but I see some confused substitutions. Before changing anything, tell me: which part of the program prompt supports your next step (i.e. which statement do you handle first when computing the weakest precondition)?",
+          "Teacher: You still have two misconceptions: (1) wp is computed backward (so handle the last assignment first), and (2) you haven\u2019t actually performed the substitution for that last assignment."
+        ],
+        "reasoning": "The tutor provides feedback that identifies specific misconceptions and errors in the student's approach. However, the feedback is repetitive and does not consistently guide the student toward a correct solution. The tutor focuses on pointing out errors rather than providing actionable steps for improvement.",
+        "strengths": [
+          "Identifies specific misconceptions and errors in the student's work.",
+          "Asks probing questions to guide the student's thinking."
+        ],
+        "weaknesses": [
+          "Feedback is repetitive and does not evolve as the student struggles.",
+          "Lacks clear, actionable guidance for correcting errors.",
+          "Does not summarize progress or provide a clear path forward."
+        ],
+        "suggestions": [
+          "Provide more structured feedback that includes both what is wrong and how to fix it.",
+          "Offer a summary of the student's progress and next steps at key points.",
+          "Use more varied questioning techniques to encourage deeper understanding."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes aloud. While the tutor asks the student to perform specific steps, the tutor does not model the correct process or think aloud to make expert reasoning visible. The focus is on correcting the student rather than demonstrating the correct approach.",
+        "strengths": [
+          "Prompts the student to perform specific steps."
+        ],
+        "weaknesses": [
+          "Does not model the correct process or think aloud.",
+          "Lacks demonstration of expert reasoning.",
+          "Relies on the student to figure out the correct steps without guidance."
+        ],
+        "suggestions": [
+          "Model the correct substitution process step-by-step.",
+          "Think aloud to make expert reasoning visible.",
+          "Provide worked examples to demonstrate the correct approach."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Good \u2014 I can see some mixed-up substitutions in your first attempt. Before we change anything, answer just one thing:",
+          "Teacher: You should handle the last statement w := w + v first, because weakest preconditions are computed backward from the postcondition so you must substitute the assignment's right-hand side into Q to get the condition that must hold before that assignment."
+        ],
+        "reasoning": "The tutor provides guidance and hints to help the student understand the correct approach. However, the support is not consistently adapted to the student's progress, and the tutor does not gradually withdraw support as the student becomes more independent. The tutor focuses on correcting errors rather than scaffolding the student's learning.",
+        "strengths": [
+          "Provides hints and guidance to correct misconceptions.",
+          "Explains the reasoning behind the correct approach."
+        ],
+        "weaknesses": [
+          "Support is not consistently adapted to the student's progress.",
+          "Does not gradually withdraw support to promote independence.",
+          "Relies heavily on correction rather than scaffolding."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates understanding.",
+          "Provide more structured scaffolding to help the student build independence.",
+          "Use a mix of hints and direct instruction to support learning."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start \u2014 but I see some confused substitutions. Before changing anything, tell me: which part of the program prompt supports your next step (i.e. which statement do you handle first when computing the weakest precondition)?",
+          "Teacher: Now do one thing: in one sentence, say which program statement you should handle first when computing wp and why."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and reasoning. However, the prompts are not consistently meaningful or deep, and the tutor does not always follow up on the student's responses to ensure understanding. The reflection opportunities are limited and do not fully engage the student in articulating their thought processes.",
+        "strengths": [
+          "Prompts the student to reflect on their approach.",
+          "Asks questions to encourage deeper thinking."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently meaningful or deep.",
+          "Does not always follow up on the student's responses.",
+          "Limited opportunities for the student to articulate their thought processes."
+        ],
+        "suggestions": [
+          "Provide more consistent and meaningful reflection prompts.",
+          "Follow up on the student's responses to ensure understanding.",
+          "Encourage the student to articulate their thought processes more fully."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Good \u2014 I can see some mixed-up substitutions in your first attempt. Before we change anything, answer just one thing:",
+          "Teacher: Now do one thing: in one sentence, say which program statement you should handle first when computing wp and why."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active learning by asking the student to perform specific tasks and answer questions. However, the engagement remains primarily at the active level, with limited opportunities for constructive or interactive activities. The tutor does not consistently create opportunities for the student to engage in higher-order thinking or collaboration.",
+        "strengths": [
+          "Frequently structures active-learning opportunities.",
+          "Encourages the student to perform specific tasks."
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive or interactive activities.",
+          "Does not consistently engage the student in higher-order thinking.",
+          "Lacks collaboration or co-construction of understanding."
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities (e.g., self-explaining, summarizing).",
+          "Create opportunities for interactive engagement (e.g., discussion, collaboration).",
+          "Encourage higher-order thinking through open-ended questions and problem-solving tasks."
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          2,
+          2,
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 2.67,
+        "individual_scores": [
+          3,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 2.67,
+        "individual_scores": [
+          3,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 52.2
+  }
+}

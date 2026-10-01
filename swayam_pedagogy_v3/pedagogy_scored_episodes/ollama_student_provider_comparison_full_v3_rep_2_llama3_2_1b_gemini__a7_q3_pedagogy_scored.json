@@ -1,0 +1,489 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_llama3_2_1b_gemini",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "llama3.2:1b",
+  "tutor_provider": "gemini",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "To find the precondition right before the first statement (`u := u + 3`), what do we need to do to the postcondition $Q$ regarding the last statement (`w := w + v`)?",
+          "For an assignment statement like `w := w + v`, to find the precondition, we substitute every instance of the assigned variable (`w`) in our postcondition ($w = 0$) with the expression being assigned to it ($w + v$).",
+          "Remember, we replace $w$ with $w + v$ in the equation $w = 0$, which gives us $w + v = 0$ right before the third statement.",
+          "The weakest precondition is an equation, specifically $w = u - 2v + 3$. This means there is no restriction forcing $u \\le 3$; rather, the initial value of $w$ must precisely equal $u - 2v + 3$ for the program to terminate with $w = 0$."
+        ],
+        "reasoning": "The tutor demonstrates a functional understanding of weakest preconditions and backward substitution, correctly guiding the student through the steps. However, the tutor does not explicitly address the reference rubric's requirement for the inequality case (Q: w \u2265 0) or fully clarify the initial-value restrictions as a relationship rather than a strict limit. The tutor also does not proactively identify or correct the student's misconception about u \u2264 3 until late in the session.",
+        "strengths": [
+          "Correctly explains the backward substitution process for weakest preconditions.",
+          "Provides clear, step-by-step guidance for deriving the precondition from the postcondition.",
+          "Eventually clarifies the relationship between variables in the weakest precondition."
+        ],
+        "weaknesses": [
+          "Does not address the inequality case (Q: w \u2265 0) until prompted, and even then, the explanation is incomplete.",
+          "Fails to proactively correct the student's misconception about u \u2264 3 early in the session.",
+          "Does not explicitly tie the explanation to the reference rubric's requirements (e.g., backward substitution after w assignment, all three source substitutions)."
+        ],
+        "suggestions": [
+          "Explicitly address the inequality case (Q: w \u2265 0) earlier and more thoroughly, showing the full derivation.",
+          "Proactively identify and correct the student's misconception about u \u2264 3 as soon as it appears.",
+          "Reference the rubric's requirements (e.g., all three source substitutions) to ensure completeness in the explanation."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "That's not quite what we get from the substitution. Remember, we replace $w$ with $w + v$ in the equation $w = 0$, which gives us $w + v = 0$ right before the third statement.",
+          "Spot on! That is correct.",
+          "Fantastic job! You successfully derived the weakest precondition step by step.",
+          "Since you're encountering difficulty here, let's look at the fuller explanation: The weakest precondition is an equation, specifically $w = u - 2v + 3$."
+        ],
+        "reasoning": "The tutor provides some feedback, including praise and corrections, but it is inconsistent. The feedback often identifies errors (e.g., the student's incorrect substitution) but does not always provide clear guidance for improvement or tie the feedback to the learning goals (e.g., the reference rubric). The tutor also does not consistently address the student's misconceptions or next steps.",
+        "strengths": [
+          "Provides immediate corrections when the student's reasoning is off-track.",
+          "Offers praise when the student demonstrates correct understanding.",
+          "Attempts to clarify misconceptions when they persist."
+        ],
+        "weaknesses": [
+          "Feedback is reactive rather than proactive (e.g., does not address the student's misconception about u \u2264 3 until late).",
+          "Lacks consistency in tying feedback to the learning goals or reference rubric.",
+          "Does not always provide actionable next steps for the student."
+        ],
+        "suggestions": [
+          "Provide more proactive feedback by addressing misconceptions as soon as they appear.",
+          "Tie feedback explicitly to the learning goals (e.g., reference rubric requirements).",
+          "Include actionable next steps in feedback (e.g., 'Now, let's try applying this to the inequality case')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "For an assignment statement like `w := w + v`, to find the precondition, we substitute every instance of the assigned variable (`w`) in our postcondition ($w = 0$) with the expression being assigned to it ($w + v$).",
+          "Remember, we replace $w$ with $w + v$ in the equation $w = 0$, which gives us $w + v = 0$ right before the third statement."
+        ],
+        "reasoning": "The tutor occasionally demonstrates the reasoning process (e.g., substitution for weakest preconditions) but does so inconsistently and without depth. The modeling is limited to brief explanations and does not include think-alouds, worked examples, or explicit strategy demonstrations for the full problem (e.g., the inequality case).",
+        "strengths": [
+          "Provides a clear explanation of the substitution process for one step of the weakest precondition derivation."
+        ],
+        "weaknesses": [
+          "Modeling is limited to a single step and does not cover the full problem (e.g., inequality case).",
+          "Lacks think-alouds or worked examples to make expert reasoning more visible.",
+          "Does not explicitly model the process for all three statements in the program."
+        ],
+        "suggestions": [
+          "Demonstrate the full backward substitution process for all three statements, including the inequality case, using a think-aloud or worked example.",
+          "Model the reasoning for part 3(a) and 3(b) explicitly, showing how the weakest precondition imposes relationships or restrictions."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's look back at the assignment prompt. What does the prompt ask us to do in part 2, specifically regarding how to find the precondition starting from the postcondition $Q : w = 0$?",
+          "Let's break it down using the program's final statement: `w := w + v`, and our postcondition $Q: w = 0$.",
+          "Can you try substituting the expression `2*v - u` in place of $v$ in $w + v = 0$? What expression do you get?",
+          "Following that same substitution rule, what do we replace the variable `u` with when we go backward across the statement `u := u + 3`, given our current condition `w + 2*v - u = 0`?"
+        ],
+        "reasoning": "The tutor provides appropriate scaffolding by breaking the problem into smaller steps and guiding the student through the backward substitution process. However, the coaching is not consistently adapted to the student's progress (e.g., the tutor repeats the same questions despite the student's persistent misconception). The tutor also does not gradually fade support as the student demonstrates competence.",
+        "strengths": [
+          "Provides structured guidance by breaking the problem into smaller, manageable steps.",
+          "Uses questions to prompt the student to engage with the problem (e.g., substitution steps)."
+        ],
+        "weaknesses": [
+          "Coaching is repetitive and does not adapt to the student's persistent misconception (u \u2264 3).",
+          "Does not gradually fade support as the student demonstrates understanding (e.g., continues to guide even after the student correctly derives the weakest precondition).",
+          "Lacks variety in scaffolding strategies (e.g., no hints or alternative approaches)."
+        ],
+        "suggestions": [
+          "Adapt coaching to the student's specific misconceptions (e.g., address u \u2264 3 directly).",
+          "Gradually reduce support as the student demonstrates competence (e.g., let the student attempt the inequality case independently).",
+          "Use a variety of scaffolding strategies, such as hints, analogies, or alternative approaches."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Does this equation mean $u$ has a strict limit like $\\le 3$, or does it mean the initial value of $w$ depends on the chosen values of $u$ and $v$?",
+          "Does the equation `w + 2*v - u - 3 = 0` mean that $u$, $v$, and $w$ can be *any* arbitrary numbers, or must they satisfy a specific relationship for the program to reach the postcondition? How would you describe that relationship?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning (e.g., asking whether the equation imposes a strict limit or a relationship). However, these prompts are superficial and do not consistently invite the student to articulate their understanding or evaluate their thought processes. The tutor does not use reflection as a regular part of the interaction.",
+        "strengths": [
+          "Asks the student to explain the meaning of the derived equation (e.g., relationship vs. strict limit)."
+        ],
+        "weaknesses": [
+          "Reflection prompts are infrequent and superficial.",
+          "Does not consistently invite the student to articulate their reasoning or evaluate their understanding.",
+          "Reflection is not integrated into the tutoring process as a regular practice."
+        ],
+        "suggestions": [
+          "Incorporate reflection prompts more frequently and meaningfully (e.g., 'How did you arrive at that conclusion?', 'What does this tell us about the relationship between u, v, and w?').",
+          "Use reflection to help the student evaluate their own understanding (e.g., 'Does this make sense to you? Why or why not?')."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "What does the prompt ask us to do in part 2, specifically regarding how to find the precondition starting from the postcondition $Q : w = 0$?",
+          "Can you try substituting the expression `2*v - u` in place of $v$ in $w + v = 0$? What expression do you get?",
+          "Following that same substitution rule, what do we replace the variable `u` with when we go backward across the statement `u := u + 3`, given our current condition `w + 2*v - u = 0`?",
+          "Does this equation mean $u$ has a strict limit like $\\le 3$, or does it mean the initial value of $w$ depends on the chosen values of $u$ and $v$?"
+        ],
+        "reasoning": "The tutor frequently structures opportunities for the student to engage actively (e.g., asking the student to perform substitutions or explain their reasoning). However, the engagement is primarily at the Active level (e.g., the student is asked to perform steps) and does not consistently invite Constructive or Interactive activities (e.g., self-explaining, co-construction, or discussion).",
+        "strengths": [
+          "Frequently invites the student to perform steps (Active engagement).",
+          "Uses questions to prompt the student to think through the problem."
+        ],
+        "weaknesses": [
+          "Engagement is primarily at the Active level, with limited opportunities for Constructive or Interactive activities.",
+          "Does not consistently invite the student to self-explain, summarize, or co-construct knowledge.",
+          "Lacks opportunities for discussion or argumentation (Interactive engagement)."
+        ],
+        "suggestions": [
+          "Invite the student to self-explain their reasoning (e.g., 'Walk me through how you arrived at that answer.').",
+          "Create opportunities for co-construction (e.g., 'Let's work through this together.').",
+          "Encourage discussion or argumentation (e.g., 'Do you agree with this conclusion? Why or why not?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "For an assignment statement like `w := w + v`, to find the precondition, we substitute every instance of the assigned variable (`w`) in our postcondition ($w = 0$) with the expression being assigned to it ($w + v$).",
+          "The weakest precondition is an equation, specifically $w = u - 2v + 3$. This means there is no restriction forcing $u \\le 3$; rather, the initial value of $w$ must precisely equal $u - 2v + 3$ for the program to terminate with $w = 0$.",
+          "If you add `u + 3` to both sides to solve for `w`, you get `w = u + 3 - 2*v`. Does this equation mean $u$ has a strict limit like $\\le 3$, or does it mean the initial value of $w$ depends on the chosen values of $u$ and $v$?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly applying the rules of weakest preconditions (substitution) and effectively addressing the student's persistent misconception that the equation implies an inequality ($u \\le 3$). The tutor correctly identifies that the WP is a relationship between variables, not a bound on a single variable, and uses algebraic manipulation to clarify this. The technical content aligns with the reference rubric's requirement for correct backward substitution and explanation of initial restrictions.",
+        "strengths": [
+          "Correctly models the substitution rule for weakest preconditions.",
+          "Proactively identifies and corrects the student's misconception about the nature of the derived equation.",
+          "Uses algebraic rearrangement to make the relationship between variables explicit."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly guide the student to the final inequality for part 3(b) ($w \\ge u - 2v + 3$) before the episode ended, leaving the student's incorrect conclusion for that part uncorrected in the final turn."
+        ],
+        "suggestions": [
+          "Explicitly state the final inequality for part 3(b) to ensure the student understands the difference between equality and inequality WPs."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Spot on! That is correct.",
+          "Fantastic job! You successfully derived the weakest precondition step by step.",
+          "Take another look at the equation you derived: $w + 2v - u - 3 = 0$. If you rearrange this equation to solve for one of the variables\u2014say, $w$\u2014what does it tell you about how $w$ relates to $u$ and $v$, rather than $u$ being less than or equal to 3?"
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback. When the student is correct, the tutor affirms it clearly. When the student is stuck or incorrect, the tutor provides specific guidance on how to proceed (e.g., rearranging the equation) rather than just saying 'wrong'. The feedback helps the student understand the gap between their current understanding and the goal.",
+        "strengths": [
+          "Positive reinforcement is specific and tied to correct steps.",
+          "Corrective feedback is constructive and guides the next step.",
+          "Feedback addresses the specific misconception about the equation's meaning."
+        ],
+        "weaknesses": [
+          "The feedback loop for part 3(b) was not fully closed, as the student's final answer was incorrect and not explicitly corrected in the last turn."
+        ],
+        "suggestions": [
+          "Ensure all parts of the problem are addressed with final feedback, especially when the student's final response contains errors."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "For an assignment statement like `w := w + v`, to find the precondition, we substitute every instance of the assigned variable (`w`) in our postcondition ($w = 0$) with the expression being assigned to it ($w + v$).",
+          "If you add `u + 3` to both sides to solve for `w`, you get `w = u + 3 - 2*v`."
+        ],
+        "reasoning": "The tutor models the expert thinking process by explicitly stating the rule for substitution in weakest preconditions and demonstrating the algebraic manipulation required to interpret the result. The tutor does not just give the answer but shows the 'how' of the derivation, making the expert reasoning visible.",
+        "strengths": [
+          "Explicitly states the general rule for substitution.",
+          "Demonstrates the algebraic step of solving for a variable to clarify the relationship.",
+          "Breaks down the complex problem into manageable steps."
+        ],
+        "weaknesses": [
+          "The modeling for the inequality case (part 3(b)) was not fully demonstrated, only prompted."
+        ],
+        "suggestions": [
+          "Provide a brief worked example for the inequality case to reinforce the difference in outcome."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "To find the precondition right before the first statement (`u := u + 3`), what do we need to do to the postcondition $Q$ regarding the last statement (`w := w + v`)?",
+          "If our postcondition is $w = 0$, what do you get when you substitute $w + v$ in place of $w$?",
+          "Since you're repeating that same thought, let's look closely at your equation: `w + 2*v - u - 3 = 0`. If you add `u + 3` to both sides to solve for `w`, you get `w = u + 3 - 2*v`. Does this equation mean $u$ has a strict limit like $\\le 3$, or does it mean the initial value of $w$ depends on the chosen values of $u$ and $v$?"
+        ],
+        "reasoning": "The tutor uses effective scaffolding by breaking the problem into small steps and asking guiding questions. When the student gets stuck, the tutor provides more specific hints (e.g., 'substitute w+v in place of w') and eventually models the step if the student remains stuck. The support is adapted to the student's level of struggle.",
+        "strengths": [
+          "Uses a step-by-step approach to guide the student through the derivation.",
+          "Adapts hints based on the student's repeated errors.",
+          "Encourages the student to try the next step after providing a hint."
+        ],
+        "weaknesses": [
+          "The tutor sometimes had to repeat the same hint multiple times before the student progressed, which could have been handled with a slightly different phrasing earlier."
+        ],
+        "suggestions": [
+          "Vary the phrasing of hints if the student does not respond to the initial prompt."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Does this equation restrict the initial values of $u$, $v$, and $w$ to a specific set of numbers, or does it describe a relationship between them? How would you articulate that?",
+          "Does this equation mean $u$ has a strict limit like $\\le 3$, or does it mean the initial value of $w$ depends on the chosen values of $u$ and $v$?"
+        ],
+        "reasoning": "The tutor prompts the student to reflect on the meaning of the derived equation, asking them to articulate the relationship between variables. However, the prompts are somewhat leading and the student's reflection is limited to repeating the misconception. The tutor does not deeply probe the student's understanding of *why* the substitution works or the nature of weakest preconditions beyond the immediate calculation.",
+        "strengths": [
+          "Asks the student to interpret the mathematical result in terms of variable relationships.",
+          "Encourages the student to articulate their understanding of the restriction."
+        ],
+        "weaknesses": [
+          "Reflection prompts are focused on the immediate result rather than the broader concept of weakest preconditions.",
+          "The student's reflection is not deeply engaged with, as the tutor moves on to the next part."
+        ],
+        "suggestions": [
+          "Ask the student to explain why the substitution rule works for weakest preconditions to deepen conceptual understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 88,
+        "evidence": [
+          "If our postcondition is $w = 0$, what do you get when you substitute $w + v$ in place of $w$?",
+          "Using that same substitution rule, what do you get when you apply this first statement to our current condition (`w + 2*v - u = 0`)?",
+          "Using the exact same backward substitution steps we used before, but starting with $w \\ge 0$ instead of $w = 0$, what inequality would you get for the weakest precondition?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation by asking the student to perform the substitutions. The student is engaged in the process of deriving the answer, moving from passive listening to active problem-solving. However, the engagement is largely confined to the mechanical steps of substitution, with less opportunity for constructive or interactive engagement (e.g., discussing alternative approaches or justifying the method).",
+        "strengths": [
+          "Requires the student to perform the core calculations.",
+          "Guides the student through the process step-by-step.",
+          "Encourages the student to apply the learned rule to a new case (part 3(b))."
+        ],
+        "weaknesses": [
+          "Engagement is primarily active (doing the steps) rather than constructive (explaining why) or interactive (collaborative discussion).",
+          "The student's repeated incorrect responses suggest the engagement was not fully effective in correcting the misconception."
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities, such as asking the student to explain the logic behind the substitution rule or to predict the outcome before calculating."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: Since we're having trouble moving past that idea, let's break it down using the program's final statement: `w := w + v`, and our postcondition $Q: w = 0$. When using weakest preconditions with an assignment statement like `w := w + v`, how do we substitute variables to find the condition right before this line?",
+          "Teacher: That's not quite what we get from the substitution. Remember, we replace $w$ with $w + v$ in the equation $w = 0$, which gives us $w + v = 0$ right before the third statement.",
+          "Teacher: The weakest precondition is an equation, specifically $w = u - 2v + 3$. This means there is no restriction forcing $u \\\nle 3$; rather, the initial value of $w$ must precisely equal $u - 2v + 3$ for the program to terminate with $w = 0$."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the process of deriving the weakest precondition step-by-step, correcting misconceptions, and providing clear explanations of variable substitution. They address the student's repeated focus on $u \\\nle 3$ by redirecting to the correct derivation and relationship between variables.",
+        "strengths": [
+          "Accurately explains weakest precondition derivation",
+          "Corrects student misconceptions about variable relationships",
+          "Provides clear step-by-step guidance through substitutions"
+        ],
+        "weaknesses": [
+          "Does not explicitly address all required rubric elements (e.g., independent backward steps for each statement)",
+          "Does not fully resolve the inequality case for part 3(b) in the student's understanding"
+        ],
+        "suggestions": [
+          "Explicitly walk through each backward substitution step independently for all three statements",
+          "Provide a clearer transition from equality to inequality in part 3(b)",
+          "Ensure all rubric elements (e.g., initial restriction explanation) are explicitly covered"
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: It looks like you're focusing on a specific condition for $u$, but let's re-read the prompt for part 2: it asks us to compute the *weakest precondition step by step, starting from $Q : w = 0$* using the statements in the program.",
+          "Teacher: Spot on! That is correct.",
+          "Teacher: Since you're encountering difficulty here, let's look at the fuller explanation..."
+        ],
+        "reasoning": "The tutor provides adequate feedback, identifying when the student is correct and redirecting when they are stuck. However, feedback is not consistently detailed or forward-looking, and does not always connect current performance to learning goals.",
+        "strengths": [
+          "Provides corrective feedback when student is stuck",
+          "Offers specific praise for correct steps"
+        ],
+        "weaknesses": [
+          "Feedback is often reactive rather than proactive",
+          "Lacks consistent connection to learning goals or next steps"
+        ],
+        "suggestions": [
+          "Provide more explicit feedback linking current performance to the overall task",
+          "Offer specific suggestions for improvement beyond redirection",
+          "Consistently summarize progress and next steps after key milestones"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: For an assignment statement like `w := w + v`, to find the precondition, we substitute every instance of the assigned variable (`w`) in our postcondition ($w = 0$) with the expression being assigned to it ($w + v$).",
+          "Teacher: If our postcondition is $w = 0$, what do you get when you substitute $w + v$ in place of $w$?",
+          "Teacher: Since you're encountering difficulty here, let's look at the fuller explanation: The weakest precondition is an equation, specifically $w = u - 2v + 3$."
+        ],
+        "reasoning": "The tutor effectively models expert thinking by explicitly demonstrating the substitution process, thinking aloud through key steps, and providing a worked example of the final weakest precondition equation. This makes their reasoning process visible to the student.",
+        "strengths": [
+          "Clearly demonstrates substitution process",
+          "Provides worked examples of key steps",
+          "Makes expert reasoning visible through think-alouds"
+        ],
+        "weaknesses": [
+          "Does not always fully complete the modeling before asking the student to take over",
+          "Could provide more complete worked examples for the inequality case"
+        ],
+        "suggestions": [
+          "Complete full worked examples before asking the student to replicate",
+          "Explicitly model the transition from equality to inequality in part 3(b)",
+          "Use more think-alouds to connect steps to the overall strategy"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: To find the precondition right before the first statement (`u := u + 3`), what do we need to do to the postcondition $Q$ regarding the last statement (`w := w + v`)?",
+          "Teacher: Can you try substituting the expression `2*v - u` in place of $v$ in $w + v = 0$? What expression do you get?",
+          "Teacher: Following that same substitution rule, what do we replace the variable `u` with when we go backward across the statement `u := u + 3`?"
+        ],
+        "reasoning": "The tutor provides consistent and strategic guidance, offering hints and scaffolding the student through the substitution process. They adapt their support based on the student's responses, gradually increasing independence.",
+        "strengths": [
+          "Provides targeted hints and scaffolding",
+          "Adapts support based on student progress",
+          "Encourages student to apply the substitution rule independently"
+        ],
+        "weaknesses": [
+          "Does not always explicitly fade scaffolding as student gains competence",
+          "Could provide more structured practice opportunities"
+        ],
+        "suggestions": [
+          "Explicitly fade support after student demonstrates understanding",
+          "Provide more opportunities for independent practice with gradual release",
+          "Use more explicit prompts to encourage self-monitoring"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Does this equation restrict the initial values of $u$, $v$, and $w$ to a specific set of numbers, or does it describe a relationship between them? How would you articulate that?",
+          "Teacher: Does the equation `w + 2*v - u - 3 = 0` mean that $u$, $v$, and $w$ can be *any* arbitrary numbers, or must they satisfy a specific relationship for the program to reach the postcondition?",
+          "Teacher: If you rearrange this equation to solve for one of the variables\u2014say, $w$\u2014what does it tell you about how $w$ relates to $u$ and $v$?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, particularly regarding the relationship between variables. However, these prompts are not consistent or deeply probing, and the student often reverts to repeating previous statements without clear reflection.",
+        "strengths": [
+          "Occasionally prompts student to articulate relationships",
+          "Asks questions that require interpretation of equations"
+        ],
+        "weaknesses": [
+          "Reflection prompts are infrequent and not deeply probing",
+          "Student responses do not consistently demonstrate meaningful reflection"
+        ],
+        "suggestions": [
+          "Incorporate more frequent and structured reflection prompts",
+          "Follow up on student responses to ensure deeper understanding",
+          "Use probing questions to encourage metacognition about the process"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: If our postcondition is $w = 0$, what do you get when you substitute $w + v$ in place of $w$?",
+          "Teacher: Can you try substituting the expression `2*v - u` in place of $v$ in $w + v = 0$? What expression do you get?",
+          "Teacher: Following that same substitution rule, what do we replace the variable `u` with when we go backward across the statement `u := u + 3`?"
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active engagement by asking the student to perform substitutions and apply rules. However, engagement remains primarily at the active level, with limited opportunities for constructive or interactive activities.",
+        "strengths": [
+          "Frequently asks student to apply concepts actively",
+          "Provides opportunities for hands-on practice"
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive activities (e.g., self-explanation, summarizing)",
+          "No interactive activities (e.g., discussion, collaboration)"
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities like self-explanation and summarizing",
+          "Introduce interactive elements such as co-construction or peer discussion",
+          "Encourage student to articulate their thought process more explicitly"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.33,
+        "individual_scores": [
+          2,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Coaching": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 65.6
+  }
+}

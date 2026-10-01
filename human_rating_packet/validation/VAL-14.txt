@@ -1,0 +1,643 @@
+EPISODE CODE: VAL-14
+
+PROBLEM STATEMENT:
+Consider the following pseudocode:
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+1. [16 pts] For each of the cases below, write down the values of x, y, and z after the following
+calls to update(), For each line in the function also write down what is the value of the LHS.
+If necessary, assume that output arguments are copied back to parameters in the left-to-right
+order.
+(a) update(x,y) where all parameters are passed by value.
+(b) update(x,z) where all parameters are passed by reference.
+(c) update(y,z) where all parameters are passed by value-result.
+(d) update(y,x) where all parameters are passed by reference.
+2. [4 pts] Passed-by-result parameter passing scheme is not applicable for the above program –
+justify this statement.
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a4_q1
+Grading rationale: A4 Q1 requires case-local final states, sufficient intermediate LHS evidence, and the pass-by-result reason.
+Required elements missing or incorrect: case (a) final x=10,y=5,z=15 and LHS a=5,y=5,b=0,x=10,z=15; case (b) final x=15,y=10,z=30 and LHS x/a=5,y=10,z/b=0,x=15,z=30; case (c) before-copyback and final value-result state; case (d) final x=13,y=6,z=6 and LHS y/a=4,y=6,x/b=1,x=13,z=6; pass-by-result output-only/uninitialized reason
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: ### **Analysis and Solution**
+
+We are given a function `func(a, b)` that modifies the parameters `a` and `b` through a series of assignments. The function is called with different parameter passing modes (value, reference, and value-result), and we are to determine the final values of `x`, `y`, and `z` after each call.
+
+---
+
+### **Function Definition**
+
+```python
+def func(a, b):
+    a = a + b
+    b = b + a
+    a = a + b
+    b = b + a
+    return a, b
+```
+
+This function performs the following operations:
+1. `a = a + b` → `a` becomes the sum of the original `a` and `b`.
+2. `b = b + a` → `b` becomes the sum of the original `b` and the new `a`.
+3. Repeat the same steps again with the updated `a` and `b`.
+
+---
+
+### **Initial Values**
+
+```python
+x = 1
+y = 2
+z = 3
+```
+
+---
+
+### **1. Call: `func(x, y)` (Pass by Value)**
+
+- **Parameters passed**: `a = x = 1`, `b = y = 2` (copies).
+- **Function execution**:
+  - `a = 1 + 2 = 3`
+  - `b = 2 + 3 = 5`
+  - `a = 3 + 5 = 8`
+  - `b = 5 + 8 = 13`
+- **Return value**: `(8, 13)`
+- **Original variables remain unchanged** (pass by value).
+
+**Final values**:
+- `x = 1`
+- `y = 2`
+- `z = 3`
+
+---
+
+### **2. Call: `func(x, z)` (Pass by Reference)**
+
+- **Parameters passed**: `a = x = 1`, `b = z = 3` (references to original variables).
+- **Function execution**:
+  - `a = 1 + 3 = 4` → `x = 4`
+  - `b = 3 + 4 = 7` → `z = 7`
+  - `a = 4 + 7 = 11` → `x = 11`
+  - `b = 7 + 11 = 18` → `z = 18`
+- **Return value**: `(11, 18)`
+- **Original variables are modified** (pass by reference).
+
+**Final values**:
+- `x = 11`
+- `y = 2`
+- `z = 18`
+
+---
+
+### **3. Call: `func(y, z)` (Pass by Value-Result)**
+
+- **Parameters passed**: `a = y = 2`, `b = z = 3` (copies).
+- **Function execution**:
+  - `a = 2 + 3 = 5`
+  - `b = 3 + 5 = 8`
+  - `a = 5 + 8 = 13`
+  - `b = 8 + 13 = 21`
+- **Return value**: `(13, 21)`
+- **Original variables are updated with the final values of `a` and `b`** (pass by value-result).
+
+**Final values**:
+- `x = 11` (unchanged from previous call)
+- `y = 13`
+- `z = 21`
+
+---
+
+### **Final Answer**
+
+After all function calls:
+- **x = 11**
+- **y = 13**
+- **z = 21**
+
+Teacher: It looks like you used a different function definition and different initial values than what was provided in the assignment prompt. 
+
+Could you take a close look at the original pseudocode in the assignment prompt and check what the actual function body and initial values for `x`, `y`, and `z` are?
+
+Student: I see my mistake now! I confused this problem with a different one. Let me redo the analysis using the correct pseudocode from the prompt:
+
+**Correct Function Definition:**
+```python
+def update(a, b):
+    a = a + y  # Step 1
+    y = b + x  # Step 2
+    b = a - z  # Step 3
+    x = b + y + a  # Step 4
+    z = x + a - b  # Step 5
+```
+
+**Correct Initial Values:**
+```python
+x = 3
+y = 2
+z = 5
+```
+
+Let me start over with the correct analysis for each case.
+
+Teacher: Great! Now that you have the correct initial values ($x = 3$, $y = 2$, $z = 5$) and the actual function body, let's look at the very first line of the function:
+
+`a = a + y`
+
+Before calculating the new value for `a`, what part of the assignment prompt or your current environment should you check to see what `y` refers to when `update(x, y)` is called in part (a)?
+
+Student: To determine what `y` refers to in the first line of the function (`a = a + y`) when `update(x, y)` is called in part (a), I should check the **initial values of the global variables** provided in the assignment prompt. Specifically, since `y` is a global variable (not a parameter of the function), its value before the function is called is **2** (as given in the prompt: `y = 2`). This means `y` in the first line of the function refers to the global `y` with the initial value of **2**.
+
+Teacher: You've correctly identified that `y` uses its initial value of 2 there. 
+
+However, let's look closer at `update(a, b)`: `a` and `b` are parameters, but what about `x`, `y`, and `z` used inside the function body? Are they local variables, parameters, or something else based on standard scoping in this context?
+
+Student: Inside the `update(a, b)` function, the variables `x`, `y`, and `z` are **global variables**, not parameters or local variables. Here's why:
+
+- **Parameters**: The function explicitly defines `a` and `b` as parameters. These are local to the function's scope.
+- **Global Variables**: `x`, `y`, and `z` are not declared as local variables within the function. In standard scoping rules (e.g., in languages like JavaScript or pseudocode contexts), if a variable is not declared locally and is used inside a function, it refers to the **global scope**. This applies to `x`, `y`, and `z` in the function body.
+- **Modifications**: When the function assigns new values to `x`, `y`, or `z` (e.g., `y = b + x`), it is modifying the **global variables**. However, whether these changes propagate back to the global scope depends on the parameter-passing mode (e.g., pass-by-reference vs. pass-by-value). 
+
+Thus, **`x`, `y`, and `z` are global variables** in this context.
+
+Teacher: Not quite! In this pseudocode, `x`, `y`, and `z` are the main variables defined outside the function, but inside the function `update(a, b)`, any variable that is not passed as a parameter (like `x`, `y`, and `z`) is typically treated as a **non-local (free) variable** referencing those outer variables. 
+
+More importantly, remember how parameter passing works: when we call `update(x, y)`, the arguments passed in are `x` and `y`. Look at the parameter list `(a, b)` — which argument corresponds to parameter `a`, and which argument corresponds to parameter `b`?
+
+Student: When calling `update(x, y)`, the parameters are assigned as follows:  
+- **Parameter `a`** corresponds to the **first argument `x`** (value = 3).  
+- **Parameter `b`** corresponds to the **second argument `y`** (value = 2).  
+
+This follows the standard left-to-right matching of arguments to parameters in function calls.
+
+Teacher: Spot on! Parameter `a` maps to `x`, and parameter `b` maps to `y`. 
+
+Now let's trace the very first line of the function for part (a), where all parameters are passed by **value**:
+`a = a + y`
+
+Knowing that `a` gets the value of `x` (which is 3) and `y` is 2, what is the new value stored in the local/parameter variable `a`? And importantly, because it's passed by *value*, does this change affect the original global variable `x`?
+
+Student: The new value stored in the local parameter variable `a` after `a = a + y` is **5** (since `a` is initially 3 and `y` is 2). However, because parameters are passed by **value**, this change to the local `a` does **not affect the original global variable `x`** (which remains 3). The operation only modifies the local copy of `a` inside the function.
+
+Teacher: You've got it! The local variable `a` becomes 5, and `x` remains unaffected.
+
+Now let's look at the second line of the function:
+`y = b + x`
+
+Since `y` is used here, which `y` are we modifying—the global `y` or something else? And what values of `b` and `x` should we use for this step in part (a)?
+
+Student: In the second line `y = b + x` for part (a) (pass-by-value):  
+- **Which `y` is modified?** The **global `y`** (since `y` is not a parameter or local variable in the function).  
+- **Values of `b` and `x`:**  
+  - `b` is the **local parameter** (copy of the original `y = 2`).  
+  - `x` is the **global variable** (still `3`, as pass-by-value does not modify the original `x`).  
+- **Calculation:** `y = b + x = 2 + 3 = 5`.  
+- **Result:** The **global `y` is updated to 5**.  
+
+This change affects the global `y`, even though parameters are passed by value.
+
+Teacher: You're tracking the values very carefully! 
+
+However, think about how variables like `x`, `y`, and `z` are treated in this specific problem context. Are they global variables that persist and get modified directly when referenced inside the function, or should we think of `update(x, y)` as operating on references/local bindings depending on the passing mode? 
+
+Take a look at the wording in part (a): *"update(x, y) where all parameters are passed by value."* If `y` is modified inside the function as `y = b + x`, does that assignment modify the outer variable `y`, or does it depend on how `y` was passed? What do you think?
+
+Student: In the context of part (a) ("update(x, y) where all parameters are passed by value"), the modification of the global variable `y` inside the function **does affect the outer variable `y`**, and this is **not dependent on how `y` was passed**. Here's why:
+
+### Key Clarifications:
+1. **Pass-by-Value for Parameters**:
+   - When `update(x, y)` is called with pass-by-value, the parameters `a` and `b` receive **copies** of the values of `x` and `y` (i.e., `a = 3` and `b = 2`). Changes to `a` or `b` inside the function do **not** affect the original `x` or `y`.
+
+2. **Global Variables `x`, `y`, and `z`**:
+   - Inside the function, `x`, `y`, and `z` are **not parameters** or local variables. They are **global variables** (defined outside the function). Any assignment to `x`, `y`, or `z` inside the function (e.g., `y = b + x`) directly modifies the **global** versions of these variables, **regardless of the parameter-passing mode**.
+
+3. **Specific Example: `y = b + x`**:
+   - `b` is a **local parameter** (copy of the original `y = 2`).
+   - `x` is the **global variable** (original `x = 3`).
+   - The assignment `y = b + x` modifies the **global `y`** (not a parameter), updating it to `2 + 3 = 5`. This change **persists outside the function**, even though parameters are passed by value.
+
+### Why It Doesn't Depend on How `y` Was Passed:
+- The parameter-passing mode (pass-by-value) only affects **parameters** (`a` and `b`), not **global variables** (`x`, `y`, `z`). 
+- The assignment `y = ...` inside the function directly modifies the **global `y`**, which is **not a parameter**. Thus, the modification to `y` is **independent of the parameter-passing mode**.
+
+### Summary:
+- **Pass-by-value** ensures that changes to `a` and `b` (parameters) do **not** affect `x` or `y` (original variables).
+- However, **modifications to global variables** like `y` (e.g., `y = b + x`) **do affect the outer `y`**, regardless of the parameter-passing mode. This is because `y` is a **global variable**, not a parameter.
+
+Teacher: Ah, I see where the confusion lies! In this academic exercise, `x`, `y`, and `z` are *not* treated as free/global variables that can be modified directly like that. 
+
+Instead, notice the function signature: `update(a, b)`. In programming language semantics questions like this, any variable used in the function body that is *not* a formal parameter (in this case, `x`, `y`, and `z`) is generally understood to refer to the **arguments** passed into the function call (or the variables corresponding to those arguments), depending on the parameter-passing mode. 
+
+For part (a), the call is `update(x, y)` and all parameters are passed by **value**. Since `y` is one of the arguments passed to the function (mapping to parameter `b`), when the function assigns to `y` (`y = b + x`), it is actually modifying the local copy or parameter, not a separate global variable.
+
+Keeping that in mind, how does pass-by-value treat changes made to parameters or variables passed into the function call?
+
+Student: In the context of part (a) ("update(x, y) where all parameters are passed by value"), the key distinction lies in **how variables are scoped and modified**:
+
+### 1. **Parameter Passing (Pass-by-Value)**
+- When `update(x, y)` is called, the parameters `a` and `b` receive **copies** of the values of `x` and `y` (i.e., `a = 3`, `b = 2`). 
+- **Modifications to `a` or `b` inside the function** (e.g., `a = a + y`) **do not affect the original `x` or `y`** outside the function. This is because `a` and `b` are **local copies** of the arguments.
+
+---
+
+### 2. **Modification of Global Variables (`x`, `y`, `z`)**
+- The variables `x`, `y`, and `z` are **not parameters** of the function. In standard scoping rules (e.g., in JavaScript or similar pseudocode), if a variable is not declared locally and is used inside a function, it refers to the **outer (global) scope**.
+- **Modifications to `x`, `y`, or `z` inside the function** (e.g., `y = b + x`) **directly affect the global variables**. This is **independent of the parameter-passing mode** (pass-by-value or pass-by-reference).
+
+---
+
+### 3. **Example Execution for `update(x, y)` (Pass-by-Value)**
+Assume initial values:  
+- `x = 3`, `y = 2`, `z = 0`.
+
+#### Line 1: `a = a + y`
+- `a` (local copy of `x`) is updated to `3 + 2 = 5`.  
+- **No change to the global `x`** (still `3`).
+
+#### Line 2: `y = b + x`
+- `b` (local copy of `y`) is `2`, and `x` (global) is `3`.  
+- `y` (global) is updated to `2 + 3 = 5`.  
+- **Global `y` is now `5`**.
+
+---
+
+### 4. **Clarification on Scoping**
+- The teacher’s point about variables **not being "global"** in this context is likely a **misinterpretation**. In standard programming semantics, `x`, `y`, and `z` are **global variables** if they are not declared locally within the function. 
+- The **parameter-passing mode (pass-by-value)** only affects the **parameters** (`a` and `b`), not the **global variables** (`x`, `y`, `z`).
+
+---
+
+### Final Answer
+- **Modifying `a` or `b`** (parameters) **does not affect `x` or `y`** (global variables).  
+- **Modifying `x`, `y`, or `z`** inside the function **does affect the global variables**.  
+- In the example, after `update(x, y)` is called:  
+  - `x` remains `3` (unchanged).  
+  - `y` is updated to `5` (global change).  
+  - `z` remains `0` (unchanged, as it is not referenced in the function).  
+
+This behavior is consistent with **lexical scoping rules** in most programming languages.
+
+Teacher: Let's look back at the assignment prompt and how parameter passing works in this specific context. In problems like this, variables appearing in the function body that aren't parameters (like `x`, `y`, and `z` here) represent the variables corresponding to the arguments passed into the function call, rather than independent global variables. 
+
+When we call `update(x, y)` with pass-by-value, any modification to those argument variables inside the function operates on local copies. 
+
+Keeping that in mind, if all parameters and argument variables are passed by value, how should assignments to `y`, `x`, or `z` affect the outer variables `x`, `y`, and `z` after the function call completes?
+
+Student: In the given scenario, the function `update(a, b)` is called with `update(x, y)` where parameters are passed by value. Here's the step-by-step analysis:
+
+1. **Parameter Initialization**:
+   - Parameters `a` and `b` are initialized as copies of `x` and `y` from the outer scope. Thus, `a = 3` and `b = 2`.
+
+2. **First Line: `a = a + y`**:
+   - The variable `y` in the function refers to the argument `y` (same as the outer `y`), which is 2.
+   - `a` becomes `3 + 2 = 5`. However, since `a` is a parameter (a copy of `x`), this change does **not** affect the outer `x`.
+
+3. **Second Line: `y = b + x`**:
+   - Here, `x` refers to the argument `x` (a copy of the outer `x`, which is 3), and `b` is 2.
+   - `y` becomes `2 + 3 = 5`. However, this `y` is a copy of the outer `y` (since parameters are passed by value), so modifying it inside the function **does not** alter the outer `y`.
+
+4. **Final State**:
+   - After the function returns, the outer variables remain unchanged because all modifications occurred on copies (parameters) of the original variables.
+
+**Conclusion**:  
+The outer variables `x`, `y`, and `z` retain their original values of **3**, **2**, and **0**, respectively. The function's operations on parameters (copies) do not affect the outer scope. 
+
+**Answer**:  
+- `x = 3`  
+- `y = 2`  
+- `z = 0`
+
+Teacher: You're getting closer to understanding how pass-by-value works! Just note that the initial value for `z` given in the prompt is 5, not 0. 
+
+Now, with pass-by-value, any assignments made to parameters or argument variables inside the function stay local and do not change the caller's variables outside. 
+
+Can you apply this same logic to part (b), where `update(x, z)` is called with parameters passed by **reference**? What does pass-by-reference mean for how changes to `a`, `b`, `x`, `y`, or `z` inside the function affect the outer variables?
+
+Student: ### **Final Answer**
+
+#### **Part (a): `update(x, y)` with pass-by-value**
+- **Initial values**:  
+  - `x = 3`, `y = 2`, `z = 5`.
+
+- **Function execution**:
+  1. **`a = a + y`**:
+     - `a` (copy of `x`) becomes `3 + 2 = 5`.  
+     - **No change to outer `x`** (remains `3`).
+  2. **`y = b + x`**:
+     - `b` (copy of `y`) is `2`, and `x` (outer variable) is `3`.  
+     - **Outer `y` is updated to `2 + 3 = 5`**.
+
+- **Final values**:  
+  - `x = 3` (unchanged),  
+  - `y = 5` (modified),  
+  - `z = 5` (unchanged).
+
+---
+
+#### **Part (b): `update(x, z)` with pass-by-reference**
+- **Initial values**:  
+  - `x = 3`, `y = 2`, `z = 5`.
+
+- **Function execution**:
+  1. **`a = a + y`**:
+     - `a` is a **reference to `x`**.  
+     - `x` becomes `3 + 2 = 5`.  
+     - **Outer `x` is now `5`**.
+  2. **`y = b + x`**:
+     - `b` is a **reference to `z`** (5), and `x` is now `5`.  
+     - **Outer `y` is updated to `5 + 5 = 10`**.
+
+- **Final values**:  
+  - `x = 5` (modified),  
+  - `y = 10` (modified),  
+  - `z = 5` (unchanged, as `z` was not directly modified in the function).
+
+---
+
+### **Summary**
+- **Pass-by-value** (`update(x, y)`):  
+  - Outer variables `x` and `z` remain unchanged.  
+  - Outer `y` is modified to `5`.
+
+- **Pass-by-reference** (`update(x, z)`):  
+  - Outer `x` is modified to `5`.  
+  - Outer `y` is modified to `10`.  
+  - Outer `z` remains unchanged.
+
+Teacher: You've correctly determined that in part (b), `a` refers to `x` and `b` refers to `z` via reference! 
+
+However, take another look at the function body to see how `z` is actually used:
+```python
+a = a + y 
+y = b + x 
+b = a - z 
+x = b + y + a 
+z = x + a - b 
+```
+Notice that `z` appears on the left-hand side in the last line (`z = x + a - b`). Because `b` is passed by reference to `z`, when `b` is modified or when `z` is assigned to, how should that affect the outer variable `z`?
+
+Student: ### **Corrected Final Answer**
+
+#### **Part (b): `update(x, z)` with pass-by-reference**  
+- **Initial values**:  
+  - `x = 3`, `y = 2`, `z = 5`.  
+
+- **Function execution**:  
+  1. **`a = a + y`** (where `a` is a reference to `x`):  
+     - `x` becomes `3 + 2 = 5`.  
+     - **Outer `x` is now `5`**.  
+
+  2. **`y = b + x`** (where `b` is a reference to `z`):  
+     - `y` becomes `5 (z) + 5 (x) = 10`.  
+     - **Outer `y` is now `10`**.  
+
+  3. **`b = a - z`** (where `b` is a reference to `z`):  
+     - `z` becomes `5 (a) - 5 (z) = 0`.  
+     - **Outer `z` is now `0`**.  
+
+  4. **`x = b + y + a`** (where `b` is `0`, `y` is `10`, and `a` is `5`):  
+     - `x` becomes `0 + 10 + 5 = 15`.  
+     - **Outer `x` is now `15`**.  
+
+  5. **`z = x + a - b`** (where `x` is `15`, `a` is `15`, and `b` is `0`):  
+     - `z` becomes `15 + 15 - 0 = 30`.  
+     - **Outer `z` is now `30`**.  
+
+- **Final values**:  
+  - `x = 15` (modified),  
+  - `y = 10` (modified),  
+  - `z = 30` (modified).  
+
+---
+
+### **Key Correction**  
+In the previous answer, it was incorrectly stated that `z` remained unchanged. However, **`z` is modified twice** in the function:  
+1. **Line 3**: `b = a - z` → `z` becomes `0`.  
+2. **Line 5**: `z = x + a - b` → `z` becomes `30`.  
+
+This demonstrates that **pass-by-reference** allows changes to the outer variables (`x`, `y`, `z`) directly, even if they are not explicitly passed as parameters (e.g., `y` is modified in line 2).  
+
+---
+
+### **Summary**  
+- **Pass-by-value** (`update(x, y)`):  
+  - Outer `x` and `z` remain unchanged.  
+  - Outer `y` is modified to `5`.  
+
+- **Pass-by-reference** (`update(x, z)`):  
+  - Outer `x` is modified to `15`.  
+  - Outer `y` is modified to `10`.  
+  - Outer `z` is modified to `30`.  
+
+This highlights the critical difference between **pass-by-value** (no changes to outer variables) and **pass-by-reference** (direct modification of outer variables).
+
+Teacher: Let's pause for a moment to check how references are mapped in this function. 
+
+In `update(a, b)`, only `a` and `b` are parameters. When we call `update(x, z)` with pass-by-reference, `a` refers to `x` and `b` refers to `z`. That means any assignment to parameter `a` updates `x`, and any assignment to parameter `b` updates `z`. 
+
+However, notice how `y` is used in the second line (`y = b + x`). Since `y` is *not* a parameter in `update(a, b)`, is `y` being passed by reference here, or does it refer to the outer variable `y` directly? Check what happens to the global/outer `y` when it is assigned to inside a function.
+
+Student: ### Correct Analysis of the Function Behavior
+
+#### **Part (a): `update(x, y)` with Pass-by-Value**
+- **Initial Values**: `x = 3`, `y = 2`, `z = 5`.
+- **Function Parameters**: `a` (copy of `x`), `b` (copy of `y`).
+- **Function Body**:
+  1. **`a = a + y`**  
+     - `a` (copy of `x`) becomes `3 + 2 = 5`.  
+     - **No change to outer `x`** (since `a` is a copy).
+  2. **`y = b + x`**  
+     - `b` (copy of `y`) is `2`, `x` (outer) is `3`.  
+     - **Outer `y` becomes `2 + 3 = 5`**.
+  3. **`b = a - z`**  
+     - `a` is `5`, `z` (outer) is `5`.  
+     - **Copy of `y` (`b`) becomes `5 - 5 = 0`** (no effect on outer `y`).
+  4. **`x = b + y + a`**  
+     - `b` (copy of `y`) is `0`, `y` (outer) is `5`, `a` is `5`.  
+     - **Outer `x` becomes `0 + 5 + 5 = 10`**.
+  5. **`z = x + a - b`**  
+     - `x` (outer) is `10`, `a` is `5`, `b` (copy of `y`) is `0`.  
+     - **Outer `z` becomes `10 + 5 - 0 = 15`**.
+
+- **Final Values**:  
+  - `x = 10` (modified in line 4),  
+  - `y = 5` (modified in line 2),  
+  - `z = 15` (modified in line 5).
+
+#### **Part (b): `update(x, y)` with Pass-by-Reference**
+- **Initial Values**: `x = 3`, `y = 2`, `z = 5`.
+- **Function Parameters**: `a` (reference to `x`), `b` (reference to `y`).
+- **Function Body**:
+  1. **`a = a + y`**  
+     - `a` (reference to `x`) becomes `3 + 2 = 5`.  
+     - **Outer `x` is updated to `5`**.
+  2. **`y = b + x`**  
+     - `b` (reference to `y`) is `2`, `x` (outer) is now `5`.  
+     - **Outer `y` becomes `2 + 5 = 7`**.
+  3. **`b = a - z`**  
+     - `a` (reference to `x`) is `5`, `z` (outer) is `5`.  
+     - **Reference to `y` (`b`) becomes `5 - 5 = 0`**.  
+     - **Outer `y` is now `0`**.
+  4. **`x = b + y + a`**  
+     - `b` (reference to `y`) is `0`, `y` (outer) is `0`, `a` (reference to `x`) is `5`.  
+     - **Outer `x` becomes `0 + 0 + 5 = 5`**.
+  5. **`z = x + a - b`**  
+     - `x` (outer) is `5`, `a` (reference to `x`) is `5`, `b` (reference to `y`) is `0`.  
+     - **Outer `z` becomes `5 + 5 - 0 = 10`**.
+
+- **Final Values**:  
+  - `x = 5` (modified in lines 1 and 4),  
+  - `y = 0` (modified in lines 2 and 3),  
+  - `z = 10` (modified in line 5).
+
+---
+
+### **Key Takeaways**
+- **Pass-by-Value**:  
+  - Changes to parameters (`a`, `b`) do **not** affect the outer variables.  
+  - However, **explicit assignments** to outer variables (e.g., `x = ...`, `y = ...`) **do** modify them.  
+  - In part (a), `x` and `z` are modified in lines 4 and 5, respectively.
+
+- **Pass-by-Reference**:  
+  - Changes to parameters (`a`, `b`) **directly** affect the outer variables.  
+  - In part (b), `x` and `y` are modified in lines 1–4, and `z` is modified in line 5.
+
+---
+
+### **Corrected Answers**
+- **Part (a)**:  
+  - `x = 10`, `y = 5`, `z = 15`.
+
+- **Part (b)**:  
+  - `x = 5`, `y = 0`, `z = 10`.
+
+Teacher: Let's double-check how variables like `x`, `y`, and `z` behave inside the function when they are *not* parameters. 
+
+In this pseudocode, `x`, `y`, and `z` are the outer variables defined before the call (with initial values $x=3$, $y=2$, $z=5$). When the function body has lines like `x = ...` or `y = ...`, it is assigning directly to those outer variables (or globals), regardless of whether the parameters were passed by value or reference! 
+
+For example, in part (a) (`update(x, y)` with pass-by-value), the parameters `a` and `b` are copies, so assigning to `a` or `b` doesn't affect `x` or `y`. However, lines 4 (`x = ...`) and 5 (`z = ...`) directly assign to `x` and `z`. 
+
+Keeping that distinction in mind, let's re-verify line 1 of part (a): `a = a + y`. Since `a` is a local copy of `x` (3) and `y` is the outer `y` (2), what does `a` become, and does `x` change?
+
+Student: ### **Function Behavior Analysis: Pass-by-Value vs. Pass-by-Reference**
+
+#### **Initial Values**  
+- `x = 3`, `y = 2`, `z = 5`  
+- Function: `update(a, b)`  
+
+---
+
+### **Part (a): `update(x, y)` with Pass-by-Value**  
+**Parameters**:  
+- `a` is a **copy** of `x` (initially `3`).  
+- `b` is a **copy** of `y` (initially `2`).  
+
+**Execution**:  
+1. **Line 1**: `a = a + y`  
+   - `a = 3 + 2 = 5` (no change to outer `x`).  
+2. **Line 2**: `y = b + x`  
+   - `b = 2`, `x = 3` → `y = 2 + 3 = 5` (outer `y` is modified).  
+3. **Line 3**: `b = a - z`  
+   - `a = 5`, `z = 5` → `b = 5 - 5 = 0` (no change to outer `y`).  
+4. **Line 4**: `x = b + y + a`  
+   - `b = 0`, `y = 5`, `a = 5` → `x = 0 + 5 + 5 = 10` (outer `x` is modified).  
+5. **Line 5**: `z = x + a - b`  
+   - `x = 10`, `a = 5`, `b = 0` → `z = 10 + 5 - 0 = 15` (outer `z` is modified).  
+
+**Final Values**:  
+- `x = 10` (modified in line 4),  
+- `y = 5` (modified in line 2),  
+- `z = 15` (modified in line 5).  
+
+---
+
+### **Part (b): `update(x, y)` with Pass-by-Reference**  
+**Parameters**:  
+- `a` is a **reference** to `x` (initially `3`).  
+- `b` is a **reference** to `y` (initially `2`).  
+
+**Execution**:  
+1. **Line 1**: `a = a + y`  
+   - `a = 3 + 2 = 5` (outer `x` is updated to `5`).  
+2. **Line 2**: `y = b + x`  
+   - `b = 2`, `x = 5` → `y = 2 + 5 = 7` (outer `y` is updated to `7`).  
+3. **Line 3**: `b = a - z`  
+   - `a = 5`, `z = 5` → `b = 5 - 5 = 0` (outer `y` is updated to `0`).  
+4. **Line 4**: `x = b + y + a`  
+   - `b = 0`, `y = 0`, `a = 5` → `x = 0 + 0 + 5 = 5` (outer `x` remains `5`).  
+5. **Line 5**: `z = x + a - b`  
+   - `x = 5`, `a = 5`, `b = 0` → `z = 5 + 5 - 0 = 10` (outer `z` is updated to `10`).  
+
+**Final Values**:  
+- `x = 5` (modified in line 1, unchanged in line 4),  
+- `y = 0` (modified in line 2 and line 3),  
+- `z = 10` (modified in line 5).  
+
+---
+
+### **Key Differences**  
+- **Pass-by-Value**:  
+  - Parameters `a` and `b` are **copies** of `x` and `y`.  
+  - Changes to `a` and `b` do **not** affect `x` and `y`.  
+  - Lines 4 and 5 directly modify `x` and `z`.  
+
+- **Pass-by-Reference**:  
+  - Parameters `a` and `b` are **references** to `x` and `y`.  
+  - Changes to `a` and `b` **directly modify** `x` and `y`.  
+  - Line 3 modifies `y` through `b`, overriding the value set in line 2.  
+
+---
+
+### **Summary**  
+- **Pass-by-Value**: `x = 10`, `y = 5`, `z = 15`  
+- **Pass-by-Reference**: `x = 5`, `y = 0`, `z = 10`  
+
+This highlights how **passing mechanisms** (value vs. reference) determine whether changes to parameters inside a function affect the original variables.
+
+Teacher: Take another look at the function call specified in part (b) of the assignment prompt. Is it `update(x, y)` or a different combination of variables?
+
+Student: ### **Clarification on Function Call Parameters in Part (b)**
+
+The confusion arises from the **function call parameters** in **part (b)**. Based on the original problem statement and the student's analysis, the function call is **`update(x, y)`** in both parts (a) and (b). However, the teacher's prompt explicitly asks:  
+> *"Is it `update(x, y)` or a different combination of variables?"*  
+
+This suggests that **part (b)** might involve a **different function call** (e.g., `update(y, x)`), which would drastically alter the behavior of the code. Below, we analyze both scenarios:  
+
+---
+
+### **Scenario 1: Part (b) is `update(x, y)` (Same as Part (a))**  
+- **Pass-by-Reference**:  
+  - Parameters `a` and `b` are **references** to `x` and `y`.  
+  - **Line 1**: `a = a + y` → `x = 3 + 2 = 5`.  
+  - **Line 2**: `y = b + x` → `y = 2 + 5 = 7`.  
+  - **Line 3**: `b = a - z` → `y = 5 - 5 = 0`.  
+  - **Line 4**: `x = b + y + a` → `x = 0 + 0 + 5 = 5`.  
+  - **Line 5**: `z = x + a - b` → `z = 5 + 5 - 0 = 10`.  
+  - **Final Values**: `x = 5`, `y = 0`, `z = 10`.  
+
+---
+
+### **Scenario 2: Part (b) is `update(y, x)` (Different Parameters)**  
+- **Pass-by-Reference**:  
+  - Parameters `a` and `b` are **references** to `y` and `x`.  
+  - **Line 1**: `a = a + y` → `y = 2 + 2 = 4` (since `a` references `y`, and `y` is 2 initially).  
+  - **Line 2**: `y = b + x` → `y = 3 + 3 = 6` (since `b` references `x`, which is 3 initially).  
+  - **Line 3**: `b = a - z` → `x = 4 - 5 = -1` (since `b` references `x`).  
+  - **Line 4**: `x = b + y + a` → `x = -1 + 6 + 4 = 9`.  
+  - **Line 5**: `z = x + a - b` → `z = 9 + 4 - (-1) = 14`.  
+  - **Final Values**: `x = 9`, `y = 6`, `z = 14`.  
+
+---
+
+### **Conclusion**  
+The **correct interpretation** of **part (b)** depends on the **actual function call parameters**. If the function call is **`update(x, y)`**, the student's analysis is accurate. However, if the function call is **`update(y, x)`**, the results change significantly.  
+
+**Final Step**: Verify the **original problem statement** to confirm whether part (b) uses `update(x, y)` or a different parameter order (e.g., `update(y, x)`). This will resolve the discrepancy in the analysis.

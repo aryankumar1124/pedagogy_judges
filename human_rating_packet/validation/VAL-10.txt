@@ -1,0 +1,156 @@
+EPISODE CODE: VAL-10
+
+PROBLEM STATEMENT:
+Consider the following program fragment:
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+1. Hoare Triple Construction: Define a Hoare triple {P}S{Q}, where S is the program
+above. Let the postcondition be Q : w = 0. Construct a suitable precondition P such that
+the triple is valid.
+2. Weakest Precondition (WP) Derivation: Compute the weakest precondition step by
+step, starting from Q : w = 0.
+3. Program Reasoning:
+(a) What initial-value restrictions does the weakest precondition impose on u, v, w?
+(b) If the postcondition were changed to Q : w ≥ 0, how would the weakest precondition
+change?
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a7_q3
+Grading rationale: A7 Q3 requires the official WP equality, equivalent >= variant, backward derivation evidence, and initial-restriction statement.
+Required elements correctly addressed: official equality form w = u - 2v + 3 or equivalent; official inequality form w >= u - 2v + 3 or equivalent; backward WP step after w assignment or paired final Hoare/WP answer; backward WP step before v assignment or paired final Hoare/WP answer; initial-value restriction or paired final Hoare/WP answer
+Final outcome: correct (solved)
+
+TRANSCRIPT:
+Student: Let me try to answer the question.
+
+For part 1, Hoare Triple Construction, I'll define a Hoare triple {P}S{Q}. The program S is given, and the postcondition Q is w = 0. To construct a suitable precondition P, I'll analyze the program step by step.
+
+The first statement is ν := u + 3. This means that ν is assigned the value of u plus 3. The precondition P should ensure that this assignment is valid.
+
+The second statement is v := 2*v - u. This means that v is assigned the value of 2 times the current value of v minus u. The precondition P should also ensure that this assignment is valid.
+
+The third statement is w := w + v. This means that w is assigned the value of the current value of w plus v. The precondition P should ensure that this assignment is valid.
+
+The postcondition Q is w = 0. This means that the final value of w should be 0.
+
+Considering all these statements, I'll try to define a precondition P. 
+
+P could be something like "u, v, w are all non-negative and u + 3 + 2*v - u ≥ 0 and w + v = 0". However, this seems too complex and might not be the correct precondition.
+
+I'm not sure if this is the correct precondition, and I might need some guidance on this part. 
+
+Please let me know if this is correct or not.
+
+Teacher: Good start — a couple of quick notes before we proceed.
+
+1) Small misconception: your first statement wrote ν := u + 3, but the program actually begins u := u + 3. Also, the non-negativity condition you invented isn’t required by the assignment and isn’t supported by the postcondition w = 0. 
+
+2) Which part of the assignment prompt supports your next step? (Point to the exact sentence or bullet that tells you what to compute next.)
+
+Hint (one step): use the standard WP rule for assignment: for an assignment x := E and postcondition Q, wp(x := E, Q) is Q with every occurrence of x replaced by E. Apply that to the last statement w := w + v with Q : w = 0 and tell me the resulting formula. Then revise your proposed precondition accordingly and explain your substitution step.
+
+Student: I see what I did wrong with the first statement. It should be u := u + 3, not ν := u + 3. And you're right, the non-negativity condition I added isn't necessary.
+
+For the next step, I'm not sure which part of the assignment prompt supports my next step. Can you point me to the exact sentence or bullet that tells me what to compute next?
+
+As for the weakest precondition, I think I need to apply the standard WP rule for assignment. For the last statement w := w + v with postcondition Q: w = 0, I'll replace w with w + v in Q. This gives me the resulting formula: (w + v) = 0.
+
+So, my proposed precondition should be something like "u, v, w are all non-negative and u + 3 + 2*v - u ≥ 0 and (w + v) = 0". But I'm not sure if this is correct. Can you help me revise my proposed precondition accordingly?
+
+Teacher: The prompt sentence you should follow is part 2: “Weakest Precondition (WP) Derivation: Compute the weakest precondition step by step, starting from Q : w = 0.” That tells you to work backwards using the assignment WP rule.
+
+Your substitution for the last statement, wp(w := w + v, w = 0) = (w + v) = 0, is correct.
+
+Next step (one hint / one task): apply the WP rule to v := 2*v - u using the current precondition (w + v) = 0. That means replace every occurrence of v in (w + v) = 0 by the right-hand side 2*v - u. Perform that substitution, simplify the formula, and tell me the resulting precondition and the reasoning you used.
+
+Student: I think I understand what I need to do now. I need to apply the WP rule to the assignment v := 2*v - u using the current precondition (w + v) = 0.
+
+To do this, I will replace every occurrence of v in (w + v) = 0 with the right-hand side 2*v - u. So, the substitution would be:
+
+(w + (2*v - u)) = 0
+
+Now, I will simplify the formula. I can start by distributing the 2 to v, so the equation becomes:
+
+(w + 2v - u) = 0
+
+Next, I can combine like terms by adding w and 2v, so the equation becomes:
+
+3v - u = 0
+
+This is the resulting precondition. The reasoning I used was to apply the WP rule to the assignment v := 2*v - u, and then simplify the resulting formula by combining like terms.
+
+Teacher: You made a helpful substitution for the v-assignment, but there's a small mistake in your algebraic simplification.
+
+Quick ID of the misconception: you combined w + 2v into 3v. w and v are different variables, so you cannot combine them that way.
+
+Now please revise your precondition: write the formula you should have after the v-step (no incorrect combining). Then, using that formula, apply the WP rule for the first assignment u := u + 3 (i.e., replace u by u + 3 everywhere). Show the resulting formula and explain the substitution step you used.
+
+Student: For the last statement w := w + v with postcondition Q: w = 0, I'll replace w with w + v in Q. This gives me the resulting formula: (w + v) = 0.
+
+However, I realize now that I made a mistake in simplifying the formula. I should not have combined w and 2v into 3v. The correct simplification is:
+
+(w + 2v - u) = 0
+
+This is the resulting precondition after applying the WP rule to the assignment v := 2*v - u.
+
+Now, I need to apply the WP rule to the first assignment u := u + 3. I will replace every occurrence of u in the precondition (w + 2v - u) = 0 with u + 3. This gives me the resulting formula:
+
+(w + 2v - (u + 3)) = 0
+
+I will simplify this formula by distributing the negative sign and combining like terms. This gives me the resulting formula:
+
+w + 2v - u - 3 = 0
+
+This is the resulting formula after applying the WP rule to the first assignment u := u + 3.
+
+The substitution step I used was to replace u with u + 3 in the precondition (w + 2v - u) = 0.
+
+Teacher: You fixed the earlier algebra slip — good catch. One small note: avoid saying variables must be nonnegative unless the formula forces it.
+
+Now one step: rewrite your weakest-precondition formula w + 2v - u - 3 = 0 in solved form (solve for w). Then state explicitly what initial-value restriction(s) that equality imposes on the initial u, v, w (part 3a). Explain the reasoning in one or two sentences.
+
+Student: To rewrite the weakest-precondition formula w + 2v - u - 3 = 0 in solved form, I'll isolate w by moving all other terms to the other side of the equation. This gives me w = u - 2v + 3. 
+
+This formula tells us that the initial value of w is determined by the initial values of u and v, and that it must be 3 more than the difference between u and 2v.
+
+Teacher: You fixed the earlier algebra slip — good.
+
+Now do part 3b the same way, one step at a time. Start from the new postcondition Q: w ≥ 0 and apply the WP rule to the last assignment w := w + v. Write the formula you get after that substitution, then apply the v-assignment substitution, then the u-assignment substitution. Finally solve that formula for w and state the resulting initial-value restriction. Explain each substitution briefly.
+
+Student: Let's start by applying the WP rule to the last assignment w := w + v with the new postcondition Q: w ≥ 0.
+
+The WP rule for assignment states that wp(w := E, Q) is Q with every occurrence of w replaced by E. So, I'll replace w with w + v in the postcondition w ≥ 0. This gives me the formula: (w + v) ≥ 0.
+
+Next, I'll apply the WP rule to the assignment v := 2*v - u. I'll replace every occurrence of v in the formula (w + v) ≥ 0 with the right-hand side 2*v - u. This gives me the formula: (w + 2*v - u) ≥ 0.
+
+Now, I'll apply the WP rule to the assignment u := u + 3. I'll replace every occurrence of u in the formula (w + 2*v - u) ≥ 0 with u + 3. This gives me the formula: (w + 2*v - (u + 3)) ≥ 0.
+
+I'll simplify this formula by distributing the negative sign and combining like terms. This gives me the formula: w + 2v - u - 3 ≥ 0.
+
+To solve this formula for w, I'll isolate w by moving all other terms to the other side of the equation. This gives me w ≥ u - 2v + 3.
+
+This formula tells us that the initial value of w must be greater than or equal to the initial value of u minus 2 times the initial value of v, plus 3.
+
+Teacher: Quick check before we finish:
+
+1) Which exact sentence in the assignment prompt told you to work backwards with WP (point to the sentence or bullet)?
+
+2) Now please rewrite, succinctly, the weakest preconditions you computed for the two postconditions:
+   - For Q: w = 0, give P in solved form (w = ...).
+   - For Q: w ≥ 0, give P in solved form (w ≥ ...).
+
+For each one, in one short sentence list the three substitution steps you used (what you replaced at the w-step, the v-step, and the u-step).
+
+Student: For part 1, the exact sentence in the assignment prompt that told me to work backwards with WP is: "Weakest Precondition (WP) Derivation: Compute the weakest precondition step by step, starting from Q : w = 0."
+
+For part 2, the weakest preconditions I computed for the two postconditions are:
+
+* For Q: w = 0, the weakest precondition P in solved form is w = u - 2v + 3.
+	+ w-step: replaced w with w + v in the postcondition w = 0.
+	+ v-step: replaced v with 2*v - u in the formula (w + v) = 0.
+	+ u-step: replaced u with u + 3 in the formula (w + 2*v - u) = 0.
+* For Q: w ≥ 0, the weakest precondition P in solved form is w ≥ u - 2v + 3.
+	+ w-step: replaced w with w + v in the postcondition w ≥ 0.
+	+ v-step: replaced v with 2*v - u in the formula (w + v) ≥ 0.
+	+ u-step: replaced u with u + 3 in the formula (w + 2*v - u) ≥ 0.

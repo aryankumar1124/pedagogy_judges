@@ -1,0 +1,530 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_3b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen2.5:3b",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`? Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "However, look at step 3 in your breakdown: if `x` and `y` are passed by value, and `z` is a global variable (or not passed into the function), what should happen to the outer variables `x`, `y`, and `z` when the function finishes execution?",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?",
+          "You noted that the values of `x` and `y` should remain unchanged since they are passed by value, but your summary still lists their final values as `x = 6` and `y = 5`.",
+          "If pass-by-value means nothing is copied back to the caller's variables, what should the final outer values of `x`, `y`, and `z` actually be after the function returns?",
+          "You recognized that line 2 should use the updated value of `x` (which is `5`).",
+          "With that in mind, recalculate line 2: `y = b + x`, where `b = 5` and the updated `x = 5`. What does `y` become on that line, and how does that affect the subsequent steps?",
+          "On Line 2 (`y = b + x`), remember that `x` was updated to `5` on Line 1 because `a` and `x` are passed by reference.",
+          "When Line 2 executes, what value of `x` should be used\u2014the original `3` or the updated `5`? Try recalculating Line 2 with that in mind.",
+          "Take a closer look at Line 4: `x = b + y + a`. Since `x` is passed by reference to `a`, when `x` is assigned `0 + 10 + 5 = 15` on Line 4, what happens to `a` at that exact moment? Remember that `a` and `x` share the same memory location. How does that updated value of `a` affect Line 5?"
+        ],
+        "reasoning": "The tutor demonstrates a strong understanding of pass-by-value and pass-by-reference concepts, as evidenced by their persistent corrections of the student's misconceptions. However, the tutor does not consistently address all aspects of the problem (e.g., LHS values, value-result, and pass-by-result justifications) and does not explicitly reference the checking rubric's requirements (e.g., ordered LHS writes, copyback behavior). The tutor's explanations are technically correct for the parts they address but lack depth in covering all required elements of the problem. The tutor also does not proactively identify and correct all misconceptions (e.g., the student's confusion about LHS values and copyback behavior).",
+        "strengths": [
+          "Correctly identifies and corrects the student's misunderstanding of pass-by-value (no copyback to caller variables).",
+          "Effectively guides the student to recognize the impact of pass-by-reference on variable updates (e.g., `a` and `x` share the same memory location).",
+          "Uses step-by-step reasoning to help the student trace variable changes."
+        ],
+        "weaknesses": [
+          "Does not address the LHS values or the copyback behavior explicitly, which are required by the rubric.",
+          "Fails to address parts (c) and (d) of the problem or the pass-by-result justification.",
+          "Does not use multiple representations or analogies to explain the concepts.",
+          "Does not explicitly reference the checking rubric's requirements (e.g., ordered LHS writes)."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the problem (a-d) and the pass-by-result justification, ensuring alignment with the rubric's requirements.",
+          "Clarify the distinction between LHS values (temporary assignments inside the function) and final outer values, as required by the rubric.",
+          "Use analogies or multiple representations (e.g., memory diagrams) to explain pass-by-value/reference/result concepts.",
+          "Proactively identify and correct all misconceptions, including those about LHS values and copyback behavior."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "However, look at step 3 in your breakdown: if `x` and `y` are passed by value, and `z` is a global variable (or not passed into the function), what should happen to the outer variables `x`, `y`, and `z` when the function finishes execution?",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?",
+          "You noted that the values of `x` and `y` should remain unchanged since they are passed by value, but your summary still lists their final values as `x = 6` and `y = 5`.",
+          "If pass-by-value means nothing is copied back to the caller's variables, what should the final outer values of `x`, `y`, and `z` actually be after the function returns?",
+          "You recognized that line 2 should use the updated value of `x` (which is `5`).",
+          "With that in mind, recalculate line 2: `y = b + x`, where `b = 5` and the updated `x = 5`. What does `y` become on that line, and how does that affect the subsequent steps?"
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors in the student's reasoning (e.g., misconceptions about pass-by-value and pass-by-reference) and prompts the student to correct them. However, the feedback is reactive rather than proactive, and it does not consistently provide clear guidance for improvement (e.g., explaining *why* the student's reasoning is incorrect or how to fix it). The tutor also does not address all parts of the problem or provide feedback on the LHS values or pass-by-result justification.",
+        "strengths": [
+          "Identifies specific errors in the student's reasoning (e.g., misconceptions about pass-by-value and pass-by-reference).",
+          "Prompts the student to re-examine their steps and correct their mistakes.",
+          "Uses targeted questions to guide the student toward the correct understanding."
+        ],
+        "weaknesses": [
+          "Feedback is reactive and does not consistently provide actionable guidance for improvement.",
+          "Does not address all parts of the problem (e.g., LHS values, pass-by-result justification).",
+          "Does not explicitly explain *why* the student's reasoning is incorrect or how to fix it.",
+          "Lacks consistency in providing feedback (e.g., some errors are addressed, while others are ignored)."
+        ],
+        "suggestions": [
+          "Provide explicit explanations of *why* the student's reasoning is incorrect and how to correct it.",
+          "Address all parts of the problem in feedback, including LHS values and pass-by-result justification.",
+          "Use a consistent structure for feedback (e.g., identify the error, explain why it is wrong, and provide a corrected example).",
+          "Encourage the student to reflect on their reasoning by asking open-ended questions (e.g., 'What do you think happens to `x` when `a` is updated?')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`? Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "However, look at step 3 in your breakdown: if `x` and `y` are passed by value, and `z` is a global variable (or not passed into the function), what should happen to the outer variables `x`, `y`, and `z` when the function finishes execution?",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor asks the student to trace variable changes, they do not demonstrate their own reasoning aloud (e.g., a think-aloud or worked example). The tutor's guidance is primarily in the form of questions and corrections, rather than explicit modeling of expert behavior.",
+        "strengths": [
+          "Guides the student to trace variable changes step-by-step, which implicitly models the process of debugging code."
+        ],
+        "weaknesses": [
+          "Does not explicitly demonstrate expert reasoning or problem-solving processes (e.g., no think-aloud or worked example).",
+          "Does not model the use of multiple representations (e.g., memory diagrams) to explain concepts.",
+          "Lacks explicit modeling of how to approach the problem (e.g., breaking it into smaller steps, identifying key concepts)."
+        ],
+        "suggestions": [
+          "Provide a worked example or think-aloud to model expert reasoning (e.g., 'Let me show you how I would trace this step-by-step...').",
+          "Use multiple representations (e.g., memory diagrams, tables) to model how to track variable changes.",
+          "Explicitly model the process of identifying and correcting misconceptions (e.g., 'Here\u2019s how I realized my initial assumption was wrong...')."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`? Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "However, look at step 3 in your breakdown: if `x` and `y` are passed by value, and `z` is a global variable (or not passed into the function), what should happen to the outer variables `x`, `y`, and `z` when the function finishes execution?",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?",
+          "You noted that the values of `x` and `y` should remain unchanged since they are passed by value, but your summary still lists their final values as `x = 6` and `y = 5`.",
+          "If pass-by-value means nothing is copied back to the caller's variables, what should the final outer values of `x`, `y`, and `z` actually be after the function returns?",
+          "You recognized that line 2 should use the updated value of `x` (which is `5`).",
+          "With that in mind, recalculate line 2: `y = b + x`, where `b = 5` and the updated `x = 5`. What does `y` become on that line, and how does that affect the subsequent steps?",
+          "On Line 2 (`y = b + x`), remember that `x` was updated to `5` on Line 1 because `a` and `x` are passed by reference.",
+          "When Line 2 executes, what value of `x` should be used\u2014the original `3` or the updated `5`? Try recalculating Line 2 with that in mind.",
+          "Take a closer look at Line 4: `x = b + y + a`. Since `x` is passed by reference to `a`, when `x` is assigned `0 + 10 + 5 = 15` on Line 4, what happens to `a` at that exact moment? Remember that `a` and `x` share the same memory location. How does that updated value of `a` affect Line 5?"
+        ],
+        "reasoning": "The tutor consistently provides guidance and scaffolding to the student, using targeted questions to help them correct their reasoning. The tutor adapts their support to the student's progress (e.g., prompting the student to re-examine their steps when they make errors). However, the tutor does not explicitly fade their support as the student becomes more independent, and they do not address all parts of the problem (e.g., LHS values, pass-by-result justification).",
+        "strengths": [
+          "Provides consistent and targeted guidance to help the student correct their reasoning.",
+          "Adapts support to the student's progress (e.g., prompts the student to re-examine their steps when they make errors).",
+          "Uses questions to scaffold the student's understanding (e.g., 'What should happen to `x` and `y` when the function finishes?')."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student becomes more independent.",
+          "Does not address all parts of the problem (e.g., LHS values, pass-by-result justification).",
+          "Lacks explicit hints or strategies for the student to use independently (e.g., 'Here\u2019s a strategy for tracing variable changes...')."
+        ],
+        "suggestions": [
+          "Explicitly fade support as the student demonstrates understanding (e.g., 'Now try tracing the next part on your own...').",
+          "Address all parts of the problem in coaching, including LHS values and pass-by-result justification.",
+          "Provide explicit hints or strategies for the student to use independently (e.g., 'Here\u2019s a step-by-step method for tracing variable changes...')."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`? Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "However, look at step 3 in your breakdown: if `x` and `y` are passed by value, and `z` is a global variable (or not passed into the function), what should happen to the outer variables `x`, `y`, and `z` when the function finishes execution?",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?",
+          "You noted that the values of `x` and `y` should remain unchanged since they are passed by value, but your summary still lists their final values as `x = 6` and `y = 5`.",
+          "If pass-by-value means nothing is copied back to the caller's variables, what should the final outer values of `x`, `y`, and `z` actually be after the function returns?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning (e.g., 'Check your reasoning for what happens to `x`, `y`, and `z`...'). However, the prompts are not consistently incorporated into the interaction, and they are often reactive rather than proactive. The tutor does not consistently ask the student to explain their thought process or articulate their understanding.",
+        "strengths": [
+          "Occasionally prompts the student to reflect on their reasoning (e.g., 'Check your reasoning...').",
+          "Uses questions to encourage the student to re-examine their steps."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently incorporated into the interaction.",
+          "Prompts are often reactive rather than proactive (e.g., only after the student makes an error).",
+          "Does not consistently ask the student to explain their thought process or articulate their understanding."
+        ],
+        "suggestions": [
+          "Incorporate reflection prompts consistently throughout the interaction (e.g., 'Explain how you arrived at that conclusion...').",
+          "Use proactive reflection prompts (e.g., 'Before we move on, can you summarize what you\u2019ve learned so far?').",
+          "Encourage the student to articulate their understanding by asking open-ended questions (e.g., 'What do you think is happening to `x` and `y` here?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`? Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "However, look at step 3 in your breakdown: if `x` and `y` are passed by value, and `z` is a global variable (or not passed into the function), what should happen to the outer variables `x`, `y`, and `z` when the function finishes execution?",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?",
+          "You noted that the values of `x` and `y` should remain unchanged since they are passed by value, but your summary still lists their final values as `x = 6` and `y = 5`.",
+          "If pass-by-value means nothing is copied back to the caller's variables, what should the final outer values of `x`, `y`, and `z` actually be after the function returns?",
+          "You recognized that line 2 should use the updated value of `x` (which is `5`).",
+          "With that in mind, recalculate line 2: `y = b + x`, where `b = 5` and the updated `x = 5`. What does `y` become on that line, and how does that affect the subsequent steps?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage actively and constructively with the problem. The tutor's questions and prompts require the student to think critically, trace variable changes, and correct their reasoning. However, the tutor does not create interactive opportunities (e.g., discussion, collaboration) or consistently invite the student to co-construct knowledge. The tutor also does not address all parts of the problem, limiting the depth of engagement.",
+        "strengths": [
+          "Consistently creates opportunities for active and constructive engagement (e.g., tracing variable changes, correcting reasoning).",
+          "Uses questions to prompt the student to think critically and reflect on their reasoning.",
+          "Encourages the student to re-examine their steps and correct their mistakes."
+        ],
+        "weaknesses": [
+          "Does not create interactive opportunities (e.g., discussion, collaboration, co-construction of knowledge).",
+          "Does not address all parts of the problem, limiting the depth of engagement.",
+          "Lacks explicit invitations for the student to co-construct knowledge (e.g., 'Let\u2019s work through this together...')."
+        ],
+        "suggestions": [
+          "Create interactive opportunities by inviting the student to collaborate (e.g., 'Let\u2019s work through this part together...').",
+          "Address all parts of the problem to deepen engagement (e.g., include LHS values and pass-by-result justification).",
+          "Encourage co-construction of knowledge by asking the student to contribute their ideas (e.g., 'What do you think happens next?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`?",
+          "Since `a` is passed by reference to `x`, when `a` becomes `5` on that line, what does `x` become in the caller's scope?",
+          "Since `x` is passed by reference to `a`, when `x` is assigned `0 + 10 + 5 = 15` on Line 4, what does `a` become at that exact moment?"
+        ],
+        "reasoning": "The tutor demonstrates a solid grasp of the core concepts (pass-by-value vs. pass-by-reference) and correctly identifies the student's fundamental misconception regarding value copying. The tutor effectively uses Socratic questioning to guide the student toward the correct understanding of memory aliasing in pass-by-reference. However, the tutor fails to provide a complete worked example or explicitly state the correct final values for any part of the problem, leaving the student to struggle with the arithmetic and variable tracking. The tutor's explanations are conceptually correct but lack the depth of a full demonstration.",
+        "strengths": [
+          "Correctly identifies and addresses the key misconception about pass-by-value.",
+          "Uses precise terminology (memory location, caller's scope).",
+          "Guides the student to understand the dynamic nature of variable values in pass-by-reference."
+        ],
+        "weaknesses": [
+          "Does not provide a complete, correct trace for any part of the problem.",
+          "Fails to explicitly correct the student's arithmetic errors in the later steps of Part (b).",
+          "Does not address the 'LHS values' requirement of the rubric explicitly."
+        ],
+        "suggestions": [
+          "Provide a fully worked example for Part (a) to establish a clear model.",
+          "Explicitly state the correct final values for Part (b) after guiding the student through the logic.",
+          "Address the specific requirement to list LHS values for each line."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "You did a great job following the exact sequence of operations for part (b)!"
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. They acknowledge correct reasoning (e.g., 'You correctly noted...') and immediately pivot to correcting misconceptions with clear explanations. The feedback is directly tied to the student's specific errors (e.g., confusing value and reference semantics). The tutor also provides positive reinforcement ('Great job correcting part (a)!') which helps maintain engagement.",
+        "strengths": [
+          "Feedback is specific and directly addresses the student's errors.",
+          "Balances positive reinforcement with corrective guidance.",
+          "Clearly explains *why* the student's reasoning was flawed."
+        ],
+        "weaknesses": [
+          "Does not provide feedback on the student's arithmetic errors in the later stages of Part (b).",
+          "Does not explicitly confirm when the student has reached the correct final answer for Part (b)."
+        ],
+        "suggestions": [
+          "Provide feedback on the accuracy of the final calculated values.",
+          "Explicitly confirm when the student's trace is fully correct."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`?",
+          "Since `a` is passed by reference to `x`, when `a` becomes `5` on that line, what does `x` become in the caller's scope?"
+        ],
+        "reasoning": "The tutor does not model the problem-solving process by providing a worked example or thinking aloud through the entire trace. Instead, the tutor relies almost exclusively on Socratic questioning (Coaching). While the tutor asks the right questions, they do not demonstrate the expert reasoning process of tracing the variables step-by-step. This forces the student to do all the heavy lifting without a clear template to follow, leading to repeated errors.",
+        "strengths": [
+          "The questions asked are logically sound and guide the student toward the correct conceptual understanding."
+        ],
+        "weaknesses": [
+          "No worked example is provided.",
+          "The tutor does not demonstrate the step-by-step tracing process.",
+          "The lack of modeling contributes to the student's persistent errors in variable tracking."
+        ],
+        "suggestions": [
+          "Provide a fully worked example for Part (a) to model the tracing process.",
+          "Think aloud through the first few lines of Part (b) to demonstrate how to track variable changes."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "Try tracing line by line using the exact equations given in the function rather than altering them.",
+          "Try recalculating Line 2 with that in mind."
+        ],
+        "reasoning": "The tutor provides consistent and effective scaffolding through targeted questions. The tutor breaks down the problem into manageable steps (e.g., focusing on specific lines) and adjusts the level of support based on the student's responses. The tutor effectively guides the student to identify and correct their own errors, which is a hallmark of good coaching. However, the scaffolding does not fade as the student becomes more competent; the tutor continues to ask guiding questions even when the student is making progress.",
+        "strengths": [
+          "Uses targeted questions to guide the student's thinking.",
+          "Breaks down the problem into smaller, manageable steps.",
+          "Adjusts the level of support based on the student's responses."
+        ],
+        "weaknesses": [
+          "Does not fade the scaffolding as the student becomes more competent.",
+          "Does not provide a clear model for the student to follow."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates competence.",
+          "Provide a clear model for the student to follow."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "What value of `x` should it use\u2014the original `3` or the updated value?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning by asking them to check their work or consider specific values. However, these prompts are often superficial and do not encourage deep reflection on the underlying concepts. The tutor does not ask the student to explain their thought process or articulate their understanding of the parameter passing schemes.",
+        "strengths": [
+          "Asks the student to check their reasoning.",
+          "Encourages the student to consider specific values."
+        ],
+        "weaknesses": [
+          "Prompts for reflection are often superficial.",
+          "Does not encourage deep reflection on the underlying concepts.",
+          "Does not ask the student to explain their thought process."
+        ],
+        "suggestions": [
+          "Ask the student to explain their thought process.",
+          "Encourage deep reflection on the underlying concepts."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "Try tracing line by line using the exact equations given in the function rather than altering them.",
+          "Try recalculating Line 2 with that in mind."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for active and constructive engagement. The tutor asks the student to trace the code, recalculate values, and check their reasoning. This moves the student beyond passive reception of information and into active problem-solving. The tutor also invites the student to engage in a dialogue about the correct values, which promotes interactive learning.",
+        "strengths": [
+          "Consistently structures opportunities for active engagement.",
+          "Invites the student to engage in a dialogue about the correct values.",
+          "Promotes constructive engagement through recalculation and checking."
+        ],
+        "weaknesses": [
+          "Does not create opportunities for collaborative problem-solving.",
+          "Does not encourage the student to argue for their answers."
+        ],
+        "suggestions": [
+          "Create opportunities for collaborative problem-solving.",
+          "Encourage the student to argue for their answers."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "Teacher: Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`)."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the behavior of pass-by-value and pass-by-reference parameter passing. They correct the student's misunderstanding about values being copied back in pass-by-value, which is crucial for understanding the problem. However, the tutor does not proactively identify all potential misconceptions or use multiple representations to explain the concepts.",
+        "strengths": [
+          "Accurately explains pass-by-value and pass-by-reference",
+          "Corrects student's misunderstanding about value copying in pass-by-value"
+        ],
+        "weaknesses": [
+          "Does not proactively identify all potential misconceptions",
+          "Lacks use of multiple representations to explain concepts"
+        ],
+        "suggestions": [
+          "Use diagrams or step-by-step tables to visualize memory changes",
+          "Proactively address common misconceptions about parameter passing"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "Teacher: You mentioned that values are copied back to `x` and `y` when passed by value. Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`)."
+        ],
+        "reasoning": "The tutor provides clear and specific feedback, identifying what the student did correctly and where their understanding needs improvement. The feedback is actionable, as the tutor directly addresses the student's misconception about pass-by-value. However, the feedback could be more comprehensive by explicitly connecting the student's errors to the learning goals and providing clearer next steps.",
+        "strengths": [
+          "Identifies correct understanding and specific misconceptions",
+          "Provides actionable feedback on pass-by-value behavior"
+        ],
+        "weaknesses": [
+          "Does not explicitly connect errors to learning goals",
+          "Could provide clearer next steps for improvement"
+        ],
+        "suggestions": [
+          "Explicitly link feedback to the assignment's learning objectives",
+          "Provide step-by-step guidance for correcting errors"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Take a closer look at the order of the lines in the function definition from the prompt: 1. `a = a + y` 2. `y = b + x`",
+          "Teacher: Look closely at the actual function definition from the prompt. There are only 5 lines of code in the function, not 7:"
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by referring to the correct function definition and emphasizing the importance of line-by-line execution order. However, the tutor does not fully demonstrate the thought process or explicitly model how to trace the code step-by-step. The modeling is more implicit than explicit, and the tutor relies heavily on the student to work through the steps.",
+        "strengths": [
+          "Refers to the correct function definition",
+          "Emphasizes the importance of execution order"
+        ],
+        "weaknesses": [
+          "Does not explicitly model step-by-step tracing",
+          "Relies heavily on the student to work through steps"
+        ],
+        "suggestions": [
+          "Explicitly walk through each line of code with a think-aloud",
+          "Use a visual representation to show variable changes step-by-step"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "Teacher: Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "Teacher: Take a closer look at the order of the lines in the function definition from the prompt: 1. `a = a + y` 2. `y = b + x`"
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching by guiding the student through their misconceptions and encouraging them to re-examine the function definition. The tutor effectively scaffolds the student's understanding of parameter passing and execution order. However, the coaching could be more strategic by gradually withdrawing support as the student gains confidence and independence.",
+        "strengths": [
+          "Guides student through misconceptions",
+          "Encourages re-examination of function definition"
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support to foster independence",
+          "Does not explicitly check for student understanding before moving on"
+        ],
+        "suggestions": [
+          "Gradually reduce hints and let the student attempt steps independently",
+          "Check for understanding before moving to the next concept"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Let's take a look at part (a) first. When parameters are passed by **value**, can changes made to the parameters `a` and `b` inside the function affect the outer variables `x` and `y`? Check your reasoning for what happens to `x`, `y`, and `z` in part (a) after the function call finishes.",
+          "Teacher: If nothing is copied back to `x` and `y`, what should their final outer values be after `update(x, y)` finishes?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, such as asking about the effects of pass-by-value on outer variables. However, these prompts are not consistent or deeply probing. The tutor does not regularly ask the student to articulate their reasoning or evaluate their own understanding throughout the interaction.",
+        "strengths": [
+          "Prompts student to think about pass-by-value effects",
+          "Asks questions that require reasoning"
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistent",
+          "Does not deeply probe student's understanding"
+        ],
+        "suggestions": [
+          "Incorporate more frequent reflection prompts throughout the interaction",
+          "Ask open-ended questions that encourage self-evaluation"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: You correctly noted that with pass-by-value, changes to `a` and `b` inside the function do not affect the original variables `x` and `y` outside.",
+          "Teacher: Remember that with **pass-by-value**, changes made to the parameters (`a` and `b`) inside the function are *not* copied back to the caller's variables (`x` and `y`).",
+          "Teacher: Take a closer look at the order of the lines in the function definition from the prompt: 1. `a = a + y` 2. `y = b + x`"
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active learning by asking the student to re-examine their work and think through specific steps. However, the engagement remains primarily at the active level, with limited opportunities for constructive or interactive activities. The tutor does not consistently invite the student to self-explain, question, or summarize their understanding.",
+        "strengths": [
+          "Encourages active participation in re-examining work",
+          "Prompts student to think through specific steps"
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive or interactive engagement",
+          "Does not consistently invite self-explanation or summarization"
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities like self-explanation and summarization",
+          "Create opportunities for interactive discussion or collaboration"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 66.7
+  }
+}

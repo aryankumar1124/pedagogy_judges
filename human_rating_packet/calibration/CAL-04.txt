@@ -1,0 +1,673 @@
+EPISODE CODE: CAL-04
+
+PROBLEM STATEMENT:
+Consider the following pseudocode:
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+1. [16 pts] For each of the cases below, write down the values of x, y, and z after the following
+calls to update(), For each line in the function also write down what is the value of the LHS.
+If necessary, assume that output arguments are copied back to parameters in the left-to-right
+order.
+(a) update(x,y) where all parameters are passed by value.
+(b) update(x,z) where all parameters are passed by reference.
+(c) update(y,z) where all parameters are passed by value-result.
+(d) update(y,x) where all parameters are passed by reference.
+2. [4 pts] Passed-by-result parameter passing scheme is not applicable for the above program –
+justify this statement.
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a4_q1
+Grading rationale: A4 Q1 requires case-local final states, sufficient intermediate LHS evidence, and the pass-by-result reason.
+Required elements missing or incorrect: case (a) final x=10,y=5,z=15 and LHS a=5,y=5,b=0,x=10,z=15; case (b) final x=15,y=10,z=30 and LHS x/a=5,y=10,z/b=0,x=15,z=30; case (c) before-copyback and final value-result state; case (d) final x=13,y=6,z=6 and LHS y/a=4,y=6,x/b=1,x=13,z=6; pass-by-result output-only/uninitialized reason
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: Alright, let's tackle this parameter passing exercise step by step.
+
+### (a) `update(x, y)` where all parameters are passed by value.
+
+- **Initial values:** `x = 3`, `y = 2`, `z = 5`
+- **Function call:** `update(3, 2)`
+
+Since the parameters are passed by value, the function works with copies of `x` and `y`.
+
+1. `a = 3 + 2 = 5` (LHS: `a`)
+2. `y = 2 + 3 = 5` (LHS: `y`)
+3. `b = 5 - 5 = 0` (LHS: `b`)
+4. `x = 0 + 5 + 5 = 10` (LHS: `x`)
+5. `z = 10 + 5 - 0 = 15` (LHS: `z`)
+
+**Final values:** `x = 3`, `y = 2`, `z = 5` (unchanged because of pass-by-value)
+
+### (b) `update(x, z)` where all parameters are passed by reference.
+
+- **Initial values:** `x = 3`, `y = 2`, `z = 5`
+- **Function call:** `update(x, z)`
+
+Parameters are references to `x` and `z`.
+
+1. `a = 3 + 2 = 5` (LHS: `a`)
+2. `y = 5 + 3 = 8` (LHS: `y`)
+3. `b = 5 - 5 = 0` (LHS: `b`)
+4. `x = 0 + 8 + 5 = 13` (LHS: `x`)
+5. `z = 13 + 5 - 0 = 18` (LHS: `z`)
+
+**Final values:** `x = 13`, `y = 8`, `z = 18`
+
+### (c) `update(y, z)` where all parameters are passed by value-result.
+
+- **Initial values:** `x = 3`, `y = 2`, `z = 5`
+- **Function call:** `update(2, 5)`
+
+Parameters are initially passed by value, but results are copied back.
+
+1. `a = 2 + 2 = 4` (LHS: `a`)
+2. `y = 5 + 3 = 8` (LHS: `y`)
+3. `b = 4 - 5 = -1` (LHS: `b`)
+4. `x = -1 + 8 + 4 = 11` (LHS: `x`)
+5. `z = 11 + 4 - (-1) = 16` (LHS: `z`)
+
+Copy results back to `y` and `z`.
+
+**Final values:** `x = 3`, `y = 8`, `z = 16`
+
+### (d) `update(y, x)` where all parameters are passed by reference.
+
+- **Initial values:** `x = 3`, `y = 2`, `z = 5`
+- **Function call:** `update(y, x)`
+
+Parameters are references to `y` and `x`.
+
+1. `a = 2 + 2 = 4` (LHS: `a`)
+2. `y = 3 + 3 = 6` (LHS: `y`)
+3. `b = 4 - 5 = -1` (LHS: `b`)
+4. `x = -1 + 6 + 4 = 9` (LHS: `x`)
+5. `z = 9 + 4 - (-1) = 14` (LHS: `z`)
+
+**Final values:** `x = 9`, `y = 6`, `z = 14`
+
+### (2) Passed-by-result is not applicable.
+
+Passed-by-result requires that the function's results are copied back to the original arguments after execution. In this pseudocode, the function modifies the variables directly, and the results are not stored separately to be copied back later. This makes passed-by-result inapplicable, as there's no intermediate storage of results to copy back.
+
+Teacher: You’ve done a lot of work — before we redo any calculations, a quick question: which part of the assignment prompt (or which lines of the pseudocode) supports your interpretation of what the unqualified names y, x, and z inside update refer to (parameters vs globals)? In other words, when you executed the statement "y = b + x" inside update, which "y" did you intend it to be — the parameter or the global — and what in the prompt leads you to that decision?
+
+Revise just part (a) using that interpretation and explain the reasoning you used for each line (what each LHS refers to and why).
+
+Student: In the assignment prompt, the pseudocode doesn't explicitly state whether the variables `y`, `x`, and `z` inside the `update` function refer to the parameters or the global variables. However, the context of the problem and typical conventions in programming suggest that the unqualified names `y`, `x`, and `z` inside the function refer to the global variables, not the parameters.
+
+When I executed the statement `y = b + x` inside `update`, I intended `y` to be the global variable. This interpretation is based on the fact that the pseudocode doesn't use any specific syntax (like parameter names) to distinguish between local and global variables. In many programming languages, if a variable is not explicitly declared as a local variable within a function, it defaults to referring to a global variable of the same name.
+
+### Revised Part (a) with Explanation:
+
+#### (a) `update(x, y)` where all parameters are passed by value.
+
+- **Initial values:** `x = 3`, `y = 2`, `z = 5`
+- **Function call:** `update(3, 2)`
+
+Since the parameters are passed by value, the function works with copies of `x` and `y`. Inside the function, `a` and `b` are local variables, while `x`, `y`, and `z` refer to the global variables.
+
+1. `a = 3 + 2 = 5` (LHS: `a`, local variable)
+2. `y = 2 + 3 = 5` (LHS: `y`, global variable)
+3. `b = 5 - 5 = 0` (LHS: `b`, local variable)
+4. `x = 0 + 5 + 5 = 10` (LHS: `x`, global variable)
+5. `z = 10 + 5 - 0 = 15` (LHS: `z`, global variable)
+
+**Final values:** `x = 10`, `y = 5`, `z = 15`
+
+In this revised interpretation, the changes inside the function affect the global variables `x`, `y`, and `z` because the unqualified names inside the function refer to these globals.
+
+Teacher: Which exact lines in the prompt support your interpretation that unqualified x, y, z inside update refer to the globals (and not to parameters)? Quote or point to those lines and briefly explain why that implies globals are referenced and why the parameter names a and b do not shadow x, y, z.
+
+Student: The prompt doesn't explicitly state that unqualified `x`, `y`, and `z` inside the `update` function refer to global variables. However, the lack of any syntax or notation indicating local scope for these variables implies they refer to the global variables. In many programming languages, if a variable is not declared as local within a function, it defaults to referring to a global variable of the same name.
+
+In the pseudocode provided:
+
+- The global variables are defined outside the function: `x = 3; y = 2; z = 5;`.
+- Inside the function `update(a, b)`, there are no declarations or distinctions made for `x`, `y`, and `z` that would indicate they are local to the function.
+
+This implies that `x`, `y`, and `z` inside the function refer to the global variables because:
+
+1. There is no local declaration or initialization of `x`, `y`, or `z` within the function.
+2. The parameters `a` and `b` are explicitly named, suggesting they are the local variables within the function scope.
+3. The absence of any scoping mechanism (like `let`, `var`, or `global` keywords) for `x`, `y`, and `z` inside the function suggests they are not local.
+
+Therefore, when executing statements like `y = b + x` inside `update`, `y` and `x` refer to the global variables, not the parameters. The parameters `a` and `b` do not shadow `x`, `y`, and `z` because they are distinct names and are explicitly used as local variables within the function.
+
+Teacher: You keep arguing from conventions, which is fine, but show me the specific text in the prompt that you are using as evidence. 
+
+Please quote the exact lines from the prompt (for example the global declarations and the function header) and in one brief sentence explain why those lines imply that unqualified x, y, z inside update refer to the globals and why the parameters a and b do not shadow x, y, z.
+
+Student: In the prompt, the global variables are declared with the lines:
+
+```
+x = 3; y = 2; z = 5;
+```
+
+These lines establish `x`, `y`, and `z` as global variables. The function header is:
+
+```
+function update (a , b )
+```
+
+Inside the function, there are no local declarations for `x`, `y`, or `z`, which implies they refer to the global variables. The parameters `a` and `b` are explicitly named, indicating they are local to the function and do not shadow `x`, `y`, or `z`. The absence of any local declaration for `x`, `y`, and `z` within the function suggests they are not local variables, thus defaulting to the global scope.
+
+Teacher: You correctly quoted the prompt lines. One subtle point to keep clear: parameter names a and b do not syntactically shadow x,y,z, but when parameters are passed by reference they can alias (refer to) the same storage as some globals — that affects how assignments behave.
+
+Now one question at a time: for (b) update(x, z) with pass-by-reference, which formal parameter(s) alias which global variable(s)? List the aliases (e.g., a -> ?, b -> ?).
+
+Student: For the function call `update(x, z)` with pass-by-reference, we need to determine which formal parameters alias which global variables. Here's how it works:
+
+- The function `update(a, b)` takes two parameters `a` and `b`.
+- When `update(x, z)` is called with pass-by-reference, `a` and `b` directly refer to the memory locations of `x` and `z`, respectively.
+
+Therefore, the aliases are:
+
+- `a` -> `x`
+- `b` -> `z`
+
+This means that any changes made to `a` or `b` inside the function will directly affect the global variables `x` and `z`.
+
+Teacher: Good — the aliases a -> x and b -> z are what I expected. Now one step:
+
+Quote the exact prompt line you’re using to justify that the unqualified y in the statement a = a + y refers to the global y (not a parameter). Then compute the effect of the first statement a = a + y (show the LHS value and the new global values afterwards), and briefly explain your reasoning.
+
+Student: To justify that the unqualified `y` in the statement `a = a + y` refers to the global `y`, we can refer to the lines in the prompt:
+
+```
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+```
+
+The global variables `x`, `y`, and `z` are declared outside the function. Inside the function, there is no local declaration for `y`, which implies that the unqualified `y` refers to the global `y`.
+
+Now, let's compute the effect of the first statement `a = a + y`:
+
+1. **Initial values:** `x = 3`, `y = 2`, `z = 5`
+2. **Function call:** `update(3, 2)` with pass-by-value
+
+Since `y` refers to the global `y`, we have:
+
+- `a = 3` (initial value of the parameter `a`)
+- `y = 2` (global `y`)
+
+**Statement:** `a = a + y`
+
+- **LHS:** `a` (local variable)
+- **RHS:** `3 + 2 = 5`
+
+After executing `a = a + y`, the local variable `a` becomes `5`.
+
+**New values:**
+
+- Local `a` is now `5`
+- Global `y` remains `2` (unchanged because it's a global variable and we're using its value, not modifying it directly)
+
+The global values remain unchanged after this statement because it only affects the local variable `a`.
+
+Teacher: Good — now do the next single step.
+
+For the statement y = b + x:
+- Quote the exact prompt line(s) you’re using to justify which storage each of y, b, and x refer to (global vs local/parameter).
+- Then compute the LHS value (what y becomes) and list the global values x, y, z immediately after that statement.
+- Briefly explain your reasoning (one or two sentences).
+
+Student: To justify which storage each of `y`, `b`, and `x` refer to in the statement `y = b + x`, we can refer to the prompt lines:
+
+```
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+```
+
+Inside the function, `b` is a local parameter, while `x` and `y` are not declared locally, implying they refer to the global variables `x` and `y`.
+
+Now, let's compute the effect of the statement `y = b + x`:
+
+1. **Initial values:** `x = 3`, `y = 2`, `z = 5`
+2. **Function call:** `update(3, 2)` with pass-by-value
+
+- `b = 2` (initial value of the parameter `b`)
+- `x = 3` (global `x`)
+- `y` refers to the global `y`
+
+**Statement:** `y = b + x`
+
+- **LHS:** `y` (global variable)
+- **RHS:** `2 + 3 = 5`
+
+After executing `y = b + x`, the global variable `y` becomes `5`.
+
+**New global values:**
+
+- `x = 3` (unchanged)
+- `y = 5` (updated)
+- `z = 5` (unchanged)
+
+The global variable `y` is updated to `5` because it is directly modified in the function, while `x` and `z` remain unchanged.
+
+Teacher: Do this one step at a time.
+
+1) Quote the exact prompt line(s) you use to decide whether b, a, and z in the statement
+   b = a - z
+refer to local/parameter storage or globals.
+
+2) Then state the current values of a and z (from the steps already done), compute the RHS, give the LHS value (what b becomes), and list the global values x, y, z immediately after that statement. Briefly explain your reasoning in one sentence.
+
+Student: Let's break down the steps as requested:
+
+### 1) Determine Storage for `b`, `a`, and `z` in `b = a - z`
+
+**Prompt Lines:**
+
+- Global declarations: 
+  ```
+  x = 3; y = 2; z = 5;
+  ```
+- Function header:
+  ```
+  function update (a , b ) {
+  ```
+
+**Justification:**
+
+- `b` is a parameter of the function `update`, so it refers to local storage.
+- `a` is also a parameter of the function `update`, so it refers to local storage.
+- `z` is not declared within the function, so it refers to the global variable `z`.
+
+### 2) Compute Values for `b = a - z`
+
+**Current Values:**
+
+- From previous steps:
+  - Local `a` is `5` (after `a = a + y`).
+  - Global `z` is `5`.
+
+**Statement:** `b = a - z`
+
+- **RHS:** `5 - 5 = 0`
+- **LHS:** `b` (local variable)
+
+**New Values:**
+
+- Local `b` becomes `0`.
+- Global values remain unchanged:
+  - `x = 3`
+  - `y = 5` (updated from the previous step)
+  - `z = 5`
+
+**Reasoning:**
+
+The statement `b = a - z` updates the local variable `b` using the local `a` and the global `z`, without affecting any global variables.
+
+Teacher: Good—you're following the right procedure, but one small issue: for update(x, z) with pass-by-reference you already agreed that a -> x and b -> z, so assignments to a or b change the corresponding globals immediately. 
+
+Now revise just the first step a = a + y under that aliasing. Quote the exact prompt lines you use (e.g., the global declarations, the call update(x, z), and/or the function header), then compute the RHS, give the LHS value (what storage is updated and to what), and list the global values x, y, z immediately after that statement with a one-sentence explanation.
+
+Student: To analyze the function call `update(x, z)` with pass-by-reference, we need to consider how the parameters `a` and `b` alias the global variables `x` and `z`, respectively. Here's the step-by-step breakdown:
+
+### 1) Determine Storage for `a`, `y`, and `z` in `a = a + y`
+
+**Prompt Lines:**
+- Global declarations:
+  ```plaintext
+  x = 3; y = 2; z = 5;
+  ```
+- Function call:
+  ```plaintext
+  update(x, z);
+  ```
+- Function header:
+  ```plaintext
+  function update (a, b) {
+  ```
+
+**Justification:**
+- `a` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `x`.
+- `b` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `z`.
+- `y` is not declared within the function, so it refers to the global variable `y`.
+
+### 2) Compute Values for `a = a + y` under Pass-by-Reference
+
+**Current Values:**
+- `a` aliases `x`, so initially, `a = x = 3`.
+- Global `y` is `2`.
+- `b` aliases `z`, so `b = z = 5`.
+
+**Statement:** `a = a + y`
+
+- **RHS:** `3 + 2 = 5`
+- **LHS:** `a` (which aliases global `x`)
+
+**New Values:**
+- Since `a` aliases `x`, the global variable `x` is updated to `5`.
+- Global `y` remains `2`.
+- Global `z` remains `5`.
+
+**Updated Global Values:**
+- `x = 5`
+- `y = 2`
+- `z = 5`
+
+**Reasoning:**
+The statement `a = a + y` updates the global variable `x` directly because `a` aliases `x` due to pass-by-reference, while `y` is used as a global variable.
+
+Teacher: Good — one step at a time.
+
+Before you compute, which exact prompt lines are you using to decide what storage y, b, and x refer to in the statement
+y = b + x
+for the call update(x, z) with pass-by-reference? Quote those lines, then (using the current state after a = a + y) compute the RHS, give the LHS value (what y becomes and where it is stored), list the globals x, y, z immediately after that statement, and explain in one short sentence why. (Hint: remember that b aliases z and x was updated by the previous step.)
+
+Student: To analyze the statement `y = b + x` under the pass-by-reference semantics for the function call `update(x, z)`, we need to determine the storage locations for `y`, `b`, and `x`. Here's the step-by-step breakdown:
+
+### 1) Determine Storage for `y`, `b`, and `x` in `y = b + x`
+
+**Prompt Lines:**
+- Global declarations:
+  ```plaintext
+  x = 3; y = 2; z = 5;
+  ```
+- Function call:
+  ```plaintext
+  update(x, z);
+  ```
+- Function header:
+  ```plaintext
+  function update (a, b) {
+  ```
+
+**Justification:**
+- `y` is not declared within the function, so it refers to the global variable `y`.
+- `b` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `z`.
+- `x` is a global variable, and it was updated to `5` by the previous statement `a = a + y`.
+
+### 2) Compute Values for `y = b + x`
+
+**Current Values:**
+- Global `y` is `2`.
+- `b` aliases `z`, so `b = z = 5`.
+- Global `x` was updated to `5` in the previous step.
+
+**Statement:** `y = b + x`
+
+- **RHS:** `5 + 5 = 10`
+- **LHS:** `y` (which refers to the global variable `y`)
+
+**New Values:**
+- Since `y` refers to the global variable, the global variable `y` is updated to `10`.
+- Global `x` remains `5`.
+- Global `z` remains `5`.
+
+**Updated Global Values:**
+- `x = 5`
+- `y = 10`
+- `z = 5`
+
+**Reasoning:**
+The statement `y = b + x` updates the global variable `y` directly because `y` is a global variable, and `b` aliases `z` while `x` is already updated globally.
+
+Teacher: Good progress — you're following the aliasing rules. One small reminder before you compute: remember a aliases x (so use x's current value) and b aliases z (so assigning to b changes z immediately).
+
+Now one step: for the statement
+  b = a - z
+please do the following (one reply):
+
+1) Quote the exact prompt line(s) you use to decide whether b, a, and z refer to parameters/locals or globals.  
+2) State the current values you will use for a and z (based on prior steps).  
+3) Compute the RHS, give the LHS value (what b becomes and where it is stored), list the global values x, y, z immediately after that statement, and in one short sentence explain your reasoning.
+
+Student: To analyze the statement `b = a - z` under pass-by-reference semantics for the function call `update(x, z)`, we need to determine the storage locations for `b`, `a`, and `z`. Here's the step-by-step breakdown:
+
+### 1) Determine Storage for `b`, `a`, and `z` in `b = a - z`
+
+**Prompt Lines:**
+- Global declarations:
+  ```plaintext
+  x = 3; y = 2; z = 5;
+  ```
+- Function call:
+  ```plaintext
+  update(x, z);
+  ```
+- Function header:
+  ```plaintext
+  function update (a, b) {
+  ```
+
+**Justification:**
+- `b` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `z`.
+- `a` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `x`.
+- `z` is a global variable.
+
+### 2) Compute Values for `b = a - z`
+
+**Current Values:**
+- `a` aliases `x`, so `a = x = 5` (from the previous update).
+- Global `z` is `5`.
+- `b` aliases `z`, so `b = z = 5`.
+
+**Statement:** `b = a - z`
+
+- **RHS:** `5 - 5 = 0`
+- **LHS:** `b` (which aliases global `z`)
+
+**New Values:**
+- Since `b` aliases `z`, the global variable `z` is updated to `0`.
+- Global `x` remains `5`.
+- Global `y` remains `10`.
+
+**Updated Global Values:**
+- `x = 5`
+- `y = 10`
+- `z = 0`
+
+**Reasoning:**
+The statement `b = a - z` updates the global variable `z` directly because `b` aliases `z` due to pass-by-reference, while `a` is used as an alias for the global variable `x`.
+
+Teacher: Good — one step at a time.
+
+Before you compute x = b + y + a, quote the exact prompt line(s) you’re using to decide what storage each of x, b, y, and a refer to for update(x, z) (pass-by-reference). Then (remember RHS uses current values before the assignment) compute the RHS using the current values, give the LHS value (what storage is updated and to what), list the globals x, y, z immediately after that statement, and explain in one short sentence why.
+
+Student: To analyze the statement `x = b + y + a` under pass-by-reference semantics for the function call `update(x, z)`, we need to determine the storage locations for `x`, `b`, `y`, and `a`. Here's the step-by-step breakdown:
+
+### 1) Determine Storage for `x`, `b`, `y`, and `a` in `x = b + y + a`
+
+**Prompt Lines:**
+- Global declarations:
+  ```plaintext
+  x = 3; y = 2; z = 5;
+  ```
+- Function call:
+  ```plaintext
+  update(x, z);
+  ```
+- Function header:
+  ```plaintext
+  function update (a, b) {
+  ```
+
+**Justification:**
+- `x` is a global variable.
+- `b` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `z`.
+- `y` is not declared within the function, so it refers to the global variable `y`.
+- `a` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `x`.
+
+### 2) Compute Values for `x = b + y + a`
+
+**Current Values:**
+- Global `x` is `5` (updated from the previous step).
+- `b` aliases `z`, so `b = z = 0` (updated from the previous step).
+- Global `y` is `10` (updated from the previous step).
+- `a` aliases `x`, so `a = x = 5`.
+
+**Statement:** `x = b + y + a`
+
+- **RHS:** `0 + 10 + 5 = 15`
+- **LHS:** `x` (which refers to the global variable `x`)
+
+**New Values:**
+- Since `x` refers to the global variable, the global variable `x` is updated to `15`.
+- Global `y` remains `10`.
+- Global `z` remains `0`.
+
+**Updated Global Values:**
+- `x = 15`
+- `y = 10`
+- `z = 0`
+
+**Reasoning:**
+The statement `x = b + y + a` updates the global variable `x` directly because `x` is a global variable, and `b` and `a` are used as aliases for the global variables `z` and `x`, respectively.
+
+Teacher: Good — one step at a time.
+
+Now do the final statement: z = x + a - b.
+
+Quote the exact prompt line(s) you use to decide whether z, x, a, and b refer to globals or parameters/aliases; state the current values you will use for x, a, and b (based on the steps so far); compute the RHS; give the LHS value (what storage is updated and to what); list the globals x, y, z immediately after that statement; and in one short sentence explain your reasoning. (Remember aliasing: a -> x and b -> z.)
+
+Student: To analyze the statement `z = x + a - b` under pass-by-reference semantics for the function call `update(x, z)`, we need to determine the storage locations for `z`, `x`, `a`, and `b`. Here's the step-by-step breakdown:
+
+### 1) Determine Storage for `z`, `x`, `a`, and `b` in `z = x + a - b`
+
+**Prompt Lines:**
+- Global declarations:
+  ```plaintext
+  x = 3; y = 2; z = 5;
+  ```
+- Function call:
+  ```plaintext
+  update(x, z);
+  ```
+- Function header:
+  ```plaintext
+  function update (a, b) {
+  ```
+
+**Justification:**
+- `z` is a global variable.
+- `x` is a global variable.
+- `a` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `x`.
+- `b` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `z`.
+
+### 2) Compute Values for `z = x + a - b`
+
+**Current Values:**
+- Global `x` is `15` (updated from the previous step).
+- `a` aliases `x`, so `a = x = 15`.
+- `b` aliases `z`, so `b = z = 0` (updated from the previous step).
+- Global `y` is `10` (not directly involved in this computation).
+
+**Statement:** `z = x + a - b`
+
+- **RHS:** `15 + 15 - 0 = 30`
+- **LHS:** `z` (which refers to the global variable `z`)
+
+**New Values:**
+- Since `z` refers to the global variable, the global variable `z` is updated to `30`.
+- Global `x` remains `15`.
+- Global `y` remains `10`.
+
+**Updated Global Values:**
+- `x = 15`
+- `y = 10`
+- `z = 30`
+
+**Reasoning:**
+The statement `z = x + a - b` updates the global variable `z` directly because `z` is a global variable, and `x` and `a` are used as aliases for the global variable `x`, while `b` is an alias for `z`.
+
+Teacher: Your stepwise work shows you understand aliasing. Quick check: did you remember RHS values are taken before each assignment? Now revise just part (b) as the assignment requests:
+
+- First, quote the exact prompt line(s) you use to justify the aliases a -> x and b -> z.
+- Then, for each line in update (in order), state the LHS (which storage it names — e.g., a (aliases x) or y (global)) and the value that LHS holds immediately after that statement.
+- Finally, list the global values x, y, z after the call and one short sentence explaining how aliasing produced those results.
+
+Give that revised, concise answer now.
+
+Student: To address the task, let's focus on part (b) of the problem, which involves analyzing the function `update(x, z)` with pass-by-reference semantics. We'll justify the aliases, describe the changes to the variables, and explain the final global values.
+
+### Justification for Aliases
+
+**Prompt Lines:**
+- Function call: `update(x, z);`
+- Function header: `function update (a, b) {`
+
+**Justification:**
+- `a` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `x`.
+- `b` is a parameter of the function `update`, and with pass-by-reference, it aliases the global variable `z`.
+
+### Analysis of Each Line in `update`
+
+1. **Initial Global Values:**
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line: `b = a - z`**
+   - **LHS:** `b` (aliases `z`)
+   - **RHS:** `a - z` = `x - z` = `3 - 5` = `-2`
+   - **After Statement:** `z = -2` (since `b` aliases `z`)
+
+3. **Line: `x = b + y + a`**
+   - **LHS:** `x` (global)
+   - **RHS:** `b + y + a` = `z + y + x` = `-2 + 2 + 3` = `3`
+   - **After Statement:** `x = 3` (global `x` updated)
+
+4. **Line: `z = x + a - b`**
+   - **LHS:** `z` (global)
+   - **RHS:** `x + a - b` = `x + x - z` = `3 + 3 - (-2)` = `8`
+   - **After Statement:** `z = 8` (global `z` updated)
+
+### Final Global Values
+
+- `x = 3`
+- `y = 2`
+- `z = 8`
+
+### Explanation
+
+Aliasing allows the function parameters `a` and `b` to directly modify the global variables `x` and `z`. The operations within the function `update` manipulate these aliases, resulting in the final global values of `x = 3`, `y = 2`, and `z = 8`.
+
+Teacher: You changed the order and skipped the first two statements of update; that looks like the main mistake.
+
+Quick check — one question at a time: which exact line is the first statement inside update? Quote that line, then using the aliases a -> x and b -> z, compute the effect of that single statement a = a + y (give the LHS storage and its new value, and the globals x,y,z immediately after).
+
+Student: To address your request, let's analyze the first statement inside the `update` function and compute its effect using the pass-by-reference semantics.
+
+### Function Call and Aliases
+- **Function call:** `update(x, z);`
+- **Function header:** `function update(a, b) {`
+
+According to pass-by-reference semantics:
+- `a` is an alias for the global variable `x`.
+- `b` is an alias for the global variable `z`.
+
+### Initial Global Values
+- `x = 3`
+- `y = 2`
+- `z = 5`
+
+### First Statement Inside `update`
+The first statement inside the `update` function is:
+```plaintext
+a = a + y;
+```
+
+### Compute the Effect of `a = a + y`
+- **LHS:** `a` (aliases `x`)
+- **RHS:** `a + y` = `x + y` = `3 + 2` = `5`
+
+After executing this statement:
+- The global variable `x` is updated because `a` is an alias for `x`.
+- **New value of `x`:** `5`
+
+### Globals Immediately After the First Statement
+- `x = 5` (updated from `3`)
+- `y = 2` (unchanged)
+- `z = 5` (unchanged)
+
+### Explanation
+The statement `a = a + y` updates the global variable `x` because `a` is an alias for `x`. The value of `y` is added to `x`, resulting in the new value of `x` being `5`. The other global variables remain unchanged after this statement.

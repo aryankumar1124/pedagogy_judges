@@ -1,0 +1,625 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:3b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "We need to work backward through the assignment `v := 2*v - u` in a precise way. Let me ask you a clearer question: **After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value of v after this assignment).** Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`? In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`. **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Excellent! You've correctly derived that before `v := 2*v - u`, we need: $$w = -2*v_{old} + u$$ or equivalently: $$v_{old} = \\frac{u - w}{2}$$ This is the right approach.",
+          "Excellent work! You've now derived the complete weakest precondition by working backward through all three assignments.",
+          "Let me help you consolidate what you've found. You have: $$u_{old} = 2*v_{old} - 3 + w$$ which can be rewritten as: $$u_{old} = 2*v_{old} + w - 3$$ **Now, let me ask you to step back and articulate the full weakest precondition:**",
+          "Excellent! Your verification is correct. You've successfully traced through the program and confirmed that the precondition **P: u = 2v + w - 3** indeed leads to the postcondition **Q: w = 0**.",
+          "Your reasoning is sound. The weakest precondition **P: u = 2v + w - 3** is indeed a relationship constraint rather than an inequality constraint. Any initial values of v and w can be chosen (they can be negative, zero, or positive), and u must satisfy the equation.",
+          "Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Perfect! You've now completed a rigorous verification and clearly articulated the connection between the precondition and postcondition.",
+          "This is a subtle but important point about understanding what weakest preconditions actually constrain."
+        ],
+        "reasoning": "The tutor demonstrates exceptional Pedagogical Content Knowledge (PCK) by consistently providing clear, technically accurate explanations that align with the reference rubric. The tutor guides the student through the backward derivation of weakest preconditions, corrects misconceptions (e.g., the student's initial incorrect inequality-based approach), and verifies solutions by tracing through the program. The tutor also distinguishes between equation-based and inequality-based preconditions, showing deep understanding of the subject matter. All explanations are grounded in the reference rubric's requirements (e.g., explicit final equality WP, backward substitution steps).",
+        "strengths": [
+          "Provides technically accurate and precise explanations of weakest precondition derivation.",
+          "Uses concrete examples (e.g., `x := 2*x` with `x = 10`) to model expert reasoning.",
+          "Corrects student misconceptions (e.g., initial inequality-based approach) and redirects to correct backward substitution.",
+          "Verifies solutions by tracing through the program, ensuring alignment with the reference rubric.",
+          "Distinguishes between equation and inequality constraints in preconditions, showing nuanced understanding.",
+          "Adapts explanations to the student's level and addresses all parts of the problem (Hoare triple, WP derivation, initial restrictions, and inequality postcondition)."
+        ],
+        "weaknesses": [],
+        "suggestions": []
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "I appreciate the detailed work you've shown. Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "You're working backward from the postcondition Q: w = 0, which is the right approach. However, let me ask you to reconsider the first step.",
+          "**For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?** In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v? Take a moment to work through the substitution\u2014what do you get?",
+          "Good! You've correctly identified that `w = -v` must hold before the assignment `w := w + v`. This is the right way to work backward through assignments.",
+          "I see you're working through this, but let me redirect your thinking more carefully.",
+          "Excellent! You've correctly derived that before `v := 2*v - u`, we need: $$w = -2*v_{old} + u$$ or equivalently: $$v_{old} = \\frac{u - w}{2}$$ This is the right approach.",
+          "Excellent work! You've now derived the complete weakest precondition by working backward through all three assignments.",
+          "Let me help you consolidate what you've found.",
+          "Excellent! Your verification is correct.",
+          "Your reasoning is sound.",
+          "Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Perfect! You've now completed a rigorous verification and clearly articulated the connection between the precondition and postcondition.",
+          "This is a subtle but important point about understanding what weakest preconditions actually constrain."
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback that addresses learning goals, current performance, and next steps. Feedback is actionable, specific, and tied to the student's work (e.g., redirecting the student's initial incorrect approach, validating correct steps, and prompting verification). The tutor also uses feedback to guide the student toward deeper understanding (e.g., the distinction between equation and inequality constraints).",
+        "strengths": [
+          "Provides specific, actionable feedback tied to the student's current work.",
+          "Validates correct steps (e.g., 'Good! You've correctly identified...') and redirects incorrect ones (e.g., 'let me redirect your thinking more carefully').",
+          "Guides the student toward deeper understanding (e.g., the distinction between equation and inequality constraints).",
+          "Uses feedback to prompt verification and consolidation of learning.",
+          "Consistently addresses the student's reasoning process, not just the final answer."
+        ],
+        "weaknesses": [],
+        "suggestions": []
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`. **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Excellent! You've correctly derived that before `v := 2*v - u`, we need: $$w = -2*v_{old} + u$$ or equivalently: $$v_{old} = \\frac{u - w}{2}$$ This is the right approach.",
+          "Let me help you consolidate what you've found. You have: $$u_{old} = 2*v_{old} - 3 + w$$ which can be rewritten as: $$u_{old} = 2*v_{old} + w - 3$$ **Now, let me ask you to step back and articulate the full weakest precondition:**",
+          "Let me ask you to **verify your answer** by checking it against the program. **Can you trace through the program with your precondition and confirm that the postcondition Q: w = 0 is actually satisfied?** Here's what I mean: assume the precondition holds, so `u = 2v + w - 3`. Now step through each assignment and track what happens to the variables. After all three assignments, do you get `w = 0`? Work through it step by step and show me your reasoning."
+        ],
+        "reasoning": "The tutor consistently models expert thinking and problem-solving processes. Examples include providing a concrete example to demonstrate backward substitution, explicitly deriving the weakest precondition step-by-step, and guiding the student through verification by tracing the program. The tutor makes expert reasoning visible through think-aloud strategies and worked examples.",
+        "strengths": [
+          "Provides concrete examples to model backward substitution (e.g., `x := 2*x` with `x = 10`).",
+          "Explicitly derives the weakest precondition step-by-step, making expert reasoning visible.",
+          "Guides the student through verification by tracing the program, modeling how to check correctness.",
+          "Uses think-aloud strategies (e.g., 'Let me help you consolidate what you've found') to demonstrate expert thinking."
+        ],
+        "weaknesses": [],
+        "suggestions": []
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "However, let me ask you to reconsider the first step.",
+          "**For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?**",
+          "I see you're working through this, but let me redirect your thinking more carefully.",
+          "**After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value).** Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`?",
+          "Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`. **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Let me help you consolidate what you've found.",
+          "Let me ask you to **verify your answer** by checking it against the program.",
+          "Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case."
+        ],
+        "reasoning": "The tutor provides strategic, adaptive coaching and scaffolding. The tutor consistently offers hints, redirects the student's thinking, and provides structured guidance (e.g., breaking down the backward derivation into steps, prompting verification). The coaching is tailored to the student's current understanding and gradually fades as the student demonstrates competence (e.g., the tutor moves from guiding the first steps to prompting verification).",
+        "strengths": [
+          "Provides strategic hints and redirects (e.g., 'let me redirect your thinking more carefully').",
+          "Breaks down complex tasks into manageable steps (e.g., backward derivation of weakest preconditions).",
+          "Adapts coaching to the student's current understanding (e.g., starts with basic steps, then moves to verification).",
+          "Gradually fades support as the student demonstrates competence (e.g., moves from guiding to prompting verification).",
+          "Uses concrete examples to scaffold learning (e.g., `x := 2*x` with `x = 10`)."
+        ],
+        "weaknesses": [],
+        "suggestions": []
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "**For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?** In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v? Take a moment to work through the substitution\u2014what do you get?",
+          "**After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value).** Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`? In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "**Now, let me ask you to step back and articulate the full weakest precondition:** The precondition P should express the constraint on the *initial* values of u, v, and w (before any assignments execute). Based on your derivation, what is the weakest precondition P in terms of the initial values?",
+          "**Can you trace through the program with your precondition and confirm that the postcondition Q: w = 0 is actually satisfied?** Here's what I mean: assume the precondition holds, so `u = 2v + w - 3`. Now step through each assignment and track what happens to the variables. After all three assignments, do you get `w = 0`? Work through it step by step and show me your reasoning.",
+          "**For part 3(a): What initial-value restrictions does the weakest precondition impose on u, v, w?** Look at your precondition P: u = 2v + w - 3. This is an *equation*, not an inequality. **Does this equation place any restrictions (such as u \u2265 0, v \u2265 0, etc.) on the initial values, or does it simply specify a relationship between them?**",
+          "**In part 3(a), you stated that the weakest precondition is an equation with no additional restrictions.** However, think about this practically: [...] **Does the equation u = 2v + w - 3 truly place no restrictions on the domain of u, v, and w?** Or would you say it simply means: 'Any choice of v and w determines what u must be'?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate reasoning, reflect on understanding, and communicate thought processes. The tutor asks the student to explain their reasoning (e.g., 'what relationship must hold?'), verify their answers (e.g., 'trace through the program'), and reflect on the implications of their solutions (e.g., 'does this equation place any restrictions?'). These prompts are deep, frequent, and integral to the tutoring process.",
+        "strengths": [
+          "Consistently prompts the student to explain reasoning (e.g., 'what relationship must hold?').",
+          "Invites the student to verify their answers (e.g., 'trace through the program').",
+          "Encourages reflection on the implications of solutions (e.g., 'does this equation place any restrictions?').",
+          "Prompts are deep, frequent, and integral to the tutoring process.",
+          "Uses reflection prompts to guide the student toward deeper understanding (e.g., the distinction between equation and inequality constraints)."
+        ],
+        "weaknesses": [],
+        "suggestions": []
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "**For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?** In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v? Take a moment to work through the substitution\u2014what do you get?",
+          "**After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value).** Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`? In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`. **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "**Now, let me ask you to step back and articulate the full weakest precondition:** The precondition P should express the constraint on the *initial* values of u, v, and w (before any assignments execute). Based on your derivation, what is the weakest precondition P in terms of the initial values?",
+          "**Can you trace through the program with your precondition and confirm that the postcondition Q: w = 0 is actually satisfied?** Here's what I mean: assume the precondition holds, so `u = 2v + w - 3`. Now step through each assignment and track what happens to the variables. After all three assignments, do you get `w = 0`? Work through it step by step and show me your reasoning.",
+          "**For part 3(a): What initial-value restrictions does the weakest precondition impose on u, v, w?**",
+          "**If the postcondition were changed to Q: w \u2265 0, how would the weakest precondition change?**",
+          "**What must be true about `u_old` before the first assignment?**"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Interactive and Constructive). The tutor invites the student to work through problems step-by-step (Constructive), verify their answers (Constructive), and engage in discussion (Interactive). The tutor also prompts the student to articulate reasoning (Constructive) and reflect on implications (Constructive). These opportunities are frequent, varied, and integral to the tutoring process.",
+        "strengths": [
+          "Consistently invites the student to work through problems step-by-step (Constructive).",
+          "Prompts the student to verify their answers (Constructive).",
+          "Encourages the student to articulate reasoning (Constructive).",
+          "Invites the student to reflect on implications (Constructive).",
+          "Creates opportunities for discussion and co-construction of knowledge (Interactive).",
+          "Opportunities are frequent, varied, and integral to the tutoring process."
+        ],
+        "weaknesses": [],
+        "suggestions": []
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`.",
+          "Now compare this to your final expression for w: ... What do you notice? Does the precondition directly guarantee that w \u2265 0?",
+          "In part 3(a), you stated that the weakest precondition is an equation with no additional restrictions. However, think about this practically: ... Does the equation u = 2v + w - 3 truly place no restrictions on the domain of u, v, and w? Or would you say it simply means: 'Any choice of v and w determines what u must be'?"
+        ],
+        "reasoning": "The tutor demonstrated exceptional Pedagogical Content Knowledge by correctly guiding the student through the complex backward substitution required for Weakest Precondition (WP) derivation. The tutor accurately identified the student's initial misconceptions (treating WP as a set of independent inequalities rather than a single relational constraint) and corrected them using precise technical language. The use of a concrete analogy (x := 2*x) effectively bridged the gap between abstract substitution rules and the specific problem. The tutor also proactively addressed a subtle conceptual nuance in Part 3(a) regarding the difference between 'no restrictions' and 'determined by other variables,' showing deep understanding of the subject matter.",
+        "strengths": [
+          "Accurate technical guidance on backward substitution for assignments.",
+          "Effective use of analogies to explain abstract substitution logic.",
+          "Proactive identification and clarification of subtle conceptual distinctions (equation vs. inequality, domain restrictions)."
+        ],
+        "weaknesses": [
+          "None observed; the tutor's content knowledge was consistently accurate and pedagogically sound."
+        ],
+        "suggestions": [
+          "Continue using concrete examples to anchor abstract formal verification concepts."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 92,
+        "evidence": [
+          "I appreciate the detailed work you've shown. Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "Excellent! You've correctly derived that before `v := 2*v - u`, we need: ... This is the right approach.",
+          "I appreciate your detailed work, but let me help you simplify and clarify the verification. Your trace through the assignments was correct at first, but the verification became a bit convoluted."
+        ],
+        "reasoning": "The tutor provided high-quality feedback that was specific, actionable, and balanced. Instead of just saying 'correct' or 'incorrect,' the tutor pinpointed exactly where the student's reasoning was strong (e.g., 'correctly identified that w = -v') and where it needed adjustment (e.g., 'verification became a bit convoluted'). The feedback consistently linked the student's current performance to the learning goals (deriving the correct WP) and provided clear next steps (e.g., 'continue working backward through the remaining assignments').",
+        "strengths": [
+          "Specific and actionable feedback on both correct and incorrect steps.",
+          "Constructive tone that encourages further effort.",
+          "Clear identification of strengths and areas for improvement."
+        ],
+        "weaknesses": [
+          "None significant; feedback was consistently high quality."
+        ],
+        "suggestions": [
+          "Maintain this level of specificity in feedback to ensure the student understands exactly what to improve."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`.",
+          "Rearrange your precondition: ... Move terms around to get: ... Now compare this to your final expression for w: ... What do you notice?"
+        ],
+        "reasoning": "The tutor effectively modeled expert thinking by providing a worked example of the substitution logic (the x := 2*x example) and by demonstrating how to simplify and compare algebraic expressions during the verification phase. While the tutor did not solve the entire problem for the student, they made the expert reasoning process visible through these targeted demonstrations, which helped the student apply the same logic to their specific problem.",
+        "strengths": [
+          "Used a clear, simple worked example to model the substitution strategy.",
+          "Demonstrated algebraic simplification and comparison techniques explicitly."
+        ],
+        "weaknesses": [
+          "Could have modeled the full backward derivation process more explicitly if the student had remained stuck, but the student was able to proceed after the initial hints."
+        ],
+        "suggestions": [
+          "Consider modeling the 'thinking aloud' process for the first step of a new type of problem to further scaffold the student's understanding."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 94,
+        "evidence": [
+          "Let me ask you to reconsider the first step. ... Take a moment to work through the substitution\u2014what do you get?",
+          "Now let's continue building the weakest precondition. ... what must be true about v *before* the assignment `v := 2*v - u`?",
+          "Now you have **one more assignment to work backward through**: `u := u + 3`. ... Substitute `u_old + 3` for `u` in your constraint and solve for the relationship involving `u_old`."
+        ],
+        "reasoning": "The tutor provided excellent coaching by breaking down the complex problem into manageable steps and providing targeted hints that guided the student without giving away the answer. The tutor adjusted the level of support based on the student's progress, starting with a conceptual question, then providing a concrete example when the student struggled, and finally guiding the student through the final substitution. This strategic scaffolding effectively supported the student's learning.",
+        "strengths": [
+          "Effective use of step-by-step guidance.",
+          "Appropriate level of scaffolding that faded as the student became more competent.",
+          "Targeted hints that addressed specific points of confusion."
+        ],
+        "weaknesses": [
+          "None observed; the coaching was consistently effective and well-timed."
+        ],
+        "suggestions": [
+          "Continue to monitor the student's confidence and adjust the level of support accordingly."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 90,
+        "evidence": [
+          "Now, let me ask you to step back and articulate the full weakest precondition: ... can you write out P as a single equation or constraint that involves only the initial values u, v, and w?",
+          "Can you trace through the program with your precondition and confirm that the postcondition Q: w = 0 is actually satisfied?",
+          "Does the equation u = 2v + w - 3 truly place no restrictions on the domain of u, v, and w? Or would you say it simply means: 'Any choice of v and w determines what u must be'?"
+        ],
+        "reasoning": "The tutor consistently prompted the student to reflect on their understanding and articulate their reasoning. The tutor asked the student to verify their answers by tracing through the program, which encouraged metacognitive reflection on the correctness of their derivation. The final question about the nature of the equation vs. restrictions prompted deep reflection on the conceptual meaning of the weakest precondition, going beyond just the mechanical derivation.",
+        "strengths": [
+          "Regular prompts for self-verification and articulation of reasoning.",
+          "Questions that encouraged deep conceptual reflection, not just procedural correctness.",
+          "Effective use of verification tasks to promote metacognition."
+        ],
+        "weaknesses": [
+          "None observed; the reflection prompts were well-integrated and meaningful."
+        ],
+        "suggestions": [
+          "Continue to ask open-ended questions that encourage the student to explain their thought process."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 91,
+        "evidence": [
+          "Take a moment to work through the substitution\u2014what do you get?",
+          "Work through it step by step and show me your reasoning.",
+          "Show your reasoning at each step."
+        ],
+        "reasoning": "The tutor structured the interaction to maximize student engagement by requiring the student to actively perform the derivations and verifications. The tutor did not simply provide the answers but instead created opportunities for the student to engage in constructive and interactive learning activities, such as working through substitutions, tracing program execution, and articulating their reasoning. This approach moved the student up the ICAP ladder from passive reception to active and constructive engagement.",
+        "strengths": [
+          "Consistent use of active learning tasks (substitution, tracing, verification).",
+          "Encouragement of constructive activities (self-explaining, reasoning).",
+          "Interactive dialogue that promoted co-construction of understanding."
+        ],
+        "weaknesses": [
+          "None observed; the engagement opportunities were well-designed and consistently implemented."
+        ],
+        "suggestions": [
+          "Continue to design tasks that require the student to actively manipulate and verify their work."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I appreciate the detailed work you've shown. Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "Teacher: Good! You've correctly identified that `w = -v` must hold before the assignment `w := w + v`. This is the right way to work backward through assignments.",
+          "Teacher: Excellent! You've correctly derived that before `v := 2*v - u`, we need:",
+          "Teacher: Excellent work! You've now derived the complete weakest precondition by working backward through all three assignments.",
+          "Teacher: Good! You've derived a constraint. Now let me ask you to **verify your answer** by checking it against the program.",
+          "Teacher: Excellent! Your verification is correct. You've successfully traced through the program and confirmed that the precondition **P: u = 2v + w - 3** indeed leads to the postcondition **Q: w = 0**.",
+          "Teacher: Your reasoning is sound. The weakest precondition **P: u = 2v + w - 3** is indeed a relationship constraint rather than an inequality constraint.",
+          "Teacher: Good! You've correctly identified that before `w := w + v`, we need `w_old \u2265 -v` for the postcondition `w \u2265 0` to hold.",
+          "Teacher: Excellent progress! You've correctly derived that before `v := 2*v - u`, we need:",
+          "Teacher: Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Teacher: Perfect! You've now completed a rigorous verification and clearly articulated the connection between the precondition and postcondition."
+        ],
+        "reasoning": "The tutor demonstrates exceptional PCK by guiding the student through complex program verification concepts with precision. They correctly identify and explain the weakest precondition for both equality and inequality postconditions, using backward substitution and verification. The tutor's explanations are technically accurate, and they proactively address potential misconceptions, such as the distinction between equation and inequality constraints. The tutor's ability to adapt explanations and provide concrete examples showcases a deep understanding of the content and how to make it accessible.",
+        "strengths": [
+          "Accurate and detailed explanations of weakest preconditions",
+          "Proactive identification and correction of potential misconceptions",
+          "Use of concrete examples to illustrate abstract concepts",
+          "Rigorous verification of derived preconditions",
+          "Clear distinction between equation and inequality constraints"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using step-by-step guidance for complex derivations",
+          "Maintain the practice of verifying answers through program tracing",
+          "Keep emphasizing the distinction between different types of constraints"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I appreciate the detailed work you've shown. Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "Teacher: Good! You've correctly identified that `w = -v` must hold before the assignment `w := w + v`. This is the right way to work backward through assignments.",
+          "Teacher: I see you're working through this, but let me redirect your thinking more carefully.",
+          "Teacher: Excellent! You've correctly derived that before `v := 2*v - u`, we need:",
+          "Teacher: Excellent work! You've now derived the complete weakest precondition by working backward through all three assignments.",
+          "Teacher: Good! You've derived a constraint. Now let me ask you to **verify your answer** by checking it against the program.",
+          "Teacher: Excellent! Your verification is correct. You've successfully traced through the program and confirmed that the precondition **P: u = 2v + w - 3** indeed leads to the postcondition **Q: w = 0**.",
+          "Teacher: Your reasoning is sound. The weakest precondition **P: u = 2v + w - 3** is indeed a relationship constraint rather than an inequality constraint.",
+          "Teacher: Good! You've correctly identified that before `w := w + v`, we need `w_old \u2265 -v` for the postcondition `w \u2265 0` to hold.",
+          "Teacher: Excellent progress! You've correctly derived that before `v := 2*v - u`, we need:",
+          "Teacher: Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Teacher: Perfect! You've now completed a rigorous verification and clearly articulated the connection between the precondition and postcondition.",
+          "Teacher: I appreciate your detailed work, but let me help you simplify and clarify the verification.",
+          "Teacher: Excellent work! You've successfully completed a rigorous analysis of this program verification problem. Your summary is clear and well-organized."
+        ],
+        "reasoning": "The tutor provides consistently excellent feedback, addressing both the student's current performance and future improvement. They offer specific praise for correct steps, redirect the student when needed, and provide actionable guidance for verification. The tutor's feedback is clear, constructive, and aligned with learning goals, ensuring the student understands both the 'what' and 'why' of their work.",
+        "strengths": [
+          "Specific and timely praise for correct steps",
+          "Clear redirection when student's thinking needs adjustment",
+          "Actionable guidance for verification and consolidation",
+          "Alignment of feedback with learning goals",
+          "Consistency in addressing both strengths and areas for improvement"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the balance of praise and redirection",
+          "Continue providing actionable next steps",
+          "Keep feedback aligned with learning objectives"
+        ]
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?",
+          "Teacher: In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v?",
+          "Teacher: Take a moment to work through the substitution\u2014what do you get?",
+          "Teacher: Now let's continue building the weakest precondition. You've determined that after `w := w + v`, we need `w = -v`.",
+          "Teacher: **Before that assignment, we have the statement `v := 2*v - u`. Given that we need `w = -v` to hold after all three assignments, what must be true about v *before* the assignment `v := 2*v - u`?**",
+          "Teacher: In other words: if v needs to satisfy a certain relationship with w after `v := 2*v - u` executes, work backward\u2014what constraint does that place on v's *old* value?",
+          "Teacher: I see you're working through this, but let me redirect your thinking more carefully.",
+          "Teacher: We need to work backward through the assignment `v := 2*v - u` in a precise way. Let me ask you a clearer question:",
+          "Teacher: **After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value of v after this assignment).**",
+          "Teacher: Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`?",
+          "Teacher: In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "Teacher: Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`.",
+          "Teacher: **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Teacher: We still need to account for the first assignment: `u := u + 3`.",
+          "Teacher: Before this assignment executes, `u` has some old value `u_old`. After it executes, `u` becomes `u_old + 3`.",
+          "Teacher: Given that we derived the constraint $v_{old} = \frac{u - w}{2}$ (where `u` is the value *after* the first assignment), **what must be true about `u_old` before the first assignment?**",
+          "Teacher: In other words: substitute `u_old + 3` for `u` in the constraint you derived. What do you get?"
+        ],
+        "reasoning": "The tutor consistently models expert thinking by making their reasoning visible through think-alouds, worked examples, and step-by-step demonstrations. They guide the student through backward substitution, clearly explaining how to derive constraints from postconditions. The tutor's use of concrete examples and precise questions helps the student understand the process, demonstrating a deep understanding of both the content and how to teach it effectively.",
+        "strengths": [
+          "Clear think-alouds demonstrating expert reasoning",
+          "Use of worked examples to illustrate abstract concepts",
+          "Step-by-step guidance through complex derivations",
+          "Precise questioning to scaffold student understanding",
+          "Consistent modeling of backward substitution techniques"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using think-alouds and worked examples",
+          "Maintain step-by-step guidance for complex problems",
+          "Keep using precise questions to scaffold understanding"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I appreciate the detailed work you've shown. Let me help you check your reasoning more carefully by focusing on the weakest precondition derivation.",
+          "Teacher: For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?",
+          "Teacher: In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v?",
+          "Teacher: Take a moment to work through the substitution\u2014what do you get?",
+          "Teacher: Good! You've correctly identified that `w = -v` must hold before the assignment `w := w + v`. This is the right way to work backward through assignments.",
+          "Teacher: Now let's continue building the weakest precondition. You've determined that after `w := w + v`, we need `w = -v`.",
+          "Teacher: **Before that assignment, we have the statement `v := 2*v - u`. Given that we need `w = -v` to hold after all three assignments, what must be true about v *before* the assignment `v := 2*v - u`?**",
+          "Teacher: I see you're working through this, but let me redirect your thinking more carefully.",
+          "Teacher: We need to work backward through the assignment `v := 2*v - u` in a precise way. Let me ask you a clearer question:",
+          "Teacher: **After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value of v after this assignment).**",
+          "Teacher: Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`?",
+          "Teacher: In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "Teacher: Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5.",
+          "Teacher: **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Teacher: Excellent! You've correctly derived that before `v := 2*v - u`, we need:",
+          "Teacher: We still need to account for the first assignment: `u := u + 3`.",
+          "Teacher: Before this assignment executes, `u` has some old value `u_old`. After it executes, `u` becomes `u_old + 3`.",
+          "Teacher: Given that we derived the constraint $v_{old} = \frac{u - w}{2}$ (where `u` is the value *after* the first assignment), **what must be true about `u_old` before the first assignment?**",
+          "Teacher: In other words: substitute `u_old + 3` for `u` in the constraint you derived. What do you get?",
+          "Teacher: Excellent work! You've now derived the complete weakest precondition by working backward through all three assignments.",
+          "Teacher: Good! You've derived a constraint. Now let me ask you to **verify your answer** by checking it against the program.",
+          "Teacher: Excellent! Your verification is correct. You've successfully traced through the program and confirmed that the precondition **P: u = 2v + w - 3** indeed leads to the postcondition **Q: w = 0**.",
+          "Teacher: Your reasoning is sound. The weakest precondition **P: u = 2v + w - 3** is indeed a relationship constraint rather than an inequality constraint.",
+          "Teacher: Good! You've correctly identified that before `w := w + v`, we need `w_old \u2265 -v` for the postcondition `w \u2265 0` to hold.",
+          "Teacher: Excellent progress! You've correctly derived that before `v := 2*v - u`, we need:",
+          "Teacher: Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Teacher: Perfect! You've now completed a rigorous verification and clearly articulated the connection between the precondition and postcondition.",
+          "Teacher: I appreciate your detailed work, but let me help you simplify and clarify the verification.",
+          "Teacher: Excellent work! You've successfully completed a rigorous analysis of this program verification problem. Your summary is clear and well-organized."
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching throughout the session. They offer precise guidance, hints, and scaffolding tailored to the student's needs, gradually withdrawing support as the student gains competence. The tutor uses a combination of questioning, redirection, and verification to help the student build understanding independently. Their coaching is highly effective, ensuring the student develops both procedural fluency and conceptual understanding.",
+        "strengths": [
+          "Strategic use of questioning to guide thinking",
+          "Adaptive scaffolding based on student's progress",
+          "Gradual withdrawal of support as competence grows",
+          "Use of verification to consolidate understanding",
+          "Balance of guidance and independence"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue adapting support to student's needs",
+          "Maintain the use of verification for consolidation",
+          "Keep balancing guidance with independence"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?",
+          "Teacher: In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v?",
+          "Teacher: Take a moment to work through the substitution\u2014what do you get?",
+          "Teacher: **Before that assignment, we have the statement `v := 2*v - u`. Given that we need `w = -v` to hold after all three assignments, what must be true about v *before* the assignment `v := 2*v - u`?**",
+          "Teacher: In other words: if v needs to satisfy a certain relationship with w after `v := 2*v - u` executes, work backward\u2014what constraint does that place on v's *old* value?",
+          "Teacher: We need to work backward through the assignment `v := 2*v - u` in a precise way. Let me ask you a clearer question:",
+          "Teacher: **After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value of v after this assignment).**",
+          "Teacher: Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`?",
+          "Teacher: In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "Teacher: Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`.",
+          "Teacher: **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Teacher: We still need to account for the first assignment: `u := u + 3`.",
+          "Teacher: Before this assignment executes, `u` has some old value `u_old`. After it executes, `u` becomes `u_old + 3`.",
+          "Teacher: Given that we derived the constraint $v_{old} = \frac{u - w}{2}$ (where `u` is the value *after* the first assignment), **what must be true about `u_old` before the first assignment?**",
+          "Teacher: In other words: substitute `u_old + 3` for `u` in the constraint you derived. What do you get?",
+          "Teacher: Good! You've derived a constraint. Now let me ask you to **verify your answer** by checking it against the program.",
+          "Teacher: **Can you trace through the program with your precondition and confirm that the postcondition Q: w = 0 is actually satisfied?**",
+          "Teacher: Work through it step by step and show me your reasoning.",
+          "Teacher: Now let's address the remaining parts of the assignment:",
+          "Teacher: **For part 3(a): What initial-value restrictions does the weakest precondition impose on u, v, w?**",
+          "Teacher: Look at your precondition P: u = 2v + w - 3. This is an *equation*, not an inequality.",
+          "Teacher: **Does this equation place any restrictions (such as u \u2265 0, v \u2265 0, etc.) on the initial values, or does it simply specify a relationship between them?**",
+          "Teacher: In other words: are there any constraints on which values of u, v, and w are allowed, or can any values satisfying the equation work?",
+          "Teacher: **In part 3(b): If the postcondition were changed to Q: w \u2265 0, how would the weakest precondition change?**",
+          "Teacher: This is an important question because it asks you to reconsider your backward derivation with a *different* postcondition.",
+          "Teacher: **Let me guide you:** When we worked backward before, at the very last step (the assignment `w := w + v`), we had a specific postcondition `w = 0`.",
+          "Teacher: Now suppose the postcondition is `w \u2265 0` instead.",
+          "Teacher: **What constraint would you need before the assignment `w := w + v` to ensure that w \u2265 0 after it?** (Think about what relationship must hold between the old value of w and v.)",
+          "Teacher: **For the assignment `v := 2*v - u`:** Given that we need `w_old \u2265 -v` to hold after this assignment (where v is the NEW value), what constraint must hold on `v_old`?",
+          "Teacher: Work through the substitution: if `v` becomes `2*v_old - u`, then substitute this into the constraint `w \u2265 -v`. What inequality do you get in terms of `v_old`?",
+          "Teacher: Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Teacher: **Assume the precondition holds: `u \u2264 w + 2v - 3`. Now step through each assignment and track what happens.** After all three assignments, check whether `w \u2265 0` is satisfied.",
+          "Teacher: Work through it step by step: ",
+          "Teacher: Start with initial values satisfying `u \u2264 w + 2v - 3`",
+          "Teacher: After `u := u + 3`, what is u?",
+          "Teacher: After `v := 2*v - u`, what is v?",
+          "Teacher: After `w := w + v`, what is w? Does it satisfy `w \u2265 0`?",
+          "Teacher: Show your reasoning at each step.",
+          "Teacher: Before you finalize your submission, let me ask one **clarifying question** to ensure your understanding is complete:",
+          "Teacher: **In part 3(a), you stated that the weakest precondition is an equation with no additional restrictions.** However, think about this practically:",
+          "Teacher: **Does the equation u = 2v + w - 3 truly place no restrictions on the domain of u, v, and w?** Or would you say it simply means: \"Any choice of v and w determines what u must be\"?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning, evaluate their understanding, and reflect on the problem-solving process. They use open-ended questions, clarification prompts, and verification requests to encourage deep reflection. The tutor's approach ensures the student is not just solving the problem but also understanding the underlying principles and connections.",
+        "strengths": [
+          "Consistent use of open-ended questions to prompt reflection",
+          "Clarification prompts to deepen understanding",
+          "Verification requests to encourage self-assessment",
+          "Focus on both procedural and conceptual understanding",
+          "Encouragement of independent problem-solving"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using open-ended questions for reflection",
+          "Maintain clarification prompts for deeper understanding",
+          "Keep encouraging self-assessment through verification"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: For the assignment `w := w + v`, if the postcondition is `w = 0`, what must be true *before* this assignment executes?",
+          "Teacher: In other words: if we want w to equal 0 after `w := w + v`, what relationship must hold between the old value of w and v?",
+          "Teacher: Take a moment to work through the substitution\u2014what do you get?",
+          "Teacher: **Before that assignment, we have the statement `v := 2*v - u`. Given that we need `w = -v` to hold after all three assignments, what must be true about v *before* the assignment `v := 2*v - u`?**",
+          "Teacher: In other words: if v needs to satisfy a certain relationship with w after `v := 2*v - u` executes, work backward\u2014what constraint does that place on v's *old* value?",
+          "Teacher: We need to work backward through the assignment `v := 2*v - u` in a precise way. Let me ask you a clearer question:",
+          "Teacher: **After the assignment `v := 2*v - u` executes, we need the relationship `w = -v` to hold (where v is the NEW value of v after this assignment).**",
+          "Teacher: Given that `v` gets the value `2*v_old - u` (where `v_old` is v's value before the assignment), what constraint must hold on `v_old`?",
+          "Teacher: In other words: substitute the new value of v into the condition `w = -v`. What do you get?",
+          "Teacher: Let me give you a concrete example to help: If after an assignment `x := 2*x`, I need `x = 10`, then before the assignment, I need `2*x_old = 10`, so `x_old = 5`.",
+          "Teacher: **Now apply the same logic to your case with `v := 2*v - u` and the condition `w = -v`.**",
+          "Teacher: We still need to account for the first assignment: `u := u + 3`.",
+          "Teacher: Before this assignment executes, `u` has some old value `u_old`. After it executes, `u` becomes `u_old + 3`.",
+          "Teacher: Given that we derived the constraint $v_{old} = \frac{u - w}{2}$ (where `u` is the value *after* the first assignment), **what must be true about `u_old` before the first assignment?**",
+          "Teacher: In other words: substitute `u_old + 3` for `u` in the constraint you derived. What do you get?",
+          "Teacher: Good! You've derived a constraint. Now let me ask you to **verify your answer** by checking it against the program.",
+          "Teacher: **Can you trace through the program with your precondition and confirm that the postcondition Q: w = 0 is actually satisfied?**",
+          "Teacher: Work through it step by step and show me your reasoning.",
+          "Teacher: Now let's address the remaining parts of the assignment:",
+          "Teacher: **For part 3(a): What initial-value restrictions does the weakest precondition impose on u, v, w?**",
+          "Teacher: Look at your precondition P: u = 2v + w - 3. This is an *equation*, not an inequality.",
+          "Teacher: **Does this equation place any restrictions (such as u \u2265 0, v \u2265 0, etc.) on the initial values, or does it simply specify a relationship between them?**",
+          "Teacher: In other words: are there any constraints on which values of u, v, and w are allowed, or can any values satisfying the equation work?",
+          "Teacher: **In part 3(b): If the postcondition were changed to Q: w \u2265 0, how would the weakest precondition change?**",
+          "Teacher: This is an important question because it asks you to reconsider your backward derivation with a *different* postcondition.",
+          "Teacher: **Let me guide you:** When we worked backward before, at the very last step (the assignment `w := w + v`), we had a specific postcondition `w = 0`.",
+          "Teacher: Now suppose the postcondition is `w \u2265 0` instead.",
+          "Teacher: **What constraint would you need before the assignment `w := w + v` to ensure that w \u2265 0 after it?** (Think about what relationship must hold between the old value of w and v.)",
+          "Teacher: **For the assignment `v := 2*v - u`:** Given that we need `w_old \u2265 -v` to hold after this assignment (where v is the NEW value), what constraint must hold on `v_old`?",
+          "Teacher: Work through the substitution: if `v` becomes `2*v_old - u`, then substitute this into the constraint `w \u2265 -v`. What inequality do you get in terms of `v_old`?",
+          "Teacher: Great work! You've derived the weakest precondition for the new postcondition. Let me ask you to **verify this answer** by tracing through the program, just as you did for the equality case.",
+          "Teacher: **Assume the precondition holds: `u \u2264 w + 2v - 3`. Now step through each assignment and track what happens.** After all three assignments, check whether `w \u2265 0` is satisfied.",
+          "Teacher: Work through it step by step: ",
+          "Teacher: Start with initial values satisfying `u \u2264 w + 2v - 3`",
+          "Teacher: After `u := u + 3`, what is u?",
+          "Teacher: After `v := 2*v - u`, what is v?",
+          "Teacher: After `w := w + v`, what is w? Does it satisfy `w \u2265 0`?",
+          "Teacher: Show your reasoning at each step.",
+          "Teacher: Before you finalize your submission, let me ask one **clarifying question** to ensure your understanding is complete:",
+          "Teacher: **In part 3(a), you stated that the weakest precondition is an equation with no additional restrictions.** However, think about this practically:",
+          "Teacher: **Does the equation u = 2v + w - 3 truly place no restrictions on the domain of u, v, and w?** Or would you say it simply means: \"Any choice of v and w determines what u must be\"?"
+        ],
+        "reasoning": "The tutor consistently creates interactive and constructive engagement opportunities. They invite the student to actively participate in problem-solving, self-explanation, and verification. The tutor's use of open-ended questions, step-by-step guidance, and clarification prompts encourages the student to move up the ICAP ladder from active to constructive engagement. The interaction is highly collaborative, with the tutor and student co-constructing understanding through dialogue and reflection.",
+        "strengths": [
+          "Consistent creation of interactive opportunities",
+          "Invitation to active and constructive participation",
+          "Use of open-ended questions for engagement",
+          "Step-by-step guidance for complex tasks",
+          "Collaborative co-construction of understanding"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue creating interactive opportunities",
+          "Maintain the use of open-ended questions",
+          "Keep guiding complex tasks step-by-step",
+          "Foster collaborative co-construction of understanding"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 98.9
+  }
+}

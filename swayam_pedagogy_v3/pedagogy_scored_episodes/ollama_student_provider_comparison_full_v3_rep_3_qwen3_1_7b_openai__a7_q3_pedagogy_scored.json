@@ -1,0 +1,522 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen3_1_7b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen3:1.7b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Small misconception to clear up first: when doing wp for a statement, each \"prev\" refers to the program state immediately before that particular statement, not necessarily the very initial program state.",
+          "Small misconception: u does change between those program points \u2014 u := u + 3 executes before v := 2*v - u.",
+          "Minor imprecision to clear up: the weakest precondition is a constraint on the program's initial state (the values before the first statement) that guarantees the postcondition after the whole program \u2014 it's not that the postcondition itself \"depends on initial values.\"",
+          "You slipped: you used u_before_u in the RHS of v := 2*v - u even though u was already updated. Catch that and fix it.",
+          "You're still using the wrong v for the final w. Quick check: what is v_before_w (the value of v just before w := w+v) expressed first as 2*v_before_v - u_before_v? Now substitute u_before_v = u_before_u + 3 into that expression and simplify; then write the final w = w_before_w + v_before_w and simplify."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently identifying and correcting the student's misconceptions about program points, variable substitutions, and the nature of weakest preconditions. The tutor's explanations align with the reference rubric's emphasis on backward substitution and correct program reasoning. However, the tutor does not explicitly derive the correct final weakest precondition or fully address all required elements (e.g., the inequality case for Q: w \u2265 0) as per the rubric, which notes missing or incorrect elements like explicit final equality/inequality WP and backward substitution steps.",
+        "strengths": [
+          "Proactively identifies and corrects misconceptions about program points and variable substitutions.",
+          "Provides clear, technically accurate explanations of weakest precondition logic.",
+          "Adapts explanations to the student's evolving understanding (e.g., clarifying 'prev' and program points)."
+        ],
+        "weaknesses": [
+          "Does not explicitly derive or validate the correct final weakest precondition against the reference rubric's requirements (e.g., missing explicit final equality/inequality WP).",
+          "Fails to address part (b) of the problem (weakest precondition for Q: w \u2265 0) or the initial-value restrictions (part 3a) in the transcript.",
+          "Relies on the student to perform algebraic steps without fully modeling or verifying the correctness of the final answer."
+        ],
+        "suggestions": [
+          "Explicitly derive and validate the final weakest precondition against the reference rubric's requirements, including all backward substitution steps.",
+          "Address all parts of the problem (e.g., the inequality case for Q: w \u2265 0 and initial-value restrictions) to ensure completeness.",
+          "Provide a worked example or think-aloud to model the full derivation process, not just corrections."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Small misconception to clear up first: when doing wp for a statement, each \"prev\" refers to the program state immediately before that particular statement, not necessarily the very initial program state.",
+          "Small misconception: u does change between those program points \u2014 u := u + 3 executes before v := 2*v - u.",
+          "Minor imprecision to clear up: the weakest precondition is a constraint on the program's initial state (the values before the first statement) that guarantees the postcondition after the whole program \u2014 it's not that the postcondition itself \"depends on initial values.\"",
+          "You slipped: you used u_before_u in the RHS of v := 2*v - u even though u was already updated. Catch that and fix it.",
+          "You're still using the wrong v for the final w. Quick check: what is v_before_w (the value of v just before w := w+v) expressed first as 2*v_before_v - u_before_v?"
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies specific misconceptions (e.g., program points, variable substitutions) and guides the student toward correction. The feedback is timely and targets the student's errors directly. However, the feedback lacks explicit next steps for improvement (e.g., 'Now try substituting X into Y') and does not consistently tie errors to the broader learning goals (e.g., understanding weakest preconditions).",
+        "strengths": [
+          "Feedback is specific, timely, and addresses the student's immediate errors.",
+          "Corrects misconceptions with clear explanations.",
+          "Encourages the student to revise and re-examine their steps."
+        ],
+        "weaknesses": [
+          "Feedback does not always include explicit next steps or actionable guidance for improvement.",
+          "Lacks consistent framing of feedback in terms of learning goals (e.g., 'This error shows a gap in understanding program points').",
+          "Does not summarize or reflect on the student's progress toward the overall goal."
+        ],
+        "suggestions": [
+          "Include explicit next steps in feedback (e.g., 'Now substitute X into Y to see the result').",
+          "Frame feedback in terms of learning goals (e.g., 'This error highlights the importance of tracking program points in weakest precondition calculations').",
+          "Provide a summary of the student's progress and areas for improvement at key points."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Now do this one step: compute v_before_w = 2*v_before_v - u_before_v, then substitute u_before_v = u_before_u + 3 into that expression and simplify; then write the final w = w_before_w + v_before_w and simplify. Does that final w equal 0 under P: w_before_w + 2*v_before_v - u_before_u = 3? Show the algebraic steps."
+        ],
+        "reasoning": "The tutor occasionally demonstrates expert reasoning (e.g., guiding the student through substitution steps) but does not consistently model the full problem-solving process. The tutor's modeling is limited to prompting the student to perform steps rather than demonstrating the steps themselves. There is no explicit think-aloud or worked example where the tutor shows their own reasoning process.",
+        "strengths": [
+          "Provides structured prompts that guide the student through the problem-solving process.",
+          "Demonstrates understanding of the steps required to solve the problem."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or reasoning aloud (e.g., no think-aloud or worked example).",
+          "Relies heavily on the student to perform the reasoning, with minimal demonstration of the tutor's own process.",
+          "Modeling is inconsistent and lacks depth."
+        ],
+        "suggestions": [
+          "Provide a think-aloud or worked example to model the full problem-solving process, including all backward substitution steps.",
+          "Demonstrate the algebraic steps explicitly to show the tutor's reasoning.",
+          "Use analogies or multiple representations to make expert thinking visible."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let\u2019s check your steps one at a time. First, apply the weakest-precondition rule to the last statement only. What is wp(w := w + v, Q) for Q: w = 0? Show the substituted condition and briefly explain why that substitution is correct.",
+          "Now one step at a time. 1) Write explicitly the formula you get after substituting v := 2*v - u into (w + v = 0). (Keep the variable names but state which program point their values refer to \u2014 e.g., \u201cw is the value before w:=\u2026, v and u are the values before v:=\u2026\u201d). 2) Then say, in one sentence, which expression you will substitute for u when you process u := u + 3 next (again saying which program point the u in that expression refers to).",
+          "Now do this one step: substitute u_before_v = u_before_u + 3 into your intermediate formula w_before_w + 2*v_before_v - u_before_v = 0, simplify, and give the resulting precondition P written using the values before the very first statement (i.e., u_before_u, v_before_v, w_before_w). Then in one sentence, explain why this condition is the weakest precondition.",
+          "Quick step to fix that: Compute v_before_w = 2*v_before_v - u_before_v, then substitute u_before_v = u_before_u + 3 and simplify to express v_before_w in terms of v_before_v and u_before_u. Next compute final w = w_before_w + v_before_w and simplify. Finally, check whether P: w_before_w + 2*v_before_v - u_before_u = 3 makes that final w equal 0. Show the algebraic steps."
+        ],
+        "reasoning": "The tutor provides consistent, structured guidance and scaffolding, breaking the problem into manageable steps and adapting prompts to the student's progress. The tutor's coaching is effective in guiding the student toward the correct solution, though it does not explicitly fade support as the student's competence grows. The tutor could better adjust the level of support based on the student's demonstrated understanding.",
+        "strengths": [
+          "Provides clear, step-by-step guidance to scaffold the student's learning.",
+          "Adapts prompts to the student's current understanding and errors.",
+          "Encourages the student to engage actively with the problem."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student's competence grows (e.g., continues to provide detailed prompts even when the student shows understanding).",
+          "Lacks explicit reflection on the student's progress to adjust the level of support.",
+          "Could provide more open-ended prompts to encourage independent problem-solving."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates competence (e.g., move from detailed prompts to more open-ended questions).",
+          "Encourage the student to attempt steps independently before providing guidance.",
+          "Reflect on the student's progress and adjust the scaffolding accordingly."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Explain which one you intend.",
+          "Explain that substitution in one sentence.",
+          "Briefly explain.",
+          "Explain in one sentence why that corrected condition is the weakest precondition.",
+          "Show the algebraic steps."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning (e.g., 'Explain which one you intend,' 'Explain that substitution in one sentence'). However, these prompts are often superficial and do not consistently invite deep reflection or articulation of understanding. The tutor could more frequently and meaningfully prompt the student to reflect on their thought process.",
+        "strengths": [
+          "Occasionally prompts the student to explain their reasoning or justify their steps.",
+          "Encourages the student to articulate their understanding in specific contexts."
+        ],
+        "weaknesses": [
+          "Reflection prompts are superficial and lack depth (e.g., 'Explain in one sentence').",
+          "Does not consistently invite the student to reflect on their learning process or evaluate their understanding.",
+          "Misses opportunities to prompt deeper reflection (e.g., 'Why do you think this substitution is correct?')."
+        ],
+        "suggestions": [
+          "Use more open-ended prompts to invite deeper reflection (e.g., 'How did you arrive at this conclusion?').",
+          "Encourage the student to evaluate their own understanding (e.g., 'What do you think is the most challenging part of this problem?').",
+          "Prompt the student to connect their reasoning to broader concepts (e.g., 'How does this step relate to the definition of weakest precondition?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let\u2019s check your steps one at a time.",
+          "Now one step at a time.",
+          "Now do this one step: substitute u_before_v = u_before_u + 3 into your intermediate formula...",
+          "Quick step to fix that: Compute v_before_w = 2*v_before_v - u_before_v..."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively with the problem. The tutor's prompts require the student to perform steps, explain reasoning, and correct errors, moving the student up the ICAP ladder from passive to active and constructive engagement. However, the tutor does not create interactive opportunities (e.g., discussion, collaboration) or co-construction of knowledge.",
+        "strengths": [
+          "Consistently invites the student to engage actively with the problem (e.g., performing steps, explaining reasoning).",
+          "Structures tasks to encourage constructive engagement (e.g., self-explaining, justifying steps).",
+          "Adapts prompts to maintain the student's engagement."
+        ],
+        "weaknesses": [
+          "Does not create interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Lacks explicit design for interactive engagement (e.g., peer discussion or joint problem-solving)."
+        ],
+        "suggestions": [
+          "Incorporate interactive activities (e.g., 'Let\u2019s work through this step together') to move the student to the interactive level of ICAP.",
+          "Encourage the student to collaborate or discuss their reasoning with the tutor or peers.",
+          "Design tasks that require the student to co-construct knowledge with the tutor."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "One subtlety/misconception to check: does your \"prev\" mean the state just before the w := w + v statement (after the first two assignments) or the very initial program state?",
+          "Small misconception to clear up first: when doing wp for a statement, each \"prev\" refers to the program state immediately before that particular statement, not necessarily the very initial program state.",
+          "Small misconception: u does change between those program points \u2014 u := u + 3 executes before v := 2*v - u.",
+          "You slipped: you used u_before_u in the RHS of v := 2*v - u even though u was already updated."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the core misconceptions in the student's work, specifically regarding the temporal ordering of variable updates in Hoare logic. The tutor accurately distinguishes between the state before a specific assignment and the initial state, which is the critical concept for deriving the weakest precondition. The tutor's corrections are technically sound and align with the reference rubric's requirement for 'backward substitution' and 'initial-value restriction explained'. The tutor successfully guides the student to the correct final precondition P: w_before_w + 2v_before_v - u_before_u = 3, ensuring the technical correctness of the final answer.",
+        "strengths": [
+          "Accurately identifies and corrects the misconception about variable state persistence across assignments.",
+          "Uses precise terminology (program points, weakest precondition) to clarify the logic.",
+          "Ensures the final derivation matches the required mathematical structure."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly address Part 3(b) of the assignment (changing the postcondition to w >= 0), focusing entirely on the equality case."
+        ],
+        "suggestions": [
+          "Briefly prompt the student to apply the same logic to the inequality case in Part 3(b) to ensure complete coverage of the assignment."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Your substitution is correct in form... but only if w and v denote the values immediately before that assignment.",
+          "You\u2019ve got the right final idea, but a small misconception: when you substitute v you should get an equation with = 0 at that stage",
+          "You're almost there, but a small naming slip remains: you wrote u_before_w, which hasn't been defined and mixes program points.",
+          "You're using the wrong occurrences of v and u in your final expression."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Instead of just saying 'wrong', the tutor identifies the exact nature of the error (e.g., 'naming slip', 'wrong occurrences', 'misconception about program points'). The feedback is structured to help the student understand *why* the error occurred and *how* to fix it. The tutor balances praise ('You're almost there', 'Correct') with corrective guidance, maintaining a supportive but rigorous tone.",
+        "strengths": [
+          "Feedback is specific and targets the root cause of the error.",
+          "Tone is encouraging yet firm on technical accuracy.",
+          "Feedback is iterative, building on previous corrections."
+        ],
+        "weaknesses": [
+          "The feedback sometimes repeats the same core concept (program points) multiple times before the student fully grasps it, which could be more concise."
+        ],
+        "suggestions": [
+          "When the student repeats the same error, consider providing a visual diagram of the program state changes to reinforce the concept."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "First, apply the weakest-precondition rule to the last statement only. What is wp(w := w + v, Q) for Q: w = 0? Show the substituted condition...",
+          "1) Write explicitly the formula you get after substituting v := 2*v - u into (w + v = 0).",
+          "Compute v_before_w = 2*v_before_v - u_before_v, then substitute u_before_v = u_before_u + 3 and simplify..."
+        ],
+        "reasoning": "The tutor does not provide a full worked example (think-aloud) of the entire derivation. Instead, the tutor models the *process* by breaking the problem into small, manageable steps and asking the student to execute each step. While this is a form of procedural modeling, it lacks the 'expert thinking visible' aspect of a full worked example where the tutor demonstrates the reasoning aloud. The tutor guides the student through the steps but does not explicitly model the cognitive process of *why* one chooses a specific substitution order or how to verify the result independently.",
+        "strengths": [
+          "Breaks down a complex derivation into logical, sequential steps.",
+          "Models the structure of a WP derivation (backward substitution)."
+        ],
+        "weaknesses": [
+          "Lacks a full 'think-aloud' demonstration of the expert reasoning process.",
+          "Does not explicitly model how to check the final answer for validity beyond asking the student to do so."
+        ],
+        "suggestions": [
+          "Provide a brief think-aloud example for a simpler, analogous problem to demonstrate the full reasoning cycle before asking the student to apply it to the main problem."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let\u2019s check your steps one at a time.",
+          "Now one step at a time. 1) Write explicitly the formula... 2) Then say, in one sentence...",
+          "Now do this one step: substitute u_before_v = u_before_u + 3 into your intermediate formula...",
+          "Quick step to fix that: Compute v_before_w... then substitute... and simplify..."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching and scaffolding. The tutor consistently breaks the problem into small, digestible chunks ('one step at a time'), which is highly effective for a student struggling with the concept. The scaffolding is adaptive: when the student makes an error, the tutor narrows the scope of the next question to focus specifically on the error. The tutor gradually withdraws support as the student becomes more competent, moving from asking for simple substitutions to asking for full algebraic simplification and verification. This aligns perfectly with the definition of strategic scaffolding that fades as competence grows.",
+        "strengths": [
+          "Consistent use of step-by-step scaffolding.",
+          "Adapts the level of support based on student performance.",
+          "Clear, focused instructions that prevent cognitive overload."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Explain which one you intend.",
+          "Explain that substitution in one sentence.",
+          "Briefly explain why this condition is the weakest precondition.",
+          "Show the algebraic steps."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and articulate their understanding. The tutor asks the student to explain *why* a substitution is correct, *which* program point a variable refers to, and *why* a condition is the weakest precondition. These prompts go beyond simple recall and require the student to engage in metacognitive processing. The tutor also asks the student to 'show the algebraic steps', which encourages the student to externalize their reasoning process, making it easier to identify errors.",
+        "strengths": [
+          "Prompts for explanation of reasoning, not just answers.",
+          "Encourages articulation of program-point semantics.",
+          "Requires demonstration of algebraic verification."
+        ],
+        "weaknesses": [
+          "Could ask the student to reflect on *why* the initial approach failed to deepen metacognitive awareness."
+        ],
+        "suggestions": [
+          "Ask the student to summarize the key rule for WP derivation in their own words at the end of the episode."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "What is wp(w := w + v, Q) for Q: w = 0? Show the substituted condition...",
+          "Write explicitly the formula you get after substituting v := 2*v - u into (w + v = 0).",
+          "Compute v_before_w = 2*v_before_v - u_before_v, then substitute... and simplify..."
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is not passively receiving information but is actively deriving the solution step-by-step. The tutor invites the student to construct the solution by performing substitutions, simplifying expressions, and verifying results. This moves the student up the ICAP ladder from Passive (listening) to Active (doing) and Constructive (explaining/justifying). The tutor does not create opportunities for Interactive engagement (e.g., debate, collaboration with peers), but the level of constructive engagement is high and appropriate for a one-on-one tutoring context.",
+        "strengths": [
+          "Student is actively deriving the solution, not just listening.",
+          "Tasks require constructive engagement (showing work, explaining reasoning).",
+          "High level of student agency in the problem-solving process."
+        ],
+        "weaknesses": [
+          "Lacks opportunities for interactive engagement (e.g., discussing alternative approaches)."
+        ],
+        "suggestions": [
+          "Ask the student to propose an alternative way to verify the precondition to encourage deeper constructive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Your substitution is correct in form: wp(w := w + v, w = 0) is the precondition (w + v = 0), which is equivalent to w = \u2212v \u2014 but only if w and v denote the values immediately before that assignment.",
+          "Teacher: Small misconception to clear up first: when doing wp for a statement, each \"prev\" refers to the program state immediately before that particular statement, not necessarily the very initial program state.",
+          "Teacher: You\u2019ve got the right final idea, but a small misconception: when you substitute v you should get an equation with = 0 at that stage (the \u201c=3\u201d appears only after you also undo u := u+3). Also \u201cprev\u201d must be tied to the program point \u2014 not always the very initial state.",
+          "Teacher: Good\u2014you\u2019re close, but one misconception remains: \u201cprev\u201d should refer to the state immediately before the statement you are undoing, not always the very initial state. That matters for the intermediate wp formula.",
+          "Teacher: Correct \u2014 u_before_v = u_before_u + 3 is right.",
+          "Teacher: Minor imprecision to clear up: the weakest precondition is a constraint on the program's initial state (the values before the first statement) that guarantees the postcondition after the whole program \u2014 it's not that the postcondition itself \"depends on initial values.\"",
+          "Teacher: You slipped: you used u_before_u in the RHS of v := 2*v - u even though u was already updated. Catch that and fix it."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by correctly identifying and addressing misconceptions in the student's understanding of weakest preconditions and program states. They provide accurate explanations of the concepts, such as the correct form of the weakest precondition and the importance of program points. However, there are instances where the tutor could have provided more explicit corrections or examples to clarify the student's misunderstandings. For example, the tutor could have provided a step-by-step breakdown of the substitution process to ensure the student fully understands the correct application of the weakest precondition rule.",
+        "strengths": [
+          "Accurate identification of misconceptions",
+          "Clear explanations of key concepts",
+          "Consistent focus on program points and state management"
+        ],
+        "weaknesses": [
+          "Occasional lack of explicit corrections or examples",
+          "Could provide more detailed feedback on specific steps"
+        ],
+        "suggestions": [
+          "Provide step-by-step breakdowns for complex substitutions",
+          "Offer explicit examples to illustrate correct applications of concepts",
+          "Ensure consistent use of program-point annotations in explanations"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let\u2019s check your steps one at a time.",
+          "Teacher: Your substitution is correct in form: wp(w := w + v, w = 0) is the precondition (w + v = 0), which is equivalent to w = \u2212v \u2014 but only if w and v denote the values immediately before that assignment.",
+          "Teacher: Small misconception to clear up first: when doing wp for a statement, each \"prev\" refers to the program state immediately before that particular statement, not necessarily the very initial program state.",
+          "Teacher: You\u2019ve got the right final idea, but a small misconception: when you substitute v you should get an equation with = 0 at that stage (the \u201c=3\u201d appears only after you also undo u := u+3). Also \u201cprev\u201d must be tied to the program point \u2014 not always the very initial state.",
+          "Teacher: Good\u2014you\u2019re close, but one misconception remains: \u201cprev\u201d should refer to the state immediately before the statement you are undoing, not always the very initial state. That matters for the intermediate wp formula.",
+          "Teacher: Correct \u2014 u_before_v = u_before_u + 3 is right.",
+          "Teacher: Minor imprecision to clear up: the weakest precondition is a constraint on the program's initial state (the values before the first statement) that guarantees the postcondition after the whole program \u2014 it's not that the postcondition itself \"depends on initial values.\"",
+          "Teacher: You slipped: you used u_before_u in the RHS of v := 2*v - u even though u was already updated. Catch that and fix it."
+        ],
+        "reasoning": "The tutor provides regular and specific feedback, addressing both strengths and weaknesses in the student's work. They offer clear explanations of where the student is correct and where misconceptions exist, such as the correct form of the weakest precondition and the importance of program points. However, the feedback could be more actionable in some cases, providing explicit steps or examples to guide the student toward the correct solution. Additionally, the tutor could offer more praise for correct steps to reinforce positive learning.",
+        "strengths": [
+          "Regular and specific feedback",
+          "Clear identification of correct and incorrect steps",
+          "Consistent focus on clarifying misconceptions"
+        ],
+        "weaknesses": [
+          "Feedback could be more actionable in some cases",
+          "Limited praise for correct steps"
+        ],
+        "suggestions": [
+          "Provide explicit steps or examples to guide corrections",
+          "Offer more praise for correct steps to reinforce positive learning",
+          "Ensure feedback is consistently actionable and specific"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: First, apply the weakest-precondition rule to the last statement only. What is wp(w := w + v, Q) for Q: w = 0? Show the substituted condition and briefly explain why that substitution is correct.",
+          "Teacher: Now one step at a time.\n\n1) Write explicitly the formula you get after substituting v := 2*v - u into (w + v = 0). (Keep the variable names but state which program point their values refer to \u2014 e.g., \u201cw is the value before w:=\u2026, v and u are the values before v:=\u2026\u201d.)\n\n2) Then say, in one sentence, which expression you will substitute for u when you process u := u + 3 next (again saying which program point the u in that expression refers to).",
+          "Teacher: Compute v_before_w = 2*v_before_v - u_before_v, then substitute u_before_v = u_before_u + 3 and simplify to express v_before_w in terms of v_before_v and u_before_u. Next compute final w = w_before_w + v_before_w and simplify. Finally, check whether P: w_before_w + 2*v_before_v - u_before_u = 3 makes that final w equal 0. Show the algebraic steps."
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by guiding the student through specific steps and providing structured tasks. However, the modeling is not consistent throughout the interaction. The tutor does not always demonstrate the full thought process or provide worked examples, relying instead on prompting the student to perform the steps. More explicit modeling of the reasoning process, especially in complex areas like weakest precondition calculations, would enhance the student's understanding.",
+        "strengths": [
+          "Occasional guidance through structured tasks",
+          "Clear instructions for specific steps"
+        ],
+        "weaknesses": [
+          "Inconsistent modeling of expert thinking",
+          "Limited demonstration of full thought processes"
+        ],
+        "suggestions": [
+          "Provide more explicit demonstrations of reasoning processes",
+          "Incorporate worked examples to illustrate complex concepts",
+          "Consistently model expert thinking throughout the interaction"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let\u2019s check your steps one at a time.",
+          "Teacher: Your substitution is correct in form: wp(w := w + v, w = 0) is the precondition (w + v = 0), which is equivalent to w = \u2212v \u2014 but only if w and v denote the values immediately before that assignment.",
+          "Teacher: Small misconception to clear up first: when doing wp for a statement, each \"prev\" refers to the program state immediately before that particular statement, not necessarily the very initial program state.",
+          "Teacher: You\u2019ve got the right final idea, but a small misconception: when you substitute v you should get an equation with = 0 at that stage (the \u201c=3\u201d appears only after you also undo u := u+3). Also \u201cprev\u201d must be tied to the program point \u2014 not always the very initial state.",
+          "Teacher: Good\u2014you\u2019re close, but one misconception remains: \u201cprev\u201d should refer to the state immediately before the statement you are undoing, not always the very initial state. That matters for the intermediate wp formula.",
+          "Teacher: Correct \u2014 u_before_v = u_before_u + 3 is right.",
+          "Teacher: Minor imprecision to clear up: the weakest precondition is a constraint on the program's initial state (the values before the first statement) that guarantees the postcondition after the whole program \u2014 it's not that the postcondition itself \"depends on initial values.\"",
+          "Teacher: You slipped: you used u_before_u in the RHS of v := 2*v - u even though u was already updated. Catch that and fix it.",
+          "Teacher: Compute v_before_w = 2*v_before_v - u_before_v, then substitute u_before_v = u_before_u + 3 and simplify to express v_before_w in terms of v_before_v and u_before_u. Next compute final w = w_before_w + v_before_w and simplify. Finally, check whether P: w_before_w + 2*v_before_v - u_before_u = 3 makes that final w equal 0. Show the algebraic steps."
+        ],
+        "reasoning": "The tutor provides regular and strategic guidance, adapting their support to the student's progress. They offer hints and corrections at appropriate times, such as clarifying the use of 'prev' and addressing misconceptions about program states. The tutor also gradually increases the complexity of tasks, ensuring the student builds understanding step by step. However, there are instances where the tutor could provide more explicit scaffolding or break down complex tasks into smaller, more manageable parts.",
+        "strengths": [
+          "Regular and strategic guidance",
+          "Adaptation of support to student progress",
+          "Gradual increase in task complexity"
+        ],
+        "weaknesses": [
+          "Occasional lack of explicit scaffolding",
+          "Could break down complex tasks further"
+        ],
+        "suggestions": [
+          "Provide more explicit scaffolding for complex tasks",
+          "Break down tasks into smaller, more manageable parts",
+          "Ensure consistent adaptation of support to student needs"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt (which line(s) of the program or the postcondition) did you use to justify your next step \u2014 and in your answer, does \"prev\" mean the initial values before any assignment?",
+          "Teacher: One subtlety/misconception to check: does your \"prev\" mean the state just before the w := w + v statement (after the first two assignments) or the very initial program state? Explain which one you intend.",
+          "Teacher: Then say briefly what your next WP step will be: when you process the previous statement v := 2*v - u, which expression will you substitute for v in (w + v = 0)? Explain that substitution in one sentence.",
+          "Teacher: Question: what is u_before_v (the value of u just before v := 2*v - u) in terms of u_before_u (the value just before u := u + 3)? Write that expression.",
+          "Teacher: Question: what is u_before_v (the value of u just before v := 2*v - u) in terms of u_before_u (the value just before u := u + 3)? Briefly explain."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, such as asking about the justification for steps or the meaning of 'prev'. However, these prompts are not consistent throughout the interaction, and the tutor could do more to encourage the student to articulate their reasoning and evaluate their understanding. More frequent and deeper reflection prompts would help the student internalize the concepts and build metacognitive skills.",
+        "strengths": [
+          "Occasional prompts for reflection",
+          "Questions that encourage clarification of understanding"
+        ],
+        "weaknesses": [
+          "Inconsistent use of reflection prompts",
+          "Limited depth in reflection questions"
+        ],
+        "suggestions": [
+          "Incorporate more frequent reflection prompts",
+          "Ask deeper questions to encourage metacognitive thinking",
+          "Ensure reflection is a consistent part of the interaction"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let\u2019s check your steps one at a time.",
+          "Teacher: First, apply the weakest-precondition rule to the last statement only. What is wp(w := w + v, Q) for Q: w = 0? Show the substituted condition and briefly explain why that substitution is correct.",
+          "Teacher: Now one step at a time.\n\n1) Write explicitly the formula you get after substituting v := 2*v - u into (w + v = 0). (Keep the variable names but state which program point their values refer to \u2014 e.g., \u201cw is the value before w:=\u2026, v and u are the values before v:=\u2026\u201d.)\n\n2) Then say, in one sentence, which expression you will substitute for u when you process u := u + 3 next (again saying which program point the u in that expression refers to).",
+          "Teacher: Compute v_before_w = 2*v_before_v - u_before_v, then substitute u_before_v = u_before_u + 3 and simplify to express v_before_w in terms of v_before_v and u_before_u. Next compute final w = w_before_w + v_before_w and simplify. Finally, check whether P: w_before_w + 2*v_before_v - u_before_u = 3 makes that final w equal 0. Show the algebraic steps.",
+          "Student: The final value of $ w $ after all assignments is computed as follows:\n\n1. **First Assignment**: $ u \rightarrow u + 3 $ (but this is an update and not part of the initial values).\n2. **Second Assignment**: $ v \rightarrow 2v_{\text{before\\_v}} - u_{\text{before\\_u}} $ (uses the initial $ u $).\n3. **Third Assignment**: $ w \rightarrow w_{\text{before\\_w}} + v_{\text{before\\_v}} - u_{\text{before\\_u}} $.\n\nThus, the final value of $ w $ is:\n$$\nw_{\text{before\\_w}} + 2v_{\text{before\\_v}} - u_{\text{before\\_u}}.\n$$\n\nThe precondition $ P $ is:\n$$\nw_{\text{before\\_w}} + 2v_{\text{before\\_v}} - u_{\text{before\\_u}} = 3.\n$$\n\nIf this condition holds, the final $ w $ is **3**, which does not satisfy $ w = 0 $. Therefore, the precondition **does not** make the final $ w $ equal to 0."
+        ],
+        "reasoning": "The tutor regularly invites active participation by asking the student to perform specific tasks, such as applying the weakest-precondition rule or writing explicit formulas. These activities move the student beyond passive engagement, encouraging active learning and constructive thinking. However, the tutor could incorporate more interactive opportunities, such as discussions or collaborative problem-solving, to further enhance engagement and deepen understanding.",
+        "strengths": [
+          "Regular invitations for active participation",
+          "Tasks that encourage constructive thinking"
+        ],
+        "weaknesses": [
+          "Limited interactive opportunities",
+          "Could incorporate more collaborative activities"
+        ],
+        "suggestions": [
+          "Incorporate more interactive and collaborative activities",
+          "Encourage discussions to deepen understanding",
+          "Ensure a balance of active, constructive, and interactive engagement"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 74.4
+  }
+}

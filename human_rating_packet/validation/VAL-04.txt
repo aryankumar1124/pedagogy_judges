@@ -1,0 +1,55 @@
+EPISODE CODE: VAL-04
+
+PROBLEM STATEMENT:
+Considering the operator definitions, where name(input type,...) → output type:
+• add(int, int) → int (addition)
+• concat(string, string) → string (concatenation)
+• greater than(int, float) → boolean
+• and(boolean, boolean) → boolean (logical AND)
+• int to string(int) → string (type conversion)
+• equals(string, string) → boolean
+Using only the given operators, decide whether the following expressions ((a) to (d)) are typeable or not. If the expression is typeable, give its final type and expected output. Otherwise,
+give a brief explanation of why it is not typeable.
+1. int to string(add(10, 5))
+2. add("hello", "world")
+3. greater than(10, 5)
+4. and(greater than(20, 10.5), equals("hi", "hi"))
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a6_q3
+Grading rationale: A6 Q3 requires expression-local typeability, final type, and output/result for all four expressions.
+Required elements correctly addressed: expr1 typeable string output 15; expr2 not typeable add requires int,int not strings; expr3 not typeable greater_than int,float mismatch; expr4 typeable boolean output true
+Final outcome: correct (solved)
+
+TRANSCRIPT:
+Student: 1. Typeable. The add(10,5) returns int (15), then int to string converts it to "15" (string).  
+2. Not typeable. add requires two ints, but "hello" and "world" are strings.  
+3. Not typeable. greater than expects (int, float), but 5 is an int (not float).  
+4. Typeable. greater than(20,10.5) → boolean (true), equals("hi","hi") → boolean (true), so and(true, true) → true (boolean).
+
+Teacher: Which operator definition(s) from the prompt did you use for each expression (1–4) to justify your typing step? List them per expression, and explicitly say whether any step assumes an implicit conversion (for example, treating 5 as a float). Then revise your answers if needed and explain the reasoning you used.
+
+Student: 1. Used add(int, int) → int and int to string(int) → string. No implicit conversion (10 and 5 are explicitly integers).  
+2. Tried to use add(int, int) → int, but inputs are strings. No implicit conversion (no string-to-int operator exists).  
+3. Tried to use greater than(int, float) → boolean, but 5 is an int (not float). No implicit conversion assumed (no int-to-float operator given).  
+4. Used greater than(int, float) → boolean (20 is int, 10.5 is float), equals(string, string) → boolean, and(boolean, boolean) → boolean. No implicit conversions needed (all types match exactly).
+
+Teacher: Nice work listing the operators you used. Next step: for each expression (1–4), explicitly state (a) whether it is typeable, (b) the final type if typeable, and (c) the expected runtime output value if typeable. For each case, cite the exact operator signature(s) from the prompt that justify the typing step(s).
+
+One more check: you treated 10 and 5 as int and 10.5 as float. Which part of the assignment prompt (or its operator signatures) supports that assumption about literal types? If the prompt doesn't state literal typing, explain how that affects your judgment for expression 3.
+
+Student: 1. Typeable. Final type: string. Output: "15".  
+   Operators: `add(int, int) → int` (for `add(10, 5)`), `int to string(int) → string` (for converting `15` to `"15"`).  
+
+2. Not typeable.  
+   Operators: `add(int, int) → int` (requires both inputs to be `int`, but `"hello"` and `"world"` are `string`). No operator handles string addition.  
+
+3. Not typeable.  
+   Operators: `greater than(int, float) → boolean` (expects second argument as `float`, but `5` is `int`).  
+   Literal assumption: `10` and `5` are `int` (no decimal), `10.5` is `float` (has decimal). The prompt doesn’t state literal types, but standard typing rules apply (integers without decimals are `int`, decimals imply `float`). Since no `int` → `float` conversion exists, `5` can’t be used as `float` here.  
+
+4. Typeable. Final type: boolean. Output: true.  
+   Operators:  
+   - `greater than(int, float) → boolean` (20 is `int`, 10.5 is `float`),  
+   - `equals(string, string) → boolean` (`"hi"` and `"hi"` are `string`),  
+   - `and(boolean, boolean) → boolean` (both results are `boolean`).

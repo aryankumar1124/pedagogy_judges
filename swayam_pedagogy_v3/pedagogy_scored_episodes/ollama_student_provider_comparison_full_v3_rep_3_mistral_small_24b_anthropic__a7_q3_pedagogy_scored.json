@@ -1,0 +1,299 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_mistral_small_24b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "mistral-small:24b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask: When you work backwards through the assignment `v := 2*v - u;`, what variable are you substituting for, and what should the result actually be?",
+          "Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.",
+          "But wait\u2014let's be very careful here. After the assignment `v := 2*v - u;` executes, the *new* value of `v` is `2*v - u` (using old values). Your postcondition for this step is `w = -v`. What should you actually substitute into `w = -v`?",
+          "In other words: If the new `v` is `2*v - u`, and you need `w = -(new v)`, what equation do you get in terms of the *old* values of `v` and `u`?",
+          "Now that you've corrected your understanding of the substitution process, let's trace through all three steps again from scratch with this consistent logic:",
+          "Let me confirm your understanding with one more check. You wrote: 'before the assignment, the old values of `v` and `u` must satisfy `2*v - u = -w`.' That's exactly right.",
+          "Now, let's make sure this logic applies consistently to the other steps. Going back to Step 3 (the last assignment `w := w + v;`): You originally said: 'To satisfy w = 0, we need w + v = 0 before this statement. So, w = -v.' Using the same reasoning you just applied:",
+          "So `w + v = 0`, which means `w = -v`.",
+          "Now that you've corrected your understanding of the substitution process, let's trace through all three steps again from scratch with this consistent logic:",
+          "You now have the correct precondition from Step 1. Let's verify your complete derivation is now consistent:",
+          "Can you check this by substituting it back into the program and tracing forward to verify that w = 0 holds at the end?",
+          "But here's a key question: Does this single equation fully restrict all three variables, or does it leave some freedom?",
+          "When the postcondition changes from an equality (`w = 0`) to an inequality (`w \u2265 0`), how do you think the weakest precondition derivation changes?",
+          "As you work through this, pay careful attention to: When you substitute into an inequality (rather than an equality), does the direction of the inequality change or stay the same?",
+          "But let me ask you to reconsider one specific claim. Let me focus on the constant term change.",
+          "Let me ask you to trace through Step 4 again, very explicitly:"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently guiding the student through the weakest precondition derivation process. The tutor corrects the student's misconceptions about substitution in backward reasoning, provides clear explanations of the logic behind weakest precondition derivation, and ensures the student verifies their work. The tutor's explanations align with the reference rubric's requirements for correct backward substitution and verification. However, the tutor does not explicitly address all elements of the reference rubric (e.g., explicit final equality/inequality WP, all three source substitutions represented) in a single, cohesive explanation, which slightly limits the depth of PCK demonstration.",
+        "strengths": [
+          "Provides clear, step-by-step guidance on weakest precondition derivation.",
+          "Correctly identifies and addresses the student's misconceptions about substitution in backward reasoning.",
+          "Uses targeted questions to guide the student toward correct reasoning.",
+          "Encourages verification of results through forward substitution.",
+          "Adapts explanations to the student's evolving understanding."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or align the derivation with all elements of the provided reference rubric (e.g., explicit final WP, all source substitutions).",
+          "Lacks a single, cohesive summary of the correct weakest precondition that ties all steps together.",
+          "Does not explicitly address the 'initial-value restrictions' or 'consistent supported relations' mentioned in the rubric."
+        ],
+        "suggestions": [
+          "Explicitly connect the student's work to the reference rubric's required elements (e.g., 'Now let's ensure we've addressed all three source substitutions as required by the rubric').",
+          "Provide a concise summary of the correct weakest precondition and its implications, tying it to the rubric's expectations.",
+          "Clarify the relationship between the weakest precondition and the initial-value restrictions more explicitly."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you verify your reasoning by asking you to check a specific step.",
+          "Let me ask: When you work backwards through the assignment `v := 2*v - u;`, what variable are you substituting for, and what should the result actually be?",
+          "Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.",
+          "Good\u2014you've identified the substitution step. Now let's make sure you're applying it correctly.",
+          "You have the condition `v = -w`, and you're substituting `2*v - u` for `v`. Can you write out what you get when you make that substitution?",
+          "I see the substitution you've written, but let me ask you to pause and think more carefully about what's happening here.",
+          "When you substitute `2*v - u` for `v` in the equation `v = -w`, which `v` are you replacing\u2014the one on the left side of the equation, or the ones on the right side, or both?",
+          "Excellent\u2014you've got the right idea now! Let me confirm your understanding with one more check.",
+          "You wrote: 'before the assignment, the old values of `v` and `u` must satisfy `2*v - u = -w`.' That's exactly right.",
+          "Now, let's make sure this logic applies consistently to the other steps.",
+          "Good progress! You're now working through the steps systematically. However, I want you to verify the consistency of your final answer.",
+          "You've derived two conditions: 1. `u = 2*v + w - 3` 2. `2*v - u = -w`. Let me ask you this: Are both of these conditions independent, or does one follow from the other?",
+          "Excellent observation! You've spotted an inconsistency, which is actually a very important finding.",
+          "Perfect! You've corrected your understanding. Now you have the right equation: `w = -2*v + u`.",
+          "Now let's complete the full derivation with this corrected step:",
+          "Excellent! Now you have the correct precondition from Step 1.",
+          "Let's verify your complete derivation is now consistent:",
+          "Can you check this by substituting it back into the program and tracing forward to verify that w = 0 holds at the end?",
+          "Great analysis! You've correctly identified that the weakest precondition imposes a relational constraint rather than absolute bounds on individual variables.",
+          "Your derivation for part 3(b) is systematic and well-reasoned.",
+          "Let me ask you one final verification question to solidify your understanding.",
+          "Your analysis is thoughtful, but I need to ask you to reconsider one specific claim.",
+          "Let me guide you through this more carefully.",
+          "I need to point out a subtle error in your reasoning about Step 4. Let me guide you through this more carefully."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student identify errors, understand correct reasoning, and verify their work. The feedback is specific, targets misconceptions, and guides the student toward correct understanding. However, the tutor does not always explicitly state the 'next steps' or learning goals in a structured way, which slightly limits the depth of the feedback.",
+        "strengths": [
+          "Provides specific, targeted feedback that addresses the student's errors directly.",
+          "Uses questions to guide the student toward self-correction.",
+          "Encourages verification and reflection on the student's reasoning.",
+          "Adapts feedback to the student's evolving understanding.",
+          "Identifies inconsistencies and guides the student to resolve them."
+        ],
+        "weaknesses": [
+          "Does not always explicitly state the learning goals or next steps in a structured manner.",
+          "Feedback is reactive (addressing errors as they arise) rather than proactive (anticipating common pitfalls).",
+          "Lacks explicit praise or acknowledgment of the student's correct steps, which could reinforce positive behavior."
+        ],
+        "suggestions": [
+          "Explicitly state the learning goal at the beginning of each feedback cycle (e.g., 'Our goal is to ensure the weakest precondition derivation is consistent and correct').",
+          "Provide a brief summary of what the student did well before addressing errors.",
+          "Include explicit 'next steps' in feedback (e.g., 'Now that you've corrected this, let's move on to verifying the entire derivation')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let me help you verify your reasoning by asking you to check a specific step.",
+          "Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition."
+        ],
+        "reasoning": "The tutor provides hints and explanations but does not explicitly model expert thinking or demonstrate problem-solving processes through worked examples or think-alouds. The tutor's guidance is primarily through questions and corrections rather than visible demonstrations of expert reasoning.",
+        "strengths": [
+          "Provides hints that guide the student toward correct reasoning.",
+          "Explains key concepts (e.g., substitution in weakest precondition derivation)."
+        ],
+        "weaknesses": [
+          "Does not demonstrate expert reasoning through worked examples or think-alouds.",
+          "Lacks explicit modeling of the problem-solving process (e.g., showing a complete, correct derivation step-by-step).",
+          "Relies heavily on questioning rather than demonstrating."
+        ],
+        "suggestions": [
+          "Provide a worked example of a correct weakest precondition derivation to model expert thinking.",
+          "Use think-alouds to demonstrate the tutor's own reasoning process (e.g., 'Let me show you how I would approach this step...').",
+          "Explicitly model the substitution process for one step to illustrate the correct method."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me help you verify your reasoning by asking you to check a specific step.",
+          "Let me ask: When you work backwards through the assignment `v := 2*v - u;`, what variable are you substituting for, and what should the result actually be?",
+          "Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.",
+          "Good\u2014you've identified the substitution step. Now let's make sure you're applying it correctly.",
+          "You have the condition `v = -w`, and you're substituting `2*v - u` for `v`. Can you write out what you get when you make that substitution?",
+          "I see the substitution you've written, but let me ask you to pause and think more carefully about what's happening here.",
+          "When you substitute `2*v - u` for `v` in the equation `v = -w`, which `v` are you replacing\u2014the one on the left side of the equation, or the ones on the right side, or both?",
+          "Excellent\u2014you've got the right idea now! Let me confirm your understanding with one more check.",
+          "You wrote: 'before the assignment, the old values of `v` and `u` must satisfy `2*v - u = -w`.' That's exactly right.",
+          "Now, let's make sure this logic applies consistently to the other steps.",
+          "Good progress! You're now working through the steps systematically. However, I want you to verify the consistency of your final answer.",
+          "You've derived two conditions: 1. `u = 2*v + w - 3` 2. `2*v - u = -w`. Let me ask you this: Are both of these conditions independent, or does one follow from the other?",
+          "Excellent observation! You've spotted an inconsistency, which is actually a very important finding.",
+          "Perfect! You've corrected your understanding. Now you have the right equation: `w = -2*v + u`.",
+          "Now let's complete the full derivation with this corrected step:",
+          "Excellent! Now you have the correct precondition from Step 1.",
+          "Let's verify your complete derivation is now consistent:",
+          "Can you check this by substituting it back into the program and tracing forward to verify that w = 0 holds at the end?",
+          "Great analysis! You've correctly identified that the weakest precondition imposes a relational constraint rather than absolute bounds on individual variables.",
+          "Your derivation for part 3(b) is systematic and well-reasoned.",
+          "Let me ask you one final verification question to solidify your understanding.",
+          "Your analysis is thoughtful, but I need to ask you to reconsider one specific claim.",
+          "Let me guide you through this more carefully.",
+          "I need to point out a subtle error in your reasoning about Step 4. Let me guide you through this more carefully."
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They provide targeted hints, guide the student through each step of the derivation, and adapt their support based on the student's progress. The tutor's questions and prompts are well-timed and effective in helping the student correct their reasoning. The tutor also gradually reduces support as the student demonstrates understanding, allowing the student to take more ownership of the problem-solving process.",
+        "strengths": [
+          "Provides targeted, adaptive hints and questions to guide the student.",
+          "Encourages the student to think critically and verify their work.",
+          "Gradually reduces support as the student demonstrates understanding.",
+          "Adapts coaching to the student's evolving needs.",
+          "Uses scaffolding effectively to build the student's confidence and independence."
+        ],
+        "weaknesses": [
+          "Could explicitly state when they are fading support (e.g., 'Now that you've got the hang of this, try the next step on your own')."
+        ],
+        "suggestions": [
+          "Explicitly acknowledge when the student has mastered a concept and reduce support accordingly.",
+          "Provide a brief recap of the coaching strategy (e.g., 'We started with guided questions, and now you're applying the method independently')."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you write out what you get when you make that substitution? Show me the expression before and after so I can see exactly what you're replacing.",
+          "For example: 'I'm replacing v in [original condition] with [the expression], which gives me [result].'",
+          "Can you work through these three steps and show me your final weakest precondition P?",
+          "Can you check this by substituting it back into the program and tracing forward to verify that w = 0 holds at the end?",
+          "Try substituting the first equation into the second. What do you get? Does the second condition still add a new constraint, or is it automatically satisfied?",
+          "Show me your derivation for the new weakest precondition.",
+          "Reflect on these differences and explain why this makes sense conceptually.",
+          "Can you show me that substitution explicitly?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to explain their reasoning, articulate their understanding, and verify their work. These prompts encourage the student to reflect on their thought processes and communicate their understanding. The tutor's questions are designed to elicit deeper thinking and self-explanation, which are key components of reflection.",
+        "strengths": [
+          "Regularly asks the student to explain their reasoning and show their work.",
+          "Encourages the student to verify their results through substitution and tracing.",
+          "Prompts the student to reflect on the conceptual differences between equality and inequality postconditions.",
+          "Uses open-ended questions to elicit deeper thinking."
+        ],
+        "weaknesses": [
+          "Could ask more explicit reflection questions (e.g., 'What did you learn from this mistake?').",
+          "Lacks prompts for the student to summarize their understanding or articulate their learning process."
+        ],
+        "suggestions": [
+          "Include explicit reflection prompts (e.g., 'What was the key insight you gained from correcting this step?').",
+          "Ask the student to summarize their understanding of the weakest precondition derivation process at the end of the session."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me help you verify your reasoning by asking you to check a specific step.",
+          "Let me ask: When you work backwards through the assignment `v := 2*v - u;`, what variable are you substituting for, and what should the result actually be?",
+          "Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.",
+          "Good\u2014you've identified the substitution step. Now let's make sure you're applying it correctly.",
+          "You have the condition `v = -w`, and you're substituting `2*v - u` for `v`. Can you write out what you get when you make that substitution?",
+          "For example: 'I'm replacing v in [original condition] with [the expression], which gives me [result].'",
+          "Can you work through these three steps and show me your final weakest precondition P?",
+          "Can you check this by substituting it back into the program and tracing forward to verify that w = 0 holds at the end?",
+          "Try substituting the first equation into the second. What do you get? Does the second condition still add a new constraint, or is it automatically satisfied?",
+          "Show me your derivation for the new weakest precondition.",
+          "Reflect on these differences and explain why this makes sense conceptually.",
+          "Can you show me that substitution explicitly?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage at the Constructive and Interactive levels of the ICAP framework. The tutor asks the student to explain their reasoning, show their work, verify their results, and reflect on their understanding. These prompts require the student to actively construct knowledge and engage in interactive dialogue with the tutor.",
+        "strengths": [
+          "Consistently invites the student to engage in constructive activities (e.g., explaining reasoning, verifying results).",
+          "Creates interactive opportunities through dialogue and questioning.",
+          "Encourages the student to take an active role in the learning process.",
+          "Provides prompts that require the student to articulate their thought processes."
+        ],
+        "weaknesses": [
+          "Could include more opportunities for the student to engage in collaborative problem-solving (e.g., co-constructing the solution)."
+        ],
+        "suggestions": [
+          "Incorporate collaborative activities (e.g., 'Let's work through this step together, and you can take the lead on the next one').",
+          "Encourage the student to ask their own questions or propose alternative approaches."
+        ]
+      }
+    },
+    "groq": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "PCK: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn.",
+        "Modeling: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn.",
+        "Coaching: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 4,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.\",\n      \"After the assignment `v := 2*v - u;` executes, the *new* value of `v` is `2*v - u` (using old values). Your postcondition for this step is `w = -v`.\",\n      \"Before the assignment `u := u + 3`: ... The condition we need after this assignment is: `w \u2265 -2v + u_new` ... Substituting `u_new = u_old + 3`: ... `w \u2265 -2v + u_old + 3`\"\n    ],\n    \"reasoning\": \"The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the student's fundamental misconception regarding variable substitution in Hoare logic (confusing the old and new values of variables). The tutor provides precise technical corrections, such as clarifying that one must substitute the expression for the variable in the postcondition to find the precondition. The tutor's final derivation for the inequality case is technically correct, guiding the student to the correct result `u \u2264 2v + w - 3`.\",\n    \"strengths\": [\n      \"Accurately identifies the core misconception about substitution in WP derivation.\",\n      \"Provides clear, step-by-step technical corrections using explicit variable naming (u_old vs u_new).\",\n      \"Correctly guides the student to the mathematically correct final answers for both equality and inequality cases.\"\n    ],\n    \"weaknesses\": [\n      \"The tutor's initial summary in the inequality section contained a minor algebraic slip (`u \u2264 2v + w + 3`) which required a subsequent correction, though the tutor quickly self-corrected and guided the student to the right answer.\"\n    ],\n    \"suggestions\": [\n      \"Double-check algebraic manipulations before presenting them as 'correct' summaries to avoid confusing the student with temporary errors.\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Good\u2014you've identified the substitution step. Now let's make sure you're applying it correctly.\",\n      \"Excellent observation! You've spotted an inconsistency, which is actually a very important finding.\",\n      \"Your analysis is thoughtful, but I need to ask you to reconsider one specific claim.\"\n    ],\n    \"reasoning\": \"The tutor provides consistent, specific feedback that highlights both strengths and errors. The feedback is actionable, often directing the student to specific steps or variables to re-examine. The tutor balances praise with constructive correction, ensuring the student understands exactly where their reasoning went wrong.\",\n    \"strengths\": [\n      \"Feedback is specific and tied to particular steps in the derivation.\",\n      \"The tutor validates the student's progress while clearly identifying remaining gaps.\",\n      \"Constructive tone that encourages further investigation rather than just giving the answer.\"\n    ],\n    \"weaknesses\": [\n      \"Some feedback loops were slightly repetitive, asking the student to re-derive the same step multiple times before fully resolving the confusion.\"\n    ],\n    \"suggestions\": [\n      \"Consider summarizing the 'rule' for substitution after the student has successfully applied it twice, to consolidate the learning.\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 4,\n    \"confidence\": 92,\n    \"evidence\": [\n      \"Before the assignment `u := u + 3`: ... Let's call the old value of `u` as `u_old` ... After the assignment executes, the new value becomes `u_new = u_old + 3` ... The condition we need after this assignment is: `w \u2265 -2v + u_new` ... Substituting `u_new = u_old + 3`: ... `w \u2265 -2v + u_old + 3`\",\n      \"In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.\"\n    ],\n    \"reasoning\": \"The tutor explicitly models the expert thinking process by introducing a notation system (`u_old` vs `u_new`) to make the abstract substitution process concrete. The tutor demonstrates the logical flow of backward substitution, showing exactly how the postcondition transforms into the precondition. This is a clear demonstration of the problem-solving strategy rather than just asking questions.\",\n    \"strengths\": [\n      \"Uses explicit notation (`u_old`, `u_new`) to model the state change, which is a powerful pedagogical tool.\",\n      \"Demonstrates the full substitution process for the most difficult step (the inequality case).\",\n      \"Makes the 'invisible' logic of Hoare triples visible through step-by-step derivation.\"\n    ],\n    \"weaknesses\": [\n      \"The modeling was concentrated in the later parts of the episode; earlier steps relied more on questioning than demonstration.\"\n    ],\n    \"suggestions\": [\n      \"Could have modeled the first substitution step (for `w := w + v`) explicitly to set the pattern before moving to the more complex `v` assignment.\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 5,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Let me ask: **When you work backwards through the assignment `v := 2*v - u;`, what variable are you substituting for, and what should the result actually be?**\",\n      \"Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.\",\n      \"Can you write out what you get when you make that substitution? Show me the expression before and after so I can see exactly what you're replacing.\"\n    ],\n    \"reasoning\": \"The tutor employs a sophisticated coaching strategy, starting with open-ended questions to probe understanding, then providing specific hints when the student is stuck, and finally scaffolding the solution with explicit notation when the student continues to struggle. The support is gradually withdrawn as the student demonstrates competence, allowing them to complete the final verification steps independently.\",\n    \"strengths\": [\n      \"Strategic use of hints that guide without giving away the answer.\",\n      \"Adapts the level of support based on the student's responses (moving from questions to explicit modeling).\",\n      \"Encourages the student to 'show their work' to make thinking visible.\"\n    ],\n    \"weaknesses\": [\n      \"The transition from questioning to explicit modeling was somewhat abrupt, though justified by the student's persistent errors.\"\n    ],\n    \"suggestions\": [\n      \"The coaching was highly effective; no major changes needed.\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Are both of these conditions independent, or does one follow from the other?\",\n      \"What do you notice about how the precondition changed when we went from an equality postcondition to an inequality postcondition?\",\n      \"Reflect on these differences and explain why this makes sense conceptually.\"\n    ],\n    \"reasoning\": \"The tutor regularly prompts the student to reflect on the structure of their answers and the conceptual implications of their derivations. By asking the student to compare the equality and inequality cases, the tutor encourages meta-cognitive reflection on how the form of the postcondition affects the precondition.\",\n    \"strengths\": [\n      \"Prompts the student to check for consistency and redundancy in their derived conditions.\",\n      \"Encourages conceptual comparison between different problem variants (equality vs. inequality).\",\n      \"Asks the student to explain the 'why' behind the mathematical changes.\"\n    ],\n    \"weaknesses\": [\n      \"Reflection prompts were mostly focused on the mathematical content rather than the student's learning process or strategy.\"\n    ],\n    \"suggestions\": [\n      \"Could ask the student to reflect on which strategy (substitution vs. forward tracing) was more effective for them.\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Can you work through these three steps and show me your final weakest precondition P?\",\n      \"Show me your derivation for the new weakest precondition.\",\n      \"Does `w = 0` hold at the end? Show me your work.\"\n    ],\n    \"reasoning\": \"The tutor structures the episode to require active and constructive engagement. The student is not just listening but is required to perform derivations, verify results, and explain their reasoning. The tutor creates opportunities for the student to construct their own understanding through guided practice and verification tasks.\",\n    \"strengths\": [\n      \"Requires the student to perform the core cognitive work (derivation and verification).\",\n      \"Uses verification tasks (forward tracing) to deepen engagement with the material.\",\n      \"Encourages the student to articulate their reasoning in writing.\"\n    ],\n    \"weaknesses\": [\n      \"The interaction was primarily one-on-one tutoring, so 'interactive' engagement in the sense of collaboration or argumentation was limited to the tutor-student dialogue.\"\n    ],\n    \"suggestions\": [\n      \"Could introduce a 'what if' scenario where the student has to argue for the validity of a proposed precondition.\"\n    ]\n  }\n}"
+    },
+    "cohere": {
+      "error": "Failed schema validation after 3 attempts",
+      "status": "partial",
+      "problems": [
+        "Missing required factors: Coaching, Reflection, Engagement",
+        "Modeling: requires Teacher-turn evidence, but none of the cited quotes appear to come from a Teacher turn."
+      ],
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 4,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"Teacher: Good\u2014you've identified the substitution step. Now let's make sure you're applying it correctly.\",\n      \"Teacher: I see the substitution you've written, but let me ask you to pause and think more carefully about what's happening here.\",\n      \"Teacher: Perfect! You've corrected your understanding. Now you have the right equation: `w = -2*v + u` (which is `u = 2*v + w`).\"\n    ],\n    \"reasoning\": \"The tutor demonstrates strong PCK by guiding the student through the weakest precondition derivation, correcting misconceptions about variable substitution, and ensuring the student understands the logic of backward substitution. The tutor's explanations are clear and technically correct, as evidenced by their step-by-step guidance and verification of the student's work.\",\n    \"strengths\": [\n      \"Clear and accurate explanations of backward substitution\",\n      \"Proactively identifies and corrects student misconceptions\",\n      \"Uses specific examples to illustrate key concepts\"\n    ],\n    \"weaknesses\": [\n      \"Does not explicitly connect the derivation to the reference rubric requirements\",\n      \"Could provide more explicit feedback on the final answer's correctness\"\n    ],\n    \"suggestions\": [\n      \"Explicitly reference the rubric requirements when guiding the derivation\",\n      \"Provide a final summary verifying the answer against the rubric\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Teacher: Good\u2014you've identified the substitution step. Now let's make sure you're applying it correctly.\",\n      \"Teacher: I see the substitution you've written, but let me ask you to pause and think more carefully about what's happening here.\",\n      \"Teacher: Excellent observation! You've spotted an inconsistency, which is actually a very important finding.\"\n    ],\n    \"reasoning\": \"The tutor provides effective feedback by identifying both strengths and weaknesses in the student's work. They offer specific guidance for improvement and ask probing questions to help the student reflect on their reasoning. The feedback is timely, actionable, and focused on the learning goals.\",\n    \"strengths\": [\n      \"Provides specific, actionable feedback\",\n      \"Highlights both strengths and areas for improvement\",\n      \"Uses probing questions to guide student reflection\"\n    ],\n    \"weaknesses\": [\n      \"Does not always explicitly connect feedback to the overall learning goals\",\n      \"Could provide more consistent feedback throughout the interaction\"\n    ],\n    \"suggestions\": [\n      \"Explicitly tie feedback to the learning objectives\",\n      \"Provide more frequent feedback during critical steps\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 3,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Teacher: Let me ask you to trace back: Look at Step 2 again.\",\n      \"Teacher: But wait\u2014let's be very careful here. After the assignment `v := 2*v - u;` executes, the *new* value of `v` is `2*v - u` (using old values). Your postcondition for this step is `w = -v`.\",\n      \"Teacher: So if you want `v = -w` to be true *after* the assignment `v := 2*v - u;`, what does that tell you about the old values of `v` and `u` *before* the assignment?\"\n    ],\n    \"reasoning\": \"The tutor models expert thinking by explicitly explaining the substitution process and the logic behind backward derivation. However, the modeling is not as consistent or comprehensive as it could be, with some opportunities to demonstrate worked examples or think-alouds being missed.\",\n    \"strengths\": [\n      \"Explains the substitution process clearly\",\n      \"Makes expert reasoning visible in critical steps\"\n    ],\n    \"weaknesses\": [\n      \"Does not consistently model the entire derivation process\",\n      \"Could provide more explicit worked examples\"\n    ],\n    \"suggestions\": [\n      \"Model the entire derivation process more consistently\",\n      \"Incorporate more explicit think-alouds and worked examples\"\n  ],\n  \"Coaching\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Teacher: Here's a hint to guide your thinking: In weakest precondition derivation for an assignment `v := expr;`, you substitute the expression for *every occurrence of v* in your current condition.\",\n      \"Teacher: Can you write out what you get when you make that substitution? Show me the expression before and after so I can see exactly what you're replacing.\",\n      \"Teacher: Take your time and write it out clearly.\"\n    ],\n    \"reasoning\": \"The tutor provides effective coaching by offering hints, asking guiding questions, and scaffolding the student's thinking. They adapt their support to the student's needs, gradually fading it as the student gains independence. The coaching is strategic and responsive to the student's progress.\",\n    \"strengths\": [\n      \"Provides strategic hints and scaffolding\",\n      \"Adapts support to student needs\",\n      \"Encourages independent problem-solving\"\n    ],\n    \"weaknesses\": [\n      \"Could provide more explicit guidance in earlier steps\",\n      \"Does not always explicitly summarize the student's progress\"\n    ],\n    \"suggestions\": [\n      \"Provide more explicit guidance in initial steps\",\n      \"Summarize progress more frequently to reinforce learning\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 4,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Teacher: Let me ask: **When you work backwards through the assignment `v := 2*v - u;`, what variable are you substituting for, and what should the result actually be?**\",\n      \"Teacher: **Can you write out what you get when you make that substitution? Show me the expression before and after so I can see exactly what you're replacing.**\",\n      \"Teacher: **What do you notice about how the precondition changed when we went from an equality postcondition to an inequality postcondition?**\"\n    ],\n    \"reasoning\": \"The tutor consistently prompts the student to reflect on their reasoning and understanding. They ask probing questions that encourage the student to articulate their thought processes and evaluate their own work. The reflection prompts are meaningful and well-timed.\",\n    \"strengths\": [\n      \"Consistently prompts student reflection\",\n      \"Asks probing questions to deepen understanding\",\n      \"Encourages self-evaluation\"\n    ],\n    \"weaknesses\": [\n      \"Could provide more explicit opportunities for student self-explanation\",\n      \"Does not always summarize the student's reflections\"\n    ],\n    \"suggestions\": [\n      \"Incorporate more opportunities for student self-explanation\",\n      \"Summarize student reflections to reinforce learning\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 4,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Teacher: **Can you work through these three steps and show me your final weakest precondition P?**\",\n      \"Teacher: **Show me your work.**\",\n      \"Teacher: **Reflect on these differences and explain why this makes sense conceptually.**\"\n    ],\n    \"reasoning\": \"The tutor structures the interaction to promote active and constructive engagement. They frequently ask the student to apply concepts, explain their reasoning, and reflect on their understanding. While the interaction is primarily constructive, there are limited opportunities for interactive engagement such as discussion or collaboration.\",\n    \"strengths\": [\n      \"Frequently invites active and constructive engagement\",\n      \"Encourages student application and explanation\",\n      \"Promotes deep understanding through reflection\"\n    ],\n    \"weaknesses\": [\n      \"Limited opportunities for interactive engagement\",\n      \"Could incorporate more collaborative activities\"\n    ],\n    \"suggestions\": [\n      \"Incorporate more interactive activities like discussion or collaboration\",\n      \"Encourage student-led exploration and problem-solving\"\n    ]\n  }\n}\n}"
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 80.0
+  }
+}

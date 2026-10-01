@@ -1,0 +1,556 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_mistral_small_24b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "mistral-small:24b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points.",
+          "Teacher: Good \u2014 that's the right order.",
+          "Teacher: Good \u2014 that step is right. Now process the next assignment, v := 2*v - u. Take your current condition w = -v (which holds just before the v-assignment) and apply the WP rule for v := E by substituting E for v in the formula.",
+          "Teacher: Good \u2014 your v-step is correct. Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable.",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note: your earlier pair u = 3v + 3 and w = -v is stronger than the WP and holds only for a specific v, as your substitution showed.",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way. Reminder: WP for assignment x := E is the postcondition with every occurrence of x replaced by E (using pre-state occurrences).",
+          "Teacher: Good. Now apply WP for the assignment v := 2*v - u to your current condition w >= -v.",
+          "Teacher: Good \u2014 one small caution first: don't try to 'solve for' u; for WP you must substitute the assignment's right-hand expression for occurrences of the assigned variable. For u := u + 3 that means replace u by (u + 3), not by u - 3.",
+          "Teacher: Nice \u2014 your substitution is correct.",
+          "Teacher: Good \u2014 you stated the triple and described freedom. Quick check (one question): explain in one sentence why P : w \u2265 -2*v + u + 3 is the weakest precondition for Q : w \u2265 0 (i.e., why you cannot replace P by a strictly weaker condition and still guarantee Q after S).",
+          "Teacher: Your wording is a bit hand-wavy \u2014 let's make it concrete. Task (one step): compute the final value of w after executing S in terms of the initial variables u, v, w (show the intermediate steps for each assignment). Then state, in one short sentence, how Q : w \u2265 0 corresponds to a condition on those initial variables."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently correcting misconceptions, guiding the student through the weakest precondition (WP) derivation, and ensuring technical accuracy. The tutor's explanations align with the reference rubric's requirements (e.g., backward substitution, correct handling of pre/post-state variables). The tutor also clarifies the distinction between solving equations and applying WP rules, which is critical for correctness. However, the tutor does not explicitly address all missing elements from the reference rubric (e.g., explicit final equality/inequality WP, backward substitution after w assignment, or all three source substitutions represented). The tutor's corrections are precise but could benefit from more proactive identification of common pitfalls.",
+        "strengths": [
+          "Consistently corrects misconceptions about WP derivation (e.g., substitution vs. solving equations).",
+          "Provides clear, technically accurate guidance on backward substitution and pre/post-state handling.",
+          "Aligns explanations with the reference rubric's emphasis on correct WP steps.",
+          "Uses concrete examples to illustrate correct reasoning (e.g., substitution steps for each assignment)."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all missing elements from the reference rubric (e.g., explicit final equality/inequality WP, backward substitution after w assignment).",
+          "Could proactively identify more common misconceptions (e.g., the tutor corrects substitution errors but does not preemptively warn about all possible pitfalls).",
+          "Lacks explicit discussion of the 'initial-value restriction' in the context of the reference rubric's requirements."
+        ],
+        "suggestions": [
+          "Explicitly reference the missing elements from the rubric (e.g., 'Remember to show backward substitution after the w assignment').",
+          "Proactively highlight common misconceptions (e.g., 'Students often confuse solving for variables with WP substitution\u2014here\u2019s how to avoid that').",
+          "Summarize the key steps of WP derivation at the end to reinforce the process."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points.",
+          "Teacher: Good \u2014 that's the right order.",
+          "Teacher: Good \u2014 that step is right.",
+          "Teacher: Good \u2014 your v-step is correct. Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable.",
+          "Teacher: Good \u2014 you caught the mismatch.",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way.",
+          "Teacher: Good. Now apply WP for the assignment v := 2*v - u to your current condition w >= -v.",
+          "Teacher: Good \u2014 one small caution first: don't try to 'solve for' u; for WP you must substitute the assignment's right-hand expression for occurrences of the assigned variable.",
+          "Teacher: Nice \u2014 your substitution is correct.",
+          "Teacher: Good \u2014 you stated the triple and described freedom."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies errors (e.g., incorrect substitution methods) and guides the student toward correct reasoning. The feedback is specific, timely, and often includes explanations of why a step is correct or incorrect. However, the feedback could be more explicit about the learning goals (e.g., 'The goal is to derive the weakest precondition, which requires backward substitution') and could occasionally include more detailed next steps (e.g., 'Next, try applying WP to the u assignment').",
+        "strengths": [
+          "Provides specific, timely corrections (e.g., 'substitute the assigned expression for the assigned variable').",
+          "Uses feedback to guide the student through the problem step-by-step.",
+          "Includes explanations for why a step is correct or incorrect.",
+          "Balances praise ('Good') with constructive criticism."
+        ],
+        "weaknesses": [
+          "Feedback is sometimes reactive (correcting errors) rather than proactive (preventing errors).",
+          "Lacks explicit references to learning goals (e.g., 'This step ensures the weakest precondition is derived correctly').",
+          "Could provide more detailed next steps (e.g., 'Now, try applying WP to the next assignment')."
+        ],
+        "suggestions": [
+          "Explicitly state the learning goal for each feedback instance (e.g., 'This correction ensures you\u2019re deriving the weakest precondition correctly').",
+          "Provide more detailed next steps (e.g., 'Next, apply WP to the u assignment by substituting u with u + 3').",
+          "Use feedback to preemptively address common misconceptions (e.g., 'Remember: WP requires substitution, not solving for variables')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points.",
+          "Teacher: Good \u2014 that's the right order.",
+          "Teacher: Good \u2014 that step is right. Now process the next assignment, v := 2*v - u. Take your current condition w = -v (which holds just before the v-assignment) and apply the WP rule for v := E by substituting E for v in the formula.",
+          "Teacher: Good \u2014 your v-step is correct. Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable.",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note: your earlier pair u = 3v + 3 and w = -v is stronger than the WP and holds only for a specific v, as your substitution showed.",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way. Reminder: WP for assignment x := E is the postcondition with every occurrence of x replaced by E (using pre-state occurrences)."
+        ],
+        "reasoning": "The tutor demonstrates some modeling of expert thinking, particularly in explaining the correct approach to WP derivation (e.g., substitution vs. solving equations). However, the tutor does not consistently make their reasoning visible through think-alouds or worked examples. The tutor's explanations are clear but often reactive (correcting the student) rather than proactive (demonstrating the process). There is no explicit worked example or think-aloud where the tutor walks through a full WP derivation step-by-step themselves.",
+        "strengths": [
+          "Explains the correct approach to WP derivation (e.g., substitution rules).",
+          "Provides clear, technically accurate guidance on backward substitution.",
+          "Uses reminders to reinforce key concepts (e.g., 'WP for assignment x := E is the postcondition with every occurrence of x replaced by E')."
+        ],
+        "weaknesses": [
+          "Lacks explicit think-alouds or worked examples where the tutor demonstrates the full WP derivation process themselves.",
+          "Modeling is often reactive (correcting the student) rather than proactive (demonstrating the process).",
+          "Does not consistently make expert reasoning visible (e.g., no full step-by-step demonstration of WP for all assignments)."
+        ],
+        "suggestions": [
+          "Provide a full worked example of WP derivation for one assignment, thinking aloud as you go.",
+          "Demonstrate the entire WP process for a simpler program to model the approach.",
+          "Use think-alouds to explain your reasoning during corrections (e.g., 'Here\u2019s how I would approach this step...')."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points.",
+          "Teacher: Good \u2014 that's the right order. Which exact wording in the assignment prompt supports doing the assignments in reverse order? Quote the phrase, then apply it: for the first backward step, perform the appropriate substitution for the assignment w := w + v into the postcondition Q : w = 0.",
+          "Teacher: Good \u2014 that step is right. Now process the next assignment, v := 2*v - u. Take your current condition w = -v (which holds just before the v-assignment) and apply the WP rule for v := E by substituting E for v in the formula.",
+          "Teacher: Good \u2014 your v-step is correct. Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable. Task: apply WP for u := u + 3 to the current condition w = -2*v + u. Show the substitution you perform (replace u by what expression?), simplify the result, and briefly explain why that substitution is correct.",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note: your earlier pair u = 3v + 3 and w = -v is stronger than the WP and holds only for a specific v, as your substitution showed. First step (one question): which exact phrase in the assignment prompt justifies using the weakest precondition you computed as the precondition P for the Hoare triple?",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way. Reminder: WP for assignment x := E is the postcondition with every occurrence of x replaced by E (using pre-state occurrences).",
+          "Teacher: Good. Now apply WP for the assignment v := 2*v - u to your current condition w >= -v. Task: replace v by (2*v - u) in w >= -v, show the substituted formula, simplify it, and briefly explain why that substitution is the correct backward step.",
+          "Teacher: Good \u2014 one small caution first: don't try to 'solve for' u; for WP you must substitute the assignment's right-hand expression for occurrences of the assigned variable. For u := u + 3 that means replace u by (u + 3), not by u - 3. Task (one step): starting from your current condition w >= -2*v + u, apply WP for u := u + 3 by substituting u -> (u + 3)."
+        ],
+        "reasoning": "The tutor provides consistent, structured coaching and scaffolding. They break the problem into manageable steps, provide hints (e.g., 'apply WP for u := u + 3'), and adapt their guidance to the student's progress. The tutor also fades support by gradually increasing the complexity of the tasks (e.g., moving from equality to inequality postconditions). However, the scaffolding could be more explicit about the fading process (e.g., 'Now try this step on your own').",
+        "strengths": [
+          "Breaks the problem into small, manageable steps (e.g., 'process the next assignment').",
+          "Provides clear, actionable hints (e.g., 'apply WP for u := u + 3').",
+          "Adapts guidance to the student's progress (e.g., moves from equality to inequality postconditions).",
+          "Uses reminders to reinforce key concepts (e.g., 'WP for assignment x := E is the postcondition with every occurrence of x replaced by E')."
+        ],
+        "weaknesses": [
+          "Scaffolding is not always explicitly faded (e.g., the tutor could say, 'Now try this step without my help').",
+          "Could provide more opportunities for the student to attempt steps independently before offering hints.",
+          "Lacks explicit discussion of the fading process (e.g., 'I\u2019ll guide you through this step, then you\u2019ll try the next one on your own')."
+        ],
+        "suggestions": [
+          "Explicitly state when you are fading support (e.g., 'Now try this step on your own').",
+          "Provide more opportunities for the student to attempt steps independently before offering hints.",
+          "Use a gradual release of responsibility model (e.g., 'I do, we do, you do')."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points. Question: the prompt asks to compute the weakest precondition step by step starting from Q: w = 0. Which assignment should you process first when computing WP from Q, and why? Please explain your reasoning.",
+          "Teacher: Good \u2014 that's the right order. Which exact wording in the assignment prompt supports doing the assignments in reverse order? Quote the phrase, then apply it: for the first backward step, perform the appropriate substitution for the assignment w := w + v into the postcondition Q : w = 0. Hint: replace occurrences of the post-state variable w in Q with the right\u2011hand expression (w + v), using pre\u2011state occurrences of variables. Show the substituted formula and your simplification, and explain why that substitution is correct.",
+          "Teacher: Good \u2014 that step is right. Now process the next assignment, v := 2*v - u. Take your current condition w = -v (which holds just before the v-assignment) and apply the WP rule for v := E by substituting E for v in the formula. Task: write the substituted formula (replace v by 2*v - u), simplify it, and explain briefly why that substitution is the correct backward step.",
+          "Teacher: Good \u2014 your v-step is correct. Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable. Task: apply WP for u := u + 3 to the current condition w = -2*v + u. Show the substitution you perform (replace u by what expression?), simplify the result, and briefly explain why that substitution is correct.",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note: your earlier pair u = 3v + 3 and w = -v is stronger than the WP and holds only for a specific v, as your substitution showed. First step (one question): which exact phrase in the assignment prompt justifies using the weakest precondition you computed as the precondition P for the Hoare triple? Quote the phrase and say in one sentence why that supports using the WP as P.",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way. Reminder: WP for assignment x := E is the postcondition with every occurrence of x replaced by E (using pre-state occurrences). Question (one step): start with Q: w \u2265 0 and process the last assignment w := w + v. Perform the substitution (replace w by w + v), write the resulting formula, simplify it, and briefly say why that substitution is correct.",
+          "Teacher: Good. Now apply WP for the assignment v := 2*v - u to your current condition w >= -v. Task: replace v by (2*v - u) in w >= -v, show the substituted formula, simplify it, and briefly explain why that substitution is the correct backward step.",
+          "Teacher: Good \u2014 one small caution first: don't try to 'solve for' u; for WP you must substitute the assignment's right-hand expression for occurrences of the assigned variable. For u := u + 3 that means replace u by (u + 3), not by u - 3. Task (one step): starting from your current condition w >= -2*v + u, apply WP for u := u + 3 by substituting u -> (u + 3). Write the substituted formula, simplify it, and briefly explain why that substitution is the correct backward step.",
+          "Teacher: Nice \u2014 your substitution is correct. Now one step: write the Hoare triple {P} S {Q} for the case Q: w \u2265 0 using your WP as P (just state P), and in one sentence explain what initial-value restriction that P imposes on u, v, w (does it fix values or leave degrees of freedom?).",
+          "Teacher: Good \u2014 you stated the triple and described freedom. Quick check (one question): explain in one sentence why P : w \u2265 -2*v + u + 3 is the weakest precondition for Q : w \u2265 0 (i.e., why you cannot replace P by a strictly weaker condition and still guarantee Q after S).",
+          "Teacher: Your wording is a bit hand-wavy \u2014 let's make it concrete. Task (one step): compute the final value of w after executing S in terms of the initial variables u, v, w (show the intermediate steps for each assignment). Then state, in one short sentence, how Q : w \u2265 0 corresponds to a condition on those initial variables.",
+          "Teacher: Which exact wording in the assignment prompt justifies expressing the postcondition as a constraint on the initial variables (i.e., computing the final w in terms of the initial u, v, w)? Quote the phrase and, in one short sentence, explain why that wording supports doing that step."
+        ],
+        "reasoning": "The tutor frequently prompts the student to explain their reasoning (e.g., 'explain your reasoning,' 'explain briefly why that substitution is correct'). These prompts are often tied to specific steps in the problem-solving process. However, the prompts are not always deep or open-ended (e.g., they often ask for explanations of specific steps rather than broader reflections on understanding). The tutor could invite more metacognitive reflection (e.g., 'How does this step relate to the overall goal of deriving the weakest precondition?').",
+        "strengths": [
+          "Frequently asks the student to explain their reasoning (e.g., 'explain your reasoning').",
+          "Ties reflection prompts to specific steps in the problem-solving process.",
+          "Uses prompts to ensure the student understands the 'why' behind each step."
+        ],
+        "weaknesses": [
+          "Reflection prompts are often shallow (e.g., focused on specific steps rather than broader understanding).",
+          "Lacks metacognitive prompts (e.g., 'How does this step relate to the overall goal?').",
+          "Could invite more open-ended reflection (e.g., 'What did you learn from this mistake?')."
+        ],
+        "suggestions": [
+          "Include more metacognitive prompts (e.g., 'How does this step contribute to the overall goal of deriving the weakest precondition?').",
+          "Ask open-ended reflection questions (e.g., 'What was the most challenging part of this problem for you?').",
+          "Encourage the student to summarize their understanding after completing a section (e.g., 'Can you explain the WP process in your own words?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points. Question: the prompt asks to compute the weakest precondition step by step starting from Q: w = 0. Which assignment should you process first when computing WP from Q, and why? Please explain your reasoning.",
+          "Teacher: Good \u2014 that's the right order. Which exact wording in the assignment prompt supports doing the assignments in reverse order? Quote the phrase, then apply it: for the first backward step, perform the appropriate substitution for the assignment w := w + v into the postcondition Q : w = 0. Hint: replace occurrences of the post-state variable w in Q with the right\u2011hand expression (w + v), using pre\u2011state occurrences of variables. Show the substituted formula and your simplification, and explain why that substitution is correct.",
+          "Teacher: Good \u2014 that step is right. Now process the next assignment, v := 2*v - u. Take your current condition w = -v (which holds just before the v-assignment) and apply the WP rule for v := E by substituting E for v in the formula. Task: write the substituted formula (replace v by 2*v - u), simplify it, and explain briefly why that substitution is the correct backward step.",
+          "Teacher: Good \u2014 your v-step is correct. Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable. Task: apply WP for u := u + 3 to the current condition w = -2*v + u. Show the substitution you perform (replace u by what expression?), simplify the result, and briefly explain why that substitution is correct.",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note: your earlier pair u = 3v + 3 and w = -v is stronger than the WP and holds only for a specific v, as your substitution showed. First step (one question): which exact phrase in the assignment prompt justifies using the weakest precondition you computed as the precondition P for the Hoare triple? Quote the phrase and say in one sentence why that supports using the WP as P.",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way. Reminder: WP for assignment x := E is the postcondition with every occurrence of x replaced by E (using pre-state occurrences). Question (one step): start with Q: w \u2265 0 and process the last assignment w := w + v. Perform the substitution (replace w by w + v), write the resulting formula, simplify it, and briefly say why that substitution is correct.",
+          "Teacher: Good. Now apply WP for the assignment v := 2*v - u to your current condition w >= -v. Task: replace v by (2*v - u) in w >= -v, show the substituted formula, simplify it, and briefly explain why that substitution is the correct backward step.",
+          "Teacher: Good \u2014 one small caution first: don't try to 'solve for' u; for WP you must substitute the assignment's right-hand expression for occurrences of the assigned variable. For u := u + 3 that means replace u by (u + 3), not by u - 3. Task (one step): starting from your current condition w >= -2*v + u, apply WP for u := u + 3 by substituting u -> (u + 3). Write the substituted formula, simplify it, and briefly explain why that substitution is the correct backward step.",
+          "Teacher: Nice \u2014 your substitution is correct. Now one step: write the Hoare triple {P} S {Q} for the case Q: w \u2265 0 using your WP as P (just state P), and in one sentence explain what initial-value restriction that P imposes on u, v, w (does it fix values or leave degrees of freedom?).",
+          "Teacher: Good \u2014 you stated the triple and described freedom. Quick check (one question): explain in one sentence why P : w \u2265 -2*v + u + 3 is the weakest precondition for Q : w \u2265 0 (i.e., why you cannot replace P by a strictly weaker condition and still guarantee Q after S).",
+          "Teacher: Your wording is a bit hand-wavy \u2014 let's make it concrete. Task (one step): compute the final value of w after executing S in terms of the initial variables u, v, w (show the intermediate steps for each assignment). Then state, in one short sentence, how Q : w \u2265 0 corresponds to a condition on those initial variables.",
+          "Teacher: Which exact wording in the assignment prompt justifies expressing the postcondition as a constraint on the initial variables (i.e., computing the final w in terms of the initial u, v, w)? Quote the phrase and, in one short sentence, explain why that wording supports doing that step."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage actively and constructively. The tutor's questions and tasks require the student to perform substitutions, simplify expressions, and explain reasoning, which aligns with the Constructive level of the ICAP framework. The tutor also invites some Interactive engagement (e.g., 'explain your reasoning') but could create more opportunities for discussion or co-construction of knowledge. The tutor does not explicitly design for Passive engagement, as all tasks require active participation.",
+        "strengths": [
+          "Consistently invites Active and Constructive engagement (e.g., 'perform the substitution,' 'explain your reasoning').",
+          "Structures tasks to require the student to apply concepts (e.g., WP derivation steps).",
+          "Uses a variety of prompts to engage the student (e.g., questions, tasks, explanations)."
+        ],
+        "weaknesses": [
+          "Lacks explicit opportunities for Interactive engagement (e.g., discussion, co-construction of knowledge).",
+          "Could design more tasks that require the student to collaborate or debate (e.g., 'Compare your approach with a peer\u2019s').",
+          "Does not explicitly scaffold for higher levels of engagement (e.g., 'Now, teach me how to do this step')."
+        ],
+        "suggestions": [
+          "Include more Interactive tasks (e.g., 'Discuss with a peer how you would approach this problem').",
+          "Design tasks that require co-construction of knowledge (e.g., 'Let\u2019s work through this step together').",
+          "Encourage the student to teach back concepts (e.g., 'Explain the WP process to me as if I were a beginner')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points.",
+          "Quick caution: a common slip is to try to 'solve for' pre-state u and replace u by u - 3. For WP you should substitute the right-hand expression from the assignment into occurrences of the assigned variable.",
+          "Your wording is a bit hand-wavy \u2014 let's make it concrete."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the student's fundamental misconception regarding the Weakest Precondition (WP) rule (confusing backward substitution with forward solving). The tutor provides precise technical corrections, such as distinguishing between pre-state and post-state occurrences and explicitly warning against the common error of substituting 'u - 3' instead of 'u + 3'. The tutor also effectively bridges the gap between the formal WP derivation and the intuitive 'forward execution' view by asking the student to compute the final value of w in terms of initial variables, which aligns with the reference rubric's requirement for consistent supported relations.",
+        "strengths": [
+          "Accurately identifies and corrects the specific technical misconception about WP substitution.",
+          "Uses precise terminology (pre-state/post-state) to clarify the mechanics of the WP rule.",
+          "Connects the backward WP derivation to forward execution logic to deepen understanding."
+        ],
+        "weaknesses": [
+          "The initial correction was somewhat abstract; the tutor could have provided a concrete counter-example of the 'solving' error earlier."
+        ],
+        "suggestions": [
+          "Provide a visual diagram or side-by-side comparison of the 'correct substitution' vs. 'incorrect solving' to reinforce the PCK point."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good \u2014 that step is right.",
+          "Good \u2014 your v-step is correct.",
+          "You made a good sequence of WP substitutions, but there's a small misconception to resolve: your earlier claimed precondition P... doesn't look like the WP you just derived...",
+          "Your wording is a bit hand-wavy \u2014 let's make it concrete."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Instead of generic praise, the tutor validates specific steps ('that step is right') and immediately follows up with the next logical step or a correction. When the student's explanation was vague ('hand-wavy'), the tutor provided a specific task to make it concrete. The feedback loop is tight, ensuring the student understands exactly what was correct and what needs improvement.",
+        "strengths": [
+          "Feedback is specific to the content of the student's response.",
+          "Balances positive reinforcement with corrective guidance.",
+          "Directs the student to specific actions (e.g., 'show the substitution first')."
+        ],
+        "weaknesses": [
+          "Could have explicitly linked the feedback to the learning goals of the assignment more frequently."
+        ],
+        "suggestions": [
+          "Explicitly state how the corrected step contributes to the overall validity of the Hoare triple."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Hint: replace occurrences of the post-state variable w in Q with the right\u2011hand expression (w + v), using pre\u2011state occurrences of variables.",
+          "Task: write the substituted formula (replace v by 2*v - u), simplify it, and explain briefly why that substitution is the correct backward step."
+        ],
+        "reasoning": "The tutor does not model the expert thinking process by performing a worked example or think-aloud. Instead, the tutor relies heavily on coaching and hints. While the tutor explains the *rule* (substitute E for x), they do not demonstrate the *process* of applying it to a new, similar problem or walk through the reasoning aloud. The student is expected to perform the reasoning based on the hints provided, rather than observing the tutor's cognitive process.",
+        "strengths": [
+          "The tutor clearly articulates the rule to be applied, which serves as a partial model of the strategy."
+        ],
+        "weaknesses": [
+          "Lack of a worked example or think-aloud demonstration.",
+          "The tutor does not verbalize the internal decision-making process (e.g., 'I am looking for the variable on the left side of the assignment...')."
+        ],
+        "suggestions": [
+          "Perform a 'think-aloud' for the first step to demonstrate how to identify the variable to substitute and how to handle the pre/post-state distinction."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Question: the prompt asks to compute the weakest precondition step by step... Which assignment should you process first... and why?",
+          "Task: write the substituted formula... simplify it, and explain briefly why that substitution is the correct backward step.",
+          "One step at a time \u2014 show the substitution first.",
+          "Task (one step): starting from your current condition... apply WP for u := u + 3 by substituting u -> (u + 3)."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by breaking the complex problem into small, manageable steps. The tutor uses a 'one step at a time' approach, providing specific hints and tasks that guide the student through the derivation without giving away the final answer. The scaffolding is well-calibrated: it provides enough structure to prevent the student from getting lost but requires the student to perform the actual algebraic manipulation and reasoning. The tutor also adjusts the scaffolding based on the student's performance (e.g., providing a 'quick caution' when the student was about to make a specific error).",
+        "strengths": [
+          "Effective use of step-by-step scaffolding.",
+          "Precise hints that guide without solving.",
+          "Adaptive support that addresses specific errors as they arise."
+        ],
+        "weaknesses": [
+          "The scaffolding is very rigid; it might be beneficial to occasionally let the student attempt a full step without such granular guidance to test independence."
+        ],
+        "suggestions": [
+          "Gradually reduce the specificity of the hints as the student demonstrates mastery of the WP rule."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Please explain your reasoning.",
+          "explain briefly why that substitution is the correct backward step.",
+          "explain in one sentence why P : w \u2265 -2*v + u + 3 is the weakest precondition... (i.e., why you cannot replace P by a strictly weaker condition...)",
+          "explain in one short sentence, how Q : w \u2265 0 corresponds to a condition on those initial variables."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning and articulate their understanding. The prompts go beyond simple recall, asking the student to justify their steps ('why that substitution is correct') and to evaluate the properties of their solution ('why you cannot replace P by a strictly weaker condition'). This encourages metacognitive awareness and deeper understanding of the concepts.",
+        "strengths": [
+          "Regularly asks for justification of steps.",
+          "Prompts evaluation of the solution's properties (e.g., 'weakest' condition).",
+          "Encourages articulation of the connection between formal derivation and intuitive meaning."
+        ],
+        "weaknesses": [
+          "Some prompts are very short, which might limit the depth of the student's reflection."
+        ],
+        "suggestions": [
+          "Ask the student to compare their initial misconception with their corrected understanding to solidify the learning."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Task: write the substituted formula... simplify it, and explain briefly why that substitution is the correct backward step.",
+          "Show the substitution and simplify. Based on that, revise the precondition P so it matches the weakest precondition you found, and explain the reasoning you used.",
+          "compute the final value of w after executing S in terms of the initial variables u, v, w (show the intermediate steps for each assignment)."
+        ],
+        "reasoning": "The tutor structures the interaction to promote active and constructive engagement. The student is not just listening to a lecture; they are actively performing the WP derivations, simplifying formulas, and constructing the Hoare triples. The tutor also invites constructive activities by asking the student to explain their reasoning and evaluate the 'weakest' nature of the precondition. The interaction is collaborative, with the tutor guiding the student through the problem-solving process.",
+        "strengths": [
+          "Student is actively engaged in the derivation process.",
+          "Opportunities for self-explanation and justification are frequent.",
+          "The task design requires the student to construct the solution rather than just receive it."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-on-one; there are no opportunities for peer collaboration or argumentation (though this may be due to the format)."
+        ],
+        "suggestions": [
+          "Introduce a 'what if' scenario where the student must defend their solution against a potential counter-argument to increase the interactive level."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding: when you work backwards you must substitute the assigned expression for the assigned variable (treating pre- and post-state occurrences correctly), not solve equations that mix the same variable name across different program points.",
+          "Teacher: Good \u2014 that's the right order.",
+          "Teacher: Good \u2014 that step is right.",
+          "Teacher: Good \u2014 your v-step is correct.",
+          "Teacher: You made a good sequence of WP substitutions, but there's a small misconception to resolve: your earlier claimed precondition P (u = 3v + 3 and w = -v) doesn't look like the WP you just derived (w = -2*v + u + 3).",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note: your earlier pair u = 3v + 3 and w = -v is stronger than the WP and holds only for a specific v, as your substitution showed.",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way.",
+          "Teacher: Good \u2014 one small caution first: don't try to \"solve for\" u; for WP you must substitute the assignment's right-hand expression for occurrences of the assigned variable. For u := u + 3 that means replace u by (u + 3), not by u - 3.",
+          "Teacher: Nice \u2014 your substitution is correct."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by providing clear and accurate explanations of the concepts involved in constructing Hoare triples and computing weakest preconditions. They effectively address misconceptions, such as the need to substitute expressions rather than solving equations, and guide the student through the correct steps. The tutor's explanations align with the reference rubric, ensuring technical correctness. However, there are instances where the tutor could have provided more detailed explanations or examples to further clarify the concepts.",
+        "strengths": [
+          "Accurate explanations of Hoare triple construction and weakest precondition computation",
+          "Effective addressing of student misconceptions",
+          "Alignment with reference rubric for technical correctness"
+        ],
+        "weaknesses": [
+          "Occasional lack of detailed explanations or examples",
+          "Could provide more proactive identification of potential misconceptions"
+        ],
+        "suggestions": [
+          "Incorporate more detailed examples to illustrate complex concepts",
+          "Proactively identify and address potential misconceptions before they arise"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding...",
+          "Teacher: Good \u2014 that's the right order.",
+          "Teacher: Good \u2014 that step is right.",
+          "Teacher: Good \u2014 your v-step is correct.",
+          "Teacher: You made a good sequence of WP substitutions, but there's a small misconception to resolve...",
+          "Teacher: Good \u2014 you caught the mismatch. Quick note...",
+          "Teacher: Good. Now do part 3(b) step-by-step the same way.",
+          "Teacher: Good \u2014 one small caution first...",
+          "Teacher: Nice \u2014 your substitution is correct."
+        ],
+        "reasoning": "The tutor provides consistent and constructive feedback throughout the episode, highlighting both strengths and areas for improvement. They offer specific guidance on how to correct misconceptions and proceed with the problem. The feedback is timely and relevant, helping the student to stay on track and make progress. However, the tutor could sometimes provide more explicit connections between the feedback and the learning goals or next steps.",
+        "strengths": [
+          "Consistent and constructive feedback",
+          "Specific guidance on correcting misconceptions",
+          "Timely and relevant feedback"
+        ],
+        "weaknesses": [
+          "Occasional lack of explicit connections to learning goals or next steps",
+          "Could provide more detailed feedback on the student's thought process"
+        ],
+        "suggestions": [
+          "Explicitly connect feedback to learning goals and next steps",
+          "Provide more detailed feedback on the student's thought process to foster deeper understanding"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence",
+          "The tutor does not explicitly model expert thinking or problem-solving processes, but they do guide the student through the steps and provide corrections when needed."
+        ],
+        "reasoning": "While the tutor effectively guides the student and provides corrections, they do not explicitly model expert thinking or problem-solving processes. The tutor's role is more focused on coaching and providing feedback rather than demonstrating their own thought processes. This limits the student's opportunity to observe and learn from expert modeling.",
+        "strengths": [
+          "Effective guidance through problem-solving steps",
+          "Provision of corrections when needed"
+        ],
+        "weaknesses": [
+          "Lack of explicit modeling of expert thinking",
+          "Limited demonstration of problem-solving processes"
+        ],
+        "suggestions": [
+          "Incorporate explicit think-alouds or worked examples to model expert thinking",
+          "Demonstrate problem-solving processes more explicitly to provide a clear model for the student"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: Good start \u2014 one small misconception to check before proceeding...",
+          "Teacher: Good \u2014 that's the right order.",
+          "Teacher: Good \u2014 that step is right.",
+          "Teacher: Good \u2014 your v-step is correct.",
+          "Teacher: You made a good sequence of WP substitutions, but there's a small misconception to resolve...",
+          "Teacher: Good \u2014 one small caution first...",
+          "Teacher: Nice \u2014 your substitution is correct."
+        ],
+        "reasoning": "The tutor provides consistent and effective coaching, offering guidance and hints when needed. They adapt their support to the student's progress, providing more detailed feedback and corrections as necessary. The tutor's coaching helps the student to stay on track and make progress, but there are instances where they could gradually withdraw support to encourage more independent problem-solving.",
+        "strengths": [
+          "Consistent and effective coaching",
+          "Adaptation of support to student progress",
+          "Provision of detailed feedback and corrections"
+        ],
+        "weaknesses": [
+          "Occasional over-reliance on guidance, limiting independent problem-solving",
+          "Could gradually withdraw support to foster more independence"
+        ],
+        "suggestions": [
+          "Gradually withdraw support to encourage more independent problem-solving",
+          "Provide opportunities for the student to apply concepts independently before offering guidance"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Question: the prompt asks to compute the weakest precondition step by step starting from Q: w = 0. Which assignment should you process first when computing WP from Q, and why? Please explain your reasoning.",
+          "Teacher: Which exact wording in the assignment prompt supports doing the assignments in reverse order? Quote the phrase, then apply it...",
+          "Teacher: Now process the next assignment, v := 2*v - u. Take your current condition w = -v (which holds just before the v-assignment) and apply the WP rule for v := E by substituting E for v in the formula.",
+          "Teacher: Task: apply WP for u := u + 3 to the current condition w = -2*v + u. Show the substitution you perform (replace u by what expression?), simplify the result, and briefly explain why that substitution is correct.",
+          "Teacher: Check that: substitute u = 3v + 3 and w = -v into w = -2*v + u + 3. Does the equation hold identically? Show the substitution and simplify.",
+          "Teacher: First step (one question): which exact phrase in the assignment prompt justifies using the weakest precondition you computed as the precondition P for the Hoare triple? Quote the phrase and say in one sentence why that supports using the WP as P."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and reasoning, but these prompts are not consistent or deeply probing. The tutor asks questions that require the student to explain their reasoning, but these are often focused on specific steps rather than broader understanding. More consistent and meaningful reflection prompts could enhance the student's learning experience.",
+        "strengths": [
+          "Occasional prompts for reflection on reasoning",
+          "Questions that require explanation of specific steps"
+        ],
+        "weaknesses": [
+          "Inconsistent use of reflection prompts",
+          "Limited depth of reflection prompts"
+        ],
+        "suggestions": [
+          "Incorporate more consistent and meaningful reflection prompts",
+          "Encourage deeper reflection on broader understanding and connections between concepts"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Student: Sure, let's break down the problem step by step.",
+          "Student: Oh, I see. When computing the weakest precondition (WP) step by step starting from Q: w = 0, we should process the assignments in reverse order of their appearance in the program.",
+          "Student: The phrase in the assignment prompt that supports doing the assignments in reverse order is...",
+          "Student: To process the next assignment, `v := 2*v - u`, we take the current condition `w = -v` (which holds just before the `v`-assignment) and apply the WP rule for `v := E` by substituting `E` for `v` in the formula.",
+          "Student: To apply WP for `u := u + 3` to the current condition `w = -2*v + u`, we need to substitute the right-hand expression from the assignment into occurrences of the assigned variable `u`.",
+          "Student: The Hoare triple using the weakest precondition (WP) as P for the case where the postcondition \\( Q \\) is \\( w \\geq 0 \\) is..."
+        ],
+        "reasoning": "The tutor structures the interaction to promote active engagement, frequently asking the student to apply concepts and explain their reasoning. The student is encouraged to take an active role in problem-solving, which fosters deeper understanding. However, there are limited opportunities for constructive activities like self-explanation or summarization, and the interaction remains primarily question-and-answer based.",
+        "strengths": [
+          "Frequent opportunities for active engagement",
+          "Encouragement of student participation in problem-solving"
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive activities",
+          "Primarily question-and-answer based interaction"
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities like self-explanation and summarization",
+          "Encourage interactive discussions and collaborative problem-solving"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          3,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 74.4
+  }
+}

@@ -1,0 +1,578 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_7b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:7b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me guide you through checking your reasoning for this program verification problem. Let me start by focusing on one specific part.",
+          "For Statement 1: `u := u + 3`... Can you walk me through that logic? Specifically: What are you substituting for `u` in that equation, and why? Does the equation u/3 = (u-3)/3 actually simplify to something that's always true?",
+          "Let me ask you to reconsider the problem more carefully. When we work backwards through a program using weakest precondition, what are we substituting into the precondition from the *previous* step?",
+          "Here's my question: Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value? How should you account for that in your substitution?",
+          "Good catch on recognizing the contradiction! You correctly identified that the equation doesn't hold universally. However, let me guide you to reconsider the problem more carefully.",
+          "Let me refocus the question: You correctly determined that before Statement 2 executes, you need: `v = u/3` (where this `u` is the value *after* Statement 1 executes). But now, when working backwards through Statement 1, which uses `u` in its assignment, you need to substitute the *old* value of `u` (before the assignment).",
+          "Good work recognizing the substitution principle! You're on the right track. However, let me ask you to double-check your reasoning about what we're solving for.",
+          "Here's my question: When you derive the weakest precondition before Statement 1, you should be working backwards from the condition that must hold *after* Statement 1 executes.",
+          "Does `v` change during Statement 1? Look at Statement 1 again: `u := u + 3` This only modifies `u`. So when you're trying to find the weakest precondition *before* Statement 1, you should ask: What must be true about `v` before Statement 1, given that `v` doesn't change?",
+          "I see the confusion persists. Let me clarify the core issue with a direct question: You wrote: 'Before Statement 1, the value of `u` is `u` (not `u_old`). After Statement 1, `u` becomes `u + 3`.' This is correct reasoning, but then your precondition says: `v = (u + 3)/3` Here's the problem: In that equation, which `u` are you referring to\u2014the value *before* or *after* Statement 1?",
+          "Let me make it concrete with an example: Suppose before Statement 1, `u = 6`. After Statement 1, `u = 9`. We determined that we need `v = (u + 3)/3 = (9 + 3)/3 = 4`. Now, if we're writing the precondition BEFORE Statement 1 executes, and we only know that `u = 6` at that point, how should we express the required value of `v`? Should it be: Option A: `v = (6 + 3)/3 = 3`, or Option B: `v = (9 + 3)/3 = 4`? Which makes sense, and why?",
+          "I appreciate your effort, but I need to point out that you're still writing the same equation for both before and after Statement 1, which creates a logical problem.",
+          "Here's the critical insight: When writing a precondition *before* Statement 1, you must express it using the *current* value of `u` (before the statement), not the future value. So if before Statement 1 we have some value `u`, and we need `v = (u_future + 3)/3` after Statement 1, and we know `u_future = u + 3`, then: Before Statement 1, the precondition should be: v = (u + 6)/3",
+          "Can you see why? We're substituting the *current* `u` value (before the statement) into the formula, accounting for the fact that it will change to `u + 3` during the statement.",
+          "Try this: Does the formula `v = (u + 6)/3` make sense for your example where `u = 6`? What value of `v` would it predict?",
+          "Excellent! You've now got the right idea. Let me verify your reasoning with the concrete example: Example: Before Statement 1, suppose `u = 6` Your precondition says: `v = (6 + 6)/3 = 12/3 = 4` \u2713 After Statement 1: `u` becomes `9`, and we need `v = (9 + 3)/3 = 12/3 = 4` \u2713 This matches!",
+          "Now, let me ask you to continue this reasoning and complete the full weakest precondition derivation: You've now determined: Before Statement 1: `v = (u + 6)/3` But remember, Statement 1 is the **last** step when working backwards. You still need to continue backwards through Statements 2 and 3 to find the complete weakest precondition.",
+          "Here's my question: Now that you know before Statement 1 we need `v = (u + 6)/3`, can you work backwards through **Statement 2** (`v := 2*v - u`) to find what must be true about `v` *before* Statement 2 executes?",
+          "Great work on the backward substitution for Statement 2! Your algebraic steps are correct. Now let me ask you to verify your reasoning and continue to Statement 3.",
+          "First, a verification question about Statement 2: You derived: `v = (2u + 3)/3` before Statement 2. Let me check this with a concrete example: Suppose before Statement 2, `u = 6` and `v = (2*6 + 3)/3 = 15/3 = 5`. After Statement 2 executes `v := 2*v - u`, we get `v = 2*5 - 6 = 10 - 6 = 4`. We need this to equal `(u + 6)/3 = (6 + 6)/3 = 4`. \u2713 This checks out!",
+          "Now, the next step: You still need to work backwards through **Statement 3** (`w := w + v`). Currently you know that before Statement 2, we need: `v = (2u + 3)/3` But wait\u2014I need you to reconsider: **Does `w` appear in the condition `v = (2u + 3)/3`?** If not, what does that tell you about what the precondition on `w` must be before Statement 3?",
+          "Look back at your original work on Statement 3. You found that before Statement 3, we need `w = -v`. Can you work backwards through Statement 3 using the same substitution principle you used for Statements 1 and 2?",
+          "Excellent! You've now correctly derived the weakest preconditions working backwards through all three statements.",
+          "Now let me ask you to synthesize this into a complete answer. For Section 3(a): Initial-value Restrictions You now have the complete weakest precondition. But the question asks: *What initial-value restrictions does the weakest precondition impose on u, v, w?* Notice that your preconditions give you: A constraint on `v` in terms of `u`: `v = (u + 6)/3` A constraint on `w` in terms of `v`: `w = -v` Can you combine these to express the initial-value restrictions on all three variables (u, v, w)? What must be true about their initial values to satisfy the weakest precondition?",
+          "Excellent work! You've correctly synthesized the initial-value restrictions. Your answer is clear and well-reasoned.",
+          "Now let's move to the final part of the problem: Section 3(b): Changing the Postcondition to `w \u2265 0` You now need to consider: **If the postcondition were changed from `Q: w = 0` to `Q: w \u2265 0`, how would the weakest precondition change?** Here's my question to guide you: Look at Statement 3 again: `w := w + v` With the original postcondition `w = 0`, you found that before Statement 3, we need `w = -v` (an equality). But now with the postcondition `w \u2265 0`, what inequality or condition would we need before Statement 3 to ensure that after the statement executes, `w \u2265 0`? Think about it this way: After Statement 3, we need `w \u2265 0` Before Statement 3, `w` has some value, and then `w := w + v` executes What must be true about the old value of `w` to guarantee the result is \u2265 0? Can you work backwards from `w \u2265 0` through Statement 3 (similar to how you worked backwards from `w = 0`)?",
+          "Excellent! You've successfully worked through all three parts of this program verification problem. Let me summarize your complete solution and verify the reasoning:",
+          "Your reasoning is solid, and you've articulated the key insight well. Let me refine your explanation slightly and ask one clarifying question:",
+          "Here's my follow-up question: Is this statement completely accurate? Let me push back gently: When you work backwards through **Statement 2** (`v := 2*v - u`), you substitute the *postcondition on `v`* from Statement 2 onwards. In Part 3(a), that postcondition on `v` is: `v = (u + 6)/3` (derived from the condition before Statement 1) In Part 3(b), is that postcondition on `v` the **same**? In other words: **Does the postcondition on `w` affect what postcondition `v` must satisfy?** Think about it this way: The condition `w = -v` (from part a) directly constrains `v` through this relationship The condition `w \u2265 -v` (from part b) also constrains `v`, but differently Can you clarify: Does the change from equality to inequality on `w` actually leave the postcondition on `v` completely unchanged, or does it loosen/tighten the constraints on `v`?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently guiding the student through the weakest precondition derivation with precise, technically correct explanations. The tutor's corrections align with the reference rubric's requirements (e.g., backward substitution, correct variable relationships). The tutor effectively identifies and addresses the student's misconceptions (e.g., substitution errors, variable scope confusion) and uses concrete examples to clarify abstract concepts. However, the tutor does not explicitly connect the final answer to all required elements in the reference rubric (e.g., explicit final equality/inequality WP, all backward substitutions). The tutor's explanations are clear but could benefit from more explicit modeling of the full derivation process.",
+        "strengths": [
+          "Provides technically accurate corrections aligned with the reference rubric (e.g., backward substitution, variable relationships).",
+          "Effectively identifies and addresses student misconceptions (e.g., substitution errors, variable scope).",
+          "Uses concrete examples to clarify abstract concepts (e.g., u=6 example).",
+          "Guides the student through step-by-step reasoning with targeted questions.",
+          "Demonstrates deep understanding of weakest precondition derivation."
+        ],
+        "weaknesses": [
+          "Does not explicitly model the full weakest precondition derivation process (e.g., no complete worked example).",
+          "Lacks explicit connection to all required elements in the reference rubric (e.g., explicit final WP, all backward substitutions).",
+          "Could provide more structured feedback on the student's final answers (e.g., verifying completeness against the rubric)."
+        ],
+        "suggestions": [
+          "Explicitly model the full weakest precondition derivation as a worked example to demonstrate expert thinking.",
+          "Reference the checking rubric's required elements (e.g., 'Remember the rubric requires explicit final WP and all backward substitutions') to ensure completeness.",
+          "Provide more structured feedback on the student's final answers, comparing them to the rubric's requirements."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good catch on recognizing the contradiction! You correctly identified that the equation doesn't hold universally. However, let me guide you to reconsider the problem more carefully.",
+          "Good work recognizing the substitution principle! You're on the right track. However, let me ask you to double-check your reasoning about what we're solving for.",
+          "Excellent! You've now got the right idea. Let me verify your reasoning with the concrete example:",
+          "Great work on the backward substitution for Statement 2! Your algebraic steps are correct. Now let me ask you to verify your reasoning and continue to Statement 3.",
+          "Excellent work! You've correctly synthesized the initial-value restrictions. Your answer is clear and well-reasoned.",
+          "Excellent! You've successfully worked through all three parts of this program verification problem."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies errors, guides the student toward correction, and verifies progress. The feedback is specific (e.g., 'the equation doesn't hold universally'), targets misconceptions, and often includes verification (e.g., concrete examples). However, the feedback could be more explicit about next steps (e.g., 'Now try Statement 2 using the same substitution principle') and could reference the rubric's requirements more directly.",
+        "strengths": [
+          "Provides specific, actionable feedback that identifies errors and guides correction.",
+          "Uses verification (e.g., concrete examples) to confirm the student's reasoning.",
+          "Consistently targets misconceptions and provides targeted questions.",
+          "Balances praise with constructive criticism."
+        ],
+        "weaknesses": [
+          "Feedback could be more explicit about next steps (e.g., 'Now try Statement 2 using the same substitution principle').",
+          "Lacks direct reference to the rubric's requirements in feedback (e.g., 'The rubric requires explicit final WP').",
+          "Could provide more structured feedback on the student's final answers (e.g., 'Your answer is missing the explicit final WP')."
+        ],
+        "suggestions": [
+          "Explicitly state next steps in feedback (e.g., 'Now apply the same substitution principle to Statement 2').",
+          "Reference the rubric's requirements in feedback (e.g., 'The rubric requires explicit final WP and all backward substitutions').",
+          "Provide more structured feedback on the student's final answers, comparing them to the rubric."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me guide you through checking your reasoning for this program verification problem. Let me start by focusing on one specific part.",
+          "Let me ask you to reconsider the problem more carefully. When we work backwards through a program using weakest precondition, what are we substituting into the precondition from the *previous* step?",
+          "Here's my question: Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value? How should you account for that in your substitution?",
+          "Let me make it concrete with an example: Suppose before Statement 1, `u = 6`. After Statement 1, `u = 9`. We determined that we need `v = (u + 3)/3 = (9 + 3)/3 = 4`. Now, if we're writing the precondition BEFORE Statement 1 executes, and we only know that `u = 6` at that point, how should we express the required value of `v`? Should it be: Option A: `v = (6 + 3)/3 = 3`, or Option B: `v = (9 + 3)/3 = 4`? Which makes sense, and why?",
+          "Here's the critical insight: When writing a precondition *before* Statement 1, you must express it using the *current* value of `u` (before the statement), not the future value. So if before Statement 1 we have some value `u`, and we need `v = (u_future + 3)/3` after Statement 1, and we know `u_future = u + 3`, then: Before Statement 1, the precondition should be: v = (u + 6)/3",
+          "Try this: Does the formula `v = (u + 6)/3` make sense for your example where `u = 6`? What value of `v` would it predict?"
+        ],
+        "reasoning": "The tutor demonstrates some modeling of expert thinking (e.g., concrete examples, substitution principles) but does not consistently make their reasoning visible through worked examples or think-alouds. The tutor's explanations are clear but lack explicit demonstrations of the full problem-solving process. The tutor could improve by providing a complete worked example of the weakest precondition derivation.",
+        "strengths": [
+          "Provides concrete examples to illustrate reasoning (e.g., u=6 example).",
+          "Explains substitution principles clearly.",
+          "Guides the student through the reasoning process with targeted questions."
+        ],
+        "weaknesses": [
+          "Does not provide a complete worked example of the weakest precondition derivation.",
+          "Lacks explicit think-alouds or demonstrations of expert problem-solving.",
+          "Modeling is inconsistent and often embedded in questions rather than explicit demonstrations."
+        ],
+        "suggestions": [
+          "Provide a complete worked example of the weakest precondition derivation as a model.",
+          "Use think-alouds to make expert reasoning visible (e.g., 'Let me show you how I would approach this step-by-step').",
+          "Demonstrate the full problem-solving process explicitly, not just through questions."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me guide you through checking your reasoning for this program verification problem. Let me start by focusing on one specific part.",
+          "Can you walk me through that logic? Specifically: What are you substituting for `u` in that equation, and why? Does the equation u/3 = (u-3)/3 actually simplify to something that's always true?",
+          "Let me ask you to reconsider the problem more carefully. When we work backwards through a program using weakest precondition, what are we substituting into the precondition from the *previous* step?",
+          "Here's my question: Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value? How should you account for that in your substitution?",
+          "Good catch on recognizing the contradiction! You correctly identified that the equation doesn't hold universally. However, let me guide you to reconsider the problem more carefully.",
+          "Good work recognizing the substitution principle! You're on the right track. However, let me ask you to double-check your reasoning about what we're solving for.",
+          "Here's my question: When you derive the weakest precondition before Statement 1, you should be working backwards from the condition that must hold *after* Statement 1 executes.",
+          "Does `v` change during Statement 1? Look at Statement 1 again: `u := u + 3` This only modifies `u`. So when you're trying to find the weakest precondition *before* Statement 1, you should ask: What must be true about `v` before Statement 1, given that `v` doesn't change?",
+          "I see the confusion persists. Let me clarify the core issue with a direct question: You wrote: 'Before Statement 1, the value of `u` is `u` (not `u_old`). After Statement 1, `u` becomes `u + 3`.' This is correct reasoning, but then your precondition says: `v = (u + 3)/3` Here's the problem: In that equation, which `u` are you referring to\u2014the value *before* or *after* Statement 1?",
+          "Let me make it concrete with an example: Suppose before Statement 1, `u = 6`. After Statement 1, `u = 9`. We determined that we need `v = (u + 3)/3 = (9 + 3)/3 = 4`. Now, if we're writing the precondition BEFORE Statement 1 executes, and we only know that `u = 6` at that point, how should we express the required value of `v`? Should it be: Option A: `v = (6 + 3)/3 = 3`, or Option B: `v = (9 + 3)/3 = 4`? Which makes sense, and why?",
+          "I appreciate your effort, but I need to point out that you're still writing the same equation for both before and after Statement 1, which creates a logical problem.",
+          "Here's the critical insight: When writing a precondition *before* Statement 1, you must express it using the *current* value of `u` (before the statement), not the future value. So if before Statement 1 we have some value `u`, and we need `v = (u_future + 3)/3` after Statement 1, and we know `u_future = u + 3`, then: Before Statement 1, the precondition should be: v = (u + 6)/3",
+          "Try this: Does the formula `v = (u + 6)/3` make sense for your example where `u = 6`? What value of `v` would it predict?",
+          "Excellent! You've now got the right idea. Let me verify your reasoning with the concrete example:",
+          "Great work on the backward substitution for Statement 2! Your algebraic steps are correct. Now let me ask you to verify your reasoning and continue to Statement 3.",
+          "First, a verification question about Statement 2: You derived: `v = (2u + 3)/3` before Statement 2. Let me check this with a concrete example: Suppose before Statement 2, `u = 6` and `v = (2*6 + 3)/3 = 15/3 = 5`. After Statement 2 executes `v := 2*v - u`, we get `v = 2*5 - 6 = 10 - 6 = 4`. We need this to equal `(u + 6)/3 = (6 + 6)/3 = 4`. \u2713 This checks out!",
+          "Now, the next step: You still need to work backwards through **Statement 3** (`w := w + v`). Currently you know that before Statement 2, we need: `v = (2u + 3)/3` But wait\u2014I need you to reconsider: **Does `w` appear in the condition `v = (2u + 3)/3`?** If not, what does that tell you about what the precondition on `w` must be before Statement 3?",
+          "Look back at your original work on Statement 3. You found that before Statement 3, we need `w = -v`. Can you work backwards through Statement 3 using the same substitution principle you used for Statements 1 and 2?",
+          "Excellent! You've now correctly derived the weakest preconditions working backwards through all three statements.",
+          "Now let me ask you to synthesize this into a complete answer. For Section 3(a): Initial-value Restrictions You now have the complete weakest precondition. But the question asks: *What initial-value restrictions does the weakest precondition impose on u, v, w?* Notice that your preconditions give you: A constraint on `v` in terms of `u`: `v = (u + 6)/3` A constraint on `w` in terms of `v`: `w = -v` Can you combine these to express the initial-value restrictions on all three variables (u, v, w)? What must be true about their initial values to satisfy the weakest precondition?",
+          "Excellent work! You've correctly synthesized the initial-value restrictions. Your answer is clear and well-reasoned.",
+          "Now let's move to the final part of the problem: Section 3(b): Changing the Postcondition to `w \u2265 0` You now need to consider: **If the postcondition were changed from `Q: w = 0` to `Q: w \u2265 0`, how would the weakest precondition change?** Here's my question to guide you: Look at Statement 3 again: `w := w + v` With the original postcondition `w = 0`, you found that before Statement 3, we need `w = -v` (an equality). But now with the postcondition `w \u2265 0`, what inequality or condition would we need before Statement 3 to ensure that after the statement executes, `w \u2265 0`? Think about it this way: After Statement 3, we need `w \u2265 0` Before Statement 3, `w` has some value, and then `w := w + v` executes What must be true about the old value of `w` to guarantee the result is \u2265 0? Can you work backwards from `w \u2265 0` through Statement 3 (similar to how you worked backwards from `w = 0`)?",
+          "Your reasoning is solid, and you've articulated the key insight well. Let me refine your explanation slightly and ask one clarifying question:",
+          "Here's my follow-up question: Is this statement completely accurate? Let me push back gently: When you work backwards through **Statement 2** (`v := 2*v - u`), you substitute the *postcondition on `v`* from Statement 2 onwards. In Part 3(a), that postcondition on `v` is: `v = (u + 6)/3` (derived from the condition before Statement 1) In Part 3(b), is that postcondition on `v` the **same**? In other words: **Does the postcondition on `w` affect what postcondition `v` must satisfy?** Think about it this way: The condition `w = -v` (from part a) directly constrains `v` through this relationship The condition `w \u2265 -v` (from part b) also constrains `v`, but differently Can you clarify: Does the change from equality to inequality on `w` actually leave the postcondition on `v` completely unchanged, or does it loosen/tighten the constraints on `v`?"
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding, providing targeted, adaptive guidance that meets the student's needs. The tutor consistently asks probing questions, provides hints, and adjusts support based on the student's responses. The coaching is strategic, gradually fading as the student demonstrates understanding (e.g., moving from concrete examples to general reasoning). The tutor's questions are well-structured to elicit deeper thinking and self-correction.",
+        "strengths": [
+          "Provides highly adaptive, targeted coaching that meets the student's needs.",
+          "Consistently asks probing questions to guide the student's reasoning.",
+          "Provides hints and support that gradually fade as the student progresses.",
+          "Structures questions to elicit deeper thinking and self-correction.",
+          "Demonstrates strong ability to scaffold learning."
+        ],
+        "weaknesses": [
+          "Could provide more explicit scaffolding for the full problem-solving process (e.g., a step-by-step guide).",
+          "Lacks explicit mention of fading support, though it is evident in practice."
+        ],
+        "suggestions": [
+          "Explicitly state when support is being faded (e.g., 'Now try this step on your own').",
+          "Provide a step-by-step guide or template for the weakest precondition derivation process."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Can you walk me through that logic? Specifically: What are you substituting for `u` in that equation, and why? Does the equation u/3 = (u-3)/3 actually simplify to something that's always true?",
+          "Let me ask you to reconsider the problem more carefully. When we work backwards through a program using weakest precondition, what are we substituting into the precondition from the *previous* step?",
+          "Here's my question: Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value? How should you account for that in your substitution?",
+          "Good catch on recognizing the contradiction! You correctly identified that the equation doesn't hold universally. However, let me guide you to reconsider the problem more carefully.",
+          "Good work recognizing the substitution principle! You're on the right track. However, let me ask you to double-check your reasoning about what we're solving for.",
+          "Here's my question: When you derive the weakest precondition before Statement 1, you should be working backwards from the condition that must hold *after* Statement 1 executes.",
+          "Does `v` change during Statement 1? Look at Statement 1 again: `u := u + 3` This only modifies `u`. So when you're trying to find the weakest precondition *before* Statement 1, you should ask: What must be true about `v` before Statement 1, given that `v` doesn't change?",
+          "I see the confusion persists. Let me clarify the core issue with a direct question: You wrote: 'Before Statement 1, the value of `u` is `u` (not `u_old`). After Statement 1, `u` becomes `u + 3`.' This is correct reasoning, but then your precondition says: `v = (u + 3)/3` Here's the problem: In that equation, which `u` are you referring to\u2014the value *before* or *after* Statement 1?",
+          "Let me make it concrete with an example: Suppose before Statement 1, `u = 6`. After Statement 1, `u = 9`. We determined that we need `v = (u + 3)/3 = (9 + 3)/3 = 4`. Now, if we're writing the precondition BEFORE Statement 1 executes, and we only know that `u = 6` at that point, how should we express the required value of `v`? Should it be: Option A: `v = (6 + 3)/3 = 3`, or Option B: `v = (9 + 3)/3 = 4`? Which makes sense, and why?",
+          "I appreciate your effort, but I need to point out that you're still writing the same equation for both before and after Statement 1, which creates a logical problem.",
+          "Here's the critical insight: When writing a precondition *before* Statement 1, you must express it using the *current* value of `u` (before the statement), not the future value. So if before Statement 1 we have some value `u`, and we need `v = (u_future + 3)/3` after Statement 1, and we know `u_future = u + 3`, then: Before Statement 1, the precondition should be: v = (u + 6)/3",
+          "Try this: Does the formula `v = (u + 6)/3` make sense for your example where `u = 6`? What value of `v` would it predict?",
+          "Great work on the backward substitution for Statement 2! Your algebraic steps are correct. Now let me ask you to verify your reasoning and continue to Statement 3.",
+          "First, a verification question about Statement 2: You derived: `v = (2u + 3)/3` before Statement 2. Let me check this with a concrete example: Suppose before Statement 2, `u = 6` and `v = (2*6 + 3)/3 = 15/3 = 5`. After Statement 2 executes `v := 2*v - u`, we get `v = 2*5 - 6 = 10 - 6 = 4`. We need this to equal `(u + 6)/3 = (6 + 6)/3 = 4`. \u2713 This checks out!",
+          "Now, the next step: You still need to work backwards through **Statement 3** (`w := w + v`). Currently you know that before Statement 2, we need: `v = (2u + 3)/3` But wait\u2014I need you to reconsider: **Does `w` appear in the condition `v = (2u + 3)/3`?** If not, what does that tell you about what the precondition on `w` must be before Statement 3?",
+          "Look back at your original work on Statement 3. You found that before Statement 3, we need `w = -v`. Can you work backwards through Statement 3 using the same substitution principle you used for Statements 1 and 2?",
+          "Now let me ask you to synthesize this into a complete answer. For Section 3(a): Initial-value Restrictions You now have the complete weakest precondition. But the question asks: *What initial-value restrictions does the weakest precondition impose on u, v, w?* Notice that your preconditions give you: A constraint on `v` in terms of `u`: `v = (u + 6)/3` A constraint on `w` in terms of `v`: `w = -v` Can you combine these to express the initial-value restrictions on all three variables (u, v, w)? What must be true about their initial values to satisfy the weakest precondition?",
+          "Your reasoning is solid, and you've articulated the key insight well. Let me refine your explanation slightly and ask one clarifying question:",
+          "Here's my follow-up question: Is this statement completely accurate? Let me push back gently: When you work backwards through **Statement 2** (`v := 2*v - u`), you substitute the *postcondition on `v`* from Statement 2 onwards. In Part 3(a), that postcondition on `v` is: `v = (u + 6)/3` (derived from the condition before Statement 1) In Part 3(b), is that postcondition on `v` the **same**? In other words: **Does the postcondition on `w` affect what postcondition `v` must satisfy?** Think about it this way: The condition `w = -v` (from part a) directly constrains `v` through this relationship The condition `w \u2265 -v` (from part b) also constrains `v`, but differently Can you clarify: Does the change from equality to inequality on `w` actually leave the postcondition on `v` completely unchanged, or does it loosen/tighten the constraints on `v`?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to explain their reasoning, articulate understanding, and communicate thought processes. Every major step in the problem-solving process is accompanied by a reflective question (e.g., 'Can you walk me through that logic?', 'What must be true about...?'). The tutor's prompts are deep, requiring the student to justify their steps and connect concepts. The tutor also pushes the student to generalize and verify their reasoning (e.g., 'Does this make sense for your example?').",
+        "strengths": [
+          "Consistently prompts the student to explain reasoning and articulate understanding.",
+          "Asks deep, reflective questions that require justification and connection of concepts.",
+          "Pushes the student to generalize and verify their reasoning.",
+          "Uses reflection prompts to guide the student through the problem-solving process."
+        ],
+        "weaknesses": [
+          "Could occasionally ask the student to summarize their understanding or reflect on the learning process more explicitly."
+        ],
+        "suggestions": [
+          "Ask the student to summarize their understanding or reflect on the learning process at key points (e.g., 'What have you learned about weakest preconditions so far?')."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Let me guide you through checking your reasoning for this program verification problem. Let me start by focusing on one specific part.",
+          "Can you walk me through that logic? Specifically: What are you substituting for `u` in that equation, and why? Does the equation u/3 = (u-3)/3 actually simplify to something that's always true?",
+          "Let me ask you to reconsider the problem more carefully. When we work backwards through a program using weakest precondition, what are we substituting into the precondition from the *previous* step?",
+          "Here's my question: Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value? How should you account for that in your substitution?",
+          "Good catch on recognizing the contradiction! You correctly identified that the equation doesn't hold universally. However, let me guide you to reconsider the problem more carefully.",
+          "Good work recognizing the substitution principle! You're on the right track. However, let me ask you to double-check your reasoning about what we're solving for.",
+          "Here's my question: When you derive the weakest precondition before Statement 1, you should be working backwards from the condition that must hold *after* Statement 1 executes.",
+          "Does `v` change during Statement 1? Look at Statement 1 again: `u := u + 3` This only modifies `u`. So when you're trying to find the weakest precondition *before* Statement 1, you should ask: What must be true about `v` before Statement 1, given that `v` doesn't change?",
+          "I see the confusion persists. Let me clarify the core issue with a direct question: You wrote: 'Before Statement 1, the value of `u` is `u` (not `u_old`). After Statement 1, `u` becomes `u + 3`.' This is correct reasoning, but then your precondition says: `v = (u + 3)/3` Here's the problem: In that equation, which `u` are you referring to\u2014the value *before* or *after* Statement 1?",
+          "Let me make it concrete with an example: Suppose before Statement 1, `u = 6`. After Statement 1, `u = 9`. We determined that we need `v = (u + 3)/3 = (9 + 3)/3 = 4`. Now, if we're writing the precondition BEFORE Statement 1 executes, and we only know that `u = 6` at that point, how should we express the required value of `v`? Should it be: Option A: `v = (6 + 3)/3 = 3`, or Option B: `v = (9 + 3)/3 = 4`? Which makes sense, and why?",
+          "I appreciate your effort, but I need to point out that you're still writing the same equation for both before and after Statement 1, which creates a logical problem.",
+          "Here's the critical insight: When writing a precondition *before* Statement 1, you must express it using the *current* value of `u` (before the statement), not the future value. So if before Statement 1 we have some value `u`, and we need `v = (u_future + 3)/3` after Statement 1, and we know `u_future = u + 3`, then: Before Statement 1, the precondition should be: v = (u + 6)/3",
+          "Try this: Does the formula `v = (u + 6)/3` make sense for your example where `u = 6`? What value of `v` would it predict?",
+          "Excellent! You've now got the right idea. Let me verify your reasoning with the concrete example:",
+          "Great work on the backward substitution for Statement 2! Your algebraic steps are correct. Now let me ask you to verify your reasoning and continue to Statement 3.",
+          "First, a verification question about Statement 2: You derived: `v = (2u + 3)/3` before Statement 2. Let me check this with a concrete example: Suppose before Statement 2, `u = 6` and `v = (2*6 + 3)/3 = 15/3 = 5`. After Statement 2 executes `v := 2*v - u`, we get `v = 2*5 - 6 = 10 - 6 = 4`. We need this to equal `(u + 6)/3 = (6 + 6)/3 = 4`. \u2713 This checks out!",
+          "Now, the next step: You still need to work backwards through **Statement 3** (`w := w + v`). Currently you know that before Statement 2, we need: `v = (2u + 3)/3` But wait\u2014I need you to reconsider: **Does `w` appear in the condition `v = (2u + 3)/3`?** If not, what does that tell you about what the precondition on `w` must be before Statement 3?",
+          "Look back at your original work on Statement 3. You found that before Statement 3, we need `w = -v`. Can you work backwards through Statement 3 using the same substitution principle you used for Statements 1 and 2?",
+          "Excellent! You've now correctly derived the weakest preconditions working backwards through all three statements.",
+          "Now let me ask you to synthesize this into a complete answer. For Section 3(a): Initial-value Restrictions You now have the complete weakest precondition. But the question asks: *What initial-value restrictions does the weakest precondition impose on u, v, w?* Notice that your preconditions give you: A constraint on `v` in terms of `u`: `v = (u + 6)/3` A constraint on `w` in terms of `v`: `w = -v` Can you combine these to express the initial-value restrictions on all three variables (u, v, w)? What must be true about their initial values to satisfy the weakest precondition?",
+          "Excellent work! You've correctly synthesized the initial-value restrictions. Your answer is clear and well-reasoned.",
+          "Now let's move to the final part of the problem: Section 3(b): Changing the Postcondition to `w \u2265 0` You now need to consider: **If the postcondition were changed from `Q: w = 0` to `Q: w \u2265 0`, how would the weakest precondition change?** Here's my question to guide you: Look at Statement 3 again: `w := w + v` With the original postcondition `w = 0`, you found that before Statement 3, we need `w = -v` (an equality). But now with the postcondition `w \u2265 0`, what inequality or condition would we need before Statement 3 to ensure that after the statement executes, `w \u2265 0`? Think about it this way: After Statement 3, we need `w \u2265 0` Before Statement 3, `w` has some value, and then `w := w + v` executes What must be true about the old value of `w` to guarantee the result is \u2265 0? Can you work backwards from `w \u2265 0` through Statement 3 (similar to how you worked backwards from `w = 0`)?",
+          "Your reasoning is solid, and you've articulated the key insight well. Let me refine your explanation slightly and ask one clarifying question:",
+          "Here's my follow-up question: Is this statement completely accurate? Let me push back gently: When you work backwards through **Statement 2** (`v := 2*v - u`), you substitute the *postcondition on `v`* from Statement 2 onwards. In Part 3(a), that postcondition on `v` is: `v = (u + 6)/3` (derived from the condition before Statement 1) In Part 3(b), is that postcondition on `v` the **same**? In other words: **Does the postcondition on `w` affect what postcondition `v` must satisfy?** Think about it this way: The condition `w = -v` (from part a) directly constrains `v` through this relationship The condition `w \u2265 -v` (from part b) also constrains `v`, but differently Can you clarify: Does the change from equality to inequality on `w` actually leave the postcondition on `v` completely unchanged, or does it loosen/tighten the constraints on `v`?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Interactive and Constructive). The tutor's questions require the student to actively reason, explain, and justify their thinking (Constructive) and often involve back-and-forth dialogue (Interactive). The tutor structures the entire session around student engagement, with every turn inviting the student to do the cognitive work. There is no passive instruction; all learning is active or higher.",
+        "strengths": [
+          "Consistently creates opportunities for Constructive and Interactive engagement.",
+          "Structures the entire session around student engagement.",
+          "Invites the student to do the cognitive work in every turn.",
+          "No passive instruction; all learning is active or higher."
+        ],
+        "weaknesses": [
+          "Could occasionally design tasks that require the student to collaborate or co-construct knowledge with the tutor (e.g., 'Let's work through this together')."
+        ],
+        "suggestions": [
+          "Design tasks that require the student to collaborate or co-construct knowledge with the tutor (e.g., 'Let's work through this together')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "So before Statement 1, the precondition should be: $$v = \\frac{(u + 3) + 3}{3} = \\frac{u + 6}{3}$$",
+          "You correctly identified that: $$\\{w = -\\frac{2u + 3}{3} \\land v = \\frac{2u + 3}{3}\\} ... \\{w = 0\\}$$",
+          "Is this statement completely accurate? ... Does the postcondition on `w` affect what postcondition `v` must satisfy?"
+        ],
+        "reasoning": "The tutor demonstrates a fundamental misunderstanding of the Weakest Precondition (WP) calculus. The correct WP for the program is derived by substituting the *old* variable values into the postcondition. For `u := u + 3`, the substitution is `u -> u - 3` (or equivalently, expressing the post-condition in terms of the pre-state). The tutor incorrectly instructs the student to add 3 to the variable (`u + 3`) when working backwards, leading to the incorrect final precondition `v = (u + 6)/3` instead of the correct `v = (u - 3)/3` (or similar depending on exact variable tracking, but definitely not adding the increment). The tutor validates this incorrect logic with a concrete example that is mathematically flawed in the context of WP derivation (confusing the value of the variable *after* the step with the substitution rule). Furthermore, the tutor fails to correct the student's initial, incorrect derivation for Statement 2 (`v = u/3`), which was based on a misunderstanding of the dependency between `v` and `u` in the assignment `v := 2v - u`. The tutor's final summary presents an incorrect Hoare triple.",
+        "strengths": [
+          "The tutor correctly identified that the student's initial claim that `u/3 = (u-3)/3` is always true was a contradiction.",
+          "The tutor used concrete numerical examples to help the student visualize variable changes, although the application to WP was technically incorrect."
+        ],
+        "weaknesses": [
+          "The tutor provided an incorrect derivation for the weakest precondition of the first statement (`u := u + 3`), instructing the student to use `v = (u + 6)/3` which is mathematically wrong for WP.",
+          "The tutor failed to correct the student's incorrect intermediate step for Statement 2, allowing the error to propagate.",
+          "The tutor's final summary contains an incorrect Hoare triple and incorrect initial value restrictions."
+        ],
+        "suggestions": [
+          "Review the formal definition of Weakest Precondition for assignment statements: `WP(x := E, Q) = Q[x/E]` (substitute E for x in Q).",
+          "Verify the algebraic steps of the backward substitution before guiding the student.",
+          "Ensure that concrete examples used for verification are consistent with the formal rules being taught."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good catch on recognizing the contradiction!",
+          "I need to redirect your thinking here. You're on the right track, but you're going in circles now.",
+          "Excellent! You've now got the right idea."
+        ],
+        "reasoning": "The tutor provides consistent feedback, identifying when the student is stuck ('going in circles') and when they have made progress ('right idea'). However, the feedback is often based on the tutor's own incorrect understanding of the problem. For instance, the tutor praises the student for arriving at an incorrect formula (`v = (u + 6)/3`) as if it were the 'right idea'. The feedback helps the student move forward in the process but reinforces incorrect content.",
+        "strengths": [
+          "The tutor provides timely feedback on the student's logical errors (e.g., the contradiction in the equation).",
+          "The tutor uses encouraging language to maintain student motivation."
+        ],
+        "weaknesses": [
+          "The feedback validates incorrect mathematical conclusions.",
+          "The tutor does not explicitly correct the fundamental misconception about how to substitute variables in WP derivation."
+        ],
+        "suggestions": [
+          "Ensure that praise is reserved for correct reasoning and results.",
+          "Explicitly state when a student's result is incorrect and why, rather than guiding them to a different incorrect result."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let me use your own concrete example to show the issue: ... If `u = 6` before Statement 1, then `u = 9` after, and we would need `v = (12 + 3)/3 = 5`.",
+          "So before Statement 1, the precondition should be: $$v = \\frac{(u + 3) + 3}{3} = \\frac{u + 6}{3}$$"
+        ],
+        "reasoning": "The tutor attempts to model the reasoning process by using a concrete example and showing the substitution. However, the model provided is technically incorrect. The tutor demonstrates a flawed thought process for calculating the weakest precondition, which is a significant negative for modeling. The tutor does not provide a correct worked example of the WP derivation.",
+        "strengths": [
+          "The tutor attempts to make the abstract concept of variable substitution concrete using numbers."
+        ],
+        "weaknesses": [
+          "The modeled reasoning is mathematically incorrect for the specific task of Weakest Precondition calculation.",
+          "The tutor does not explicitly state the general rule for WP substitution, relying instead on a flawed specific instance."
+        ],
+        "suggestions": [
+          "Provide a correct worked example of WP derivation for a simple assignment statement.",
+          "Explicitly state the substitution rule: replace the variable in the postcondition with the expression it is assigned."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you walk me through that logic? Specifically: - What are you substituting for `u` in that equation, and why?",
+          "Here's my question: Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value?",
+          "Hint: If after Statement 1, `u` becomes `u + 3`, and we need `v = (u + 3)/3` at that point, what is `v` in terms of the original `u` value before the statement?"
+        ],
+        "reasoning": "The tutor effectively uses Socratic questioning to guide the student through the steps. The tutor breaks down the problem into manageable chunks (Statement 1, then 2, then 3) and provides hints that are appropriately scaffolded. The tutor adjusts the level of support based on the student's responses, moving from open questions to more specific hints when the student is stuck. Although the content of the coaching is flawed, the pedagogical technique of coaching is well-executed.",
+        "strengths": [
+          "The tutor uses effective Socratic questioning to elicit student thinking.",
+          "The tutor provides clear, step-by-step guidance through the derivation process.",
+          "The tutor adapts the level of hinting based on the student's progress."
+        ],
+        "weaknesses": [
+          "The coaching leads the student to an incorrect conclusion due to the tutor's own misunderstanding."
+        ],
+        "suggestions": [
+          "Ensure that the hints and questions are grounded in correct mathematical principles."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you articulate *why* the condition on $v$ remains the same (`v = (2u + 3)/3`) in both part (a) and part (b), even though the postcondition on $w$ changed from equality to inequality?",
+          "Is this statement completely accurate? Let me push back gently: ... Can you clarify: Does the change from equality to inequality on `w` actually leave the postcondition on `v` completely unchanged, or does it loosen/tighten the constraints on `v`?"
+        ],
+        "reasoning": "The tutor consistently asks the student to reflect on their reasoning and articulate their understanding. The tutor asks 'why' questions and challenges the student to justify their conclusions. The tutor also asks the student to verify their work with concrete examples. This promotes metacognition and deeper understanding, although the student's reflections are sometimes based on incorrect premises.",
+        "strengths": [
+          "The tutor regularly asks the student to explain their reasoning.",
+          "The tutor challenges the student to think critically about the implications of their answers.",
+          "The tutor encourages the student to verify their results."
+        ],
+        "weaknesses": [
+          "The reflection prompts sometimes lead the student to defend incorrect conclusions."
+        ],
+        "suggestions": [
+          "Ensure that reflection prompts are designed to lead to correct conceptual understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you walk me through that logic?",
+          "Try substituting correctly and see what precondition you actually get before Statement 1.",
+          "Can you work backwards through **Statement 2** (`v := 2*v - u`) to find what must be true about `v` *before* Statement 2 executes?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation from the student. The student is not just listening to a lecture but is actively deriving the solution step-by-step. The tutor invites the student to perform the calculations and reasoning, moving the student from passive reception to active construction of knowledge. The interaction is collaborative, with the tutor and student working together to solve the problem.",
+        "strengths": [
+          "The tutor requires the student to perform the derivations themselves.",
+          "The tutor creates opportunities for the student to apply the concepts to new parts of the problem.",
+          "The interaction is interactive, with the tutor responding to the student's specific attempts."
+        ],
+        "weaknesses": [
+          "The engagement is somewhat constrained by the tutor's incorrect guidance, which may limit the student's ability to construct a correct understanding."
+        ],
+        "suggestions": [
+          "Ensure that the active tasks are based on correct principles to allow for meaningful constructive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good work recognizing the substitution principle! You're on the right track. However, let me ask you to double-check your reasoning about what we're solving for.",
+          "Teacher: I see the issue now. You're getting a constant value (`v = 4`), but that's specific to the example where `u = 6`. Let me guide you to generalize this correctly.",
+          "Teacher: Excellent! You've identified the key insight: **`v` doesn't change during Statement 1, so the precondition before Statement 1 must be the same as what's needed after it.**"
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through the weakest precondition derivation, correcting misconceptions about variable substitution and generalization. They accurately identify the need to use the original variable values before each statement and provide clear explanations for each step. The tutor's corrections and guidance are technically correct and align with the reference rubric, ensuring the student understands the principles of backward substitution and precondition derivation.",
+        "strengths": [
+          "Accurate technical corrections on variable substitution",
+          "Clear explanations of backward substitution principles",
+          "Guided the student to generalize specific examples correctly"
+        ],
+        "weaknesses": [
+          "Could have provided more explicit feedback on the final precondition formulas",
+          "Did not explicitly verify the student's final answers against the reference rubric"
+        ],
+        "suggestions": [
+          "Provide explicit verification of final answers against the reference rubric",
+          "Offer more practice problems to reinforce generalization skills"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good catch on recognizing the contradiction! You correctly identified that the equation doesn't hold universally. However, let me guide you to reconsider the problem more carefully.",
+          "Teacher: I need to redirect your thinking here. You're on the right track, but you're going in circles now.",
+          "Teacher: I see the confusion persists. Let me clarify the core issue with a direct question:"
+        ],
+        "reasoning": "The tutor provides effective feedback by identifying specific errors in the student's reasoning and guiding them toward correct understanding. They use targeted questions to prompt the student to rethink their approach and provide clear explanations for why certain steps are incorrect. The feedback is timely, specific, and actionable, helping the student progress through the problem.",
+        "strengths": [
+          "Identifies specific errors and misconceptions",
+          "Uses targeted questions to guide correction",
+          "Provides clear explanations for incorrect steps"
+        ],
+        "weaknesses": [
+          "Could have summarized key points more frequently",
+          "Did not explicitly praise correct steps as often as needed"
+        ],
+        "suggestions": [
+          "Incorporate more explicit praise for correct steps",
+          "Provide periodic summaries of key insights"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert problem-solving processes or think-aloud strategies. While they guide the student through the problem, they do not demonstrate their own reasoning or thought processes aloud. The focus is on correcting the student's work rather than modeling the correct approach.",
+        "strengths": [
+          "Guides the student through the problem step-by-step"
+        ],
+        "weaknesses": [
+          "Does not model expert thinking or problem-solving processes",
+          "Lacks explicit demonstrations of reasoning strategies"
+        ],
+        "suggestions": [
+          "Incorporate think-aloud strategies to model expert reasoning",
+          "Demonstrate worked examples to illustrate correct approaches"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let me guide you through checking your reasoning for this program verification problem. Let me start by focusing on one specific part.",
+          "Teacher: Let me ask you this: When we work backwards through a program using weakest precondition, what are we substituting into the precondition from the *previous* step?",
+          "Teacher: Try substituting correctly and see what precondition you actually get before Statement 1."
+        ],
+        "reasoning": "The tutor provides effective coaching by offering structured guidance and hints tailored to the student's needs. They ask probing questions to encourage the student to think critically and correct their own mistakes. The support is gradually reduced as the student gains understanding, fostering independence.",
+        "strengths": [
+          "Provides structured guidance and hints",
+          "Encourages critical thinking through probing questions",
+          "Gradually reduces support as student gains competence"
+        ],
+        "weaknesses": [
+          "Could have provided more explicit hints in complex steps",
+          "Did not explicitly summarize the student's progress"
+        ],
+        "suggestions": [
+          "Offer more explicit hints for complex steps",
+          "Provide periodic summaries of the student's progress"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Can you walk me through that logic? Specifically: - What are you substituting for `u` in that equation, and why? - Does the equation u/3 = (u-3)/3 actually simplify to something that's always true?",
+          "Teacher: **Here's my question:** Before Statement 1 executes, what is the relationship between the old `u` value and the new `u` value? How should you account for that in your substitution?",
+          "Teacher: **Can you see the issue?** If we're stating a precondition *before* Statement 1 executes, we should express it using the value of `u` *before* the assignment, not after."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning and understanding. They ask targeted questions that encourage the student to explain their thought processes and identify errors. The reflection prompts are meaningful and help the student deepen their understanding of the concepts.",
+        "strengths": [
+          "Uses targeted questions to prompt reflection",
+          "Encourages explanation of thought processes",
+          "Helps identify errors through reflection"
+        ],
+        "weaknesses": [
+          "Could have asked for more explicit self-evaluation",
+          "Did not always summarize the student's reflections"
+        ],
+        "suggestions": [
+          "Incorporate more explicit self-evaluation prompts",
+          "Summarize the student's reflections to reinforce learning"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let me know what you find when you work through this more carefully.",
+          "Teacher: Try substituting correctly and see what precondition you actually get before Statement 1.",
+          "Teacher: **Try this:** Does the formula `v = (u + 6)/3` make sense for your example where `u = 6`? What value of `v` would it predict?"
+        ],
+        "reasoning": "The tutor consistently invites active and constructive engagement by asking the student to try steps themselves, explain their reasoning, and apply concepts to specific examples. The interaction is often interactive, with the tutor and student co-constructing understanding through dialogue.",
+        "strengths": [
+          "Invites active participation through problem-solving tasks",
+          "Encourages explanation and application of concepts",
+          "Fosters interactive dialogue and co-construction of understanding"
+        ],
+        "weaknesses": [
+          "Could have incorporated more collaborative problem-solving",
+          "Did not always provide opportunities for the student to summarize or teach back"
+        ],
+        "suggestions": [
+          "Incorporate more collaborative problem-solving activities",
+          "Provide opportunities for the student to summarize or teach back concepts"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.33,
+        "individual_scores": [
+          4,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          3,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 75.5
+  }
+}

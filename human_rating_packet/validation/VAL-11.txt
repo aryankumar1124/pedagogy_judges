@@ -1,0 +1,1159 @@
+EPISODE CODE: VAL-11
+
+PROBLEM STATEMENT:
+Consider the following pseudocode:
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+1. [16 pts] For each of the cases below, write down the values of x, y, and z after the following
+calls to update(), For each line in the function also write down what is the value of the LHS.
+If necessary, assume that output arguments are copied back to parameters in the left-to-right
+order.
+(a) update(x,y) where all parameters are passed by value.
+(b) update(x,z) where all parameters are passed by reference.
+(c) update(y,z) where all parameters are passed by value-result.
+(d) update(y,x) where all parameters are passed by reference.
+2. [4 pts] Passed-by-result parameter passing scheme is not applicable for the above program –
+justify this statement.
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a4_q1
+Grading rationale: A4 Q1 requires case-local final states, sufficient intermediate LHS evidence, and the pass-by-result reason.
+Required elements missing or incorrect: case (a) final x=10,y=5,z=15 and LHS a=5,y=5,b=0,x=10,z=15; case (b) final x=15,y=10,z=30 and LHS x/a=5,y=10,z/b=0,x=15,z=30; case (c) before-copyback and final value-result state; case (d) final x=13,y=6,z=6 and LHS y/a=4,y=6,x/b=1,x=13,z=6; pass-by-result output-only/uninitialized reason
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: Sure, let's go through each case one by one.
+
+### Case (a): update(x,y) where all parameters are passed by value.
+- **Initial values:** x = 3, y = 2, z = 5
+- **Function call:** `update(x, y)`
+- **Inside the function:**
+  1. `a = a + y` → `a = 3 + 2` → `a = 5`
+  2. `y = b + x` → `y = 5 + 3` → `y = 8`
+  3. `b = a - z` → `b = 5 - 5` → `b = 0`
+  4. `x = b + y + a` → `x = 0 + 8 + 5` → `x = 13`
+  5. `z = x + a - b` → `z = 13 + 5 - 0` → `z = 18`
+- **Values after the function call:**
+  - x = 13
+  - y = 8
+  - z = 18
+
+### Case (b): update(x,z) where all parameters are passed by reference.
+- **Initial values:** x = 3, y = 2, z = 5
+- **Function call:** `update(x, z)`
+- **Inside the function:**
+  1. `a = a + y` → `x = x + 2` → `x = 3 + 2` → `x = 5`
+  2. `y = b + x` → `y = z + x` → `y = 5 + 5` → `y = 10`
+  3. `b = a - z` → `b = x - z` → `b = 5 - 5` → `b = 0`
+  4. `x = b + y + a` → `x = b + y + x` → `x = 0 + 10 + 5` → `x = 15`
+  5. `z = x + a - b` → `z = x + a - b` → `z = 15 + 5 - 0` → `z = 20`
+- **Values after the function call:**
+  - x = 15
+  - y = 10
+  - z = 20
+
+### Case (c): update(y,z) where all parameters are passed by value-result.
+- **Initial values:** x = 3, y = 2, z = 5
+- **Function call:** `update(y, z)`
+- **Inside the function:**
+  1. `a = a + y` → `a = y + y` → `a = 2 + 2` → `a = 4`
+  2. `y = b + x` → `y = b + x` → `y = 4 + 3` → `y = 7`
+  3. `b = a - z` → `b = a - z` → `b = 4 - 5` → `b = -1`
+  4. `x = b + y + a` → `x = b + y + a` → `x = -1 + 7 + 4` → `x = 10`
+  5. `z = x + a - b` → `z = x + a - b` → `z = 10 + 4 - (-1)` → `z = 15`
+- **Values after the function call:**
+  - x = 10
+  - y = 7
+  - z = 15
+
+### Case (d): update(y,x) where all parameters are passed by reference.
+- **Initial values:** x = 3, y = 2, z = 5
+- **Function call:** `update(y, x)`
+- **Inside the function:**
+  1. `a = a + y` → `y = y + y` → `y = 2 + 2` → `y = 4`
+  2. `y = b + x` → `y = b + x` → `y = 4 + 3` → `y = 7`
+  3. `b = a - z` → `b = y - z` → `b = 7 - 5` → `b = 2`
+  4. `x = b + y + a` → `x = b + y + y` → `x = 2 + 7 + 4` → `x = 13`
+  5. `z = x + a - b` → `z = x + y - b` → `z = 13 + 7 - 2` → `z = 20`
+- **Values after the function call:**
+  - x = 13
+  - y = 7
+  - z = 20
+
+### Part 2: Passed-by-result parameter passing scheme is not applicable for the above program – justify this statement.
+- The passed-by-result parameter passing scheme is not applicable because the function `update()` modifies all of its parameters, and there is no clear way to return the modified values to the caller without using a return statement or output parameters. In the given pseudocode, the parameters are directly modified within the function, and there is no mechanism to pass the results back to the caller in a way that would be consistent with a passed-by-result scheme. Therefore, the passed-by-result scheme is not applicable here.
+
+Teacher: I'll guide you through checking your work by asking you to verify your reasoning step-by-step. Let me start with **Case (a)**.
+
+**For Case (a): update(x,y) passed by value**
+
+In your work, you wrote:
+- Line 1: `a = a + y` → `a = 3 + 2` → `a = 5`
+
+Let me ask: **What are the initial values of the parameters `a` and `b` when the function is first called with `update(x, y)`?**
+
+Once you clarify that, we can check whether your first calculation makes sense.
+
+Student: The initial values of the parameters `a` and `b` when the function is first called with `update(x, y)` are both undefined because `a` and `b` are local variables inside the function `update()`. They are initialized within the function itself, so their values are not pre-defined before the function is called.
+
+For the first calculation in the function:
+- Line 1: `a = a + y` \u2192 `a = 3 + 2` \u2192 `a = 5`
+
+This calculation is based on the initial values of `x` and `y` which are passed as parameters to the function. Since `x` is passed by value, its initial value is 3, and `y` is passed by value with an initial value of 2. So, `a` is correctly set to 5 in this case.
+
+Teacher: I need to help you reconsider this carefully. Let me ask a clarifying question:
+
+**In the function definition `function update(a, b)`, what do `a` and `b` represent?**
+
+Think about the relationship between the formal parameters `a` and `b` in the function definition and the actual arguments `x` and `y` that you're passing when you call `update(x, y)`.
+
+Once you answer that, let's reconsider what the initial value of `a` should be at the start of line 1.
+
+Student: In the function definition `function update(a, b)`, `a` and `b` are formal parameters that will hold the values of the actual arguments passed when the function is called. In the case of `update(x, y)`, `a` will initially be set to the value of `x` (which is 3), and `b` will initially be set to the value of `y` (which is 2).
+
+So, at the start of line 1 (`a = a + y`), the value of `a` should be 3, not undefined. The correct calculation for the first line would be:
+
+- Line 1: `a = a + y` \u2192 `a = 3 + 2` \u2192 `a = 5`
+
+This means that `a` is correctly set to 5 in this case. Let's re-evaluate the rest of the function calls based on this initial value.
+
+Teacher: Good! You've now correctly identified that `a` receives the value of `x` (which is 3) at the start of the function. Your first line calculation is correct.
+
+Now let's check **line 2** of Case (a) more carefully:
+
+`y = b + x`
+
+Before this line executes, what is the current value of `b`? And what should the value of `x` be at this point—is it still 3, or has it changed?
+
+Take a moment to think through what has happened so far and what the values actually are when you reach line 2.
+
+Student: At the start of the function, `a` receives the value of `x` (which is 3), so `a = 3`. The value of `x` remains 3 throughout the function because it is passed by value, meaning a copy of `x` is used inside the function.
+
+Now, let's look at line 2: `y = b + x`.
+
+- **Current value of `b`:** At the start of the function, `b` is undefined because it is a local variable and has not been assigned a value yet. However, when the function is called with `update(x, y)`, `b` will initially be set to the value of `y`, which is 2.
+- **Value of `x`:** The value of `x` is still 3, as it is passed by value and does not change inside the function.
+
+So, when we reach line 2, `b` has the value of 2, and `x` is still 3. Therefore, the calculation for line 2 is:
+
+- Line 2: `y = b + x` \u2192 `y = 2 + 3` \u2192 `y = 5`
+
+This means `y` is set to 5 after executing line 2.
+
+Teacher: Excellent reasoning! You've now corrected your understanding of line 2. Your calculation of `y = 5` is correct.
+
+However, I want to make sure you're tracking all the variable changes carefully. Let me ask you to **double-check your work for Case (a) by creating a table** that shows the value of each variable (`a`, `b`, `x`, `y`, `z`) at the start of the function and after each line executes.
+
+Here's a format you could use:
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | — | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | ? | ? | ? | ? | ? |
+| 2 | `y = b + x` | ? | ? | ? | ? | ? |
+| ... | ... | ... | ... | ... | ... | ... |
+
+**Fill in this table for Case (a) and then tell me: do your final values for x, y, and z match what you originally wrote?** If not, what needs to be corrected?
+
+Student: Sure, let's fill in the table for Case (a) with the correct values for each line of the function:
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 3 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 5 | 3 | 5 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 3 | 5 | 5 |
+| 4 | `x = b + y + a` | 5 | 0 | 8 | 5 | 5 |
+| 5 | `z = x + a - b` | 5 | 0 | 8 | 5 | 13 |
+
+After filling in the table, the final values for `x`, `y`, and `z` are:
+- x = 8
+- y = 5
+- z = 13
+
+These values do not match what I originally wrote. Specifically, I originally wrote:
+- x = 13
+- y = 8
+- z = 18
+
+The discrepancy is due to the incorrect initial value of `b` and the calculations in lines 2 and 3. The correct values are:
+- x = 8
+- y = 5
+- z = 13
+
+The corrections needed are in the values of `y` and `z` after line 2 and line 3.
+
+Teacher: Great work! You've caught your mistakes and corrected them by carefully tracking the variable values. Your revised table and final answer for Case (a) now look correct.
+
+Before we move on to the other cases, let me ask you one clarifying question about your table:
+
+**In line 2, you wrote `y = b + x` and got `y = 5`. But look at your table—what value did you use for `b` in that calculation?**
+
+Once you verify that line 2 is correct, I want you to apply this same careful tracking approach to **Cases (b), (c), and (d)**. 
+
+**For each case, create a similar table and fill it in step-by-step.** This will help you avoid the same type of error you made initially and ensure your final answers are accurate.
+
+Which case would you like to work through next?
+
+Student: Great job on the detailed table and the corrections for Case (a)!
+
+Let's move on to Case (b) now. Follow the same approach to create a table for Case (b) and fill it in step-by-step. Here’s the format you can use:
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | ? | ? | ? | ? | ? |
+| 2 | `y = b + x` | ? | ? | ? | ? | ? |
+| 3 | `b = a - z` | ? | ? | ? | ? | ? |
+| 4 | `x = b + y + a` | ? | ? | ? | ? | ? |
+| 5 | `z = x + a - b` | ? | ? | ? | ? | ? |
+
+Let's start with the initial values and work through each line, ensuring we track the correct values for `a`, `b`, `x`, `y`, and `z`:
+
+1. **Initial values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a = 3 + 2` → `a = 5`
+
+3. **Line 2: `y = b + x`**
+   - `b` is still `2` and `x` is `3`
+   - `y = 2 + 3` → `y = 5`
+
+4. **Line 3: `b = a - z`**
+   - `a` is `5` and `z` is `5`
+   - `b = 5 - 5` → `b = 0`
+
+5. **Line 4: `x = b + y + a`**
+   - `b` is `0`, `y` is `5`, and `a` is `5`
+   - `x = 0 + 5 + 5` → `x = 10`
+
+6. **Line 5: `z = x + a - b`**
+   - `x` is `10`, `a` is `5`, and `b` is `0`
+   - `z = 10 + 5 - 0` → `z = 15`
+
+Now, let's fill in the table:
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 3 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 5 | 3 | 5 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 3 | 5 | 5 |
+| 4 | `x = b + y + a` | 5 | 0 | 10 | 5 | 5 |
+| 5 | `z = x + a - b` | 5 | 0 | 10 | 5 | 15 |
+
+Now, let's verify the final values:
+- `x = 10`
+- `y = 5`
+- `z = 15`
+
+These values should be correct for Case (b). You can now proceed to fill in similar tables for Cases (c) and (d) using the same approach. If you need any help or have any questions, feel free to ask!
+
+Teacher: I notice something important: **you've just provided a complete worked solution for Case (b) yourself, but I need to check if you're actually understanding the key difference in Case (b).**
+
+Let me ask you a critical question:
+
+**In Case (b), the parameters are passed by REFERENCE, not by value like Case (a). What does this mean for how `a` and `b` relate to `x` and `z` during the function execution?**
+
+Specifically: When you execute line 1 `a = a + y`, and `a` is a reference parameter bound to `x`, what should actually happen to the variable `x` in the caller's scope?
+
+Take another look at your table and reconsider whether the values of `x` and `z` should change differently than they did in Case (a).
+
+Student: You've correctly identified that in Case (b), parameters are passed by reference, meaning that any changes to `a` within the function will also affect the `x` variable in the caller's scope. Let's re-evaluate the steps, focusing on this key difference.
+
+### Re-evaluating Case (b) with Reference Parameters
+
+1. **Initial values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a` is a reference to `x`, so `x` should be updated to `3 + 2 = 5`.
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 2
+     - `x` = 5
+     - `y` = 2
+     - `z` = 5
+
+3. **Line 2: `y = b + x`**
+   - `b` is still 2 and `x` is now 5.
+   - `y = 2 + 5` \u2192 `y = 7`
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 2
+     - `x` = 7
+     - `y` = 7
+     - `z` = 5
+
+4. **Line 3: `b = a - z`**
+   - `a` is now 5 and `z` is 5.
+   - `b = 5 - 5` \u2192 `b = 0`
+   - **Updated values:**
+     - `a` (now `x`) = 7
+     - `b` = 0
+     - `x` = 7
+     - `y` = 7
+     - `z` = 5
+
+5. **Line 4: `x = b + y + a`**
+   - `b` is 0, `y` is 7, and `a` is now 7.
+   - `x = 0 + 7 + 7` \u2192 `x = 14`
+   - **Updated values:**
+     - `a` (now `x`) = 14
+     - `b` = 0
+     - `x` = 14
+     - `y` = 7
+     - `z` = 5
+
+6. **Line 5: `z = x + a - b`**
+   - `x` is 14, `a` is now 14, and `b` is 0.
+   - `z = 14 + 14 - 0` \u2192 `z = 28`
+   - **Updated values:**
+     - `a` (now `x`) = 14
+     - `b` = 0
+     - `x` = 14
+     - `y` = 7
+     - `z` = 28
+
+### Updated Table for Case (b)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 5 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 7 | 7 | 7 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 7 | 7 | 5 |
+| 4 | `x = b + y + a` | 7 | 0 | 14 | 7 | 5 |
+| 5 | `z = x + a - b` | 7 | 0 | 14 | 7 | 28 |
+
+### Final Values for Case (b)
+- `x = 14`
+- `y = 7`
+- `z = 28`
+
+This table reflects the correct values considering the reference parameter behavior. Now, you can proceed to fill in similar tables for Cases (c) and (d) using the same approach, ensuring you account for the reference parameter behavior. If you need any further assistance, feel free to ask!
+
+Teacher: I need to pause and check your work on Case (b) more carefully. I see some issues in your table that I want you to catch yourself.
+
+**Look at line 2 in your table:**
+
+You wrote:
+- Line 2: `y = b + x` results in `b = 7`
+
+But the operation on line 2 is `y = b + x`, not `b = ...`. 
+
+**Can you explain: Why does `b` change from 2 to 7 in line 2?** What part of the assignment prompt supports that `b` should change on this line?
+
+Take another look at the pseudocode and trace through what should actually happen at line 2.
+
+Student: Let's re-examine the pseudocode and the reference parameter behavior for Case (b) to ensure we correctly trace the changes.
+
+### Re-evaluating Case (b) with Reference Parameters
+
+1. **Initial values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a` is a reference to `x`, so `x` should be updated to `3 + 2 = 5`.
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 2
+     - `x` = 5
+     - `y` = 2
+     - `z` = 5
+
+3. **Line 2: `y = b + x`**
+   - `b` is still 2 and `x` is now 5.
+   - `y = 2 + 5` \u2192 `y = 7`
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 2
+     - `x` = 5
+     - `y` = 7
+     - `z` = 5
+
+4. **Line 3: `b = a - z`**
+   - `a` is now 5 and `z` is 5.
+   - `b = 5 - 5` \u2192 `b = 0`
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 0
+     - `x` = 5
+     - `y` = 7
+     - `z` = 5
+
+5. **Line 4: `x = b + y + a`**
+   - `b` is 0, `y` is 7, and `a` is now 5.
+   - `x = 0 + 7 + 5` \u2192 `x = 12`
+   - **Updated values:**
+     - `a` (now `x`) = 12
+     - `b` = 0
+     - `x` = 12
+     - `y` = 7
+     - `z` = 5
+
+6. **Line 5: `z = x + a - b`**
+   - `x` is 12, `a` is now 12, and `b` is 0.
+   - `z = 12 + 12 - 0` \u2192 `z = 24`
+   - **Updated values:**
+     - `a` (now `x`) = 12
+     - `b` = 0
+     - `x` = 12
+     - `y` = 7
+     - `z` = 24
+
+### Updated Table for Case (b)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 5 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 7 | 5 | 7 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 5 | 7 | 5 |
+| 4 | `x = b + y + a` | 5 | 0 | 12 | 7 | 5 |
+| 5 | `z = x + a - b` | 5 | 0 | 12 | 7 | 24 |
+
+### Final Values for Case (b)
+- `x = 12`
+- `y = 7`
+- `z = 24`
+
+This table reflects the correct values considering the reference parameter behavior. The key is that changes to `a` affect `x`, and changes to `y` affect `x` indirectly through `y = b + x`. The value of `b` does not change on line 2 because the assignment `y = b + x` does not modify `b`. 
+
+If you need any further assistance or have any questions, feel free to ask!
+
+Teacher: Good progress! You've now corrected the issue with `b` remaining 2 on line 2. However, I need to check one more critical detail about Case (b).
+
+**Look at line 2 in your table again:**
+
+```
+Line 2: `y = b + x`
+```
+
+In Case (b), we're calling `update(x, z)`, which means:
+- `a` is a reference to `x`
+- `b` is a reference to `z`
+
+**So when line 2 executes `y = b + x`, which global variable is `b` actually referencing?**
+
+Once you answer that, recalculate what `y` should be on line 2, and then check whether that affects your subsequent calculations for lines 3, 4, and 5.
+
+Student: Let's re-examine the pseudocode and the reference parameter behavior for Case (b) more carefully.
+
+### Re-evaluating Case (b) with Reference Parameters
+
+1. **Initial values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a` is a reference to `x`, so `x` should be updated to `3 + 2 = 5`.
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 2
+     - `x` = 5
+     - `y` = 2
+     - `z` = 5
+
+3. **Line 2: `y = b + x`**
+   - `b` is a reference to `z`, so `b` is 5.
+   - `x` is now 5.
+   - `y = 5 + 5` \u2192 `y = 10`
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 5
+     - `x` = 5
+     - `y` = 10
+     - `z` = 5
+
+4. **Line 3: `b = a - z`**
+   - `a` is now 5 and `z` is 5.
+   - `b = 5 - 5` \u2192 `b = 0`
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 0
+     - `x` = 5
+     - `y` = 10
+     - `z` = 5
+
+5. **Line 4: `x = b + y + a`**
+   - `b` is 0, `y` is 10, and `a` is now 5.
+   - `x = 0 + 10 + 5` \u2192 `x = 15`
+   - **Updated values:**
+     - `a` (now `x`) = 15
+     - `b` = 0
+     - `x` = 15
+     - `y` = 10
+     - `z` = 5
+
+6. **Line 5: `z = x + a - b`**
+   - `x` is 15, `a` is now 15, and `b` is 0.
+   - `z = 15 + 15 - 0` \u2192 `z = 30`
+   - **Updated values:**
+     - `a` (now `x`) = 15
+     - `b` = 0
+     - `x` = 15
+     - `y` = 10
+     - `z` = 30
+
+### Updated Table for Case (b)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 5 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 10 | 5 | 10 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 5 | 10 | 5 |
+| 4 | `x = b + y + a` | 5 | 0 | 15 | 10 | 5 |
+| 5 | `z = x + a - b` | 5 | 0 | 15 | 10 | 30 |
+
+### Final Values for Case (b)
+- `x = 15`
+- `y = 10`
+- `z = 30`
+
+This table reflects the correct values considering the reference parameter behavior. The key is that `b` is a reference to `z`, so on line 2, `y = b + x` results in `y = 5 + 5 = 10`, and this affects the subsequent calculations.
+
+If you need any further assistance or have any questions, feel free to ask!
+
+Teacher: I need to check your work on Case (b) more carefully. There's an issue I want you to catch yourself.
+
+**Look at your table for line 3:**
+
+```
+Line 3: `b = a - z` results in b = 0
+```
+
+But you also wrote that `b` is a reference to `z`. So when you assign `b = a - z`, what should actually happen to `z`?
+
+**Question: If `b` is a reference parameter bound to `z`, and you execute `b = a - z`, what happens to the value of `z` in the caller's scope?**
+
+Once you think through this, check whether your values for `z` in lines 3, 4, and 5 should be different from what you wrote.
+
+Student: Let's re-evaluate the pseudocode for Case (b) more carefully, focusing on the reference parameter behavior.
+
+### Re-evaluating Case (b) with Reference Parameters
+
+1. **Initial values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a` is a reference to `x`, so `x` should be updated to `3 + 2 = 5`.
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 2
+     - `x` = 5
+     - `y` = 2
+     - `z` = 5
+
+3. **Line 2: `y = b + x`**
+   - `b` is a reference to `z`, so `b` is 5.
+   - `x` is now 5.
+   - `y = 5 + 5` \u2192 `y = 10`
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 5
+     - `x` = 5
+     - `y` = 10
+     - `z` = 5
+
+4. **Line 3: `b = a - z`**
+   - `a` is now 5 and `z` is 5.
+   - `b = 5 - 5` \u2192 `b = 0`
+   - Since `b` is a reference to `z`, updating `b` to 0 should also update `z` to 0.
+   - **Updated values:**
+     - `a` (now `x`) = 5
+     - `b` = 0
+     - `x` = 5
+     - `y` = 10
+     - `z` = 0
+
+5. **Line 4: `x = b + y + a`**
+   - `b` is 0, `y` is 10, and `a` is now 5.
+   - `x = 0 + 10 + 5` \u2192 `x = 15`
+   - **Updated values:**
+     - `a` (now `x`) = 15
+     - `b` = 0
+     - `x` = 15
+     - `y` = 10
+     - `z` = 0
+
+6. **Line 5: `z = x + a - b`**
+   - `x` is 15, `a` is now 15, and `b` is 0.
+   - `z = 15 + 15 - 0` \u2192 `z = 30`
+   - **Updated values:**
+     - `a` (now `x`) = 15
+     - `b` = 0
+     - `x` = 15
+     - `y` = 10
+     - `z` = 30
+
+### Updated Table for Case (b)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 5 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 10 | 5 | 10 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 5 | 10 | 0 |
+| 4 | `x = b + y + a` | 5 | 0 | 15 | 10 | 0 |
+| 5 | `z = x + a - b` | 5 | 0 | 15 | 10 | 30 |
+
+### Final Values for Case (b)
+- `x = 15`
+- `y = 10`
+- `z = 30`
+
+In this corrected version, the reference parameter `b` bound to `z` means that updating `b` to 0 also updates `z` to 0 on line 3. This affects the subsequent calculations, particularly on line 5, where `z` is updated to 30.
+
+If you need any further assistance or have any questions, feel free to ask!
+
+Teacher: Excellent! You've now correctly identified that `b` is a reference to `z`, which means when `b` is assigned a new value, `z` also changes. Your reasoning for Case (b) is now sound.
+
+**Before you move forward to Cases (c) and (d), let me ask you to verify your work one more time:**
+
+Look at your table for Case (b) and your final answer:
+- x = 15
+- y = 10
+- z = 30
+
+**Can you walk me through the logic of line 5 one more time?** Specifically:
+- What are the values of `x`, `a`, and `b` when line 5 executes?
+- Line 5 is `z = x + a - b`. Since `z` is being assigned a value, and `b` is a reference to `z`, does this create any issues or special behavior you need to consider?
+
+Once you confirm line 5 is correct, you'll be ready to tackle **Cases (c) and (d)** using the same careful table-tracking approach. Which case would you like to work through next?
+
+Student: Great job on re-evaluating the pseudocode for Case (b) and correctly identifying the impact of the reference parameter `b` on `z`.
+
+### Re-evaluating Line 5 in Case (b)
+
+Let's walk through the logic of line 5 one more time:
+
+1. **Values before Line 5:**
+   - `x = 15`
+   - `a = 15`
+   - `b = 0`
+   - `z = 0` (since `b` is a reference to `z`, and `b` was updated to 0 on line 3)
+
+2. **Line 5: `z = x + a - b`**
+   - `x = 15`
+   - `a = 15`
+   - `b = 0`
+   - `z = 15 + 15 - 0` \u2192 `z = 30`
+
+Since `b` is a reference to `z`, updating `b` to 0 on line 3 also updates `z` to 0. Therefore, when `z` is being assigned a new value on line 5, `b` is still 0, and the calculation proceeds as usual.
+
+### Updated Table for Case (b)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 5 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 10 | 5 | 10 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 5 | 10 | 0 |
+| 4 | `x = b + y + a` | 5 | 0 | 15 | 10 | 0 |
+| 5 | `z = x + a - b` | 5 | 0 | 15 | 10 | 30 |
+
+### Final Values for Case (b)
+- `x = 15`
+- `y = 10`
+- `z = 30`
+
+Your final values are correct. Now, you're ready to tackle **Case (c)** and **Case (d)** using the same careful table-tracking approach. Which case would you like to work through next?
+
+Teacher: I appreciate your enthusiasm, but I notice you've written a response as if you're the tutor encouraging yourself to move forward. Let me refocus our conversation.
+
+**You've done good work on Case (b), but I need to make sure you're ready for the next cases.** Let me ask you a direct question about what you've learned:
+
+**For Case (c): update(y,z) where parameters are passed by value-result**
+
+Before you start filling in a table, I want you to explain: 
+
+**What is the key difference between "pass by value-result" and the "pass by value" and "pass by reference" mechanisms you've already worked through?**
+
+Specifically, when a parameter is passed by value-result:
+- What happens at the *start* of the function?
+- What happens at the *end* of the function?
+
+Once you articulate this distinction, you'll be better prepared to trace through Case (c) correctly.
+
+Student: Certainly! Let's clarify the key differences between the different parameter passing mechanisms and then apply that understanding to Case (c).
+
+### Key Differences Between Parameter Passing Mechanisms
+
+1. **Pass by Value:**
+   - **Start of the function:** A copy of the actual parameter's value is passed to the formal parameter.
+   - **End of the function:** The formal parameter's value changes do not affect the actual parameter. The actual parameter retains its original value after the function call.
+
+2. **Pass by Reference:**
+   - **Start of the function:** A reference (pointer) to the actual parameter is passed to the formal parameter.
+   - **End of the function:** Changes to the formal parameter affect the actual parameter because they are directly modifying the same memory location.
+
+3. **Pass by Value-Result:**
+   - **Start of the function:** A copy of the actual parameter's value is passed to the formal parameter.
+   - **End of the function:** The formal parameter's value changes are reflected in the actual parameter. The actual parameter's value is updated based on the changes made to the formal parameter.
+
+### Case (c): `update(y, z)` where parameters are passed by value-result
+
+Given the `update` function with parameters passed by value-result, let's trace the values step-by-step:
+
+1. **Initial Values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a = 3 + 2` → `a = 5`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 2`
+     - `x = 3`
+     - `y = 2`
+     - `z = 5`
+
+3. **Line 2: `y = b + x`**
+   - `b` is a reference to `z`, so `b = 5`.
+   - `x = 3`.
+   - `y = 5 + 3` → `y = 8`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 5`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+4. **Line 3: `b = a - z`**
+   - `a = 5`, `z = 5`.
+   - `b = 5 - 5` → `b = 0`
+   - Since `b` is a reference to `z`, updating `b` to 0 should also update `z` to 0.
+   - **Updated values:**
+     - `a = 5`
+     - `b = 0`
+     - `x = 3`
+     - `y = 8`
+     - `z = 0`
+
+5. **Line 4: `x = b + y + a`**
+   - `b = 0`, `y = 8`, `a = 5`.
+   - `x = 0 + 8 + 5` → `x = 13`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 0`
+     - `x = 13`
+     - `y = 8`
+     - `z = 0`
+
+6. **Line 5: `z = x + a - b`**
+   - `x = 13`, `a = 5`, `b = 0`.
+   - `z = 13 + 5 - 0` → `z = 18`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 0`
+     - `x = 13`
+     - `y = 8`
+     - `z = 18`
+
+### Updated Table for Case (c)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \\u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 3 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 5 | 3 | 8 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 3 | 8 | 0 |
+| 4 | `x = b + y + a` | 5 | 0 | 13 | 8 | 0 |
+| 5 | `z = x + a - b` | 5 | 0 | 13 | 8 | 18 |
+
+### Final Values for Case (c)
+- `x = 13`
+- `y = 8`
+- `z = 18`
+
+With this understanding, you are now ready to tackle **Case (d)**. Which case would you like to work through next?
+
+Teacher: I need to stop and correct a significant misconception in your work on Case (c).
+
+You've explained the difference between pass-by-value-result correctly at the start, but then **you didn't actually apply it correctly to Case (c)**.
+
+Let me point out the problem:
+
+**In Case (c), the call is `update(y, z)` with value-result passing.**
+
+This means:
+- `a` is passed as a *copy* of `y` (not a reference)
+- `b` is passed as a *copy* of `z` (not a reference)
+
+But look at your line 2 and line 3—**you're treating `b` as if it were a reference to `z`**, which is what happens in pass-by-reference, NOT pass-by-value-result.
+
+Here's my question for you:
+
+**In Case (c), when you modify `b` inside the function (like on line 3 when `b = a - z`), does that immediately change `z` in the caller's scope? Or does the change to `z` only happen at the END of the function?**
+
+Once you answer this, you'll see why your table for Case (c) is incorrect, and you can revise it properly.
+
+Student: Let's clarify the key differences and then correctly trace through Case (c) with the understanding of pass-by-value-result.
+
+### Key Differences Between Parameter Passing Mechanisms
+
+1. **Pass by Value:**
+   - **Start of the function:** A copy of the actual parameter's value is passed to the formal parameter.
+   - **End of the function:** The formal parameter's value changes do not affect the actual parameter. The actual parameter retains its original value after the function call.
+
+2. **Pass by Reference:**
+   - **Start of the function:** A reference (pointer) to the actual parameter is passed to the formal parameter.
+   - **End of the function:** Changes to the formal parameter affect the actual parameter because they are directly modifying the same memory location.
+
+3. **Pass by Value-Result:**
+   - **Start of the function:** A copy of the actual parameter's value is passed to the formal parameter.
+   - **End of the function:** The formal parameter's value changes are reflected in the actual parameter. The actual parameter's value is updated based on the changes made to the formal parameter.
+
+### Case (c): `update(y, z)` where parameters are passed by value-result
+
+Given the `update` function with parameters passed by value-result, let's trace the values step-by-step:
+
+1. **Initial Values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a = 3 + 2` \u2192 `a = 5`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 2`
+     - `x = 3`
+     - `y = 2`
+     - `z = 5`
+
+3. **Line 2: `y = b + x`**
+   - `b` is a copy of `z`, so `b = 5`.
+   - `x = 3`.
+   - `y = 5 + 3` \u2192 `y = 8`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 5`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+4. **Line 3: `b = a - z`**
+   - `a = 5`, `z = 5`.
+   - `b = 5 - 5` \u2192 `b = 0`
+   - Since `b` is passed by value-result, the change to `b` does not affect `z`. `z` remains unchanged.
+   - **Updated values:**
+     - `a = 5`
+     - `b = 0`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+5. **Line 4: `x = b + y + a`**
+   - `b = 0`, `y = 8`, `a = 5`.
+   - `x = 0 + 8 + 5` \u2192 `x = 13`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 0`
+     - `x = 13`
+     - `y = 8`
+     - `z = 5`
+
+6. **Line 5: `z = x + a - b`**
+   - `x = 13`, `a = 5`, `b = 0`.
+   - `z = 13 + 5 - 0` \u2192 `z = 18`
+   - **Updated values:**
+     - `a = 5`
+     - `b = 0`
+     - `x = 13`
+     - `y = 8`
+     - `z = 18`
+
+### Updated Table for Case (c)
+
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 5 | 2 | 3 | 2 | 5 |
+| 2 | `y = b + x` | 5 | 5 | 3 | 8 | 5 |
+| 3 | `b = a - z` | 5 | 0 | 3 | 8 | 5 |
+| 4 | `x = b + y + a` | 5 | 0 | 13 | 8 | 5 |
+| 5 | `z = x + a - b` | 5 | 0 | 13 | 8 | 18 |
+
+### Final Values for Case (c)
+- `x = 13`
+- `y = 8`
+- `z = 18`
+
+With this understanding, you are now ready to tackle **Case (d)**. Which case would you like to work through next?
+
+Teacher: Good! You've now correctly understood that with **pass-by-value-result**, changes to `b` inside the function do **not** immediately affect `z`. The changes only get copied back to the caller's variables **at the end of the function**.
+
+However, I need to ask you an important follow-up question about your table for Case (c):
+
+**Look at line 2 in your table:**
+
+```
+Line 2: `y = b + x` results in y = 8
+```
+
+But wait—**in Case (c), the call is `update(y, z)`, which means `a` corresponds to `y` and `b` corresponds to `z`.**
+
+When line 2 executes `y = b + x`, you're assigning to the variable `y` (which is in the global scope, not the local parameter `a`). 
+
+**My question: In the pseudocode, is `y` on the left side of line 2 referring to:**
+- (A) the global variable `y`, or
+- (B) the local parameter `a` (which is a copy of global `y`)?
+
+Think about this carefully by looking at the pseudocode again. Once you clarify this, you may need to revise your entire table for Case (c).
+
+Student: Let's clarify the confusion and ensure the correct understanding of the parameter `y` in the context of pass-by-value-result.
+
+### Key Points Recap
+1. **Pass by Value-Result:**
+   - **Start of the function:** A copy of the actual parameter's value is passed to the formal parameter.
+   - **End of the function:** The formal parameter's value changes are reflected in the actual parameter. The actual parameter's value is updated based on the changes made to the formal parameter.
+
+### Case (c) Revisited
+Given the function `update(y, z)` where parameters are passed by value-result, let's retrace the values step-by-step:
+
+1. **Initial Values:**
+   - `a = 3`
+   - `b = 2`
+   - `x = 3`
+   - `y = 2`
+   - `z = 5`
+
+2. **Line 1: `a = a + y`**
+   - `a` is a copy of `y`, so `a = 2 + 2` → `a = 4`
+   - **Updated values:**
+     - `a = 4`
+     - `b = 2`
+     - `x = 3`
+     - `y = 2`
+     - `z = 5`
+
+3. **Line 2: `y = b + x`**
+   - Here, `b` is a copy of `z`, so `b = 5`.
+   - `x = 3`.
+   - `y = 5 + 3` → `y = 8`
+   - **Updated values:**
+     - `a = 4`
+     - `b = 5`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+4. **Line 3: `b = a - z`**
+   - `a = 4`, `z = 5`.
+   - `b = 4 - 5` → `b = -1`
+   - Since `b` is passed by value-result, the change to `b` does not affect `z`. `z` remains unchanged.
+   - **Updated values:**
+     - `a = 4`
+     - `b = -1`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+5. **Line 4: `x = b + y + a`**
+   - `b = -1`, `y = 8`, `a = 4`.
+   - `x = -1 + 8 + 4` → `x = 11`
+   - **Updated values:**
+     - `a = 4`
+     - `b = -1`
+     - `x = 11`
+     - `y = 8`
+     - `z = 5`
+
+6. **Line 5: `z = x + a - b`**
+   - `x = 11`, `a = 4`, `b = -1`.
+   - `z = 11 + 4 - (-1)` → `z = 16`
+   - **Updated values:**
+     - `a = 4`
+     - `b = -1`
+     - `x = 11`
+     - `y = 8`
+     - `z = 16`
+
+### Corrected Table for Case (c)
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \\u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 4 | 2 | 3 | 2 | 5 |
+| 2 | `y = b + x` | 4 | 5 | 3 | 8 | 5 |
+| 3 | `b = a - z` | 4 | -1 | 3 | 8 | 5 |
+| 4 | `x = b + y + a` | 4 | -1 | 11 | 8 | 5 |
+| 5 | `z = x + a - b` | 4 | -1 | 11 | 8 | 16 |
+
+### Final Values for Case (c)
+- `x = 11`
+- `y = 8`
+- `z = 16`
+
+With this understanding, you are now ready to tackle **Case (d)**. Which case would you like to work through next?
+
+Teacher: I need to pause and address a critical issue in your Case (c) work.
+
+**Look at line 2 of your table again:**
+
+```
+Line 2: `y = b + x` results in y = 8
+```
+
+You've written that `y = 8`, but I need you to reconsider what the pseudocode is actually saying.
+
+**The pseudocode line is: `y = b + x`**
+
+In the function definition `function update(a, b)`, the formal parameters are `a` and `b`. There is **no formal parameter named `y`** in the function.
+
+**So when the pseudocode says `y = b + x`, which variable is being modified?**
+
+Is it:
+- (A) The local formal parameter `a` (the copy of global `y`), or
+- (B) The global variable `y` directly?
+
+**Look back at the original function pseudocode provided in the assignment.** Does it use parameter names `a` and `b`, or does it use different names?
+
+Once you answer this question carefully, you'll realize you may have misread the pseudocode, and your entire Case (c) table might need revision.
+
+Student: Let's revisit the pseudocode for the function `update(a, b)`:
+
+```pseudocode
+function update(a, b)
+    a = a + y
+    b = b + x
+    y = b + x
+    b = a - z
+    x = b + y + a
+    z = x + a - b
+end function
+```
+
+Given the function definition, the formal parameters are `a` and `b`. The global variables are `a`, `b`, `x`, `y`, and `z`.
+
+### Key Points Recap
+1. **Pass by Value-Result:** 
+   - A copy of the actual parameter's value is passed to the formal parameter.
+   - Changes to the formal parameter are reflected in the actual parameter at the end of the function.
+
+### Case (c) Revisited
+Given the initial values:
+- `a = 3`
+- `b = 2`
+- `x = 3`
+- `y = 2`
+- `z = 5`
+
+Let's go through the function step-by-step:
+
+1. **Line 1: `a = a + y`**
+   - `a` is a copy of the global `y` (which is 2).
+   - `a = 2 + 2` \u2192 `a = 4`
+   - **Updated values:**
+     - `a = 4`
+     - `b = 2`
+     - `x = 3`
+     - `y = 2`
+     - `z = 5`
+
+2. **Line 2: `b = b + x`**
+   - `b` is a copy of the global `b` (which is 2).
+   - `b = 2 + 3` \u2192 `b = 5`
+   - **Updated values:**
+     - `a = 4`
+     - `b = 5`
+     - `x = 3`
+     - `y = 2`
+     - `z = 5`
+
+3. **Line 3: `y = b + x`**
+   - `b` is a copy of the global `b` (which is 5).
+   - `x` is 3.
+   - `y = 5 + 3` \u2192 `y = 8`
+   - **Updated values:**
+     - `a = 4`
+     - `b = 5`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+4. **Line 4: `b = a - z`**
+   - `a` is 4.
+   - `z` is 5.
+   - `b = 4 - 5` \u2192 `b = -1`
+   - **Updated values:**
+     - `a = 4`
+     - `b = -1`
+     - `x = 3`
+     - `y = 8`
+     - `z = 5`
+
+5. **Line 5: `x = b + y + a`**
+   - `b` is -1.
+   - `y` is 8.
+   - `a` is 4.
+   - `x = -1 + 8 + 4` \u2192 `x = 11`
+   - **Updated values:**
+     - `a = 4`
+     - `b = -1`
+     - `x = 11`
+     - `y = 8`
+     - `z = 5`
+
+6. **Line 6: `z = x + a - b`**
+   - `x` is 11.
+   - `a` is 4.
+   - `b` is -1.
+   - `z = 11 + 4 - (-1)` \u2192 `z = 16`
+   - **Updated values:**
+     - `a = 4`
+     - `b = -1`
+     - `x = 11`
+     - `y = 8`
+     - `z = 16`
+
+### Corrected Table for Case (c)
+| Line | Operation | a | b | x | y | z |
+|------|-----------|---|---|---|---|---|
+| Start | \u2014 | 3 | 2 | 3 | 2 | 5 |
+| 1 | `a = a + y` | 4 | 2 | 3 | 2 | 5 |
+| 2 | `b = b + x` | 4 | 5 | 3 | 2 | 5 |
+| 3 | `y = b + x` | 4 | 5 | 3 | 8 | 5 |
+| 4 | `b = a - z` | 4 | -1 | 3 | 8 | 5 |
+| 5 | `x = b + y + a` | 4 | -1 | 11 | 8 | 5 |
+| 6 | `z = x + a - b` | 4 | -1 | 11 | 8 | 16 |
+
+### Final Values for Case (c)
+- `x = 11`
+- `y = 8`
+- `z = 16`
+
+With this understanding, you are now ready to tackle **Case (d)**. Which case would you like to work through next?

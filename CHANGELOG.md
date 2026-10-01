@@ -1,0 +1,117 @@
+# CHANGELOG — Pedagogy Judge Pipeline Remediation
+
+This documents every change made in response to the prof's Work 2 Remediation
+Guide, mapped to the specific issue it addresses.
+
+## Issue 1 — Rubric was confounded by student behavior
+**Changed:** `rubrics/pedagogy_rubric.py` — every factor definition rewritten so
+the unit of judgment is the TUTOR's behavior. Reflection changed from "students
+explain reasoning" to "the tutor elicits reflection." Engagement changed from
+scoring the student's ICAP activity level to scoring whether the tutor
+*structured opportunities* for that activity level.
+**Why:** Original wording measured student outcomes, not tutor behavior — the
+prof's own variance analysis found student-model identity explained ~84% of
+score variance vs ~1% for tutor provider.
+
+## Issue 2 — Judges had no problem statement or reference answer
+**Changed:** `utils/transcript_converter.py` — `get_episode_context()` now pulls
+the assignment `prompt` and a formatted reference block from the episode's
+`checker`/`checker_results` fields. `prompts/judge_prompt.py`'s
+`build_user_prompt()` now takes the full episode context (problem + reference +
+transcript) instead of raw transcript text alone.
+**Why:** Judges previously had no way to verify technical correctness. Verified
+working: a judge caught a real numeric discrepancy in a tutor's final answer by
+comparing against the reference.
+
+## Issue 3 — Whole conversations scored as one blob
+**Changed:** `utils/transcript_converter.py` — added `get_episode_context()` /
+`iter_episode_contexts()`, filtering strictly by each message's `episode_id` so
+no cross-episode leakage. `batch_run_v3.py` / `run_on_peer_data.py` now produce
+one record per episode (student model, tutor provider, repetition, question ID,
+tutor turn count), and mark `"N/A - no tutor behavior observed"` when
+`tutor_turn_count == 0` instead of forcing a score.
+**Why:** Each parent conversation covers 3 different assignment questions;
+scoring them as one number hid per-question differences in tutor behavior.
+Verified: message counts sum correctly to the raw total, no leakage between
+episodes for a spot-checked conversation.
+
+## Issue 4 — Judges sometimes evaluated the student instead of the tutor
+**Changed:** `prompts/judge_prompt.py` adds an explicit rule that
+PCK/Feedback/Modeling/Coaching must cite only Teacher-turn evidence.
+`judges/validation.py` (`validate_judge_output`) programmatically checks this:
+evidence for those factors is compared against the episode's Teacher-only text
+via a word-overlap heuristic (tolerant of paraphrasing, resistant to markdown
+formatting artifacts); if no Teacher-turn evidence is found, the factor fails
+validation and the judge is asked to retry.
+**Why:** An audit found 52/135 Cohere PCK justifications citing student
+competence instead of tutor teaching. Verified with both real data and
+synthetic positive/negative test cases.
+
+## Issue 5 — "Judge succeeded" check was too weak
+**Changed:** `judges/validation.py` defines a full schema check: exactly 6
+factors, each with score (1-5), confidence, non-empty evidence, non-empty
+reasoning, and list-typed strengths/weaknesses/suggestions. All 3 judge
+modules (`judges/mistral_judge.py`, `groq_judge.py`, `cohere_judge.py`) retry
+up to 3 attempts with a repair-prompt addendum listing the specific validation
+failures, before returning an explicit `{"status": "partial"|"failed", ...}`.
+**Why:** The old check (`"error" not in result`) let malformed output through
+silently — including a real case of a Groq response coming back as a list
+instead of a dict. Verified: validator catches the list-not-dict bug, missing
+factors, and non-Teacher evidence in synthetic tests; passes real good output
+without false positives.
+
+## Issue 6 — Unvalidated 0-100 composite and qualitative bands
+**Changed:** `rubrics/pedagogy_rubric.py` — removed `INTERPRETATION_BANDS` and
+`interpret_score()` entirely. `main.py`'s `aggregate()` renames the blended
+score from `pedagogy_score` to `exploratory_composite`, with output text
+explicitly stating factor-level scores are the primary result and the
+composite is "equal-weight, unvalidated."
+**Why:** The bands ("Good/Very Good/Excellent") were never checked against
+human judgment; presenting one blended number as authoritative overstated what
+the pipeline could support.
+
+## Issue 7 — Modeling calibration
+**Changed:** Built a 14-episode calibration set (`human_rating_packet/calibration/`)
+spanning Modeling scores 2-4 (via a Groq pre-scan used only for sample
+selection), with two independent human raters (see Issue 9 packet details).
+Computed judge-vs-human agreement: see `agreement_analysis_report.txt`.
+**Result:** Groq tracks human Modeling judgment well (validation set:
+Spearman=0.627, 93.3% within 1 point); Cohere does not (Spearman≈-0.04, 50%
+within 1 point). Per the guide's own fallback ("if one judge remains poorly
+aligned... remove it from the ensemble for that construct"), this is flagged
+as a known limitation rather than silently averaged away.
+**Not yet done:** No prompt revision has been applied based on this finding -
+decision on whether to drop Cohere from Modeling specifically is left open,
+given the time constraint on this round.
+
+## Issue 8 — Repeatability/independence not demonstrated
+**Changed:** All 3 judges (`judges/mistral_judge.py`, `groq_judge.py`,
+`cohere_judge.py`) now call their API with `temperature=0`.
+`utils/experiment_manifest.py` freezes exact model IDs, temperature, and a
+prompt-fingerprint hash. `run_repeatability_test.py` runs each judge 3x on a
+validation subset and reports within-judge score stdev per factor.
+**Result:** Mistral was perfectly repeatable (0.0 stdev) across the sample.
+Groq and Cohere occasionally (~24% of calls in the sample) produced a
+different-enough response to fail schema validation even after retries -
+documented as genuine provider-side inconsistency, not a code bug. Per the
+guide's own wording, these are now described as "provider-diverse judges with
+no direct tutor-provider overlap," not "independent judges."
+
+## Issue 9 — Human validation
+**Changed:** Built a 36-episode stratified validation set
+(`human_rating_packet/validation/`), stratified by tutor provider, student
+model, question type, and outcome. Two independent human raters scored it
+blind (tutor/student identity stripped from the packet).
+**Result:** See `agreement_analysis_report.txt` for full factor-level MAE and
+Spearman correlation, human-human first per the guide's ordering. Headline:
+PCK is solid (human-human 86% exact match; AI judges track reasonably well).
+Feedback and Coaching show poor HUMAN-human agreement (rubric wording likely
+still ambiguous for these two, independent of the AI judges). Engagement shows
+strong human-human agreement but weak/negative AI-vs-human correlation across
+all 3 judges - the clearest remaining blind spot.
+
+## Final production run
+`batch_run_v3.py` runs the complete fixed pipeline on the peer's corrected v3
+dataset (135 parent runs / 405 episodes) - this supersedes the v1
+(conversation-level) and v2 (episode-level dry-run on pre-fix trajectories)
+results entirely. Output: `swayam_pedagogy_v3/pedagogy_scored_episodes/`.

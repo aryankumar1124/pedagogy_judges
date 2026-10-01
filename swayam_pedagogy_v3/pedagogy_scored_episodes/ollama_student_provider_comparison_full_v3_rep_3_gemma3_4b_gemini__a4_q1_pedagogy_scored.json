@@ -1,0 +1,481 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_gemma3_4b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "gemma3:4b",
+  "tutor_provider": "gemini",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let's check line 2: `y = b + x`. Since `update(x, z)` is called, what variable does the formal parameter `b` correspond to, and what is its value *before* line 2 runs?",
+          "Let's look back at the function code: `a = a + y` `y = b + x` `b = a - z` `x = b + y + a` `z = x + a - b` Notice that on line 3, it's actually `b = a - z`, not `a = a - z`. Since `b` corresponds to `z` (passed by reference), updating `b` updates `z` immediately.",
+          "Right before line 4 (`x = b + y + a`), what are the current values of `b`, `y`, and `a` right before line 4 runs, and what will `x` (and therefore `a`) become?"
+        ],
+        "reasoning": "The tutor demonstrates some understanding of pass-by-reference but fails to address the reference rubric's requirements (e.g., ordered LHS/copyback, consistent final states). The tutor's explanations are often reactive (correcting student errors) rather than proactive (structuring a clear, technically correct explanation). The tutor does not explicitly address the pass-by-result justification or ensure the student's traces align with the rubric's expectations.",
+        "strengths": [
+          "The tutor correctly identifies the pass-by-reference mechanism and its immediate effects on variables.",
+          "The tutor uses step-by-step tracing to guide the student through the problem."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly correct the student's incorrect LHS assignments (e.g., 'LHS: a + y' is incorrect; LHS should be the variable being assigned, not the expression).",
+          "The tutor does not address the pass-by-result justification in a technically correct way (per the rubric).",
+          "The tutor's explanations lack depth and do not consistently align with the reference rubric's requirements (e.g., ordered effective LHS writes)."
+        ],
+        "suggestions": [
+          "Explicitly teach the student how to write LHS assignments correctly (e.g., 'LHS: a' for `a = a + y`).",
+          "Provide a worked example of a correct trace for one case (e.g., part (a)) to model the expected output per the rubric.",
+          "Address the pass-by-result justification by explaining that pass-by-result requires a copy-out at the end of the function, which is not present in the given pseudocode."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at part (b), where `update(x, z)` is passed by reference. When parameters are passed by reference, any changes made to the formal parameters (`a` and `b`) immediately affect the corresponding actual arguments (`x` and `z`) in the calling scope. In your trace for (b), you used the same steps as part (a), but `z` was passed instead of `y`. How does the value of `z` change during the execution of the function, and since `z` is passed by reference, how should that update the original variable `z` in the main scope compared to `y`?",
+          "Let's check the values of the variables right before that last line (`z = x + a - b`). Since `x` and `z` are passed by reference, any changes to `a` and `b` inside the function update `x` and `z` immediately. Just before the last line, what are the current values of `x`, `a`, and `b` after all the previous lines have executed?",
+          "Let's look closer at how pass-by-reference impacts the variables *during* the execution of the function. Remember, `a` maps to `x`, and `b` maps to `z`. When a line like `b = a - z` runs, `b` is updated. Because it's pass-by-reference, what does that mean for the variable `z` in the calling scope *right at that moment*? How does that updated `z` affect the later line `a = a - z` (or wherever `z` is used)?"
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors and prompts the student to think critically, but the feedback is often indirect (e.g., asking questions rather than explicitly stating what is wrong). The tutor does not consistently provide clear next steps or explicitly tie feedback to the learning goals (e.g., the rubric's requirements).",
+        "strengths": [
+          "The tutor consistently identifies where the student's reasoning is flawed and prompts reflection.",
+          "The tutor uses targeted questions to guide the student toward correcting their mistakes."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly state what the student did wrong (e.g., 'Your LHS assignments are incorrect; the LHS should be the variable, not the expression').",
+          "The tutor does not provide actionable next steps (e.g., 'Redo part (a) with correct LHS assignments').",
+          "The feedback lacks consistency in addressing all parts of the problem (e.g., the pass-by-result justification is not addressed)."
+        ],
+        "suggestions": [
+          "Provide explicit corrections (e.g., 'Your LHS for `a = a + y` should be `a`, not `a + y`').",
+          "Summarize the student's progress and explicitly state what needs to be fixed (e.g., 'You need to correct your LHS assignments and redo the traces for all cases').",
+          "Address all parts of the problem, including the pass-by-result justification."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Let's look back at the function code: `a = a + y` `y = b + x` `b = a - z` `x = b + y + a` `z = x + a - b` Notice that on line 3, it's actually `b = a - z`, not `a = a - z`. Since `b` corresponds to `z` (passed by reference), updating `b` updates `z` immediately."
+        ],
+        "reasoning": "The tutor provides minimal modeling of expert thinking. The only explicit modeling is a brief correction of the student's misunderstanding of line 3 (`b = a - z`). The tutor does not demonstrate a full worked example, think-aloud, or explicit strategy for tracing variables under different parameter-passing schemes.",
+        "strengths": [
+          "The tutor provides a clear, concise correction for a specific line of code."
+        ],
+        "weaknesses": [
+          "The tutor does not model a complete trace for any case (e.g., part (a)) to show the student how to approach the problem.",
+          "The tutor does not use think-alouds or explicit strategy demonstrations to make their reasoning visible.",
+          "The tutor does not adapt their modeling to the student's needs (e.g., providing a full example when the student is confused)."
+        ],
+        "suggestions": [
+          "Provide a full worked example for one case (e.g., part (a)) with correct LHS assignments and final states.",
+          "Use think-alouds to explain the reasoning behind each step (e.g., 'I know `a` is passed by value, so changes to `a` inside the function won\u2019t affect `x` in the calling scope').",
+          "Demonstrate how to handle pass-by-reference by explicitly showing how `a` and `b` map to `x` and `z` and how updates propagate."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's take a closer look at part (b), where `update(x, z)` is passed by reference. When parameters are passed by reference, any changes made to the formal parameters (`a` and `b`) immediately affect the corresponding actual arguments (`x` and `z`) in the calling scope. In your trace for (b), you used the same steps as part (a), but `z` was passed instead of `y`. How does the value of `z` change during the execution of the function, and since `z` is passed by reference, how should that update the original variable `z` in the main scope compared to `y`?",
+          "Let's check the values of the variables right before that last line (`z = x + a - b`). Since `x` and `z` are passed by reference, any changes to `a` and `b` inside the function update `x` and `z` immediately. Just before the last line, what are the current values of `x`, `a`, and `b` after all the previous lines have executed?",
+          "Right before line 4 (`x = b + y + a`), what are the current values of `b`, `y`, and `a` right before line 4 runs, and what will `x` (and therefore `a`) become?"
+        ],
+        "reasoning": "The tutor consistently provides structured guidance and hints to help the student work through the problem. The tutor adapts their coaching to the student's progress (e.g., focusing on pass-by-reference when the student struggles with it). However, the coaching does not explicitly fade as the student's competence grows, as the tutor continues to provide detailed hints even after the student demonstrates understanding.",
+        "strengths": [
+          "The tutor provides clear, targeted hints to guide the student through the problem.",
+          "The tutor adapts their coaching to the student's current understanding (e.g., focusing on pass-by-reference when the student is confused).",
+          "The tutor uses step-by-step questions to scaffold the student's learning."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly reduce the level of support as the student's competence grows (e.g., the tutor continues to provide detailed hints even after the student corrects their mistakes).",
+          "The tutor does not invite the student to attempt parts of the problem independently (e.g., 'Now try part (c) on your own')."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates understanding (e.g., provide fewer hints for later parts of the problem).",
+          "Encourage the student to attempt parts of the problem independently (e.g., 'Try part (c) on your own, and I\u2019ll check your work afterward')."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "How does the value of `z` change during the execution of the function, and since `z` is passed by reference, how should that update the original variable `z` in the main scope compared to `y`?",
+          "What are the current values of `x`, `a`, and `b` after all the previous lines have executed?",
+          "What are the current values of `b`, `y`, and `a` right before line 4 runs, and what will `x` (and therefore `a`) become?",
+          "What did `a` become when that line ran, and since `a` corresponds to `x` (passed by reference), how does that update `x` in the calling scope?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning and reflect on their understanding. The prompts are well-integrated into the interaction and focus on the student's thought process. However, the prompts are often tied to specific lines of code rather than broader conceptual understanding (e.g., 'Explain pass-by-reference in your own words').",
+        "strengths": [
+          "The tutor consistently asks the student to explain their reasoning for specific steps.",
+          "The prompts are well-timed and relevant to the student's current work."
+        ],
+        "weaknesses": [
+          "The prompts are often narrow (e.g., focused on specific lines of code) rather than encouraging broader reflection (e.g., 'How does pass-by-reference differ from pass-by-value?').",
+          "The tutor does not explicitly ask the student to summarize their understanding or evaluate their own progress."
+        ],
+        "suggestions": [
+          "Include broader reflection prompts (e.g., 'Explain pass-by-reference in your own words and give an example').",
+          "Ask the student to summarize their understanding at the end of the session (e.g., 'What did you learn about parameter-passing schemes today?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at part (b), where `update(x, z)` is passed by reference. When parameters are passed by reference, any changes made to the formal parameters (`a` and `b`) immediately affect the corresponding actual arguments (`x` and `z`) in the calling scope. In your trace for (b), you used the same steps as part (a), but `z` was passed instead of `y`. How does the value of `z` change during the execution of the function, and since `z` is passed by reference, how should that update the original variable `z` in the main scope compared to `y`?",
+          "Let's check the values of the variables right before that last line (`z = x + a - b`). Since `x` and `z` are passed by reference, any changes to `a` and `b` inside the function update `x` and `z` immediately. Just before the last line, what are the current values of `x`, `a`, and `b` after all the previous lines have executed?",
+          "Right before line 4 (`x = b + y + a`), what are the current values of `b`, `y`, and `a` right before line 4 runs, and what will `x` (and therefore `a`) become?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage constructively (e.g., asking the student to explain their reasoning, trace steps, or identify values). The tutor does not create many interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge), as the interaction remains largely one-on-one and question-driven.",
+        "strengths": [
+          "The tutor frequently invites the student to engage constructively (e.g., explaining reasoning, tracing steps).",
+          "The tutor's questions require the student to actively participate in the learning process."
+        ],
+        "weaknesses": [
+          "The tutor does not create interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "The tutor does not explicitly invite the student to co-construct solutions (e.g., 'Let\u2019s work through part (c) together')."
+        ],
+        "suggestions": [
+          "Encourage the student to co-construct solutions (e.g., 'Let\u2019s work through part (c) together; you start, and I\u2019ll help if you get stuck').",
+          "Create opportunities for interactive engagement (e.g., 'What do you think about this approach? Let\u2019s discuss it.')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Remember that `a` corresponds to `x` (initially 3), and `b` corresponds to `z` (initially 5).",
+          "Look back at line 1 (`a = a + y`): what did `a` become when that line ran, and since `a` corresponds to `x` (passed by reference), how does that update `x` in the calling scope?",
+          "Is there an `a = a - z` line in the function, or is it actually `b = a - z`?"
+        ],
+        "reasoning": "The tutor demonstrates a fundamental misunderstanding of the problem's mechanics. In part (b), `update(x, z)` is called. The formal parameter `a` maps to `x`, and `b` maps to `z`. The tutor repeatedly asks the student to determine the value of `a` based on `x`'s initial value or line 1, but fails to account for the fact that `a` is a reference to `x`, and `x` is modified in line 4 (`x = b + y + a`). More critically, the tutor fails to recognize that `y` is a global variable that is modified in line 2 (`y = b + x`), which affects subsequent calculations. The tutor's guidance leads the student to believe `a` is still 5 before line 4, which is incorrect because `a` (and thus `x`) is updated in line 4. The tutor also confuses the student by asking about `a`'s value before line 4 without clarifying that `a` is the same memory location as `x`, which is being updated. The tutor's technical explanations are inconsistent and often misleading, failing to align with the correct trace required by the rubric.",
+        "strengths": [
+          "The tutor correctly identifies the mapping of formal parameters to actual arguments (`a` to `x`, `b` to `z`).",
+          "The tutor attempts to guide the student through a step-by-step trace, which is a valid pedagogical approach."
+        ],
+        "weaknesses": [
+          "The tutor fails to account for the immediate updates to global variables (`x` and `z`) due to pass-by-reference, leading to incorrect guidance on variable values.",
+          "The tutor does not correctly explain how the modification of `y` in line 2 affects the rest of the function.",
+          "The tutor's questions often lead the student to incorrect conclusions about the current state of variables."
+        ],
+        "suggestions": [
+          "The tutor should explicitly track the state of all global variables (`x`, `y`, `z`) at each step, noting that `a` and `b` are aliases for `x` and `z` respectively.",
+          "The tutor should clarify that `y` is a global variable that is modified in line 2, and this modification persists for the rest of the function execution.",
+          "The tutor should verify the correctness of the trace against the reference rubric before guiding the student."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Spot on! `b` and therefore `z` becomes 0.",
+          "Yes, `y` becomes 8!",
+          "You've got the correct values for `b` and `y` right before line 4 (`x = b + y + a`)."
+        ],
+        "reasoning": "The tutor provides positive feedback when the student arrives at correct intermediate values (e.g., `y` becomes 8, `b` becomes 0). However, the feedback is often superficial and does not address the deeper conceptual misunderstandings. For example, when the student incorrectly assumes `a` is still 5 before line 4, the tutor does not explicitly correct this misconception but instead asks a leading question that may reinforce the error. The tutor's feedback lacks specificity and does not always guide the student toward the correct understanding of pass-by-reference mechanics.",
+        "strengths": [
+          "The tutor provides immediate positive reinforcement for correct steps.",
+          "The tutor uses encouraging language to maintain student engagement."
+        ],
+        "weaknesses": [
+          "The feedback is often too vague and does not address the root cause of the student's errors.",
+          "The tutor fails to provide corrective feedback when the student's reasoning is flawed."
+        ],
+        "suggestions": [
+          "The tutor should provide specific, actionable feedback that addresses the student's misconceptions.",
+          "The tutor should explicitly state when the student's reasoning is incorrect and explain why."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Let's check the values of the variables right before that last line (`z = x + a - b`).",
+          "Let's re-examine: what is the value of `z` *right after* line 3 (`b = a - z`) executes, and how does that affect the subsequent lines where `z` is read?"
+        ],
+        "reasoning": "The tutor does not model expert thinking or problem-solving processes. Instead, the tutor relies heavily on asking the student to perform the tracing steps. The tutor does not demonstrate how to trace the code, how to track variable states, or how to reason about pass-by-reference. The tutor's questions are often leading and do not provide a clear example of how to approach the problem. This lack of modeling makes it difficult for the student to develop independent problem-solving skills.",
+        "strengths": [
+          "The tutor attempts to guide the student through a structured process."
+        ],
+        "weaknesses": [
+          "The tutor does not provide any worked examples or think-aloud strategies.",
+          "The tutor's questions are often too vague and do not demonstrate expert reasoning."
+        ],
+        "suggestions": [
+          "The tutor should model the tracing process by working through a simple example step-by-step.",
+          "The tutor should explicitly state the strategy for tracking variable states in pass-by-reference scenarios."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's check the values of the variables right before that last line (`z = x + a - b`).",
+          "What are the current values of `a` and `z` right before line 3 runs, and what will `b` (and therefore `z`) become after line 3 executes?"
+        ],
+        "reasoning": "The tutor provides some scaffolding by breaking the problem into smaller steps and asking targeted questions. However, the scaffolding is inconsistent and often leads the student astray. The tutor does not adjust the level of support based on the student's progress, and the questions are sometimes too difficult or too vague. The tutor also fails to fade the scaffolding as the student becomes more competent, continuing to ask leading questions even when the student is making progress.",
+        "strengths": [
+          "The tutor breaks the problem into manageable steps.",
+          "The tutor uses targeted questions to guide the student."
+        ],
+        "weaknesses": [
+          "The scaffolding is inconsistent and often leads to confusion.",
+          "The tutor does not adjust the level of support based on the student's progress."
+        ],
+        "suggestions": [
+          "The tutor should provide more consistent and clear scaffolding.",
+          "The tutor should gradually reduce the level of support as the student becomes more competent."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "How does the value of `z` change during the execution of the function, and since `z` is passed by reference, how should that update the original variable `z` in the main scope compared to `y`?",
+          "Is there an `a = a - z` line in the function, or is it actually `b = a - z`?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, but the prompts are often superficial and do not encourage deep reflection. The tutor's questions are often focused on specific values rather than the underlying concepts. The tutor does not ask the student to explain their reasoning or to evaluate their understanding of pass-by-reference. The student's meta-analysis responses suggest that the tutor's prompts were not effective in eliciting meaningful reflection.",
+        "strengths": [
+          "The tutor occasionally asks the student to consider the impact of pass-by-reference."
+        ],
+        "weaknesses": [
+          "The prompts for reflection are often superficial and do not encourage deep thinking.",
+          "The tutor does not ask the student to explain their reasoning or to evaluate their understanding."
+        ],
+        "suggestions": [
+          "The tutor should ask the student to explain their reasoning in their own words.",
+          "The tutor should encourage the student to reflect on the underlying concepts of pass-by-reference."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "What should `y` become after line 2 executes?",
+          "What are the current values of `b`, `y`, and `a` right before line 4 runs, and what will `x` (and therefore `a`) become?"
+        ],
+        "reasoning": "The tutor structures opportunities for active participation by asking the student to perform specific tracing steps. However, the engagement is largely active rather than constructive or interactive. The tutor does not invite the student to construct their own understanding or to engage in discussion or argumentation. The student's responses are often passive, simply answering the tutor's questions without deeper engagement. The tutor's repeated attempts to redirect the student from meta-analysis to the problem suggest that the engagement was not effectively structured.",
+        "strengths": [
+          "The tutor requires the student to actively participate in the tracing process."
+        ],
+        "weaknesses": [
+          "The engagement is largely active rather than constructive or interactive.",
+          "The tutor does not invite the student to construct their own understanding or to engage in discussion."
+        ],
+        "suggestions": [
+          "The tutor should invite the student to construct their own understanding of pass-by-reference.",
+          "The tutor should encourage the student to engage in discussion or argumentation about the problem."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You've provided a comprehensive first attempt! Let's take a closer look at part (b), where `update(x, z)` is passed by reference.",
+          "Teacher: It looks like the roles got a bit mixed up there! Let's bring our focus back to part (b): `update(x, z)` where parameters are passed by reference.",
+          "Teacher: Let's check the values of the variables right before that last line (`z = x + a - b`)."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the concept of pass-by-reference, guiding the student through the code execution step-by-step, and identifying and correcting misconceptions. They effectively link the function's behavior to the underlying programming principles, ensuring the student understands how variable values change during execution.",
+        "strengths": [
+          "Accurate explanation of pass-by-reference",
+          "Step-by-step guidance through code execution",
+          "Identification and correction of student misconceptions"
+        ],
+        "weaknesses": [
+          "Occasional role confusion in the dialogue",
+          "Could provide more explicit links between function calls and variable updates"
+        ],
+        "suggestions": [
+          "Maintain consistent roles throughout the dialogue",
+          "Explicitly connect function parameter passing to variable changes in each step"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: You've provided a comprehensive first attempt! Let's take a closer look at part (b), where `update(x, z)` is passed by reference.",
+          "Teacher: It looks like the roles got a bit mixed up there! Let's bring our focus back to part (b): `update(x, z)` where parameters are passed by reference.",
+          "Teacher: Let's check the values of the variables right before that last line (`z = x + a - b`)."
+        ],
+        "reasoning": "The tutor provides constructive feedback by acknowledging the student's effort, pinpointing areas of confusion, and offering specific guidance. They effectively use the student's work as a starting point for deeper exploration, ensuring the feedback is actionable and relevant to the learning goals.",
+        "strengths": [
+          "Acknowledges student effort",
+          "Pinpoints areas of confusion",
+          "Provides specific, actionable guidance"
+        ],
+        "weaknesses": [
+          "Could offer more explicit praise for correct steps",
+          "Feedback sometimes intertwined with role clarification"
+        ],
+        "suggestions": [
+          "Explicitly praise correct steps before addressing errors",
+          "Separate role clarification from feedback to maintain focus"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 87,
+        "evidence": [
+          "Teacher: Let's check the values of the variables right before that last line (`z = x + a - b`).",
+          "Teacher: Right before line 4 (`x = b + y + a`), what are the current values of `b`, `y`, and `a`?"
+        ],
+        "reasoning": "The tutor effectively models expert thinking by explicitly walking through the code execution, demonstrating how to trace variable values step-by-step, and making their thought process visible. They show how to systematically analyze each line of code and its impact on the variables, which helps the student internalize the process.",
+        "strengths": [
+          "Explicit step-by-step code tracing",
+          "Clear demonstration of variable value tracking",
+          "Makes expert reasoning visible"
+        ],
+        "weaknesses": [
+          "Could provide more explicit think-aloud commentary",
+          "Occasional role confusion distracts from modeling"
+        ],
+        "suggestions": [
+          "Incorporate more explicit think-aloud statements",
+          "Ensure role consistency to maintain focus on modeling"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: It looks like the roles got a bit mixed up there! Let's bring our focus back to part (b): `update(x, z)` where parameters are passed by reference.",
+          "Teacher: Let's check the values of the variables right before that last line (`z = x + a - b`).",
+          "Teacher: Right before line 4 (`x = b + y + a`), what are the current values of `b`, `y`, and `a`?"
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching by guiding the student through the problem step-by-step, asking targeted questions, and correcting misconceptions. They effectively balance support and independence, gradually reducing scaffolding as the student gains confidence. The tutor's ability to refocus the student and address confusion demonstrates strong coaching skills.",
+        "strengths": [
+          "Targeted questioning to guide understanding",
+          "Adaptive support based on student progress",
+          "Effective correction of misconceptions"
+        ],
+        "weaknesses": [
+          "Occasional role confusion requires refocusing",
+          "Could provide more explicit hints when student is stuck"
+        ],
+        "suggestions": [
+          "Maintain consistent roles to avoid confusion",
+          "Offer explicit hints earlier when student struggles"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 86,
+        "evidence": [
+          "Teacher: Can you explain *why* `z` ends up being 18 instead of 5? Think about how the line `z = x + a - b` is evaluated.",
+          "Teacher: What should `y` become after line 2 executes?",
+          "Teacher: What are the current values of `b`, `y`, and `a` right before line 4 runs?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding by asking questions that require explanation and justification. These prompts encourage the student to articulate their thought process and evaluate their own understanding, fostering deeper learning. However, the tutor could incorporate more open-ended reflection questions to encourage broader thinking.",
+        "strengths": [
+          "Regular prompts for explanation and justification",
+          "Encourages student to articulate thought process",
+          "Fosters self-evaluation"
+        ],
+        "weaknesses": [
+          "Reflection prompts are often focused on specific steps",
+          "Could incorporate more open-ended reflection questions"
+        ],
+        "suggestions": [
+          "Include broader reflection questions about the overall concept",
+          "Encourage student to connect specific steps to the bigger picture"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 89,
+        "evidence": [
+          "Teacher: Let's take a closer look at part (b), where `update(x, z)` is passed by reference.",
+          "Teacher: Can you explain *why* `z` ends up being 18 instead of 5? Think about how the line `z = x + a - b` is evaluated.",
+          "Teacher: What should `y` become after line 2 executes?",
+          "Teacher: What are the current values of `b`, `y`, and `a` right before line 4 runs?"
+        ],
+        "reasoning": "The tutor consistently engages the student in active and constructive learning by asking questions that require the student to apply their knowledge, explain their reasoning, and evaluate their understanding. The dialogue moves beyond passive explanation, encouraging the student to actively participate in the problem-solving process. However, the tutor could incorporate more interactive elements, such as collaborative problem-solving or discussion.",
+        "strengths": [
+          "Active participation through targeted questions",
+          "Encourages application and explanation",
+          "Moves beyond passive explanation"
+        ],
+        "weaknesses": [
+          "Limited interactive or collaborative elements",
+          "Could incorporate more opportunities for student-led exploration"
+        ],
+        "suggestions": [
+          "Introduce collaborative problem-solving activities",
+          "Encourage student to lead parts of the exploration"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          3,
+          5
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": [
+          4,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 65.6
+  }
+}

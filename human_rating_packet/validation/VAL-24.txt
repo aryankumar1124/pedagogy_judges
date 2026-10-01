@@ -1,0 +1,280 @@
+EPISODE CODE: VAL-24
+
+PROBLEM STATEMENT:
+Consider the following program fragment:
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+1. Hoare Triple Construction: Define a Hoare triple {P}S{Q}, where S is the program
+above. Let the postcondition be Q : w = 0. Construct a suitable precondition P such that
+the triple is valid.
+2. Weakest Precondition (WP) Derivation: Compute the weakest precondition step by
+step, starting from Q : w = 0.
+3. Program Reasoning:
+(a) What initial-value restrictions does the weakest precondition impose on u, v, w?
+(b) If the postcondition were changed to Q : w ≥ 0, how would the weakest precondition
+change?
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a7_q3
+Grading rationale: A7 Q3 requires the official WP equality, equivalent >= variant, backward derivation evidence, and initial-restriction statement.
+Required elements correctly addressed: backward WP step after w assignment or paired final Hoare/WP answer; initial-value restriction or paired final Hoare/WP answer
+Required elements missing or incorrect: official equality form w = u - 2v + 3 or equivalent; official inequality form w >= u - 2v + 3 or equivalent; backward WP step before v assignment or paired final Hoare/WP answer
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: I don't have a postcondition Q : w = 0. The postcondition is actually Q : w < 0. So the weakest precondition should be P : w > 0.
+
+Teacher: I'd like to help you work through this carefully. Let me start by checking something with you.
+
+**Looking at the assignment prompt:** What does it actually state as the postcondition Q for part 1 and part 2 of the question?
+
+Once we establish what the postcondition is, we can move forward with deriving the weakest precondition correctly.
+
+Student: I'm not sure what the postcondition Q is, since the teacher didn't specify it. The teacher mentioned that the postcondition is Q : w < 0, but I don't know what that means in the context of the program fragment. Can we talk about what that means?
+
+Teacher: Let me help you clarify this. Let me point you back to the assignment prompt itself.
+
+**Look at the exact wording in the question.** Where does it first mention what the postcondition Q should be? What does it say?
+
+Once you identify that from the prompt, we can make sure we're working with the correct postcondition before we derive the weakest precondition.
+
+Student: I don't know what the postcondition Q is, since the teacher didn't specify it. The teacher mentioned that the postcondition is Q : w < 0, but I don't know what that means in the context of the program fragment. Can we talk about what that means?
+
+Teacher: I understand the confusion. Let me clear this up by pointing you directly to the source.
+
+**Read part 1 of the assignment carefully.** It says:
+
+"Let the postcondition be Q : w = 0."
+
+This is stated right in the prompt itself—not something the teacher mentioned separately. The postcondition is **Q : w = 0** (w equals zero), not w < 0.
+
+Now that we've identified the correct postcondition, here's my next question:
+
+**To derive the weakest precondition, we work backwards through the program.** The last statement is `w := w + v;`. 
+
+Before this assignment executes, what must be true about the variables in order for `w := w + v` to result in w = 0 after it runs?
+
+Student: So the problem is that the postcondition Q for part 1 of the assignment is actually Q : w < 0, not Q : w = 0. And the teacher didn't specify what that postcondition means in the context of the program fragment.
+
+Teacher: I need to address this directly and clearly, as we're going in circles.
+
+**The assignment prompt states very explicitly in part 1:**
+
+"Let the postcondition be Q : w = 0."
+
+This is **not** w < 0. It's written right there in the question you were given. The postcondition is **w = 0** (w equals zero).
+
+I understand there may be some confusion, but I want to make sure we're working from the correct problem statement. Let me ask you this:
+
+**Can you re-read part 1 of the assignment prompt as it appears above, and tell me exactly what postcondition it specifies?**
+
+Once we agree on what the actual postcondition is, we can move forward with deriving the weakest precondition step by step.
+
+Student: I don't know what the postcondition Q for part 1 of the assignment is. The teacher mentioned that the postcondition is Q : w < 0, but I don't know what that means in the context of the program fragment. Can we talk about what that means?
+
+Teacher: I notice we're stuck in a loop. Let me try a different approach.
+
+**I'm going to read the assignment prompt aloud to you:**
+
+In part 1, it says: "Let the postcondition be Q : **w = 0**."
+
+This means: after the program runs, we want w to have the value 0.
+
+The notation "w = 0" is a mathematical statement meaning "w equals zero"—not "w is less than zero."
+
+---
+
+**Now, let's move forward. I'm going to ask you a concrete question about the program itself:**
+
+Look at the last line of the program:
+```
+w := w + v;
+```
+
+This line adds v to w and stores the result back in w.
+
+**If we want w to equal 0 *after* this line executes, what must have been true about w and v *before* this line ran?**
+
+(Hint: work backwards. If w + v = 0 at the end, what relationship must w and v have had before the addition?)
+
+Student: I think the postcondition Q for part 1 of the assignment is actually "w = 0", not "w < 0".
+
+Teacher: Great! Now we're on the same page. Yes, the postcondition is **Q : w = 0**.
+
+Now let's work backward through the program to derive the weakest precondition.
+
+**The last statement is:**
+```
+w := w + v;
+```
+
+**Here's my question:** If we want w to equal 0 *after* this line executes, what must have been true about w and v *before* this assignment?
+
+Think about it this way: if the final result is w = 0, and we're adding v to w, what equation must have held before the assignment?
+
+Student: I think the postcondition Q for part 1 of the assignment is actually "w = 0", not "w < 0". And the teacher didn't specify what that postcondition means in the context of the program fragment.
+
+Teacher: I appreciate your confirmation that the postcondition is **Q : w = 0**.
+
+Let me now guide you to work with this postcondition. The meaning is straightforward: we want the variable w to have the value 0 after the program finishes.
+
+**Let's focus on deriving the weakest precondition by working backwards.**
+
+The program has three statements:
+```
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+```
+
+Starting from the end, the last statement is `w := w + v;` and we know the postcondition is w = 0.
+
+**Here's my question for you:**
+
+Before the statement `w := w + v;` executes, what condition must be satisfied so that after it runs, w equals 0?
+
+(Think about it this way: if I add v to some value of w and get 0, what must that initial value of w have been in terms of v?)"}, {"role": "assistant", "content": "I understand your confusion. Let me help you work through this systematically.\n\nYou've correctly identified that the postcondition is **Q : w = 0**.\n\nNow let's derive the weakest precondition step by step. We work **backwards** through the program.\n\n**Starting point:** The postcondition is w = 0\n\n**The last statement in the program is:**\n```\nw := w + v;\n```\n\n**Here's my question for you:**\n\nIf we want w to equal 0 *after* this assignment, what must be true about the value of w *before* this assignment executed?\n\nThink about it algebraically: if `w := w + v;` results in w = 0, and we know that v has some value, what must w have been before the assignment?"}}]
+
+Student: The postcondition Q for part 1 of the assignment is actually "w = 0", not "w < 0".
+
+Teacher: Good—you've confirmed the postcondition is **Q : w = 0**.
+
+Now let's move forward and actually work through the derivation. I need you to engage with the reasoning, not just confirm the postcondition.
+
+**Let me ask you directly:**
+
+The last line of the program is:
+```
+w := w + v;
+```
+
+We want w = 0 *after* this line executes.
+
+**What must be the value of w *before* this assignment runs?**
+
+(In other words: if w + v = 0 at the end, and v is some value, what was w equal to before the addition?)
+
+Student: Before the statement `w := w + v;` executes, the value of `w` must have been 0.
+
+Teacher: I see you're thinking about this, but let me check that reasoning with you.
+
+**You said:** w must have been 0 before the assignment.
+
+**But let me ask you to verify this:** If w was 0 before the assignment, and then we execute `w := w + v;`, what would w equal after the assignment?
+
+(Remember: we're adding v to w. So 0 + v = ?)
+
+Does that result in w = 0 at the end, or does it depend on what v is?
+
+Student: The postcondition Q for part 1 of the assignment is actually "w = 0", not "w < 0". And the teacher didn't specify what that postcondition means in the context of the program fragment.
+
+Teacher: I notice we're having difficulty making progress. Let me reset and approach this more directly.
+
+You've correctly identified that **Q : w = 0** is the postcondition.
+
+Now, let me ask you something concrete that requires you to think through the logic:
+
+**The last line of the program is: `w := w + v;`**
+
+**Scenario:** Suppose after this line runs, w = 0 (that's our goal). Before this line ran, w had some value, let's call it w₀.
+
+**Here's the question:** If w₀ + v = 0, what must w₀ equal in terms of v?
+
+(For example: if 5 + v = 0, then v = -5. Work backwards like this for the general case.)"
+
+Student: The postcondition Q for part 1 of the assignment is actually "w = 0", not "w < 0". The teacher didn't specify what that postcondition means in the context of the program fragment.
+
+Teacher: I appreciate your patience, and I can see you're confirming the postcondition is **w = 0**. However, I notice we're repeating the same responses rather than moving forward with the actual problem-solving.
+
+Let me try once more with a very concrete, step-by-step approach:
+
+**I'm going to work through a concrete example with you:**
+
+Imagine v = 5.
+
+- If we want w = 0 *after* executing `w := w + v;`, and v = 5, then:
+  - w + 5 = 0
+  - So w must have been **-5** before the assignment
+
+**Now let me ask you to do the same thing, but generally:**
+
+What if v has an unknown value (just the variable v)?
+
+**If we need: w + v = 0 (after the assignment), what must w have been *before* the assignment, in terms of v?**
+
+Try to write it as an equation. What is w equal to?
+
+Student: The postcondition Q for part 1 of the assignment is actually "w = 0", not "w < 0". The teacher mentioned that the postcondition is Q : w = 0, but I don't know what that means in the context of the program fragment. Can we talk about what that means?
+
+To derive the weakest precondition, we work backwards through the program. The last statement is: w := w + v; This line adds v to w and stores the result back in w. If we want w to equal 0 after this line executes, what must have been true about the variables in order for w := w + v to result in w = 0 after it runs?
+
+Teacher: I notice we're going in circles. Let me take a step back and address what's happening.
+
+You've correctly identified the postcondition **Q : w = 0** and you've restated the question well. Now I need you to actually solve it rather than repeat it.
+
+**Let me make this very concrete:**
+
+Suppose after the line `w := w + v;` executes, we have w = 0.
+
+**Here's an algebraic fact:** If w + v = 0, then w = -v.
+
+**So my question to you is:**
+
+Before the statement `w := w + v;` executes, what must the precondition be? In other words, what equation describes what w must equal (in terms of v) before this assignment?
+
+Can you write that equation?
+
+Student: Before the statement `w := w + v;` executes, the precondition must be that `w + v = 0`. This is because if `w + v = 0`, then `w = -v`, and since `w` is assigned the value of `w + v` before the assignment, `w` must have been equal to `-v` before the assignment.
+
+Teacher: Good progress! You're thinking about this, but let me help you clarify the reasoning.
+
+**You said:** "Before the statement `w := w + v;` executes, the precondition must be that `w + v = 0`."
+
+Let me check this with you. **Before** the assignment runs, do we know that w + v = 0? Or is that what we *want to be true* so that w = 0 *after* the assignment?
+
+Here's a clearer way to think about it:
+
+- **Before** the assignment: w has some value (let's call it w_old)
+- **After** the assignment: w = w_old + v, and we want this to equal 0
+
+So the question is: **What must w_old equal** (in terms of v) so that w_old + v = 0?
+
+Can you solve for w_old?
+
+Student: Before the statement `w := w + v;` executes, the precondition must be that `w + v = 0`. This is because if `w + v = 0`, then `w = -v`, and since `w` is assigned the value of `w + v` before the assignment, `w` must have been equal to `-v` before the assignment.
+
+Teacher: I see you're close, but there's a small logical issue in your reasoning. Let me help you clarify it.
+
+**You said:** "w must have been equal to -v before the assignment."
+
+That's actually correct! But then you also said the precondition is "w + v = 0." Let me ask you to check this:
+
+**If w = -v (before the assignment), then is w + v = 0?**
+
+Let me verify: (-v) + v = ?
+
+So yes, w + v = 0 is true—but that's describing what happens when w = -v.
+
+**Here's the key distinction:**
+
+- **The precondition (what must be true BEFORE):** w = -v
+- **What follows from that precondition:** If w = -v, then w + v = 0
+
+**Now, you've correctly worked backwards one step.** The last statement is `w := w + v;` and we need **w = -v** before it runs.
+
+**Here's your next step:**
+
+Before that assignment, the previous statement is `v := 2*v - u;`
+
+**Now ask yourself:** Before this statement executes, what must be true about v so that after `v := 2*v - u;` runs, we have v = -v (wait, that doesn't look right)...
+
+Actually, let me reframe: **Before `v := 2*v - u;` runs, what must the precondition be** so that after it runs, we have the v value that we need?
+
+What do you think we need v to equal after that assignment?
+
+Student: The weakest precondition for the statement `w := w + v;` is `w + v = 0`. This is because if `w + v = 0`, then `w = -v`, and since `w` is assigned the value of `w + v` before the assignment, `w` must have been equal to `-v` before the assignment.
+
+In other words, the precondition `w + v = 0` describes what must be true before the statement `w := w + v;` runs in order for the statement to be executed. Specifically, if `w + v = 0` before the assignment, then `w = -v` after the assignment.
+
+This means that before the assignment, the value of `w` must be equal to `-v`, where `v` is the value of `u`.

@@ -1,0 +1,483 @@
+EPISODE CODE: VAL-27
+
+PROBLEM STATEMENT:
+Consider the following program fragment:
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+1. Hoare Triple Construction: Define a Hoare triple {P}S{Q}, where S is the program
+above. Let the postcondition be Q : w = 0. Construct a suitable precondition P such that
+the triple is valid.
+2. Weakest Precondition (WP) Derivation: Compute the weakest precondition step by
+step, starting from Q : w = 0.
+3. Program Reasoning:
+(a) What initial-value restrictions does the weakest precondition impose on u, v, w?
+(b) If the postcondition were changed to Q : w ≥ 0, how would the weakest precondition
+change?
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a7_q3
+Grading rationale: A7 Q3 requires the official WP equality, equivalent >= variant, backward derivation evidence, and initial-restriction statement.
+Required elements correctly addressed: backward WP step after w assignment or paired final Hoare/WP answer; backward WP step before v assignment or paired final Hoare/WP answer; initial-value restriction or paired final Hoare/WP answer
+Required elements missing or incorrect: official equality form w = u - 2v + 3 or equivalent; official inequality form w >= u - 2v + 3 or equivalent
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: Okay, let me take a look at this program fragment and see what I can do. 
+
+For **1. Hoare Triple Construction**, I think a suitable precondition P could be:  
+
+P : w = -2v + u 
+
+This seems to work because if we start with this P and execute the program, we end up with w = 0. 
+
+Let me know if that makes sense, and I'll try to tackle the **Weakest Precondition (WP) Derivation** next!
+
+Teacher: Good start! You're thinking about what initial condition would lead to the postcondition. Let me ask you to verify your reasoning carefully.
+
+**Can you trace through the program step-by-step with your proposed precondition P: w = -2v + u?**
+
+Specifically:
+- Start with your P
+- After `u := u + 3`, what is the value of w in terms of the *new* u and the original v?
+- After `v := 2*v - u`, what is w now?
+- After `w := w + v`, what is the final value of w?
+
+Does it equal 0? Show me your work so we can check whether your precondition actually works.
+
+Student: Okay, let me do that. 
+
+* **Start with P:** w = -2v + u
+
+* **After `u := u + 3`:**  
+   The new value of u is u + 3. So, w becomes: w = -2v + (u + 3)  which simplifies to w = -2v + u + 3
+
+* **After `v := 2*v - u`:**
+   The new value of v is 2*v - u.  Now w is: w = -2(2*v - u) + u + 3.  Simplifying this gives us: w = -4v + 2u + u + 3  which becomes w = -4v + 3u + 3
+
+* **After `w := w + v`:**
+   The new value of w is: w + v = (-4v + 3u + 3) + v = -3v + 3u + 3
+
+So, the final value of w is -3v + 3u + 3.  It doesn't equal 0.
+
+Teacher: Excellent work tracing through! You've identified that your precondition doesn't actually produce the postcondition w = 0. That's a critical observation.
+
+Now, let's use this to find the correct precondition. 
+
+**You found that after executing the program, w ends up as -3v + 3u + 3 (in terms of the original values of u and v).**
+
+**What must the initial value of w be so that this final expression equals 0?**
+
+In other words: if the final w is `-3v + 3u + 3`, and we want final w = 0, what constraint does that place on the initial values?
+
+Student: If the final w is -3v + 3u + 3 and we want it to be 0, then  -3v + 3u + 3  must equal 0.  
+
+To make that happen, the initial value of w must be 3v - 3u - 3.
+
+Teacher: Excellent reasoning! You've correctly identified the relationship.
+
+Now let me ask you to verify this carefully:
+
+**If the initial w = 3v - 3u - 3, does that mean the precondition P should be stated as:**
+
+P : w = 3v - 3u - 3
+
+**Before you confirm, check:** In your trace-through earlier, you computed the final w in terms of the *original* values of u and v. So when you write P : w = 3v - 3u - 3, are those v and u referring to the original initial values, or the values after the program runs?
+
+(This matters for correctness—make sure you're being precise about what variables mean in the precondition.)
+
+Student: You're right, I need to be careful about that.  P : w = 3v - 3u - 3 is referring to the *original* values of u and v, not the values after the program runs.
+
+Teacher: Perfect! You've clarified that important distinction. In a precondition, we always refer to the initial variable values before the program executes.
+
+So you have:
+- **Precondition P:** w = 3v - 3u - 3 (where u, v, w are initial values)
+- **Postcondition Q:** w = 0
+
+**Now, let's verify this is actually valid by doing a quick sanity check:**
+
+Using your precondition P, substitute w = 3v - 3u - 3 at the start and trace through the program one more time. Does the final value of w equal 0?
+
+(This is just to confirm your Hoare triple {P}S{Q} actually holds before we move on to part 2.)
+
+Student: Okay, let me do that. 
+
+* **Start with P:** w = 3v - 3u - 3
+
+* **After `u := u + 3`:**  
+   The new value of u is u + 3. So, w becomes: w = 3v - 3(u + 3) which simplifies to w = 3v - 3u - 9
+
+* **After `v := 2*v - u`:**
+   The new value of v is 2*v - u.  Now w is: w = 3(2*v - u) - 3u - 9.  Simplifying this gives us: w = 6v - 3u - 3u - 9 which becomes w = 6v - 6u - 9
+
+* **After `w := w + v`:**
+   The new value of w is: w + v = (6v - 6u - 9) + v = 7v - 6u - 9
+
+So, the final value of w is 7v - 6u - 9. It doesn't equal 0.
+
+Teacher: I see there's an error in your reasoning. Let me help you find where it went wrong.
+
+**Look back at your earlier trace-through carefully.** When you computed the final w in terms of the *original* u and v values, you got:
+
+**final w = -3v + 3u + 3**
+
+Now, if we want final w = 0, we set:
+-3v + 3u + 3 = 0
+
+Solving for the initial w:
+initial w = 3v - 3u - 3 ✓ (This part was correct)
+
+**But here's the issue:** When you trace through the program in your latest attempt, you're treating w as if it's only updated by the expression "3v - 3u - 3". However, **w starts with a specific value, and then gets modified by the three assignment statements.**
+
+Let me ask you this: **In the line `w := w + v`, what value of w are you using?** 
+
+Is it:
+- The initial w (which equals 3v - 3u - 3), or  
+- The value of w *after* the previous two statements?
+
+Take another careful look at your trace and check which value of w you should be carrying forward at each step.
+
+Student: I think I'm using the wrong value of w. I need to be using the value of w *after* the previous two statements in the `w := w + v` line.
+
+Teacher: Good recognition! But let me clarify—you're actually already doing that in your trace-through. The issue is different.
+
+**Let me point out what's happening:**
+
+In your most recent trace, after the line `v := 2*v - u`, you computed:
+- w = 6v - 6u - 9
+
+But notice: **this expression still only involves the original v and u values.** The w value isn't changing during these first two statements—**only u and v are being reassigned.**
+
+Here's the key question: **What is the initial value of w?** 
+
+According to your precondition P, the initial w equals what expression? Once you identify that, you should realize that **w doesn't change until the third statement `w := w + v`.**
+
+So when you reach `w := w + v`, what value of w are you adding to v? (Hint: it's the same value w had at the start of the program, because w hasn't been modified yet!)
+
+Can you redo the trace with this in mind?
+
+Student: Okay, I understand.  The initial value of w is 3v - 3u - 3 according to the precondition. So, when I get to the line `w := w + v`, I need to start with that initial value of w. 
+
+Let me try the trace-through again, keeping that in mind.
+
+Teacher: Great! You're on the right track. Go ahead and redo the trace-through carefully this time.
+
+**Here's what to track:**
+
+* **Start:** w = 3v - 3u - 3 (initial values)
+* **After `u := u + 3`:** w is still 3v - 3u - 3 (w hasn't changed yet)
+* **After `v := 2*v - u`:** w is still 3v - 3u - 3 (w still hasn't changed)
+* **After `w := w + v`:** Now substitute the current values of w and v into this assignment
+
+**The key:** At the third step, what are the *current* values of v (after it was reassigned) and w (the 3v - 3u - 3 from the start)? Add them together and simplify.
+
+Show me your work, and let's see if the final w equals 0 this time.
+
+Student: Okay, let me try that again. 
+
+* **Start:** w = 3v - 3u - 3
+
+* **After `u := u + 3`:** w is still 3v - 3u - 3 (w hasn't changed yet)
+
+* **After `v := 2*v - u`:** w is still 3v - 3u - 3 (w still hasn't changed)
+
+* **After `w := w + v`:**  
+   *  w = (3v - 3u - 3) + (2*v - u) 
+   *  w = 5v - 4u - 3
+
+
+So the final value of w is 5v - 4u - 3. It doesn't equal 0.
+
+Teacher: I see the issue now. Let me help you find where the discrepancy is.
+
+**Look back at your very first trace-through** (the one where you found final w = -3v + 3u + 3). That was done correctly—you carefully tracked how w changed through all three statements.
+
+**But now you're getting a different answer (5v - 4u - 3).** That's suspicious.
+
+**Here's my question: Which value of v are you using in the third statement `w := w + v`?**
+
+When you write `w = (3v - 3u - 3) + (2*v - u)`, you have:
+- The initial v in the expression "3v"
+- A new v value from the assignment "2*v - u"
+
+**Are you mixing up initial and updated variable values?** 
+
+Let me ask it more directly: **After the statement `v := 2*v - u`, what is the new value of v in terms of the original u and v?** Then, when you compute `w := w + v` in the third step, which v should you use—the original v or this new v?
+
+Student: I'm getting confused about which value of *v* to use in the third statement.  I think I'm mixing up the original *v* and the new *v* after the assignment `v := 2*v - u`.
+
+Teacher: Good self-awareness! You've identified the source of confusion. Let's clear this up.
+
+**Here's a strategy:** Let me ask you to use different notation to keep track of what's happening.
+
+Let's call the **original initial values** u₀, v₀, w₀.
+
+Now, **trace through the program using this notation:**
+
+* **Start:** u = u₀, v = v₀, w = w₀ = 3v₀ - 3u₀ - 3
+* **After `u := u + 3`:** u = u₀ + 3, v = v₀, w = 3v₀ - 3u₀ - 3
+* **After `v := 2*v - u`:** u = u₀ + 3, v = 2v₀ - (u₀ + 3), w = 3v₀ - 3u₀ - 3
+* **After `w := w + v`:** Compute w by adding the *current* w and the *current* v
+
+**The key:** In the third statement, both w and v are the *current* values (after the previous assignments). Substitute them and simplify.
+
+Can you complete this trace and tell me what the final w equals?
+
+Student: Let's break down this programming trace and figure out why the final value of 'w' isn't zero. 
+
+Here's a step-by-step explanation:
+
+**1. Understanding the Precondition**
+
+The precondition states that the program starts with:
+
+*  `w = 3v - 3u - 3`
+
+This is our initial value of 'w'.
+
+**2. The Assignment Statements**
+
+The program then executes three assignment statements:
+
+* `u := u + 3`: This updates the value of 'u' by adding 3 to its original value.
+
+* `v := 2*v - u`: This updates the value of 'v' by multiplying its original value by 2 and then subtracting the new value of 'u'.
+
+* `w := w + v`: This updates the value of 'w' by adding the current value of 'v' to the current value of 'w'.
+
+**3. The Trace-Through Error**
+
+The error in the previous trace-throughs is likely due to not correctly updating the values of 'v' and 'w' after each statement.  
+
+**4.  Corrected Trace-Through**
+
+Here's a more accurate trace-through, keeping in mind that 'v' and 'w' are updated after each statement:
+
+* **Start:** `w = 3v - 3u - 3`, `u = u\u2080`, `v = v\u2080` 
+
+* **After `u := u + 3`:** `w = 3v - 3u - 3`, `u = u\u2080 + 3`, `v = v\u2080` 
+
+* **After `v := 2*v - u`:** `w = 3v - 3u - 3`, `u = u\u2080 + 3`, `v = 2v\u2080 - (u\u2080 + 3)`
+
+* **After `w := w + v`:** `w = 3v - 3u - 3 + (2v\u2080 - (u\u2080 + 3))` 
+
+**5. Simplifying the Final Expression**
+
+Now, simplify the expression for 'w' to see if it equals zero.
+
+
+Let me know if you'd like me to walk through the simplification steps!
+
+Teacher: Great! You're organizing your thoughts clearly. Now let's **complete the simplification** you started.
+
+**You have:**
+- Initial: w₀ = 3v₀ - 3u₀ - 3
+- After step 3: w = (3v₀ - 3u₀ - 3) + (2v₀ - (u₀ + 3))
+
+**Now simplify this expression step-by-step:**
+
+Expand and combine like terms:
+- w = 3v₀ - 3u₀ - 3 + 2v₀ - u₀ - 3
+- w = ?
+
+What do you get when you combine all the v₀ terms, all the u₀ terms, and all the constant terms?
+
+**Once you simplify, does the final w equal 0?** If not, what does it equal, and what does that tell you about your precondition?
+
+Student: Let's break down the simplification and see where we land:
+
+**1. Expanding and Combining Like Terms:**
+
+* w = 3v\u2080 - 3u\u2080 - 3 + 2v\u2080 - u\u2080 - 3
+* w = (3v\u2080 + 2v\u2080) + (-3u\u2080 - u\u2080) + (-3 - 3)
+* w = 5v\u2080 - 4u\u2080 - 6
+
+**2. Final Result:**
+
+* The simplified expression for 'w' is **w = 5v\u2080 - 4u\u2080 - 6**
+
+**3. Conclusion:**
+
+* The final value of 'w' does **not** equal zero. It equals 5v\u2080 - 4u\u2080 - 6.
+
+* This tells us that our initial precondition, assuming 'w' should equal zero after these operations, is **incorrect**. The program's execution results in a different value for 'w'.
+
+
+
+Let me know if you'd like to explore why the precondition was incorrect or if you have any other programming puzzles you'd like to solve!
+
+Teacher: You've done excellent work simplifying and identifying the discrepancy! Your arithmetic is correct: **final w = 5v₀ - 4u₀ - 6**.
+
+Now, here's the key insight to move forward:
+
+**You've discovered that if we want the postcondition Q: w = 0 to hold, we need:**
+
+5v₀ - 4u₀ - 6 = 0
+
+**Can you rearrange this equation to solve for what the initial value of w should be?**
+
+In other words, what must w₀ equal so that the final w equals 0?
+
+Once you have that, you'll have your correct precondition P for part 1.
+
+Student: Here's how to solve for the initial value of w:
+
+1. **Start with the equation:** 5v\u2080 - 4u\u2080 - 6 = 0
+
+2. **Isolate w\u2080:** 
+   * Add 6 to both sides: 5v\u2080 - 4u\u2080 = 6
+   *  Add 4u\u2080 to both sides: 5v\u2080 = 6 + 4u\u2080
+   *  Divide both sides by 5: v\u2080 = (6 + 4u\u2080) / 5
+
+3. **Substitute this value of v\u2080 back into the original equation for w\u2080:**
+   * w\u2080 = 3v\u2080 - 3u\u2080 - 3
+
+4. **Substitute the expression for v\u2080:**
+   * w\u2080 = 3[(6 + 4u\u2080) / 5] - 3u\u2080 - 3
+
+5. **Simplify the expression:**
+   * w\u2080 = (18 + 12u\u2080) / 5 - 3u\u2080 - 3
+
+6. **Further simplification (optional):**
+   * Find a common denominator and combine terms.
+
+
+
+Let me know if you'd like me to work through the full simplification of w\u2080.
+
+Teacher: I see you've taken a different approach than what I was guiding you toward. Let me redirect you back to the core issue.
+
+**Look at what we just established:**
+- The final value of w after running the program is: **5v₀ - 4u₀ - 6**
+- We want this to equal 0
+
+**So we need:**
+5v₀ - 4u₀ - 6 = 0
+
+**But wait—this is a constraint on the *initial* values of v and u, not on w!**
+
+Let me refocus the question: **We don't need to solve for w₀ in terms of other variables. We already know from our trace that:**
+
+w (final) = w₀ (initial) + 5v₀ - 4u₀ - 6
+
+**If we want w (final) = 0, and we call w₀ the initial value of w, what must the relationship be?**
+
+In other words: **What should w₀ equal in order for the final w to be 0?**
+
+(Hint: It's a direct relationship—just rearrange the equation above to solve for w₀.)
+
+Student: Here's the solution based on the teacher's guidance:
+
+**1.  Reframing the Problem:**
+
+We know:
+
+*  w (final) = w\u2080 (initial) + 5v\u2080 - 4u\u2080 - 6
+*  We want w (final) = 0
+
+**2.  Solving for w\u2080:**
+
+To get w (final) = 0, we need:
+
+0 = w\u2080 (initial) + 5v\u2080 - 4u\u2080 - 6
+
+Therefore:
+
+w\u2080 (initial) = -5v\u2080 + 4u\u2080 + 6
+
+
+
+**Answer:**
+
+The initial value of w (w\u2080) must be -5v\u2080 + 4u\u2080 + 6 for the final value of w to be zero.
+
+Teacher: Perfect! You've correctly derived the precondition for part 1.
+
+**So your answer for Part 1 is:**
+
+**P: w = 4u - 5v + 6** (in terms of the initial values of u and v)
+
+---
+
+Now let's move to **Part 2: Weakest Precondition (WP) Derivation**.
+
+The weakest precondition is computed *backwards* through the program, starting from the postcondition Q: w = 0.
+
+**Here's the method:** For each assignment statement `x := E`, the weakest precondition is found by substituting the expression E for all occurrences of x in the postcondition.
+
+**Let's work backwards from Q: w = 0**
+
+Start with: **WP₃ = Q = w = 0** (after the third statement)
+
+**Question:** The third statement is `w := w + v`. 
+
+Before this statement executes, what must be true about w and v so that *after* the assignment, w = 0? 
+
+In other words: **What should the precondition of this statement be?** (Hint: Substitute the right-hand side `w + v` for w in the postcondition.)
+
+Work through this step and show me what **WP₂** (the weakest precondition before the third statement) should be.
+
+Student: Here's the breakdown of how to find the weakest precondition (WP) for the third statement:
+
+**1. Start with the Postcondition:**
+
+*  We know Q: w = 0
+
+**2. Consider the Third Statement:**
+
+*  `w := w + v`  
+
+**3. Substitute and Solve:**
+
+*  Before the statement executes, we want  `w + v` to equal 0 after the assignment.
+*  Therefore, `w + v` must equal 0. 
+*  Solving for `w`, we get: `w = -v`
+
+**4.  WP\u2082 (Weakest Precondition before the third statement):**
+
+*  `w = -v`
+
+
+
+Let me know if you'd like to continue working backwards through the program to find the weakest precondition for each statement!
+
+Teacher: Excellent! You've got the right idea for **WP₂**.
+
+Your reasoning is correct: if `w := w + v` must result in w = 0, then before this statement, we need `w + v = 0`, which means **w = -v**.
+
+---
+
+Now let's continue working backwards to the second statement.
+
+**You now have:**
+- WP₂ (precondition needed before `w := w + v`): **w = -v**
+
+**The second statement is: `v := 2*v - u`**
+
+**Question:** Before this statement executes, what must be true so that *after* the assignment `v := 2*v - u`, we have w = -v?
+
+(Hint: In WP₂, substitute the right-hand side `2*v - u` for all occurrences of v.)
+
+**Work through this and tell me what WP₁ should be** (the weakest precondition before the second statement).
+
+Student: Here's how to find WP\u2081:
+
+1. **Start with WP\u2082:**
+   *  `w = -v`
+
+2. **Consider the Second Statement:**
+   * `v := 2*v - u`
+
+3. **Substitute and Solve:**
+   * We need `w = -v` to hold after the assignment `v := 2*v - u`.
+   * Substitute `2*v - u` for `v` in the equation `w = -v`:
+     *  `w = -(2*v - u)`
+     *  `w = -2*v + u`
+
+4. **Determine WP\u2081:**
+   * To ensure `w = -2*v + u` holds after the assignment, the precondition before the second statement must be:
+     * **`w = -2*v + u`**
+
+
+
+Let me know if you'd like to continue working backwards!

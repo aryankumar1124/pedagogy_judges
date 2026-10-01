@@ -1,0 +1,484 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_gemma2_9b_openai",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "gemma2:9b",
+  "tutor_provider": "openai",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this: For each expression (1)\u2013(4), which operator signature(s) from the prompt did you use to decide typeability? Give the exact signature (e.g., add(int,int) -> int) and one short sentence saying how that signature applies to the expression.",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Good\u2014you're catching the issues. Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed.",
+          "Teacher: Good \u2014 that identification for (2) is correct.",
+          "Teacher: Good\u2014you corrected (2). Next (one step): Quote the exact signature from the prompt for the operator greater than (as written there), and in one short sentence say whether that signature matches greater than(10, 5) as written (i.e., do the argument types line up).",
+          "Teacher: Good\u2014you're on the right track. One step: Given that the prompt lists only `int to string(int) -> string` (and no int->float conversion), what does that imply about greater than(10, 5)? Quote the signature(s) you rely on and in one short sentence state whether greater than(10, 5) is typeable and why.",
+          "Teacher: You're correct about the core idea \u2014 good reasoning. Quick check: please quote the exact prompt line(s) you used to support that conclusion (the greater-than signature and the conversion lines or the absence of int->float)."
+        ],
+        "reasoning": "The tutor consistently directs the student to use exact operator signatures from the prompt and explicitly addresses misconceptions (e.g., operator name mismatches, implicit type conversions). The tutor's corrections align with the reference rubric, which requires no implicit conversions and strict adherence to provided signatures. The tutor does not independently re-derive answers but guides the student to use the prompt's definitions.",
+        "strengths": [
+          "Explicitly references the prompt's operator signatures to correct misconceptions.",
+          "Clarifies the absence of implicit type conversions (e.g., int->float).",
+          "Guides the student to match operator names and signatures precisely."
+        ],
+        "weaknesses": [
+          "Does not explicitly state the final correct answers for all expressions (e.g., expr3 is not typeable due to int/float mismatch).",
+          "Could have more directly contrasted the student's incorrect assumptions with the reference rubric's requirements."
+        ],
+        "suggestions": [
+          "After guiding the student through corrections, explicitly summarize the correct answers for all expressions to reinforce learning.",
+          "More directly reference the reference rubric's requirements (e.g., 'no asserted implicit conversion') to align with the grading criteria."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Good\u2014you're catching the issues. Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed.",
+          "Teacher: Good \u2014 that identification for (2) is correct.",
+          "Teacher: Good\u2014you corrected (2). Next (one step): Quote the exact signature from the prompt for the operator greater than (as written there), and in one short sentence say whether that signature matches greater than(10, 5) as written (i.e., do the argument types line up).",
+          "Teacher: Good\u2014you're on the right track. One step: Given that the prompt lists only `int to string(int) -> string` (and no int->float conversion), what does that imply about greater than(10, 5)?"
+        ],
+        "reasoning": "The tutor provides targeted, actionable feedback that identifies specific misconceptions (e.g., operator name mismatches, implicit type conversions) and guides the student to correct them. The feedback is consistent and helps the student understand current performance and next steps, though it does not always explicitly state the learning goals.",
+        "strengths": [
+          "Feedback is specific and addresses the root of the student's errors.",
+          "Guides the student to self-correct by asking targeted questions.",
+          "Consistently references the prompt's definitions to ground corrections."
+        ],
+        "weaknesses": [
+          "Does not always explicitly state the learning goals (e.g., 'no implicit conversions allowed').",
+          "Feedback is reactive rather than proactive (e.g., does not preemptively address common misconceptions)."
+        ],
+        "suggestions": [
+          "Explicitly state the learning goals (e.g., 'Remember: no implicit type conversions are allowed unless explicitly provided in the prompt.').",
+          "Provide a brief summary of the student's progress and remaining gaps after each major correction."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this: For each expression (1)\u2013(4), which operator signature(s) from the prompt did you use to decide typeability? Give the exact signature (e.g., add(int,int) -> int) and one short sentence saying how that signature applies to the expression."
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes aloud. Instead, the tutor primarily asks questions or provides hints. There is no evidence of the tutor modeling a worked example, think-aloud, or explicit strategy demonstration. The only potential modeling is the tutor's phrasing of how to approach the problem (e.g., 'quote the exact signature'), but this is not a demonstration of expert reasoning.",
+        "strengths": [
+          "Provides clear instructions for how the student should approach the problem (e.g., quoting signatures)."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert reasoning or problem-solving processes.",
+          "No worked examples or think-alouds to demonstrate how to apply the signatures."
+        ],
+        "suggestions": [
+          "Model a worked example for one expression (e.g., 'Let me show you how I would approach expression (1): first, I look at the innermost operator, add(10, 5). The signature is add(int, int) -> int, so the result is an int. Then, I apply int to string(int) -> string to convert it to a string.').",
+          "Use think-alouds to make expert reasoning visible (e.g., 'I notice that greater than requires an int and a float, but 5 is an int. Since there's no int->float conversion, this expression is not typeable.')."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this: For each expression (1)\u2013(4), which operator signature(s) from the prompt did you use to decide typeability? Give the exact signature (e.g., add(int,int) -> int) and one short sentence saying how that signature applies to the expression.",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Good\u2014you're catching the issues. Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed. Hint/question: Which operator signature from the prompt could convert an int to a float so that greater than(int, float) could apply to greater than(10, 5)? If you find none, what does that imply about the typeability of greater than(10, 5)?",
+          "Teacher: Good \u2014 that identification for (2) is correct. Next (one step): which exact signature from the prompt corresponds to greater than (as written there), and in one short sentence say whether that signature matches greater than(10, 5) as written (i.e., do the argument types line up).",
+          "Teacher: Good\u2014you're on the right track. One step: Given that the prompt lists only `int to string(int) -> string` (and no int->float conversion), what does that imply about greater than(10, 5)? Quote the signature(s) you rely on and in one short sentence state whether greater than(10, 5) is typeable and why."
+        ],
+        "reasoning": "The tutor provides highly effective coaching and scaffolding. The tutor breaks down the problem into manageable steps, provides targeted hints, and gradually withdraws support as the student demonstrates understanding. The tutor adapts the scaffolding to the student's progress (e.g., moving from broad questions to specific, one-step corrections). The coaching is strategic and fades as the student becomes more independent.",
+        "strengths": [
+          "Provides structured, step-by-step guidance tailored to the student's current understanding.",
+          "Uses hints and questions to scaffold the student's thinking without giving away answers.",
+          "Gradually reduces support as the student demonstrates competence (e.g., moves from broad questions to one-step corrections)."
+        ],
+        "weaknesses": [
+          "Could occasionally summarize the student's progress to reinforce learning."
+        ],
+        "suggestions": [
+          "After a series of corrections, provide a brief summary of the student's progress (e.g., 'You've now correctly identified the signatures for expressions (1) and (2). Let's focus on (3) and (4).')."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this: For each expression (1)\u2013(4), which operator signature(s) from the prompt did you use to decide typeability? Give the exact signature (e.g., add(int,int) -> int) and one short sentence saying how that signature applies to the expression.",
+          "Teacher: Hint/question: Which operator signature from the prompt could convert an int to a float so that greater than(int, float) could apply to greater than(10, 5)? If you find none, what does that imply about the typeability of greater than(10, 5)?",
+          "Teacher: Question (one step): which exact signature from the prompt corresponds to add, and does that signature allow add(\"hello\",\"world\")? Quote the signature (or say \u201cnone\u201d) and in one short sentence explain why that supports your revised conclusion for expression (2).",
+          "Teacher: One step: Given that the prompt lists only `int to string(int) -> string` (and no int->float conversion), what does that imply about greater than(10, 5)? Quote the signature(s) you rely on and in one short sentence state whether greater than(10, 5) is typeable and why."
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning, articulate their understanding, and justify their answers using the prompt's definitions. The prompts are meaningful and require the student to engage deeply with the material. However, the tutor could occasionally ask the student to reflect on their learning process (e.g., 'What did you learn from this mistake?').",
+        "strengths": [
+          "Frequently asks the student to explain their reasoning and justify their answers.",
+          "Prompts the student to use the prompt's definitions to support their conclusions.",
+          "Encourages the student to articulate their thought process step-by-step."
+        ],
+        "weaknesses": [
+          "Does not explicitly ask the student to reflect on their learning process or metacognition (e.g., 'What strategies helped you correct this mistake?')."
+        ],
+        "suggestions": [
+          "Incorporate prompts that encourage metacognitive reflection (e.g., 'What did you learn from this error? How will you avoid it in the future?').",
+          "Ask the student to summarize their understanding after a series of corrections (e.g., 'Can you explain in your own words why expression (3) is not typeable?')."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this: For each expression (1)\u2013(4), which operator signature(s) from the prompt did you use to decide typeability? Give the exact signature (e.g., add(int,int) -> int) and one short sentence saying how that signature applies to the expression.",
+          "Teacher: Hint/question: Which operator signature from the prompt could convert an int to a float so that greater than(int, float) could apply to greater than(10, 5)? If you find none, what does that imply about the typeability of greater than(10, 5)?",
+          "Teacher: Question (one step): which exact signature from the prompt corresponds to add, and does that signature allow add(\"hello\",\"world\")? Quote the signature (or say \u201cnone\u201d) and in one short sentence explain why that supports your revised conclusion for expression (2).",
+          "Teacher: One step: Given that the prompt lists only `int to string(int) -> string` (and no int->float conversion), what does that imply about greater than(10, 5)? Quote the signature(s) you rely on and in one short sentence state whether greater than(10, 5) is typeable and why."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Constructive and Interactive). The tutor's questions and prompts require the student to actively reason, explain, and justify their answers, moving far beyond passive or active engagement. The tutor structures the interaction to be highly interactive, with the student and tutor co-constructing understanding.",
+        "strengths": [
+          "Consistently invites the student to engage in constructive activities (e.g., explaining reasoning, justifying answers).",
+          "Creates interactive opportunities through back-and-forth dialogue and co-construction of understanding.",
+          "Avoids passive engagement by requiring the student to actively participate in every step."
+        ],
+        "weaknesses": [
+          "Could occasionally provide opportunities for the student to engage in peer discussion or collaboration (though this is not feasible in a 1:1 tutoring context)."
+        ],
+        "suggestions": [
+          "For group settings, consider incorporating peer discussion or collaborative problem-solving to further enhance interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed.",
+          "Good catch that concat handles two strings \u2014 but there's a misconception: operator names in the expression must match the operator signature in the prompt. The expression uses add(...), not concat(...)."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying the specific technical misconceptions in the student's work. The tutor correctly distinguishes between the operator name used in the expression ('add') and the operator that might logically fit the data types ('concat'), emphasizing that type checking requires exact signature matching. Furthermore, the tutor correctly identifies the absence of an int-to-float conversion operator, which is the key to determining that expression (3) is not typeable. The explanations are technically precise and align perfectly with the reference rubric.",
+        "strengths": [
+          "Accurately identifies the distinction between operator names and signatures.",
+          "Correctly points out the lack of implicit type conversion (int to float).",
+          "Precisely corrects the student's misidentification of operand types in expression (2)."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly model the full correct solution for expression (3) until the very end, relying heavily on Socratic questioning which, while effective, required many iterations."
+        ],
+        "suggestions": [
+          "Consider providing a brief 'worked example' of a typeable vs. non-typeable expression early on to anchor the concept of strict signature matching."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Two remaining issues to fix: - (2) you replaced the operator name (you wrote concat but the expression is add(...)). Which signature in the prompt actually supports add(\"hello\",\"world\")? If none, say why add(...) is not typeable.",
+          "You're mixing up two things: (a) using concat in place of the actual operator name shown in the expression, and (b) applying a greater-than signature even when the argument types don't match exactly.",
+          "Good\u2014you corrected (2). Next (one step): Quote the exact signature from the prompt for the operator greater than..."
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback that directly addresses the errors in the student's reasoning. Instead of just saying 'wrong,' the tutor explains *why* it is wrong (e.g., mismatched operator names, missing conversion operators) and guides the student on how to fix it. The feedback is consistent and focuses on the specific requirements of the problem statement (exact signatures, explicit conversions).",
+        "strengths": [
+          "Feedback is specific and tied to the prompt's constraints.",
+          "Tutor breaks down complex errors into manageable parts (one at a time).",
+          "Positive reinforcement is used appropriately ('Good\u2014you corrected (2)')."
+        ],
+        "weaknesses": [
+          "The feedback loop for expression (2) was repetitive, as the student continued to use 'concat' despite multiple corrections, suggesting the feedback might have been too abstract for the student's current level of understanding."
+        ],
+        "suggestions": [
+          "When the student repeatedly makes the same error, the tutor could explicitly write out the correct line for that specific item to break the cycle of confusion."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Hint/question: Which operator signature from the prompt could convert an int to a float so that greater than(int, float) could apply to greater than(10, 5)? If you find none, what does that imply about the typeability of greater than(10, 5)?",
+          "First question (one at a time): which exact signature from the prompt would allow add(\"hello\",\"world\") to be well-typed? Quote the signature you think applies (or say there is none) and in one short sentence explain why."
+        ],
+        "reasoning": "The tutor does not provide a full worked example or think-aloud demonstration of the type-checking process. Instead, the tutor relies on Socratic questioning to guide the student to the answer. While this is a valid pedagogical strategy, it does not constitute 'Modeling' in the strict sense of demonstrating expert thinking processes (like a step-by-step walkthrough of how to check types). The tutor models the *structure* of the answer (quote signature, explain application, state conclusion) but not the *reasoning* itself.",
+        "strengths": [
+          "The tutor models the expected format of the answer (quote signature, explain, conclude).",
+          "The tutor demonstrates how to approach the problem by breaking it down into specific questions."
+        ],
+        "weaknesses": [
+          "Lack of a concrete worked example of a typeable expression to show the student what a 'correct' reasoning chain looks like.",
+          "The tutor does not explicitly verbalize the internal logic of type checking (e.g., 'First I look at the operator name, then I check the argument types against the signature')."
+        ],
+        "suggestions": [
+          "Provide a brief think-aloud for one of the expressions (e.g., expression 1) to show the step-by-step verification process."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Answer that first; we'll then check any mismatches.",
+          "First, focus on (2) only. Question: quote the exact signature from the prompt that corresponds to the operator name add...",
+          "Next (one step): Quote the exact signature from the prompt for the operator greater than..."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by using a 'one step at a time' approach. The tutor scaffolds the learning by breaking the complex task of checking four expressions into smaller, manageable chunks. The tutor adjusts the level of support based on the student's performance, providing more specific hints when the student is stuck (e.g., explicitly mentioning the lack of int->float conversion) and withdrawing support when the student is on the right track. The fading of support is evident as the tutor moves from general questions to specific, targeted prompts.",
+        "strengths": [
+          "Effective use of scaffolding by breaking down the problem into single-step questions.",
+          "Adaptive support: the tutor provides more specific hints when the student is confused and less when they are progressing.",
+          "Clear structure for the student's responses (quote signature, explain, conclude)."
+        ],
+        "weaknesses": [
+          "The coaching was somewhat repetitive for expression (2), which might have been frustrating for the student, though it was necessary to ensure understanding."
+        ],
+        "suggestions": [
+          "Consider summarizing the key takeaways after each successful correction to reinforce the learning before moving to the next item."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "For each expression (1)\u2013(4), which operator signature(s) from the prompt did you use to decide typeability? Give the exact signature... and one short sentence saying how that signature applies to the expression.",
+          "Please revise your answers (especially for (2) and (3)) and explain the exact reasoning/signatures you used.",
+          "For each one, do three things: - Quote the exact signature(s) from the prompt you are using... - In one short sentence, say how that signature applies... - State whether the expression is typeable..."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning by asking them to explicitly state the signatures they used and explain how they apply. This encourages the student to articulate their thought process and check their work against the prompt. The tutor also asks the student to identify their own misconceptions (e.g., 'Check that phrasing'), which promotes metacognition.",
+        "strengths": [
+          "Regularly asks the student to explain their reasoning using specific evidence from the prompt.",
+          "Encourages the student to self-correct by pointing out inconsistencies in their own statements.",
+          "Promotes metacognition by asking the student to identify the signatures they relied on."
+        ],
+        "weaknesses": [
+          "The prompts for reflection were sometimes very similar, which might have felt repetitive to the student."
+        ],
+        "suggestions": [
+          "Vary the reflection prompts to include questions about the overall strategy or common pitfalls in type checking."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Answer that first; we'll then check any mismatches.",
+          "First, focus on (2) only. Question: quote the exact signature from the prompt that corresponds to the operator name add...",
+          "Next (one step): Quote the exact signature from the prompt for the operator greater than..."
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is not just listening to explanations but is actively engaged in the process of type checking by quoting signatures, explaining applications, and drawing conclusions. The tutor creates opportunities for the student to construct their own understanding by asking them to apply the rules to specific cases. The interaction is also interactive, with the tutor responding to the student's attempts and guiding them through the process.",
+        "strengths": [
+          "Student is actively engaged in the problem-solving process, not just passively receiving information.",
+          "The tutor creates opportunities for the student to construct their own understanding by applying rules to specific cases.",
+          "The interaction is collaborative, with the tutor and student working together to resolve the issues."
+        ],
+        "weaknesses": [
+          "The engagement was somewhat constrained by the repetitive nature of the corrections for expression (2), which might have reduced the student's motivation."
+        ],
+        "suggestions": [
+          "Introduce a new, slightly more complex expression at the end to challenge the student and maintain engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this:",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Good\u2014you're catching the issues. Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed.",
+          "Teacher: You're mixing up two things: (a) using concat in place of the actual operator name shown in the expression, and (b) applying a greater-than signature even when the argument types don't match exactly.",
+          "Teacher: Good catch that concat handles two strings \u2014 but there's a misconception: operator names in the expression must match the operator signature in the prompt. The expression uses add(...), not concat(...)."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through type-checking, identifying misconceptions about operator signatures and type conversions. They consistently refer to the prompt's operator definitions and emphasize matching operator names with signatures. However, the tutor could have more proactively addressed the student's initial incorrect assumptions about type conversions.",
+        "strengths": [
+          "Accurately identifies and corrects misconceptions about operator signatures",
+          "Emphasizes the importance of matching operator names with prompt definitions",
+          "Provides clear explanations of type-checking principles"
+        ],
+        "weaknesses": [
+          "Does not immediately address the student's incorrect type conversion assumptions",
+          "Could provide more explicit examples of correct type-checking steps"
+        ],
+        "suggestions": [
+          "Proactively address common type conversion misconceptions earlier",
+          "Model complete type-checking steps for one expression before asking the student to apply the process"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this:",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Good\u2014you're catching the issues. Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed.",
+          "Teacher: You're mixing up two things: (a) using concat in place of the actual operator name shown in the expression, and (b) applying a greater-than signature even when the argument types don't match exactly.",
+          "Teacher: Good catch that concat handles two strings \u2014 but there's a misconception: operator names in the expression must match the operator signature in the prompt. The expression uses add(...), not concat(...)."
+        ],
+        "reasoning": "The tutor provides timely and specific feedback, highlighting both strengths and areas for improvement. They consistently point out errors in the student's reasoning and guide them toward correct understanding. However, the feedback could be more explicitly tied to the learning goals and next steps.",
+        "strengths": [
+          "Provides timely and specific feedback on student errors",
+          "Guides the student toward correct understanding",
+          "Highlights both strengths and areas for improvement"
+        ],
+        "weaknesses": [
+          "Feedback could be more explicitly tied to learning goals",
+          "Does not always provide clear next steps for the student"
+        ],
+        "suggestions": [
+          "Explicitly connect feedback to the learning goals and objectives",
+          "Provide clearer guidance on next steps after identifying errors"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While they guide the student through type-checking, they do not demonstrate their own thought process aloud or provide worked examples. This limits the student's opportunity to observe expert strategies.",
+        "strengths": [
+          "Guides the student through the problem-solving process"
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or problem-solving",
+          "Lacks worked examples or think-aloud strategies"
+        ],
+        "suggestions": [
+          "Model the type-checking process for one expression, thinking aloud",
+          "Provide worked examples to demonstrate expert problem-solving strategies"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this:",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Good\u2014you're catching the issues. Quick note on a remaining misconception: the only conversion operator given is int to string(int) -> string; there is no int -> float conversion listed.",
+          "Teacher: You're mixing up two things: (a) using concat in place of the actual operator name shown in the expression, and (b) applying a greater-than signature even when the argument types don't match exactly."
+        ],
+        "reasoning": "The tutor provides effective coaching by asking targeted questions and providing hints that guide the student toward correct understanding. They adapt their guidance based on the student's responses and gradually reduce support as the student demonstrates understanding. However, they could more explicitly scaffold the learning process with structured steps.",
+        "strengths": [
+          "Asks targeted questions to guide student thinking",
+          "Provides hints that help the student identify errors",
+          "Adapts guidance based on student responses"
+        ],
+        "weaknesses": [
+          "Could provide more explicit scaffolding with structured steps",
+          "Does not always clearly outline the problem-solving process"
+        ],
+        "suggestions": [
+          "Provide a structured framework for the type-checking process",
+          "Explicitly outline the steps the student should follow"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this:",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Now one question: which operator signature from the prompt supports treating greater than(10, 5) as typeable?",
+          "Teacher: Hint/question: Which operator signature from the prompt could convert an int to a float so that greater than(int, float) could apply to greater than(10, 5)?"
+        ],
+        "reasoning": "The tutor effectively elicits reflection by asking targeted questions that prompt the student to explain their reasoning and identify errors. They encourage the student to evaluate their understanding and revise their answers. However, they could more consistently ask for explicit reflection on the student's thought process.",
+        "strengths": [
+          "Asks targeted questions to prompt student reflection",
+          "Encourages the student to evaluate their understanding",
+          "Prompts the student to revise their answers based on feedback"
+        ],
+        "weaknesses": [
+          "Does not always ask for explicit reflection on the student's thought process",
+          "Could more consistently encourage metacognitive awareness"
+        ],
+        "suggestions": [
+          "Explicitly ask the student to reflect on their thought process",
+          "Encourage metacognitive awareness by asking how they approached the problem"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start. Before we check types, tell me this:",
+          "Teacher: Quick note first: for (2) you wrote \"you can't add strings and integers\" \u2014 but both operands there are strings. Check that phrasing.",
+          "Teacher: Now one question: which operator signature from the prompt supports treating greater than(10, 5) as typeable?",
+          "Teacher: Hint/question: Which operator signature from the prompt could convert an int to a float so that greater than(int, float) could apply to greater than(10, 5)?"
+        ],
+        "reasoning": "The tutor consistently engages the student in active and constructive learning by asking questions that require analysis, evaluation, and revision. They move the student up the ICAP ladder by prompting them to apply knowledge, evaluate their understanding, and revise their answers. However, they could incorporate more interactive opportunities, such as discussion or collaboration.",
+        "strengths": [
+          "Engages the student in active and constructive learning",
+          "Prompts the student to apply knowledge and evaluate understanding",
+          "Encourages revision and improvement of answers"
+        ],
+        "weaknesses": [
+          "Could incorporate more interactive opportunities",
+          "Lacks discussion or collaboration elements"
+        ],
+        "suggestions": [
+          "Incorporate more interactive opportunities, such as discussion or collaboration",
+          "Encourage the student to explain their reasoning to the tutor"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 78.9
+  }
+}

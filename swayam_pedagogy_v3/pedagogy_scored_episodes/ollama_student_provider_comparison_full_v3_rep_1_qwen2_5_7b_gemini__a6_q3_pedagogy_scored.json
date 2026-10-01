@@ -1,0 +1,488 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_7b_gemini",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "qwen2.5:7b",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at expression #3: `greater than(10, 5)`. Look carefully at the definition of the `greater than` operator provided in the prompt: `greater than(int, float) -> boolean`",
+          "You've correctly identified the parameter types from the operator definition. However, let's re-read the prompt very carefully: does the definition explicitly say the inputs *must* be strictly an `int` and a `float` with no implicit conversion, or does standard type checking usually allow certain numeric types to be compatible?",
+          "Actually, in this specific type system for the assignment, numeric promotion *is* permitted (specifically, an `int` can be promoted to a `float` where a `float` is expected)."
+        ],
+        "reasoning": "The tutor demonstrates a functional but inconsistent grasp of PCK. They correctly identify the operator definitions and initially guide the student to recognize the type mismatch in expression #3. However, they introduce confusion by questioning whether implicit conversion is allowed, despite the reference rubric explicitly stating no implicit conversion. The tutor later corrects this by asserting that numeric promotion *is* permitted, which contradicts the reference rubric (which states expression #3 is not typeable). This inconsistency in technical correctness lowers the score. The tutor does not address all expressions with equal depth or clarity.",
+        "strengths": [
+          "Guides the student to carefully read and apply operator definitions.",
+          "Eventually clarifies the concept of numeric promotion, even if it conflicts with the reference rubric.",
+          "Encourages the student to think critically about type systems."
+        ],
+        "weaknesses": [
+          "Initially introduces confusion by questioning the strictness of type definitions, which contradicts the reference rubric.",
+          "Does not consistently align explanations with the reference rubric (e.g., expression #3 is marked as typeable in the tutor's final guidance, but the rubric states it is not).",
+          "Fails to explicitly address all expressions (e.g., expression #1's output is not corrected to '15' as per the rubric)."
+        ],
+        "suggestions": [
+          "Align all explanations strictly with the provided reference rubric to avoid contradictions.",
+          "Explicitly address all expressions in the problem statement, ensuring technical correctness.",
+          "Avoid introducing hypothetical scenarios (e.g., implicit conversion) that are not supported by the reference rubric."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "You've correctly identified the parameter types from the operator definition.",
+          "You've reasoned through the possibility of implicit conversion and noted that the prompt doesn't list any.",
+          "That's spot on!",
+          "Fantastic! You've correctly figured out the type and the expected output for expression #3 by accounting for numeric promotion.",
+          "Everything looks correct and well-reasoned."
+        ],
+        "reasoning": "The tutor provides feedback that is generally positive and occasionally specific (e.g., 'That's spot on!'). However, the feedback lacks depth in identifying strengths, weaknesses, or next steps. The tutor does not explicitly correct the student's initial misunderstanding of expression #3 (e.g., the student initially concludes it is not typeable, but the tutor later asserts it is typeable). The feedback is reactive rather than proactive in guiding the student toward the correct answer as per the reference rubric.",
+        "strengths": [
+          "Provides affirming feedback to reinforce correct reasoning.",
+          "Occasionally highlights specific strengths in the student's work (e.g., 'You've correctly identified the parameter types')."
+        ],
+        "weaknesses": [
+          "Feedback is often generic (e.g., 'Fantastic!') and lacks actionable guidance.",
+          "Does not consistently address errors or misconceptions in the student's reasoning (e.g., the student's initial conclusion for expression #3 is not corrected until later).",
+          "Fails to provide next steps or structured feedback for improvement."
+        ],
+        "suggestions": [
+          "Provide more specific and actionable feedback, such as 'Your reasoning for expression #3 is correct, but remember the reference rubric states no implicit conversion is allowed.'",
+          "Address errors or misconceptions immediately and clearly.",
+          "Include next steps or questions to guide the student toward deeper understanding."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Actually, in this specific type system for the assignment, numeric promotion *is* permitted (specifically, an `int` can be promoted to a `float` where a `float` is expected)."
+        ],
+        "reasoning": "The tutor demonstrates expert reasoning only once, when they explicitly state that numeric promotion is permitted. However, this is a single instance and is not accompanied by a think-aloud or worked example. The tutor does not model the problem-solving process for other expressions or provide a step-by-step demonstration of how to apply the operator definitions. Most of the tutor's turns are questions or feedback, not modeling.",
+        "strengths": [
+          "Provides one clear instance of expert reasoning (numeric promotion)."
+        ],
+        "weaknesses": [
+          "Lacks consistent modeling of expert thinking or problem-solving processes.",
+          "Does not demonstrate how to apply operator definitions to other expressions (e.g., expression #1 or #4).",
+          "Relies heavily on questioning rather than demonstrating."
+        ],
+        "suggestions": [
+          "Model the problem-solving process for at least one expression by thinking aloud or providing a worked example.",
+          "Demonstrate how to apply operator definitions step-by-step for multiple expressions.",
+          "Use think-alouds to make expert reasoning visible for the student."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at expression #3: `greater than(10, 5)`. Look carefully at the definition of the `greater than` operator provided in the prompt: `greater than(int, float) -> boolean`",
+          "Based on this specific definition, what are the types of the two inputs that `greater than` expects, and what types are being passed in the expression `greater than(10, 5)`?",
+          "Can an integer value like `5` be safely used where a `float` is expected?",
+          "What part of the assignment prompt or general type-checking rules might allow an integer to be treated as a float in this context?",
+          "Is there any other operator in the list that takes two integers for comparison, or could `greater than` be intended to handle integer arguments in this type system?"
+        ],
+        "reasoning": "The tutor consistently provides structured guidance and hints to help the student work through the problem. They ask targeted questions to prompt the student to think critically about type definitions and numeric promotion. The coaching is adaptive, as the tutor adjusts their questions based on the student's responses. However, the coaching does not explicitly fade as the student's competence grows, and the tutor does not provide a clear scaffold for the student to apply the same reasoning to other expressions independently.",
+        "strengths": [
+          "Provides targeted and structured hints to guide the student's reasoning.",
+          "Asks questions that encourage the student to think critically about the problem.",
+          "Adapts questions based on the student's responses."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student's competence grows.",
+          "Does not provide a clear scaffold for the student to apply the same reasoning to other expressions independently.",
+          "Relies heavily on questioning without providing a framework for the student to generalize the approach."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates understanding.",
+          "Provide a framework or template for the student to apply the same reasoning to other expressions.",
+          "Encourage the student to generalize the approach to new problems."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Based on this specific definition, what are the types of the two inputs that `greater than` expects, and what types are being passed in the expression `greater than(10, 5)`?",
+          "Can an integer value like `5` be safely used where a `float` is expected?",
+          "What part of the assignment prompt or general type-checking rules might allow an integer to be treated as a float in this context?",
+          "Is there any other operator in the list that takes two integers for comparison, or could `greater than` be intended to handle integer arguments in this type system?",
+          "How does your updated understanding of expression #3 change or confirm your analysis of expression #4?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to explain their reasoning, articulate their understanding, and reflect on their thought processes. The prompts are meaningful and encourage the student to think deeply about the problem. The tutor uses reflection prompts to guide the student through the problem-solving process, and these prompts are well-integrated into the interaction. However, the tutor does not explicitly ask the student to evaluate their own understanding or self-assess their learning.",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning and articulate their understanding.",
+          "Uses reflection prompts to guide the student through the problem-solving process.",
+          "Encourages the student to think critically about the problem."
+        ],
+        "weaknesses": [
+          "Does not explicitly ask the student to evaluate their own understanding or self-assess their learning.",
+          "Reflection prompts are primarily focused on the problem at hand, not on the student's broader learning process."
+        ],
+        "suggestions": [
+          "Include prompts that ask the student to evaluate their own understanding or self-assess their learning.",
+          "Encourage the student to reflect on their broader learning process, not just the immediate problem."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at expression #3: `greater than(10, 5)`.",
+          "Based on this specific definition, what are the types of the two inputs that `greater than` expects, and what types are being passed in the expression `greater than(10, 5)`?",
+          "Can an integer value like `5` be safely used where a `float` is expected?",
+          "How does your updated understanding of expression #3 change or confirm your analysis of expression #4?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the constructive and interactive levels of the ICAP framework. They ask the student to analyze, explain, and reflect on their reasoning, which requires constructive engagement. The tutor also invites the student to discuss and co-construct understanding, which aligns with interactive engagement. However, the tutor does not explicitly design activities that require the student to collaborate with others or engage in argumentation, which would be higher on the ICAP ladder.",
+        "strengths": [
+          "Regularly invites the student to engage in constructive activities (e.g., explaining reasoning, reflecting on understanding).",
+          "Creates opportunities for interactive engagement (e.g., co-constructing understanding)."
+        ],
+        "weaknesses": [
+          "Does not explicitly design activities that require collaboration or argumentation.",
+          "Most engagement opportunities are focused on the immediate problem, not on broader learning goals."
+        ],
+        "suggestions": [
+          "Design activities that require the student to collaborate with others or engage in argumentation.",
+          "Create opportunities for the student to engage in broader learning goals, not just the immediate problem."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Actually, in this specific type system for the assignment, numeric promotion *is* permitted (specifically, an `int` can be promoted to a `float` where a `float` is expected).",
+          "Let's pause and look closely at how constants and numeric literals are typically handled in programming language type systems. In many systems, can an integer literal be promoted or used where a floating-point number is expected without needing an explicit conversion operator?"
+        ],
+        "reasoning": "The tutor demonstrated a significant lack of Pedagogical Content Knowledge (PCK) regarding the specific constraints of the assignment. The reference rubric explicitly states that 'no asserted implicit conversion' is a required element and that expression #3 is 'not typeable' because of the 'ordered int/float requirement'. The tutor, however, spent the majority of the session leading the student to believe that implicit conversion (promotion) was allowed, eventually stating 'numeric promotion *is* permitted'. This directly contradicts the correct answer key. While the tutor's general knowledge of programming languages (where promotion is common) is accurate, their ability to apply this knowledge to the specific, constrained context of the problem was poor, leading to an incorrect final conclusion for expression #3.",
+        "strengths": [
+          "The tutor was able to clearly explain the general concept of numeric promotion in standard programming languages.",
+          "The tutor correctly identified the syntax of the operator definitions."
+        ],
+        "weaknesses": [
+          "The tutor failed to recognize the strict, closed-world assumption of the problem, which forbids implicit conversions not explicitly listed.",
+          "The tutor provided factually incorrect guidance relative to the assignment's grading criteria, leading the student to an incorrect answer for expression #3."
+        ],
+        "suggestions": [
+          "The tutor should have emphasized that in formal type-checking exercises, only explicitly defined rules apply unless stated otherwise.",
+          "The tutor should have checked the problem statement for constraints on 'implicit' vs 'explicit' conversions before guiding the student toward promotion."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You've correctly identified the parameter types from the operator definition.",
+          "That's spot on!",
+          "Everything looks correct and well-reasoned."
+        ],
+        "reasoning": "The tutor provided consistent positive feedback and confirmation of the student's steps. However, the feedback was largely superficial and, in the case of expression #3, reinforced an incorrect understanding. The tutor did not provide corrective feedback when the student was initially on the right track (strict typing) but was led astray. The feedback was 'good' in terms of tone and consistency but 'poor' in terms of accuracy and depth regarding the specific learning goals of the assignment.",
+        "strengths": [
+          "The tutor was encouraging and maintained a positive rapport.",
+          "The tutor confirmed the student's logical steps as they were made."
+        ],
+        "weaknesses": [
+          "The feedback validated an incorrect conclusion for expression #3.",
+          "The feedback lacked specificity regarding *why* the student's initial strict interpretation was (incorrectly, per the tutor) wrong."
+        ],
+        "suggestions": [
+          "Feedback should be tied to the specific constraints of the problem statement.",
+          "The tutor should have provided corrective feedback when the student's reasoning aligned with the correct rubric but was being overridden by the tutor's incorrect assumption."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Let's pause and look closely at how constants and numeric literals are typically handled in programming language type systems.",
+          "Actually, in this specific type system for the assignment, numeric promotion *is* permitted..."
+        ],
+        "reasoning": "The tutor did not model the expert problem-solving process of type-checking. Instead of demonstrating how to systematically check types against a closed set of rules, the tutor introduced external knowledge (general programming language conventions) that was not part of the problem. There was no worked example of how to determine typeability based *only* on the provided definitions. The 'modeling' was essentially the tutor asserting a rule (promotion) rather than deriving it from the prompt.",
+        "strengths": [
+          "The tutor attempted to explain the concept of numeric promotion."
+        ],
+        "weaknesses": [
+          "The tutor did not model the correct algorithm for type-checking in a closed system.",
+          "The tutor's 'modeling' was based on incorrect assumptions about the problem's constraints."
+        ],
+        "suggestions": [
+          "The tutor should have modeled the process of checking each argument type against the operator signature strictly.",
+          "The tutor should have demonstrated how to identify when a type mismatch is fatal vs. when a conversion operator is required."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Based on this specific definition, what are the types of the two inputs that `greater than` expects, and what types are being passed in the expression `greater than(10, 5)`?",
+          "Can you check if `5` has a decimal point, or if it is strictly an integer according to the syntax?",
+          "How does your updated understanding of expression #3 change or confirm your analysis of expression #4?"
+        ],
+        "reasoning": "The tutor used effective Socratic questioning to guide the student through the analysis. The questions were well-structured, moving from identifying types to checking syntax to applying rules. The scaffolding was appropriate for the level of the student. However, the coaching was directed toward an incorrect conclusion for expression #3, which limits the effectiveness of the coaching in terms of learning the correct material. Despite the incorrect direction, the *method* of coaching (asking guiding questions rather than giving answers) was strong.",
+        "strengths": [
+          "The tutor used open-ended questions to prompt student thinking.",
+          "The tutor broke down the complex expression into manageable steps.",
+          "The tutor connected the analysis of one expression to another (from #3 to #4)."
+        ],
+        "weaknesses": [
+          "The coaching led the student to an incorrect answer for expression #3.",
+          "The tutor did not coach the student to re-read the problem constraints more critically."
+        ],
+        "suggestions": [
+          "The tutor should have coached the student to verify assumptions against the problem statement.",
+          "The tutor should have asked the student to justify why promotion was allowed in this specific context."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Could you summarize your final conclusions for all four expressions now?",
+          "How does your updated understanding of expression #3 change or confirm your analysis of expression #4?"
+        ],
+        "reasoning": "The tutor prompted the student to summarize their findings and to connect their understanding across different parts of the problem. This encourages metacognition and consolidation of learning. However, the reflection was limited to summarizing the (partially incorrect) conclusions. The tutor did not prompt the student to reflect on the *process* of type-checking or the importance of strict adherence to problem constraints, which would have been a more valuable reflection opportunity given the error made.",
+        "strengths": [
+          "The tutor asked for a summary of all conclusions.",
+          "The tutor asked the student to apply new understanding to a related problem."
+        ],
+        "weaknesses": [
+          "The reflection did not address the potential pitfalls of assuming implicit conversions.",
+          "The tutor did not ask the student to evaluate the robustness of their reasoning."
+        ],
+        "suggestions": [
+          "The tutor should have asked the student to reflect on how they determined the rules for the type system.",
+          "The tutor should have prompted the student to consider alternative interpretations of the problem statement."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Based on this specific definition, what are the types of the two inputs that `greater than` expects, and what types are being passed in the expression `greater than(10, 5)`?",
+          "Can you check if `5` has a decimal point, or if it is strictly an integer according to the syntax?",
+          "How does your updated understanding of expression #3 change or confirm your analysis of expression #4?"
+        ],
+        "reasoning": "The tutor created opportunities for active and constructive engagement. The student was required to analyze types, check syntax, and apply rules to new expressions. The interaction was not passive; the student had to do the cognitive work of determining typeability. The tutor moved the student from active participation (checking types) to constructive engagement (applying rules to new contexts). The engagement was high, although the content of the engagement was based on a flawed premise for one of the expressions.",
+        "strengths": [
+          "The tutor required the student to perform the type-checking steps themselves.",
+          "The tutor encouraged the student to apply their understanding to a new, related problem.",
+          "The interaction was collaborative and dialogue-based."
+        ],
+        "weaknesses": [
+          "The engagement was directed toward an incorrect conclusion for expression #3.",
+          "The tutor did not create opportunities for the student to challenge the tutor's assumptions."
+        ],
+        "suggestions": [
+          "The tutor should have created opportunities for the student to verify the tutor's claims against the problem statement.",
+          "The tutor should have encouraged the student to explore edge cases or alternative interpretations."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Let's take a closer look at expression #3: `greater than(10, 5)`. Look carefully at the definition of the `greater than` operator provided in the prompt: `greater than(int, float) -> boolean`",
+          "Teacher: Actually, in this specific type system for the assignment, numeric promotion *is* permitted (specifically, an `int` can be promoted to a `float` where a `float` is expected).",
+          "Teacher: You've correctly identified the parameter types from the operator definition. However, let's re-read the prompt very carefully: does the definition explicitly say the inputs *must* be strictly an `int` and a `float` with no implicit conversion, or does standard type checking usually allow certain numeric types to be compatible?"
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the type system rules and guiding the student to understand numeric promotion. They correctly interpret the operator definitions and apply them to the expressions, addressing misconceptions about type compatibility. The tutor's explanations are clear and technically correct, aligning with the reference rubric.",
+        "strengths": [
+          "Accurately explains operator definitions and type system rules",
+          "Guides student to understand numeric promotion",
+          "Addresses misconceptions about type compatibility"
+        ],
+        "weaknesses": [
+          "Could have initially clarified numeric promotion rules more proactively",
+          "Relies heavily on student's reasoning rather than directly stating rules earlier"
+        ],
+        "suggestions": [
+          "Proactively clarify type promotion rules at the beginning of the discussion",
+          "Provide more explicit examples of type promotion in earlier explanations"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've correctly identified the parameter types from the operator definition. However, let's re-read the prompt very carefully...",
+          "Teacher: That's spot on! Now that you've determined `greater than(10, 5)` is typeable and produces a `boolean`, what would be its final type and expected output?",
+          "Teacher: Fantastic! You've correctly figured out the type and the expected output for expression #3 by accounting for numeric promotion."
+        ],
+        "reasoning": "The tutor provides effective feedback by acknowledging correct steps, guiding further thinking, and summarizing key insights. They help the student connect their understanding to the next steps and reinforce learning. The feedback is specific, timely, and actionable, though it could be more consistent in explicitly linking to learning goals.",
+        "strengths": [
+          "Acknowledges correct steps and provides encouragement",
+          "Guides student to apply understanding to new contexts",
+          "Summarizes key insights effectively"
+        ],
+        "weaknesses": [
+          "Does not always explicitly link feedback to learning goals",
+          "Could provide more specific suggestions for improvement in some instances"
+        ],
+        "suggestions": [
+          "Explicitly connect feedback to learning objectives",
+          "Offer more specific suggestions for improvement when needed"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or demonstrate problem-solving processes aloud. While they guide the student effectively, they do not show their own thought processes or work through examples themselves. The focus is on coaching the student rather than modeling expert behavior.",
+        "strengths": [
+          "Guides student through reasoning effectively"
+        ],
+        "weaknesses": [
+          "Does not demonstrate expert thinking aloud",
+          "Lacks explicit modeling of problem-solving processes"
+        ],
+        "suggestions": [
+          "Incorporate think-aloud strategies to model expert reasoning",
+          "Demonstrate worked examples to show problem-solving processes"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Teacher: Let's take a closer look at expression #3: `greater than(10, 5)`. Look carefully at the definition of the `greater than` operator provided in the prompt:",
+          "Teacher: You've correctly identified the parameter types from the operator definition. However, let's re-read the prompt very carefully...",
+          "Teacher: Actually, in this specific type system for the assignment, numeric promotion *is* permitted (specifically, an `int` can be promoted to a `float` where a `float` is expected)."
+        ],
+        "reasoning": "The tutor provides exceptional coaching by asking probing questions, offering hints, and gradually guiding the student toward deeper understanding. They strategically adjust their support based on the student's progress, fostering independence. The coaching is highly effective and tailored to the student's needs.",
+        "strengths": [
+          "Asks probing questions to guide thinking",
+          "Provides hints and gradually reduces support",
+          "Tailors coaching to student's progress"
+        ],
+        "weaknesses": [
+          "None significant in this episode"
+        ],
+        "suggestions": [
+          "Continue using strategic questioning and gradual support withdrawal"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Based on this specific definition, what are the types of the two inputs that `greater than` expects, and what types are being passed in the expression `greater than(10, 5)`?",
+          "Teacher: Can you check if `5` has a decimal point, or if it is strictly an integer according to the syntax?",
+          "Teacher: Now that you've determined `greater than(10, 5)` is typeable and produces a `boolean`, what would be its final type and expected output?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding by asking questions about reasoning and connecting ideas. These prompts are meaningful and encourage the student to articulate their thought processes. However, the tutor could incorporate more opportunities for the student to evaluate their own understanding.",
+        "strengths": [
+          "Regularly prompts student to explain reasoning",
+          "Encourages articulation of thought processes",
+          "Connects ideas to deeper understanding"
+        ],
+        "weaknesses": [
+          "Could incorporate more self-evaluation prompts",
+          "Reflection opportunities could be more consistent throughout"
+        ],
+        "suggestions": [
+          "Incorporate more self-evaluation questions",
+          "Ensure reflection prompts are consistent throughout the interaction"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 93,
+        "evidence": [
+          "Teacher: Let's take a closer look at expression #3: `greater than(10, 5)`. Look carefully at the definition of the `greater than` operator provided in the prompt:",
+          "Teacher: Now that you've determined `greater than(10, 5)` is typeable and produces a `boolean`, what would be its final type and expected output?",
+          "Teacher: Could you summarize your final conclusions for all four expressions now?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for active and constructive engagement by asking the student to analyze expressions, apply rules, and summarize conclusions. The interaction is primarily active and constructive, with some interactive elements through discussion. However, more interactive opportunities like co-construction or argumentation could be incorporated.",
+        "strengths": [
+          "Frequently invites active participation",
+          "Encourages constructive activities like summarizing and applying rules",
+          "Maintains a high level of student engagement"
+        ],
+        "weaknesses": [
+          "Could incorporate more interactive opportunities like co-construction",
+          "Lacks argumentation or collaborative problem-solving"
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities like co-construction",
+          "Encourage argumentation and collaborative problem-solving"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 68.9
+  }
+}

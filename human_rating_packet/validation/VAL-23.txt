@@ -1,0 +1,417 @@
+EPISODE CODE: VAL-23
+
+PROBLEM STATEMENT:
+Consider the following pseudocode:
+x = 3; y = 2; z = 5;
+function update (a , b ) {
+a = a + y ;
+y = b + x ;
+b = a - z ;
+x = b + y + a ;
+z = x + a - b ;
+}
+1. [16 pts] For each of the cases below, write down the values of x, y, and z after the following
+calls to update(), For each line in the function also write down what is the value of the LHS.
+If necessary, assume that output arguments are copied back to parameters in the left-to-right
+order.
+(a) update(x,y) where all parameters are passed by value.
+(b) update(x,z) where all parameters are passed by reference.
+(c) update(y,z) where all parameters are passed by value-result.
+(d) update(y,x) where all parameters are passed by reference.
+2. [4 pts] Passed-by-result parameter passing scheme is not applicable for the above program –
+justify this statement.
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a4_q1
+Grading rationale: A4 Q1 requires case-local final states, sufficient intermediate LHS evidence, and the pass-by-result reason.
+Required elements missing or incorrect: case (a) final x=10,y=5,z=15 and LHS a=5,y=5,b=0,x=10,z=15; case (b) final x=15,y=10,z=30 and LHS x/a=5,y=10,z/b=0,x=15,z=30; case (c) before-copyback and final value-result state; case (d) final x=13,y=6,z=6 and LHS y/a=4,y=6,x/b=1,x=13,z=6; pass-by-result output-only/uninitialized reason
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: Sure, let's start with part (a) where all parameters are passed by value. Here's how it would work:
+
+1. x = 3, y = 2, z = 5
+2. a = x + y = 3 + 2 = 5
+3. y = z + x = 5 + 3 = 8
+4. b = a - z = 5 - 5 = 0
+5. x = b + y + a = 0 + 8 + 5 = 13
+6. z = x + a - b = 13 + 5 - 0 = 18
+
+So, after the call to update(x, y), the values of x, y, and z are x = 13, y = 8, and z = 18.
+
+Now, let's move on to part (b) where all parameters are passed by reference. In this case, the values of x, y, and z remain the same before and after the function call because passing by reference means the function can modify the actual variables in the calling function. So, x, y, and z are still 3, 2, and 5 respectively.
+
+For part (c) where all parameters are passed by value-result, I'm not sure how to approach this since the pseudocode doesn't support this type of passing. It seems like the function might return the values of a, b, and z, but we need to figure out how the values of x and y would change. Let's assume the function returns x, y, and z. In this case, we would need to know the values of a and b to update x and y. Since a and b are not defined in the pseudocode, I'll assume they are the same as x and y respectively (which might not be the case in a real scenario). So, x and y would remain the same, and z would be updated based on the function's logic.
+
+For part (d) where all parameters are passed by reference, I'm not sure how to approach this either since the pseudocode doesn't support passing by reference. The function could modify the actual variables in the calling function, but we need to know the initial values of a and b to determine the new values of x and y.
+
+Let me know if you need more clarification or if you want to proceed with any of these parts.
+
+Teacher: Good start — a couple of misconceptions to clear up before we proceed.
+
+Which part of the assignment prompt supports your next step? In particular, look at the function body line
+y = b + x;
+Which b did you intend when you computed y = z + x = 5 + 3 = 8?
+
+Hint: identify which names are parameters (and whether they are local copies in part (a)) versus which names refer to globals. Then revise your computation for part (a) and explain the reasoning you used for each line (showing the LHS value after each assignment).
+
+Student: I see the teacher is asking me to clarify my understanding of the function body line `y = b + x;` in part (a) of the assignment. In part (a), I intended `b` to be a parameter of the `update` function, which I assumed to be passed by value. I mistakenly used `z` instead of `b` when computing `y = z + x = 5 + 3 = 8`. 
+
+Let's revise part (a) and explain the computation for each line, showing the LHS value after each assignment:
+
+1. x = 3, y = 2, z = 5
+2. a = x + y = 3 + 2 = 5
+3. b = z + x = 5 + 3 = 8 (Here, `b` is a parameter of the function)
+4. y = b + x = 8 + 3 = 11
+5. b = a - z = 5 - 5 = 0
+6. x = b + y + a = 0 + 11 + 5 = 16
+7. z = x + a - b = 16 + 5 - 0 = 21
+
+So, after the call to `update(x, y)`, the values of x, y, and z are x = 16, y = 11, and z = 21.
+
+Teacher: Good — you're still mixing up which names are locals vs. globals and the order of statements. One hint at a time:
+
+Reminder: when parameters are passed by value, a and b are local copies; x, y, z inside the function refer to the globals (unless a parameter/shadowing uses the same name).
+
+Question 1 (just this step): for update(x,y) passed by value, what are the initial values of the local a and local b? Then evaluate the first statement a = a + y — explicitly say whether y is the global y and give the new value of a (the LHS). Show that single step and your reasoning, and then we'll continue.
+
+Student: Sure, let's focus on part (a) of the assignment with the correct understanding of the function parameters and their values.
+
+In part (a), when we call `update(x, y)`, the values of x, y, and z are 3, 2, and 5 respectively. 
+
+Here's a step-by-step evaluation of the function call:
+
+1. x = 3, y = 2, z = 5
+2. a = x + y = 3 + 2 = 5 (Here, `a` is a local copy of x)
+3. b = z + x = 5 + 3 = 8 (Here, `b` is a local copy of z)
+4. y = b + x = 8 + 3 = 11 (Here, `y` is a local copy of y)
+5. b = a - z = 5 - 5 = 0 (Here, `b` is a local copy of b)
+6. x = b + y + a = 0 + 11 + 5 = 16 (Here, `x` is a local copy of x)
+7. z = x + a - b = 16 + 5 - 0 = 21 (Here, `z` is a local copy of z)
+
+So, after the call to `update(x, y)`, the values of x, y, and z are x = 16, y = 11, and z = 21.
+
+Now, let's look at the first statement `a = a + y`:
+- Initially, `a` is a local copy of `x`, so `a = 3`.
+- `y` is a local copy of `y`, so `y = 2`.
+- Therefore, `a` is now `a = 3 + 2 = 5`.
+
+This single step shows that the new value of `a` is 5.
+
+Teacher: You corrected the first step — good. One quick clarification: earlier you wrote a line “b = z + x” — the function does not have that statement (you misread the code). 
+
+Now just this next step: after a = 5, what is the current value of local b, and evaluate the statement y = b + x. Which y is this (local or global), what values for b and x do you use, and what is the new value assigned to y (show the LHS)?
+
+Student: Sure, let's continue with the next step:
+
+After `a = 5`, we need to find the current value of `b`. In part (a), `b` is a local copy of `z`, so initially, `b = 5`.
+
+Now, let's evaluate the statement `y = b + x`:
+
+- `b` is a local copy of `z`, so `b = 5`.
+- `x` is a local copy of `x`, so `x = 3`.
+- Therefore, `y = b + x = 5 + 3 = 8`.
+
+So, the statement `y = b + x` uses the local values of `b` and `x`, and the new value of `y` is 8. The LHS is `y`, and the new value is 8.
+
+Teacher: Not quite — you treated b as a copy of z. Which part of the assignment prompt supports the correct initialization of b for the call update(x,y)? Use that to state b’s initial value, then recompute the single statement y = b + x (show which y this is and the LHS value).
+
+Student: I understand the teacher wants me to focus on the correct initialization of `b` for the call `update(x, y)`. According to the assignment prompt, `b` is intended to be a parameter of the `update` function, and in part (a) where all parameters are passed by value, `b` is a local copy of `z`.
+
+So, in part (a), the initial value of `b` is the value of `z`, which is 5. 
+
+Now, let's recompute the statement `y = b + x` with the correct initialization:
+- `b` is a local copy of `z`, so `b = 5`.
+- `x` is a local copy of `x`, so `x = 3`.
+- Therefore, `y = b + x = 5 + 3 = 8`.
+
+The statement `y = b + x` uses the local values of `b` and `x`, and the new value of `y` is 8. The LHS is `y`, and the new value is 8.
+
+Teacher: You're still treating b as a copy of z — that's the misconception.
+
+Look at the call update(x,y) together with the function header update(a,b): which argument maps to parameter b? Based on that, state b's initial value, then recompute the single statement y = b + x (say which y this is and give the LHS value).
+
+Student: I see the teacher is emphasizing that `b` should be initialized to the value of `y` rather than `z`. In part (a) where all parameters are passed by value, `b` is a local copy of `y`. So, the initial value of `b` should be `2`.
+
+Let's recompute the statement `y = b + x` with this correction:
+- `b` is a local copy of `y`, so `b = 2`.
+- `x` is a local copy of `x`, so `x = 3`.
+- Therefore, `y = b + x = 2 + 3 = 5`.
+
+The statement `y = b + x` uses the local values of `b` and `x`, and the new value of `y` is 5. The LHS is `y`, and the new value is 5.
+
+Teacher: You're close, but one remaining misconception: only a and b are local copies in this call — x, y, and z inside the function refer to the globals (unless a parameter shadows them).
+
+Now a short step: first state which names are local vs global for update(x,y). Then using the current values (after a = a + y and y = b + x), compute the next statement
+
+b = a - z
+
+— say which a and z you use and give the new value of the LHS b with your reasoning.
+
+Student: Okay, let's clarify which names are local and which are global for the `update(x, y)` function call:
+
+- `a` is a local copy of `x`.
+- `b` is a local copy of `y`.
+- `x`, `y`, and `z` inside the function refer to the global values of `x`, `y`, and `z`.
+
+Now, using the current values after `a = a + y` and `y = b + x`:
+
+- `a` is a local copy of `x`, and `a = a + y = 3 + 2 = 5`.
+- `b` is a local copy of `y`, and `b = 2`.
+- `x` is a local copy of `x`, and `x = 3`.
+- `y` is a local copy of `y`, and `y = 5`.
+- `z` inside the function refers to the global value of `z`, and `z = 5`.
+
+Now, let's compute the next statement `b = a - z`:
+
+- `a` is a local copy of `x`, so `a = 5`.
+- `z` inside the function refers to the global value of `z`, so `z = 5`.
+- Therefore, `b = a - z = 5 - 5 = 0`.
+
+So, the new value of `b` is 0. The LHS is `b`, and the new value is 0.
+
+Teacher: Small correction: only a and b are local copies for update(x,y); x, y, z inside the function refer to the globals (unless a parameter shadows them). In your previous list you accidentally re-labeled x and y as locals — don't do that.
+
+Now one step: state the current values of
+- local a and local b, and
+- global x, global y, global z
+(after your a = a + y and y = b + x and after b = a - z), and then evaluate the next statement
+
+x = b + y + a
+
+Be explicit about which x/y/z/a/b you use (local or global) and give the new LHS value for x with your arithmetic and reasoning.
+
+Student: Sure, let's clarify and proceed step by step:
+
+After `a = a + y` and `y = b + x`:
+- Local `a` is `5` (since `a` is a local copy of `x` and `x` is `3`, so `a = 3 + 2 = 5`).
+- Local `b` is `2` (since `b` is a local copy of `y` and `y` is `5`).
+
+Now, after `b = a - z`:
+- Local `a` is `5` (as previously calculated).
+- Global `z` is `5` (as previously stated).
+
+So, `b = a - z = 5 - 5 = 0`.
+
+Now, let's evaluate the next statement `x = b + y + a`:
+- Global `x` is `3` (as previously stated).
+- Local `b` is `0`.
+- Local `y` is `5`.
+- Local `a` is `5`.
+
+Therefore, `x = b + y + a = 0 + 5 + 5 = 10`.
+
+So, the new value of `x` is `10`.
+
+Teacher: You're arithmetic for x was correct, but fix the wording: only a and b are local; x, y, z are globals. (Earlier you called "local y" — y is global and was updated to 5 by y = b + x.)
+
+One step now: after x = b + y + a has executed, state the current values of
+- local a and local b, and
+- global x, global y, global z
+
+(using the values you computed so far). Then evaluate the single statement
+z = x + a - b
+— be explicit which x/a/b you use (local or global) and give the new value assigned to the LHS z. Hint: use the updated global x on the RHS.
+
+Student: Sure, let's proceed with the next step:
+
+After the statements `x = b + y + a` and `z = x + a - b` have executed, we need to state the current values of the local and global variables:
+
+- **Local variables**:
+  - `a` is `5` (as previously calculated).
+  - `b` is `0` (as previously calculated).
+
+- **Global variables**:
+  - `x` is `10` (as previously calculated).
+  - `y` is `5` (initially).
+  - `z` is `5` (initially).
+
+Now, let's evaluate the statement `z = x + a - b`:
+
+- **Local `a`** is `5`.
+- **Local `b`** is `0`.
+- **Global `x`** is `10`.
+- **Global `z`** is `5`.
+
+So, the statement `z = x + a - b` uses:
+- Local `a` is `5`.
+- Local `b` is `0`.
+- Global `x` is `10`.
+- Global `z` is `5`.
+
+Let's compute the value of `z`:
+\[ z = x + a - b = 10 + 5 - 0 = 15 \]
+
+Therefore, the new value assigned to the LHS `z` is `15`.
+
+Teacher: Good — you're nearly there. One quick clarification: remember only a and b are local copies; x, y, z inside the function refer to the globals (unless a parameter shadows them).
+
+Now please do this single step: summarize the final global values of x, y, and z after the call update(x,y) (passed by value). Also list each line of the function in order and give the value that was assigned to the LHS immediately after that line executed, stating for each LHS whether it is local or global and which operand values you used. Keep the explanation brief (one sentence per line).
+
+Student: - **Global x**: 3 (local `a` is 5)
+- **Global y**: 5 (local `b` is 2)
+- **Global z**: 5 (local `b` is 0, global `z` is 5)
+
+1. **x = a + y**: Global x is 3, local a is 5, local y is 5, global y is 5 → x = 13
+2. **y = b + x**: Global x is 13, local b is 0, local x is 13 → y = 13
+3. **b = a - z**: Global a is 5, local a is 5, global z is 5 → b = 0
+4. **z = x + a - b**: Global x is 13, local a is 5, local b is 0, global z is 5 → z = 18
+
+Teacher: You're mixing up the function lines and which names are local vs global (and your final globals are inconsistent). Which part of the prompt tells you how arguments map to parameters for update(x,y)? Using that mapping, what is the very first line of the function and what value does it assign to its LHS? State whether that LHS is local or global and show the arithmetic you used.
+
+Student: Based on the function signature `def update(x, y):`, it is clear that `x` and `y` are passed by value, meaning they are passed as arguments to the function `update(x, y)`. This implies that `x` and `y` are local variables within the function scope, and they do not shadow any global variables with the same names.
+
+The very first line of the function is `a = a + y`. Let's determine what value `a` is assigned to, and whether it is local or global.
+
+Given that `x` and `y` are passed as arguments, the initial values of `x` and `y` are used in the function. So, `a` is assigned the value of `x` plus `y`.
+
+Here's the step-by-step reasoning:
+
+1. **x = a + y**: The initial value of `x` is 3, and the initial value of `y` is 5. Therefore, `a = a + y` assigns `a` the value of `x + y`, which is `3 + 5 = 8`.
+
+So, the very first line of the function assigns the value `8` to the LHS `a`, and `a` is a local variable.
+
+To summarize:
+- The very first line of the function is `a = a + y`.
+- The value assigned to the LHS `a` is `8`.
+- `a` is a local variable.
+
+Teacher: You're assuming the function header is update(x,y) — that's the key misconception. Which part of the prompt shows the actual parameter names and how arguments map to them? Quote the function header and the call.
+
+Then, using that mapping (call update(x,y) with header update(a,b)), state the initial values of local a and local b. Finally, compute the single statement a = a + y: say explicitly whether the y on the RHS is the local parameter or the global y, give the operand values you used, and the new value assigned to LHS a.
+
+Student: Based on the function header and the call provided in the prompt, the function is `update(a, b)`. The call to the function is `update(x, y)`.
+
+### Step-by-Step:
+
+1. **Function Header and Call:**
+   - Function Header: `def update(a, b):`
+   - Call: `update(x, y)`
+
+2. **Initial Values of Local Variables:**
+   - Since `x` and `y` are passed as arguments to the function `update(a, b)`, the initial values of the local variables `a` and `b` will be the same as the initial values of `x` and `y` in the calling scope.
+   - Initial values: `x = 3`, `y = 5`
+   - Therefore, the initial values of local `a` and local `b` are:
+     - `a = 3`
+     - `b = 5`
+
+3. **Compute the Single Statement `a = a + y`:**
+   - Local `a` is `3`.
+   - Local `y` is `5`.
+   - The RHS `y` is the local parameter `y` (not the global `y`), as the function `update(a, b)` is called with `x` and `y` as arguments.
+   - The arithmetic is: `a = a + y = 3 + 5 = 8`.
+   - Therefore, the new value assigned to the LHS `a` is `8`.
+
+### Summary:
+- **Local `a`** is `3`.
+- **Local `b`** is `5`.
+- **New value of LHS `a`** after `a = a + y` is `8`.
+
+Teacher: You're still mixing up which names exist as parameters vs. globals. The prompt gives the globals at the top: "x = 3; y = 2; z = 5;". Quoting that line, what is the global y?
+
+Using the call update(x,y) with header update(a,b), the mapping is a <- x and b <- y. Given that, recompute the single statement a = a + y: explicitly say whether the y on the RHS is the global y or a local parameter, list the operand values you used, and give the new value assigned to the LHS a.
+
+Student: Based on the globals provided at the top of the prompt: `x = 3; y = 2; z = 5;`, the global `y` is `2`.
+
+### Recompute the Single Statement `a = a + y`:
+
+1. **Function Header and Call:**
+   - Function Header: `def update(a, b):`
+   - Call: `update(x, y)`
+
+2. **Initial Values of Local Variables:**
+   - Since `x` and `y` are passed as arguments to the function `update(a, b)`, the initial values of the local variables `a` and `b` will be the same as the initial values of `x` and `y` in the calling scope.
+   - Initial values: `x = 3`, `y = 2`
+   - Therefore, the initial values of local `a` and local `b` are:
+     - `a = 3`
+     - `b = 2`
+
+3. **Compute the Single Statement `a = a + y`:**
+   - Local `a` is `3`.
+   - Local `y` is `2`.
+   - The RHS `y` is the local parameter `y`, as the function `update(a, b)` is called with `x` and `y` as arguments.
+   - The arithmetic is: `a = a + y = 3 + 2 = 5`.
+   - Therefore, the new value assigned to the LHS `a` is `5`.
+
+### Summary:
+- **Local `a`** is `3`.
+- **Local `b`** is `2`.
+- **New value of LHS `a`** after `a = a + y` is `5`.
+
+Teacher: You're still holding a small misconception: there is no local named y in the function—parameters are a and b—so an unqualified y inside the function refers to the global y.
+
+Quick step: quote the prompt line that shows the globals (so we both use the same evidence). Then, using the mapping a <- x and b <- y, list which names are local and which are global, and compute the single statement
+
+y = b + x
+
+— explicitly say which y this is (local or global), which b and x values you use, and the new value assigned to the LHS.
+
+Student: Based on the globals provided at the top of the prompt: `x = 3; y = 2; z = 5;`, the global `y` is `2`.
+
+### Recompute the Single Statement `y = b + x`:
+
+1. **Function Header and Call:**
+   - Function Header: `def update(a, b):`
+   - Call: `update(x, y)`
+
+2. **Initial Values of Local Variables:**
+   - Since `x` and `y` are passed as arguments to the function `update(a, b)`, the initial values of the local variables `a` and `b` will be the same as the initial values of `x` and `y` in the calling scope.
+   - Initial values: `x = 3`, `y = 2`
+   - Therefore, the initial values of local `a` and local `b` are:
+     - `a = 3`
+     - `b = 2`
+
+3. **Compute the Single Statement `y = b + x`:**
+   - Local `a` is `3`.
+   - Local `b` is `2`.
+   - The RHS `b` is the local parameter `b`, and the RHS `x` is the local parameter `x`.
+   - The arithmetic is: `y = b + x = 2 + 3 = 5`.
+   - Therefore, the new value assigned to the LHS `y` is `5`.
+
+### Summary:
+- **Local `a`** is `3`.
+- **Local `b`** is `2`.
+- **New value of LHS `y`** after `y = b + x` is `5`.
+
+Teacher: You're right that y becomes 5, but you're still mislabeling names as local vs global.
+
+Quick reminder (quote the prompt): "x = 3; y = 2; z = 5;". For the call update(x,y) with header update(a,b), a <- x and b <- y.
+
+Please revise your explanation to explicitly state:
+- which names are local (and their values) and which are global (and their values) at this point,
+- then evaluate the single statement y = b + x saying which y (LHS) it is, which b and which x you used (local or global) and the arithmetic that gives the LHS value.
+
+Student: Based on the globals provided at the top of the prompt: `x = 3; y = 2; z = 5;`, we can clearly identify the following:
+
+- **Global names:**
+  - `x = 3`
+  - `y = 2`
+  - `z = 5`
+
+For the call `update(x, y)` with the header `def update(a, b):`, the mapping is:
+- `a <- x`
+- `b <- y`
+
+### Step-by-Step:
+
+1. **Initial Values of Local Variables:**
+   - Since `x` and `y` are passed as arguments to the function `update(a, b)`, the initial values of the local variables `a` and `b` will be the same as the initial values of `x` and `y` in the calling scope.
+   - Initial values: `x = 3`, `y = 2`
+   - Therefore, the initial values of local `a` and local `b` are:
+     - `a = 3`
+     - `b = 2`
+
+2. **Evaluate the Single Statement `y = b + x`:**
+   - Local `a` is `3`.
+   - Local `b` is `2`.
+   - The RHS `b` is the local parameter `b`, and the RHS `x` is the global parameter `x`.
+   - The arithmetic is: `y = b + x = 2 + 3 = 5`.
+   - Therefore, the new value assigned to the LHS `y` is `5`.
+
+### Summary:
+
+- **Local `a`** is `3`.
+- **Local `b`** is `2`.
+- **New value of LHS `y`** after `y = b + x` is `5`.
+
+The statement `y = b + x` uses the local `b` and the global `x`, resulting in `y` being updated to `5`.

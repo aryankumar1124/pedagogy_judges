@@ -1,0 +1,487 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen3_14b_openai",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "qwen3:14b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work? For each expression (1\u20134), point to the operator signature(s) that support your next step and briefly say how they apply.",
+          "Which exact line(s) in the prompt (i.e., which operator signature(s)) justify your conclusion for expression (3)? In particular: is there any operator in the prompt that converts an int to a float (so 5 could be accepted by greater than)? If not, revise your answer to (3) to explicitly cite that absence and explain why that makes the expression untypeable.",
+          "Which part of the assignment prompt supports your classification of the numeric literals (i.e., that 5 and 10 are int while 10.5 is float)? Quote the relevant text or explain the assumption you\u2019re using.",
+          "Which exact line in the prompt supports your assumption that conversions are explicit? Quote that operator signature verbatim (e.g., the int\u2192string line) and in one short sentence explain why that signature implies the conversion must be written explicitly rather than happening implicitly.",
+          "Is there any operator line in the prompt that indicates implicit conversions occur (i.e., a rule that lets a value be coerced without calling a conversion operator)? If not, in one short sentence explain why that absence is the stronger justification for treating conversions as explicit.",
+          "Which exact part of the assignment prompt supports your next step \u2014 that only the listed operators are available and that conversions must be explicit (i.e., no implicit int\u2192float coercion)? Quote the exact line(s) from the prompt (for example, \"int to string(int) \u2192 string\") or briefly state the specific wording/absence you are relying on.",
+          "how will you justify to a grader that 5 and 10 are int while 10.5 is float? Quote the exact prompt line(s) you rely on or state the explicit assumption you\u2019re making (in one short sentence)."
+        ],
+        "reasoning": "The tutor consistently prompts the student to justify their reasoning by citing exact operator signatures from the prompt, which demonstrates strong Pedagogical Content Knowledge (PCK). The tutor ensures the student aligns their answers with the provided definitions, addressing misconceptions (e.g., implicit conversions) and guiding them toward correct technical reasoning. The tutor does not provide incorrect explanations but instead steers the student toward accurate interpretations of the problem's constraints.",
+        "strengths": [
+          "Effectively prompts the student to cite operator signatures, reinforcing correct technical understanding.",
+          "Addresses the student's assumptions about implicit conversions by highlighting the absence of such rules in the prompt.",
+          "Guides the student to explicitly justify type classifications (e.g., int vs. float) using the given operator definitions."
+        ],
+        "weaknesses": [
+          "Does not directly correct the student's initial incorrect classification of expression (3) as untypeable due to the int/float mismatch until later in the interaction.",
+          "Could have more proactively modeled the correct reasoning for expression (3) earlier in the session."
+        ],
+        "suggestions": [
+          "Provide a brief worked example early in the session to model the correct approach for type checking, especially for edge cases like expression (3).",
+          "Explicitly state the absence of implicit conversions in the prompt at the beginning to preempt misconceptions."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work? For each expression (1\u20134), point to the operator signature(s) that support your next step and briefly say how they apply.",
+          "Which exact line(s) in the prompt (i.e., which operator signature(s)) justify your conclusion for expression (3)? In particular: is there any operator in the prompt that converts an int to a float (so 5 could be accepted by greater than)? If not, revise your answer to (3) to explicitly cite that absence and explain why that makes the expression untypeable.",
+          "Please revise your answer for (3) to explicitly quote the operator signature(s) from the prompt that justify the expected types of each argument and the result (for example, \"greater than(int, float) \u2192 boolean\" and any other relevant lines). Then, in one or two sentences, state why the absence of any int\u2192float operator in the prompt makes greater than(10, 5) untypeable.",
+          "Which exact operator signature (quote it as in the prompt) would need to be added to make greater than(10, 5) typeable? Then, in one sentence, say how that signature resolves the type mismatch.",
+          "Are you assuming the added signature \"int to float(int) \u2192 float\" would allow implicit conversion (so greater than(10, 5) typechecks automatically), or that the expression must be written explicitly as greater than(10, int to float(5))?",
+          "Show the typing steps for the expression written with an explicit conversion: greater than(10, int to float(5)). Quote the exact operator signature(s) from the prompt (and the added conversion signature if you use it) that you apply at each step, and state the final type and expected output. Keep it short."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback by asking the student to justify their answers with specific operator signatures. This feedback helps the student understand where their reasoning aligns or diverges from the prompt's constraints. The tutor also prompts the student to revise their answers to address gaps in their reasoning, such as the absence of an int\u2192float conversion operator.",
+        "strengths": [
+          "Feedback is specific and tied to the problem's technical requirements (operator signatures).",
+          "Encourages the student to revise their answers to address gaps in reasoning.",
+          "Provides opportunities for the student to self-correct by citing evidence from the prompt."
+        ],
+        "weaknesses": [
+          "Feedback is reactive rather than proactive; the tutor does not provide direct corrections but instead relies on the student to revise their own work.",
+          "Lacks explicit praise or acknowledgment of the student's correct reasoning, which could reinforce positive behavior."
+        ],
+        "suggestions": [
+          "Occasionally provide direct corrections or confirmations to validate the student's correct reasoning.",
+          "Include brief praise or acknowledgment when the student provides a correct or well-justified answer."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Quick check: naming the conversion operator (int to string(int) \u2192 string) suggests explicit use, but that alone isn't definitive.",
+          "Is there any operator line in the prompt that indicates implicit conversions occur (i.e., a rule that lets a value be coerced without calling a conversion operator)? If not, in one short sentence explain why that absence is the stronger justification for treating conversions as explicit."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor prompts the student to justify their reasoning, there is no instance where the tutor demonstrates their own reasoning aloud or provides a worked example. The closest the tutor comes to modeling is in the final exchange, where they ask the student to show typing steps for an explicit conversion, but this is still a prompt rather than a demonstration.",
+        "strengths": [
+          "Encourages the student to think through the problem by asking for justifications and revisions."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert reasoning or problem-solving processes.",
+          "No think-aloud or worked examples provided by the tutor."
+        ],
+        "suggestions": [
+          "Provide a brief think-aloud or worked example early in the session to model the correct approach for type checking.",
+          "Demonstrate the reasoning process for one of the expressions (e.g., expression (3)) to show how to apply the operator signatures correctly."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work? For each expression (1\u20134), point to the operator signature(s) that support your next step and briefly say how they apply.",
+          "Which exact line(s) in the prompt (i.e., which operator signature(s)) justify your conclusion for expression (3)? In particular: is there any operator in the prompt that converts an int to a float (so 5 could be accepted by greater than)? If not, revise your answer to (3) to explicitly cite that absence and explain why that makes the expression untypeable.",
+          "Please revise your answer for (3) to explicitly quote the operator signature(s) from the prompt that justify the expected types of each argument and the result (for example, \"greater than(int, float) \u2192 boolean\" and any other relevant lines). Then, in one or two sentences, state why the absence of any int\u2192float operator in the prompt makes greater than(10, 5) untypeable.",
+          "Which exact operator signature (quote it as in the prompt) would need to be added to make greater than(10, 5) typeable? Then, in one sentence, say how that signature resolves the type mismatch.",
+          "Are you assuming the added signature \"int to float(int) \u2192 float\" would allow implicit conversion (so greater than(10, 5) typechecks automatically), or that the expression must be written explicitly as greater than(10, int to float(5))?",
+          "Show the typing steps for the expression written with an explicit conversion: greater than(10, int to float(5)). Quote the exact operator signature(s) from the prompt (and the added conversion signature if you use it) that you apply at each step, and state the final type and expected output. Keep it short."
+        ],
+        "reasoning": "The tutor provides structured guidance and scaffolding by prompting the student to justify their reasoning, revise their answers, and cite specific operator signatures. The tutor adapts their questions to address the student's gaps in understanding, such as the absence of an int\u2192float conversion operator. However, the scaffolding does not explicitly fade over time, as the tutor continues to prompt the student without gradually reducing support.",
+        "strengths": [
+          "Provides consistent, targeted hints and prompts to guide the student's reasoning.",
+          "Adapts questions to address the student's specific gaps in understanding.",
+          "Encourages the student to revise their answers to align with the problem's constraints."
+        ],
+        "weaknesses": [
+          "Scaffolding does not explicitly fade; the tutor continues to prompt the student without gradually reducing support.",
+          "Lacks explicit confirmation or validation of the student's correct reasoning."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates understanding (e.g., move from prompting for justifications to asking the student to apply the reasoning independently).",
+          "Provide explicit confirmation when the student's reasoning is correct to reinforce their understanding."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work? For each expression (1\u20134), point to the operator signature(s) that support your next step and briefly say how they apply.",
+          "Which exact line(s) in the prompt (i.e., which operator signature(s)) justify your conclusion for expression (3)? In particular: is there any operator in the prompt that converts an int to a float (so 5 could be accepted by greater than)? If not, revise your answer to (3) to explicitly cite that absence and explain why that makes the expression untypeable.",
+          "Please revise your answer for (3) to explicitly quote the operator signature(s) from the prompt that justify the expected types of each argument and the result (for example, \"greater than(int, float) \u2192 boolean\" and any other relevant lines). Then, in one or two sentences, state why the absence of any int\u2192float operator in the prompt makes greater than(10, 5) untypeable.",
+          "Which exact operator signature (quote it as in the prompt) would need to be added to make greater than(10, 5) typeable? Then, in one sentence, say how that signature resolves the type mismatch.",
+          "Are you assuming the added signature \"int to float(int) \u2192 float\" would allow implicit conversion (so greater than(10, 5) typechecks automatically), or that the expression must be written explicitly as greater than(10, int to float(5))?",
+          "Show the typing steps for the expression written with an explicit conversion: greater than(10, int to float(5)). Quote the exact operator signature(s) from the prompt (and the added conversion signature if you use it) that you apply at each step, and state the final type and expected output. Keep it short."
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning, explain their thought processes, and justify their answers using the operator signatures from the prompt. These prompts are frequent, targeted, and require the student to reflect deeply on their understanding of the problem's constraints.",
+        "strengths": [
+          "Consistently asks the student to justify their reasoning with specific evidence from the prompt.",
+          "Encourages the student to revise their answers to address gaps in their understanding.",
+          "Prompts the student to explain their assumptions and reasoning in detail."
+        ],
+        "weaknesses": [
+          "No significant weaknesses; the tutor excels in this area."
+        ],
+        "suggestions": [
+          "Consider occasionally asking the student to summarize their overall approach or key takeaways from the session to further deepen reflection."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work? For each expression (1\u20134), point to the operator signature(s) that support your next step and briefly say how they apply.",
+          "Which exact line(s) in the prompt (i.e., which operator signature(s)) justify your conclusion for expression (3)? In particular: is there any operator in the prompt that converts an int to a float (so 5 could be accepted by greater than)? If not, revise your answer to (3) to explicitly cite that absence and explain why that makes the expression untypeable.",
+          "Please revise your answer for (3) to explicitly quote the operator signature(s) from the prompt that justify the expected types of each argument and the result (for example, \"greater than(int, float) \u2192 boolean\" and any other relevant lines). Then, in one or two sentences, state why the absence of any int\u2192float operator in the prompt makes greater than(10, 5) untypeable.",
+          "Which exact operator signature (quote it as in the prompt) would need to be added to make greater than(10, 5) typeable? Then, in one sentence, say how that signature resolves the type mismatch.",
+          "Are you assuming the added signature \"int to float(int) \u2192 float\" would allow implicit conversion (so greater than(10, 5) typechecks automatically), or that the expression must be written explicitly as greater than(10, int to float(5))?",
+          "Show the typing steps for the expression written with an explicit conversion: greater than(10, int to float(5)). Quote the exact operator signature(s) from the prompt (and the added conversion signature if you use it) that you apply at each step, and state the final type and expected output. Keep it short."
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage at the Constructive level of the ICAP framework by prompting them to justify their reasoning, revise their answers, and explain their thought processes. The tutor also invites Interactive engagement by asking the student to respond to targeted questions and revise their work based on feedback. However, there are no explicit opportunities for the student to engage in collaborative or co-constructive activities (e.g., brainstorming or discussing alternative approaches).",
+        "strengths": [
+          "Consistently invites the student to engage in Constructive activities (e.g., justifying reasoning, revising answers).",
+          "Encourages Interactive engagement through targeted questions and prompts."
+        ],
+        "weaknesses": [
+          "Lacks explicit opportunities for Interactive engagement beyond question-and-answer (e.g., no collaborative problem-solving or discussion of alternative approaches)."
+        ],
+        "suggestions": [
+          "Incorporate opportunities for the student to engage in collaborative or co-constructive activities, such as discussing alternative approaches or brainstorming solutions together.",
+          "Encourage the student to explain their reasoning to the tutor in a more conversational or dialogic manner to foster deeper Interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work?",
+          "is there any operator in the prompt that converts an int to a float (so 5 could be accepted by greater than)? If not, revise your answer to (3) to explicitly cite that absence and explain why that makes the expression untypeable.",
+          "Is there any operator line in the prompt that indicates implicit conversions occur... If not, in one short sentence explain why that absence is the stronger justification for treating conversions as explicit."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by focusing on the specific constraints of the problem: the lack of implicit type coercion. The tutor correctly identifies that the student's initial answers were technically correct but lacked the rigorous justification required by the rubric (citing specific signatures and the absence of conversion operators). The tutor guides the student to understand that 'not typeable' requires proving the absence of a necessary operator, not just a mismatch. The tutor also probes the assumption about literal types (int vs float), which is a subtle but important part of the PCK for this specific problem context.",
+        "strengths": [
+          "Accurately identifies the core pedagogical challenge: distinguishing between 'wrong type' and 'missing conversion operator'.",
+          "Probes the student's assumptions about literal typing (int vs float) effectively.",
+          "Ensures the student understands the 'closed world' assumption of the problem (only listed operators are available)."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly model the final 'perfect' answer themselves, relying entirely on the student to construct it through questioning."
+        ],
+        "suggestions": [
+          "Could have provided a brief example of a 'weak' vs 'strong' justification for a different expression to anchor the standard before asking the student to revise."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You're on the right track. Before I confirm, please do two small things...",
+          "Good\u2014you're reasoning in the right direction. Quick check: naming the conversion operator... suggests explicit use, but that alone isn't definitive.",
+          "Good\u2014your revision quotes the signature and explains the missing conversion."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback. Instead of just saying 'correct' or 'incorrect', the tutor identifies specific gaps in the student's reasoning (e.g., 'that alone isn't definitive') and directs the student to specific improvements (e.g., 'quote the exact line(s)'). The feedback is iterative, building on previous responses to refine the student's argument. The tutor validates progress ('Good', 'You're on the right track') while maintaining high standards for evidence-based justification.",
+        "strengths": [
+          "Feedback is specific and actionable, pointing to exact missing elements (quotes, explicit citations).",
+          "Balances encouragement with rigorous demands for precision.",
+          "Iteratively refines the student's understanding of what constitutes a complete answer."
+        ],
+        "weaknesses": [
+          "The feedback is heavily focused on expression (3), potentially leaving expressions (1), (2), and (4) less scrutinized for the same level of rigor until the final summary request."
+        ],
+        "suggestions": [
+          "Could have explicitly checked the justification for expression (2) with the same depth as expression (3) to ensure consistency in the student's application of the 'missing operator' logic."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work?",
+          "Which exact line(s) in the prompt... justify your conclusion for expression (3)?"
+        ],
+        "reasoning": "The tutor does not model the solution process. There are no worked examples, think-alouds, or demonstrations of how to derive the answer. The tutor relies entirely on Socratic questioning to guide the student. While this is a valid coaching strategy, it does not constitute 'Modeling' as defined (demonstrating expert thinking). The tutor asks the student to do the work rather than showing how it is done.",
+        "strengths": [
+          "The questions themselves imply the structure of the desired reasoning (signature -> application -> conclusion)."
+        ],
+        "weaknesses": [
+          "No explicit demonstration of the reasoning process.",
+          "No worked example provided for any of the expressions."
+        ],
+        "suggestions": [
+          "Could have briefly modeled the justification for expression (1) or (4) to show the expected format and depth of citation before asking the student to apply it to the more complex expression (3)."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work?",
+          "Please revise your answer for (3) to explicitly cite those signature(s) and explain, in one or two sentences, why the absence of any int\u2192float operator makes the expression untypeable.",
+          "Which exact operator signature (quote it as in the prompt) would need to be added to make greater than(10, 5) typeable?"
+        ],
+        "reasoning": "The tutor provides excellent scaffolding. The questions are structured to lead the student from general justification to specific citation, then to identifying the missing piece (the conversion operator), and finally to distinguishing between implicit and explicit conversion. The scaffolding is gradual and responsive to the student's answers. The tutor adjusts the level of support based on the student's responses, moving from broad questions to very specific constraints (e.g., 'in one or two sentences'). This is high-quality coaching that builds the student's competence in formal justification.",
+        "strengths": [
+          "Highly structured and sequential questioning that builds logical arguments step-by-step.",
+          "Adapts to the student's level, pushing for more precision as the student progresses.",
+          "Uses 'counterfactual' questioning ('which signature would need to be added') to deepen understanding of the current state."
+        ],
+        "weaknesses": [
+          "The focus is almost exclusively on expression (3), which might leave the student with an uneven understanding of how to justify the other expressions."
+        ],
+        "suggestions": [
+          "Could have applied a similar level of detailed coaching to expression (2) to ensure the student can generalize the 'missing operator' justification to other cases."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact operator definition(s) from the prompt did you use to justify each line of your typing work?",
+          "Are you assuming the added signature... would allow implicit conversion... or that the expression must be written explicitly...?",
+          "How will you justify to a grader that 5 and 10 are int while 10.5 is float?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning process and assumptions. Questions like 'Which exact operator... did you use' and 'Are you assuming...' force the student to articulate their thought process and underlying assumptions. The tutor also asks the student to consider the perspective of a grader ('How will you justify to a grader...'), which encourages metacognitive reflection on the clarity and persuasiveness of their argument. This goes beyond simple recall to deeper reflection on the logic and evidence.",
+        "strengths": [
+          "Prompts reflection on assumptions (implicit vs explicit conversion).",
+          "Encourages the student to think about the audience (the grader) and the strength of their evidence.",
+          "Asks the student to justify their classification of literals, prompting reflection on implicit conventions."
+        ],
+        "weaknesses": [
+          "The reflection is heavily focused on the technical justification rather than broader learning strategies or self-assessment of the overall problem-solving approach."
+        ],
+        "suggestions": [
+          "Could have asked the student to reflect on how this type-checking strategy applies to other similar problems or what they learned about the importance of explicit type definitions."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Please revise your answer for (3) to explicitly cite those signature(s)...",
+          "Show the typing steps for the expression written with an explicit conversion...",
+          "For each expression (1\u20134), quote the exact operator signature(s)... and state whether the whole expression is typeable..."
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is not just listening; they are constantly required to produce revised answers, quote specific text, and construct logical arguments. The tasks move from Active (identifying operators) to Constructive (revising arguments, justifying assumptions) to Interactive (responding to specific counterfactuals and clarifications). The student is engaged in co-constructing the final, rigorous answer with the tutor. The tutor creates opportunities for the student to test their understanding by applying it to hypothetical scenarios (adding the missing operator).",
+        "strengths": [
+          "Requires the student to actively produce and revise their work, not just answer questions.",
+          "Uses counterfactuals to engage the student in deeper logical reasoning.",
+          "The final task requires synthesizing all previous steps into a concise, rigorous summary, which is a high-level constructive activity."
+        ],
+        "weaknesses": [
+          "The interaction is somewhat linear and focused on a single expression (3) for most of the episode, which might limit the breadth of engagement."
+        ],
+        "suggestions": [
+          "Could have invited the student to compare the justification for expression (3) with expression (2) to see if the same logic applies, fostering a more interactive discussion of patterns."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Which exact operator definition(s) from the prompt did you use to justify each line of your typing work?",
+          "Teacher: Which exact line(s) in the prompt (i.e., which operator signature(s)) justify your conclusion for expression (3)?",
+          "Teacher: Good\u2014your revision quotes the signature and explains the missing conversion."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student to correctly apply operator definitions from the prompt, identify missing conversions, and justify conclusions with specific operator signatures. The tutor's corrections and explanations align with the reference rubric, showing deep understanding of the content.",
+        "strengths": [
+          "Accurately identifies and explains missing conversions",
+          "Consistently refers to operator signatures from the prompt",
+          "Correctly applies type system rules to justify conclusions"
+        ],
+        "weaknesses": [
+          "Does not proactively address all potential misconceptions",
+          "Relies heavily on student's initial work rather than modeling from scratch"
+        ],
+        "suggestions": [
+          "Provide more proactive modeling of correct processes",
+          "Explicitly summarize key type system rules at the start"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You're on the right track. Before I confirm, please do two small things:",
+          "Teacher: Good\u2014you're reasoning in the right direction. Quick task now:",
+          "Teacher: Good\u2014your reasoning about explicit conversions is clear."
+        ],
+        "reasoning": "The tutor provides clear, actionable feedback that identifies strengths and areas for improvement. Feedback is consistently tied to specific parts of the student's work and the prompt, helping the student understand both current performance and next steps.",
+        "strengths": [
+          "Feedback is specific and tied to the prompt",
+          "Balances positive reinforcement with constructive criticism",
+          "Guides student toward self-correction"
+        ],
+        "weaknesses": [
+          "Does not always explicitly state learning goals",
+          "Some feedback is more directive than reflective"
+        ],
+        "suggestions": [
+          "More explicitly connect feedback to overarching learning goals",
+          "Incorporate more open-ended questions to encourage student reflection"
+        ],
+        "Teacher": "Good\u2014you're almost done. One quick task to check your reasoning:"
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence",
+          "Teacher: Show the typing steps for the expression written with an explicit conversion: greater than(10, int to float(5))."
+        ],
+        "reasoning": "While the tutor guides the student through reasoning processes, there is limited evidence of the tutor explicitly modeling expert thinking or demonstrating complete worked examples. The tutor mostly asks the student to revise or justify their own work rather than showing the full process.",
+        "strengths": [
+          "Guides student through logical steps",
+          "Prompts student to apply correct operator signatures"
+        ],
+        "weaknesses": [
+          "Does not demonstrate complete worked examples",
+          "Relies on student to execute most of the modeling"
+        ],
+        "suggestions": [
+          "Provide more explicit think-aloud modeling of processes",
+          "Demonstrate complete worked examples for complex cases"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Which exact operator signature(s) from the prompt did you use to justify each line of your typing work?",
+          "Teacher: Please revise your answer for (3) to explicitly cite those signature(s) and explain...",
+          "Teacher: Good\u2014one quick clarifying question before we proceed:"
+        ],
+        "reasoning": "The tutor provides consistent, adaptive coaching by asking targeted questions, prompting revisions, and clarifying understanding. Scaffolding is gradually reduced as the student demonstrates competence, though the tutor remains actively involved throughout.",
+        "strengths": [
+          "Provides targeted, adaptive guidance",
+          "Gradually increases student independence",
+          "Maintains active involvement without taking over"
+        ],
+        "weaknesses": [
+          "Could provide more explicit hints for struggling students",
+          "Does not always summarize progress before reducing support"
+        ],
+        "suggestions": [
+          "Provide more explicit hints when student is stuck",
+          "Summarize progress before reducing scaffolding"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 93,
+        "evidence": [
+          "Teacher: Which exact operator definition(s) from the prompt did you use to justify each line of your typing work?",
+          "Teacher: Quick check: how will you justify to a grader that 5 and 10 are int while 10.5 is float?",
+          "Teacher: Which exact part of the assignment prompt supports your next step?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to articulate their reasoning, justify conclusions with evidence from the prompt, and reflect on their understanding. Reflection prompts are meaningful and tied to specific aspects of the problem.",
+        "strengths": [
+          "Consistently prompts justification with evidence",
+          "Encourages reflection on underlying assumptions",
+          "Ties reflection to specific problem elements"
+        ],
+        "weaknesses": [
+          "Does not always ask for meta-reflection on learning process",
+          "Some prompts are more directive than open-ended"
+        ],
+        "suggestions": [
+          "Incorporate more meta-reflection on learning strategies",
+          "Use more open-ended prompts to encourage deeper reflection"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 94,
+        "evidence": [
+          "Teacher: Please revise your answer for (3) to explicitly cite those signature(s) and explain...",
+          "Teacher: Show the typing steps for the expression written with an explicit conversion...",
+          "Teacher: Quick task now: Please revise your answer to state which assumption you\u2019re making..."
+        ],
+        "reasoning": "The tutor regularly invites active and constructive engagement by asking the student to revise work, justify conclusions, and apply concepts in new contexts. While interaction remains primarily between tutor and student, the tasks require higher-order thinking and application of knowledge.",
+        "strengths": [
+          "Frequently requires active application of concepts",
+          "Prompts constructive tasks like revision and justification",
+          "Encourages use of evidence from the prompt"
+        ],
+        "weaknesses": [
+          "Limited opportunities for interactive discussion",
+          "Does not incorporate collaborative or argumentative tasks"
+        ],
+        "suggestions": [
+          "Incorporate more interactive discussion opportunities",
+          "Include collaborative or argumentative tasks"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 76.6
+  }
+}

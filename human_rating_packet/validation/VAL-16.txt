@@ -1,0 +1,705 @@
+EPISODE CODE: VAL-16
+
+PROBLEM STATEMENT:
+Consider the following program fragment:
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+1. Hoare Triple Construction: Define a Hoare triple {P}S{Q}, where S is the program
+above. Let the postcondition be Q : w = 0. Construct a suitable precondition P such that
+the triple is valid.
+2. Weakest Precondition (WP) Derivation: Compute the weakest precondition step by
+step, starting from Q : w = 0.
+3. Program Reasoning:
+(a) What initial-value restrictions does the weakest precondition impose on u, v, w?
+(b) If the postcondition were changed to Q : w ≥ 0, how would the weakest precondition
+change?
+
+REFERENCE / CHECKING RUBRIC:
+Checker: cmpsc461_a7_q3
+Grading rationale: A7 Q3 requires the official WP equality, equivalent >= variant, backward derivation evidence, and initial-restriction statement.
+Required elements correctly addressed: initial-value restriction or paired final Hoare/WP answer
+Required elements missing or incorrect: official equality form w = u - 2v + 3 or equivalent; official inequality form w >= u - 2v + 3 or equivalent; backward WP step after w assignment or paired final Hoare/WP answer; backward WP step before v assignment or paired final Hoare/WP answer
+Final outcome: incorrect (unresolved)
+
+TRANSCRIPT:
+Student: Okay, let's break down the problem step by step.
+
+### 1. Hoare Triple Construction
+
+We need to define a Hoare triple {P}S{Q}, where S is the given program fragment, and the postcondition Q is \( w = 0 \).
+
+The program fragment is:
+```
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+```
+
+To construct the Hoare triple, we need to find a precondition \( P \) such that the triple is valid. 
+
+Let's analyze the program step by step:
+
+- After the first statement: \( u = u + 3 \)
+- After the second statement: \( v = 2*v - (u + 3) \)
+- After the third statement: \( w = w + v \)
+
+We want the postcondition to be \( w = 0 \). So, before the last statement, we need \( w + v = 0 \), which means \( v = -w \).
+
+Now, let's look at the second statement. For \( v = 2*v - (u + 3) \) to hold with \( v = -w \), we need:
+\[ -w = 2*(-w) - (u + 3) \]
+\[ -w = -2w - u - 3 \]
+\[ w = -u - 3 \]
+
+So, the precondition \( P \) should be \( w = -u - 3 \).
+
+### 2. Weakest Precondition (WP) Derivation
+
+We need to compute the weakest precondition step by step, starting from the postcondition \( Q : w = 0 \).
+
+1. **Step 3:**
+   \[ w = w + v \]
+   To satisfy \( w = 0 \), we need \( w = -v \).
+
+2. **Step 2:**
+   \[ v = 2*v - u - 3 \]
+   To satisfy \( v = -w \), we need \( v = -(-u - 3) = u + 3 \).
+
+3. **Step 1:**
+   \[ u = u + 3 \]
+   To satisfy \( v = u + 3 \), we need \( u = v - 3 \).
+
+So, the weakest precondition is:
+\[ P : w = -u - 3 \]
+
+### 3. Program Reasoning
+
+#### (a) Initial-value restrictions
+
+From the weakest precondition \( P : w = -u - 3 \), the initial values of \( u \), \( v \), and \( w \) must satisfy this equation. Specifically:
+- \( w \) must be such that \( w = -u - 3 \).
+
+#### (b) Postcondition change
+
+If the postcondition were changed to \( Q : w \geq 0 \), we would need to ensure that \( w \) is non-negative after the program execution.
+
+Given the weakest precondition \( w = -u - 3 \), for \( w \geq 0 \), we need:
+\[ -u - 3 \geq 0 \]
+\[ -u \geq 3 \]
+\[ u \leq -3 \]
+
+So, the weakest precondition would need to be adjusted to ensure \( u \leq -3 \).
+
+That's my attempt at the problem. Let me know if you need any more details or if you have any questions!
+
+Teacher: Nice work laying out steps, but one misconception to flag first: when you do weakest-precondition/backward substitution you must be careful which occurrence of a variable refers to the value before or after an earlier assignment. In your derivation you mixed those up (the u appearing in the v-assignment is the u after the first statement).
+
+Question: which part of the assignment prompt tells you how you should proceed with the weakest-precondition computation (i.e., what justifies doing substitutions in reverse, statement-by-statement)?
+
+Student: Thanks for the feedback! I see where I made the mistake with the variable references. Let me correct that and clarify the process.
+
+### 1. Hoare Triple Construction
+
+We need to define a Hoare triple {P}S{Q}, where S is the given program fragment, and the postcondition Q is \( w = 0 \).
+
+The program fragment is:
+```
+u := u + 3;
+v := 2*v - u;
+w := w + v;
+```
+
+To construct the Hoare triple, we need to find a precondition \( P \) such that the triple is valid.
+
+Let's analyze the program step by step:
+
+- After the first statement: \( u = u + 3 \)
+- After the second statement: \( v = 2*v - (u + 3) \)
+- After the third statement: \( w = w + v \)
+
+We want the postcondition to be \( w = 0 \). So, before the last statement, we need \( w + v = 0 \), which means \( v = -w \).
+
+Now, let's look at the second statement. For \( v = 2*v - (u + 3) \) to hold with \( v = -w \), we need:
+\[ -w = 2*(-w) - (u + 3) \]
+\[ -w = -2w - u - 3 \]
+\[ w = -u - 3 \]
+
+So, the precondition \( P \) should be \( w = -u - 3 \).
+
+### 2. Weakest Precondition (WP) Derivation
+
+We need to compute the weakest precondition step by step, starting from the postcondition \( Q : w = 0 \).
+
+1. **Step 3:**
+   \[ w = w + v \]
+   To satisfy \( w = 0 \), we need \( w = -v \).
+
+2. **Step 2:**
+   \[ v = 2*v - u - 3 \]
+   To satisfy \( v = -w \), we need \( v = -(-u - 3) = u + 3 \).
+
+3. **Step 1:**
+   \[ u = u + 3 \]
+   To satisfy \( v = u + 3 \), we need \( u = v - 3 \).
+
+So, the weakest precondition is:
+\[ P : w = -u - 3 \]
+
+### 3. Program Reasoning
+
+#### (a) Initial-value restrictions
+
+From the weakest precondition \( P : w = -u - 3 \), the initial values of \( u \), \( v \), and \( w \) must satisfy this equation. Specifically:
+- \( w \) must be such that \( w = -u - 3 \).
+
+#### (b) Postcondition change
+
+If the postcondition were changed to \( Q : w \geq 0 \), we would need to ensure that \( w \) is non-negative after the program execution.
+
+Given the weakest precondition \( w = -u - 3 \), for \( w \geq 0 \), we need:
+\[ -u - 3 \geq 0 \]
+\[ -u \geq 3 \]
+\[ u \leq -3 \]
+
+So, the weakest precondition would need to be adjusted to ensure \( u \leq -3 \).
+
+The part of the assignment prompt that tells us to proceed with the weakest-precondition computation is the requirement to compute the weakest precondition step by step, starting from the postcondition. This justifies doing substitutions in reverse, statement-by-statement.
+
+Does this make sense? Let me know if you need any more details!
+
+Teacher: Good—you noticed the variable-reference issue, but your substitutions still mixed pre/post values. Quick clarification first: the rule for assignment in weakest-precondition reasoning is wp(x := E, Q) = Q[x ↦ E] (replace occurrences of x in Q by E). That means you should substitute syntactically, not solve equations about final values yet.
+
+Hint/question 1: Starting from Q: w = 0, what is the predicate immediately before the last statement w := w + v (i.e., compute wp for that assignment)? Write it explicitly.
+
+After you write that, compute the wp for the second statement by substituting v with its right-hand side (2*v - u) into that predicate. Show that step.
+
+Finally, perform the substitution for the first statement u := u + 3 and simplify. Please revise your precondition accordingly and explain each substitution you used.
+
+Student: Got it, let's go through the steps again more carefully.
+
+### 2. Weakest Precondition (WP) Derivation
+
+We start from the postcondition \( Q : w = 0 \).
+
+1. **Step 3:**
+   \[ w = w + v \]
+   We need to find the weakest precondition for this statement. The postcondition is \( w = 0 \), so we need:
+   \[ w + v = 0 \]
+   Therefore, the predicate immediately before this statement is:
+   \[ wp(w = w + v, w = 0) = w = -v \]
+
+2. **Step 2:**
+   \[ v = 2*v - u - 3 \]
+   We need to find the predicate that satisfies \( v = -w \) (from the previous step). So, we substitute \( v \) with \( -w \) in the equation:
+   \[ -w = 2*(-w) - u - 3 \]
+   Simplifying this:
+   \[ -w = -2w - u - 3 \]
+   \[ w = -u - 3 \]
+   Therefore, the predicate immediately before this statement is:
+   \[ wp(v = 2*v - u - 3, v = -w) = v = -w \]
+
+3. **Step 1:**
+   \[ u = u + 3 \]
+   We need to find the predicate that satisfies \( v = -w \) (from the previous step). So, we substitute \( u \) with \( v - 3 \) in the equation:
+   \[ v = 2*(-(v - 3)) - (v - 3) - 3 \]
+   Simplifying this:
+   \[ v = -2v + 6 - v + 3 - 3 \]
+   \[ v = -3v + 6 \]
+   \[ 4v = 6 \]
+   \[ v = \frac{3}{2} \]
+   However, we need to express this in terms of the weakest precondition. The correct approach is to directly substitute \( u \) with \( v - 3 \):
+   \[ u = v - 3 \]
+   Therefore, the predicate immediately before this statement is:
+   \[ wp(u = u + 3, v = -w) = u = v - 3 \]
+
+Now, combining all these steps, the weakest precondition \( P \) is:
+\[ P : w = -u - 3 \]
+
+### 3. Program Reasoning
+
+#### (a) Initial-value restrictions
+From the weakest precondition \( P : w = -u - 3 \), the initial values of \( u \), \( v \), and \( w \) must satisfy this equation. Specifically:
+- \( w \) must be such that \( w = -u - 3 \).
+
+#### (b) Postcondition change
+If the postcondition were changed to \( Q : w \geq 0 \), we would need to ensure that \( w \) is non-negative after the program execution.
+
+Given the weakest precondition \( w = -u - 3 \), for \( w \geq 0 \), we need:
+\[ -u - 3 \geq 0 \]
+\[ -u \geq 3 \]
+\[ u \leq -3 \]
+
+So, the weakest precondition would need to be adjusted to ensure \( u \leq -3 \).
+
+Does this make sense? Let me know if you need any more details!
+
+Teacher: Good—the phrase "compute the weakest precondition step by step, starting from Q" is exactly what justifies the backward, statement-by-statement substitutions.
+
+One misconception: you're treating substitution as if you should solve equalities for variables (finding numeric values) rather than performing the syntactic replacement Q[x→E]. Use wp(x:=E, Q) = Q[x→E].
+
+Now do just one step: starting from the predicate before the last statement, (w + v = 0), compute wp for the second statement v := 2*v - u by substituting v with (2*v - u). Write that predicate and simplify algebraically (but do not try to solve for variables yet). What do you get?
+
+Student: Got it, let's focus on the step-by-step substitution without solving for variables yet.
+
+### 2. Weakest Precondition (WP) Derivation
+
+Starting from the predicate before the last statement, \( w + v = 0 \).
+
+1. **Step 3:** The last statement is \( w := w + v \). The predicate immediately before this statement is:
+   \[ wp(w = w + v, w + v = 0) = w = -v \]
+
+2. **Step 2:** The second statement is \( v := 2*v - u - 3 \). We need to compute the weakest precondition for this statement. Substitute \( v \) with \( 2*v - u - 3 \) in the predicate \( w = -v \):
+   \[ wp(v = 2*v - u - 3, w = -v) = w = -(2*v - u - 3) \]
+   Simplifying this:
+   \[ w = -2*v + u + 3 \]
+
+3. **Step 1:** The first statement is \( u := u + 3 \). We need to compute the weakest precondition for this statement. Substitute \( u \) with \( u + 3 \) in the predicate \( w = -2*v + u + 3 \):
+   \[ wp(u = u + 3, w = -2*v + u + 3) = w = -2*v + (u + 3) + 3 \]
+   Simplifying this:
+   \[ w = -2*v + u + 6 \]
+
+So, the weakest precondition \( P \) is:
+\[ P : w = -2*v + u + 6 \]
+
+Does this make sense? Let me know if you need any more details!
+
+Teacher: You're close, but there's a lingering misconception: you introduced a "-3" into the v-assignment and then carried that extra constant through. Remember the wp rule: wp(x := E, Q) = Q[x → E] (syntactic replacement).
+
+One hint/question to do next (just this step): check the program text — is the second assignment v := 2*v - u - 3 or v := 2*v - u? If it's the latter, redo the substitution for the second statement only: start from the predicate before the last statement (w + v = 0) and compute wp(v := 2*v - u, w + v = 0) by replacing v with (2*v - u). Write the resulting predicate and simplify. Then report that result here.
+
+Student: Got it, let's focus on the correct substitution without introducing extra constants.
+
+### 2. Weakest Precondition (WP) Derivation
+
+Starting from the predicate before the last statement, \( w + v = 0 \).
+
+1. **Step 3:** The last statement is \( w := w + v \). The predicate immediately before this statement is:
+   \[ wp(w = w + v, w + v = 0) = w = -v \]
+
+2. **Step 2:** The second statement is \( v := 2*v - u \). We need to compute the weakest precondition for this statement. Substitute \( v \) with \( 2*v - u \) in the predicate \( w = -v \):
+   \[ wp(v = 2*v - u, w = -v) = w = -(2*v - u) \]
+   Simplifying this:
+   \[ w = -2*v + u \]
+
+3. **Step 1:** The first statement is \( u := u + 3 \). We need to compute the weakest precondition for this statement. Substitute \( u \) with \( u + 3 \) in the predicate \( w = -2*v + u \):
+   \[ wp(u = u + 3, w = -2*v + u) = w = -2*v + (u + 3) \]
+   Simplifying this:
+   \[ w = -2*v + u + 3 \]
+
+So, the weakest precondition \( P \) is:
+\[ P : w = -2*v + u + 3 \]
+
+Does this make sense? Let me know if you need any more details!
+
+Teacher: Good—your substitutions are now syntactic and your wp computation that yields P : w = -2*v + u + 3 is correct.
+
+Question (one step): which exact phrase in the assignment prompt justifies doing the weakest-precondition computation backward, statement-by-statement? Explain in one sentence how that phrase supports your step.
+
+Student: The exact phrase in the assignment prompt that justifies doing the weakest-precondition computation backward, statement-by-step, is "compute the weakest precondition step by step, starting from Q." This phrase directly instructs us to start with the postcondition and work backwards through each statement, ensuring we correctly account for the effects of each assignment.
+
+Teacher: Yes — that phrase is the right justification.
+
+Now one step: state the Hoare triple {P} S {Q} using your computed P, and show the three wp substitutions explicitly (using wp(x := E, Q) = Q[x → E]) — i.e., write
+- wp for w := w+v starting from Q: w = 0,
+- then wp for v := 2*v - u applied to that result,
+- then wp for u := u+3 applied to that result,
+and simplify each. Keep each substitution line explicit.
+
+Student: Great, let's state the Hoare triple and perform the weakest precondition substitutions explicitly.
+
+### Hoare Triple
+The Hoare triple is:
+\[
+\{ P \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w = 0 \}
+\]
+where \( P \) is the weakest precondition we derived:
+\[
+P : w = -2*v + u + 3
+\]
+
+### Weakest Precondition Substitutions
+
+1. **Step 3: \( w := w + v \)**
+   - Starting from the postcondition \( Q : w = 0 \):
+   \[
+   wp(w = w + v, w = 0) = 0[x \rightarrow w + v] = w + v = 0
+   \]
+   - Simplified: \( w + v = 0 \)
+
+2. **Step 2: \( v := 2*v - u \)**
+   - Starting from the predicate \( w + v = 0 \):
+   \[
+   wp(v = 2*v - u, w + v = 0) = (w + v)[v \rightarrow 2*v - u] = w + (2*v - u) = 0
+   \]
+   - Simplified: \( w + 2*v - u = 0 \)
+
+3. **Step 1: \( u := u + 3 \)**
+   - Starting from the predicate \( w + 2*v - u = 0 \):
+   \[
+   wp(u = u + 3, w + 2*v - u = 0) = (w + 2*v - u)[u \rightarrow u + 3] = w + 2*v - (u + 3) = 0
+   \]
+   - Simplified: \( w + 2*v - u - 3 = 0 \)
+
+4. **Combine the results:**
+   - From the last substitution, we get:
+   \[
+   w + 2*v - u - 3 = 0
+   \]
+   - Rearrange to match the form of \( P \):
+   \[
+   w = -2*v + u + 3
+   \]
+
+Thus, the Hoare triple is:
+\[
+\{ w = -2*v + u + 3 \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w = 0 \}
+\]
+
+And the weakest precondition \( P \) is:
+\[
+P : w = -2*v + u + 3
+\]
+
+Does this make sense? Let me know if you need any more details!
+
+Teacher: Your wp algebra looks syntactically right, but make the pre/post-state distinction explicit to check there’s no leftover confusion.
+
+Task (one step): rewrite the whole backward derivation using explicit state names, e.g. use u0,v0,w0 for the initial values, u1,v1,w1 after the first assignment, u2,v2,w2 after the second, and show each substitution:
+
+- write Q in terms of the final-state variable names,
+- compute wp for w := w+v as a predicate over the state just before that assignment (use u2,v2,w2 → u2,v2,w1 or appropriate naming),
+- then compute wp for v := 2*v - u (substituting the right-hand expression using the state names),
+- then compute wp for u := u+3 (substituting accordingly),
+
+and finally state P in the initial-state names (u0,v0,w0). Post that revised derivation and explain, in one sentence, why this eliminates the earlier variable-reference confusion.
+
+Student: Sure, let's rewrite the backward derivation using explicit state names to ensure clarity and avoid any confusion. Here's the detailed step-by-step derivation:
+
+### Hoare Triple
+The Hoare triple is:
+\[
+\{ P \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w = 0 \}
+\]
+where \( P \) is the weakest precondition we derived:
+\[
+P : w = -2*v + u + 3
+\]
+
+### Weakest Precondition Substitutions
+
+1. **Step 3: \( w := w + v \)**
+   - Starting from the postcondition \( w = 0 \) in terms of the final state variables \( u2, v2, w2 \):
+   \[
+   wp(w = w + v, w2 = 0) = w2 = 0 - v2 = -v2
+   \]
+   - Simplified: \( w1 + v2 = 0 \) (where \( w1 \) is the value of \( w \) before the assignment \( w := w + v \))
+   - In terms of initial states: \( w0 + v2 = 0 \)
+
+2. **Step 2: \( v := 2*v - u \)**
+   - Starting from the predicate \( w0 + v2 = 0 \) in terms of the state just before this assignment (using \( u2, v2, w2 \)):
+   \[
+   wp(v = 2*v - u, w0 + v2 = 0) = (w0 + v2)[v2 \rightarrow 2*v2 - u2] = w0 + (2*v2 - u2) = 0
+   \]
+   - Simplified: \( w0 + 2*v2 - u2 = 0 \)
+
+3. **Step 1: \( u := u + 3 \)**
+   - Starting from the predicate \( w0 + 2*v2 - u2 = 0 \) in terms of the state just before this assignment (using \( u1, v1, w1 \)):
+   \[
+   wp(u = u + 3, w0 + 2*v2 - u2 = 0) = (w0 + 2*v2 - u2)[u2 \rightarrow u2 + 3] = w0 + 2*v2 - (u2 + 3) = 0
+   \]
+   - Simplified: \( w0 + 2*v2 - u2 - 3 = 0 \)
+
+4. **Combine the results:**
+   - From the last substitution, we get:
+   \[
+   w0 + 2*v2 - u2 - 3 = 0
+   \]
+   - Rearrange to match the form of \( P \):
+   \[
+   w0 = -2*v2 + u2 + 3
+   \]
+
+Thus, the Hoare triple is:
+\[
+\{ w0 = -2*v2 + u2 + 3 \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w2 = 0 \}
+\]
+
+### Explanation
+This approach eliminates the earlier variable-reference confusion by explicitly tracking the state transitions and ensuring that each substitution is made in the correct context. By using state names \( u0, v0, w0 \) for the initial state and \( u2, v2, w2 \) for the final state, we avoid any mix-up between the initial and final states during the backward derivation.
+
+Teacher: Good—you made progress, but one lingering misconception: your names mixed pre- and post-state indices (e.g. w0 + v2) so the substitutions looked inconsistent. Pick a consistent indexing and apply the wp rule syntactically.
+
+Hint / one-step task: number states as follows — initial (u0,v0,w0); after u := u+3 (u1,v1,w1); after v := 2*v - u (u2,v2,w2); after w := w + v (u3,v3,w3). Start from Q as w3 = 0 and compute wp for the last assignment w := w + v by substituting w3 with w2 + v2; write that substitution explicitly and give the resulting predicate over (u2,v2,w2). Post that single substitution line.
+
+Student: Sure, let's use consistent state names and apply the wp rule correctly. Here's the detailed step-by-step derivation:
+
+### Hoare Triple
+The Hoare triple is:
+\[
+\{ P \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w3 = 0 \}
+\]
+where \(\ P \) is the weakest precondition we derived:
+\[
+P : w0 = -2*v2 + u2 + 3
+\]
+
+### Weakest Precondition Substitutions
+
+1. **Step 3: \( w := w + v \)**
+   - Starting from the postcondition \( w3 = 0 \):
+   \[
+   wp(w = w + v, w3 = 0) = w3 = 0 - v2 = -v2
+   \]
+   - Simplified: \( w2 + v2 = 0 \)
+   - In terms of the state just before this assignment (using \( u2, v2, w2 \)):
+   \[
+   w2 + v2 = 0
+   \]
+
+2. **Step 2: \( v := 2*v - u \)**
+   - Starting from the predicate \( w2 + v2 = 0 \):
+   \[
+   wp(v = 2*v - u, w2 + v2 = 0) = (w2 + v2)[v2 \rightarrow 2*v2 - u2] = w2 + (2*v2 - u2) = 0
+   \]
+   - Simplified: \( w2 + 2*v2 - u2 = 0 \)
+
+3. **Step 1: \( u := u + 3 \)**
+   - Starting from the predicate \( w2 + 2*v2 - u2 = 0 \):
+   \[
+   wp(u = u + 3, w2 + 2*v2 - u2 = 0) = (w2 + 2*v2 - u2)[u2 \rightarrow u2 + 3] = w2 + 2*v2 - (u2 + 3) = 0
+   \]
+   - Simplified: \( w2 + 2*v2 - u2 - 3 = 0 \)
+
+4. **Combine the results:**
+   - From the last substitution, we get:
+   \[
+   w2 + 2*v2 - u2 - 3 = 0
+   \]
+   - Rearrange to match the form of \( P \):
+   \[
+   w2 = -2*v2 + u2 + 3
+   \]
+
+Thus, the Hoare triple is:
+\[
+\{ w0 = -2*v2 + u2 + 3 \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w3 = 0 \}
+\]
+
+### Explanation
+This approach ensures consistency by using distinct state names for each step, making it clear which variables are being substituted and at which stage of the derivation. By explicitly tracking the state transitions, we avoid any confusion between the initial and final states.
+
+Teacher: You're close, but there's still a lingering index-mixing issue (e.g. expressions like w0 + v2). Use a consistent numbering: initial (u0,v0,w0); after u:=u+3 => (u1,v1,w1); after v:=2*v-u => (u2,v2,w2); after w:=w+v => (u3,v3,w3).
+
+One small step now: starting from Q written in final-state names (w3 = 0), write exactly the wp substitution for the last assignment w := w + v using the rule Q[w3 ↦ w2 + v2]. Post that single substitution line (the resulting predicate over u2,v2,w2) and nothing else.
+
+Student: Sure, let's use consistent state names and apply the wp rule correctly. Here's the detailed step-by-step derivation:
+
+### Hoare Triple
+The Hoare triple is:
+\[
+\{ P \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w3 = 0 \}
+\]
+where \( P \) is the weakest precondition we derived:
+\[
+P : w0 = -2*v2 + u2 + 3
+\]
+
+### Weakest Precondition Substitutions
+
+1. **Step 3: \( w := w + v \)**
+
+   - Starting from the postcondition \( w3 = 0 \):
+   \[
+   wp(w = w + v, w3 = 0) = w3 = 0 - v2 = -v2
+   \]
+   - Simplified: \( w2 + v2 = 0 \)
+
+2. **Combine the results:**
+
+   - From the last substitution, we get:
+   \[
+   w2 + v2 = 0
+   \]
+
+Thus, the Hoare triple is:
+\[
+\{ w0 = -2*v2 + u2 + 3 \} \quad u := u + 3; \quad v := 2*v - u; \quad w := w + v \quad \{ w3 = 0 \}
+\]
+
+### Explanation
+This approach ensures consistency by using distinct state names for each step, making it clear which variables are being substituted and at which stage of the derivation. By explicitly tracking the state transitions, we avoid any confusion between the initial and final states.
+
+The single substitution line is:
+\[
+w2 + v2 = 0
+\]
+
+Teacher: Your single substitution line w2 + v2 = 0 is correct. (Earlier you mixed indices in other places; keep the numbering consistent.)
+
+Next step (one task): compute wp for v := 2*v - u starting from w2 + v2 = 0 by substituting v2 with 2*v1 - u1 (the right-hand expression uses the state before the v-assignment). Post exactly that single resulting predicate (simplified) and nothing else.
+
+Student: Sure, let's continue with the next step:
+
+### Step 2: \( v := 2*v - u \)
+
+- Starting from the predicate \( w2 + v2 = 0 \):
+  \[
+  wp(v = 2*v - u, w2 + v2 = 0) = (w2 + v2)[v2 \rightarrow 2*v2 - u2]
+  \]
+  - Substitute \( v2 \) with \( 2*v2 - u2 \):
+  \[
+  w2 + (2*v2 - u2) = 0
+  \]
+  - Simplified: \( w2 + 2*v2 - u2 = 0 \)
+
+Thus, the resulting predicate is:
+\[
+w2 + 2*v2 - u2 = 0
+\]
+
+### Explanation
+This substitution ensures that we correctly track the state transitions and avoid any index mixing. The single substitution line is:
+\[
+w2 + 2*v2 - u2 = 0
+\]
+
+Teacher: Minor index mix-up: you replaced v2 by an expression in v2,u2. For wp you must substitute the post-state variable v2 by the right-hand expression evaluated in the pre-state (before the v := ...), i.e. 2*v1 - u1.
+
+Please do just that one substitution: compute (w2 + v2 = 0)[v2 ↦ 2*v1 - u1], simplify, and post the single resulting predicate (over u1,v1,w2).
+
+Student: Sure, let's correct the substitution step by properly using the pre-state variables.
+
+### Step 2: \( v := 2*v - u \)
+
+- Starting from the predicate \( w2 + v2 = 0 \):
+  \[
+  wp(v = 2*v - u, w2 + v2 = 0) = (w2 + v2)[v2 \rightarrow 2*v1 - u1]
+  \]
+  - Substitute \( v2 \) with \( 2*v1 - u1 \):
+  \[
+  w2 + (2*v1 - u1) = 0
+  \]
+  - Simplified: \( w2 + 2*v1 - u1 = 0 \)
+
+Thus, the resulting predicate is:
+\[
+w2 + 2*v1 - u1 = 0
+\]
+
+### Explanation
+This substitution ensures that we correctly track the state transitions and avoid any index mixing. The single substitution line is:
+\[
+w2 + 2*v1 - u1 = 0
+\]
+
+This completes the step for the \( v := 2*v - u \) assignment.
+
+Teacher: Good—your last substitution is correct and uses the pre-state for v.
+
+One step: starting from w2 + 2*v1 - u1 = 0, compute wp for u := u + 3 by substituting u1 with u0 + 3. Post the single resulting predicate (over u0, v1, w2) and one sentence explaining the substitution.
+
+Student: Sure, let's continue with the next step:
+
+### Step 1: \( u := u + 3 \)
+
+- Starting from the predicate \( w2 + 2*v1 - u1 = 0 \):
+  \[
+  wp(u = u + 3, w2 + 2*v1 - u1 = 0) = (w2 + 2*v1 - u1)[u1 \rightarrow u0 + 3]
+  \]
+  - Substitute \( u1 \) with \( u0 + 3 \):
+  \[
+  w2 + 2*v1 - (u0 + 3) = 0
+  \]
+  - Simplified: \[
+  w2 + 2*v1 - u0 - 3 = 0
+  \]
+
+Thus, the resulting predicate is:
+\[
+w2 + 2*v1 - u0 - 3 = 0
+\]
+
+### Explanation
+This substitution ensures that we correctly track the state transitions and avoid any index mixing. The single substitution line is:
+\[
+w2 + 2*v1 - u0 - 3 = 0
+\]
+
+This completes the step for the \( u := u + 3 \) assignment.
+
+Teacher: Your last substitution is correct. One step: rewrite the predicate w2 + 2*v1 - u0 - 3 = 0 in initial-state names (u0,v0,w0). Replace v1 and w2 with the appropriate initial-state expressions and post the resulting P; in one sentence explain each replacement you made.
+
+Student: Sure, let's rewrite the predicate \( w2 + 2*v1 - u0 - 3 = 0 \) in initial-state names \( u0, v0, w0 \).
+
+### Step 1: Rewrite in Initial-State Names
+- Starting from the predicate \( w2 + 2*v1 - u0 - 3 = 0 \):
+  - Replace \( v1 \) with \( v0 \):
+    \[
+    w2 + 2*v0 - u0 - 3 = 0
+    \]
+  - Replace \( w2 \) with \( -2*v0 + u0 + 3 \):
+    \[
+    (-2*v0 + u0 + 3) + 2*v0 - u0 - 3 = 0
+    \]
+
+- Simplified:
+  \[
+  -2*v0 + u0 + 3 + 2*v0 - u0 - 3 = 0
+  \]
+  \[
+  0 = 0
+  \]
+
+Thus, the resulting predicate \( P \) is:
+\[
+P : 0 = 0
+\]
+
+### Explanation
+- We replaced \( v1 \) with \( v0 \) because \( v1 \) is the state of \( v \) before the \( u := u + 3 \) assignment.
+- We replaced \( w2 \) with \( -2*v0 + u0 + 3 \) because \( w2 \) is the state of \( w \) after the \( v := 2*v - u \) assignment, and we know from the previous steps that \( w2 = -2*v2 + u2 + 3 \), and \( v2 = 2*v1 - u1 \), \( u1 = u0 + 3 \).
+
+The single substitution line is:
+\[
+0 = 0
+\]
+
+This completes the step for rewriting the predicate in initial-state names.
+
+Teacher: You're close, but there's a final index/confusion causing the tautology. Misconception: you replaced w2 by the expression you were trying to derive for w0, which makes the equation collapse to 0=0. Keep the state names consistent: v1 = v0, u1 = u0+3, and w2 = w1 = w0 (w hasn't changed until the last assignment).
+
+One small question/hint: what is w2 in terms of the initial-state name? Replace w2 by that name in your predicate w2 + 2*v1 - u0 - 3 = 0, then substitute v1 -> v0 and simplify; post the resulting predicate and explain the substitution you used in one sentence.
+
+Student: Sure, let's correct the substitution step to ensure we maintain consistency in the state names.
+
+### Step 1: Rewrite in Initial-State Names
+- Starting from the predicate \( w2 + 2*v1 - u0 - 3 = 0 \):
+  - Replace \( v1 \) with \( v0 \):
+    \[
+    w2 + 2*v0 - u0 - 3 = 0
+    \]
+  - Replace \( w2 \) with \( w1 \) (since \( w2 \) is the state of \( w \) just before the last assignment and \( w1 \) is the state of \( w \) after the \( v := 2*v - u \) assignment):
+    \[
+    w1 + 2*v0 - u0 - 3 = 0
+    \]
+
+- Since \( w1 = w0 \) (because \( w \) hasn't changed until the last assignment):
+  \[
+  w0 + 2*v0 - u0 - 3 = 0
+  \]
+
+Thus, the resulting predicate is:
+\[
+w0 + 2*v0 - u0 - 3 = 0
+\]
+
+### Explanation
+- We replaced \( v1 \) with \( v0 \) because \( v1 \) is the state of \( v \) before the \( u := u + 3 \) assignment.
+- We replaced \( w2 \) with \( w1 \) and then with \( w0 \) because \( w2 \) is the state of \( w \) just before the last assignment, and \( w1 \) is the state of \( w \) after the \( v := 2*v - u \) assignment, which is \( w0 \).
+
+The single substitution line is:
+\[
+w0 + 2*v0 - u0 - 3 = 0
+\]
+
+This completes the step for rewriting the predicate in initial-state names.

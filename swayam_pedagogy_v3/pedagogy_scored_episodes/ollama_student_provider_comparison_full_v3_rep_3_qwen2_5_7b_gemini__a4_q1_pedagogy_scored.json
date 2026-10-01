@@ -1,0 +1,481 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_7b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen2.5:7b",
+  "tutor_provider": "gemini",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "judge_results": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "You've correctly identified that the first line of the function body, `a = a + y`, involves reading an uninitialized variable `a`.",
+          "Because pass-by-result does not copy in initial values, `a` is uninitialized when the function starts. Therefore, reading `a` on the right-hand side of `a = a + y` causes an immediate read of an uninitialized variable.",
+          "How does this fact\u2014that `a` is read before being assigned in the function's first line\u2014explain why the passed-by-result parameter passing scheme is not applicable here?",
+          "Spot on! You've nailed it. Because pass-by-result does not copy-in the initial values, any attempt to read a parameter like `a` before it has been assigned a value leads to using uninitialized data. Since ` update` reads `a` right away in `a = a + y`, pass-by-result cannot be used here."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying the core issue (uninitialized variable read in pass-by-result) and connecting it to the function's behavior. The tutor consistently references the function's first line (`a = a + y`) to explain why pass-by-result is inapplicable, aligning with the reference rubric's requirement for justification. However, the tutor does not explicitly correct the student's initial incorrect answers for parts (a)-(d) of the problem, which were technically wrong per the reference rubric. The focus remains on part 2, where the tutor's explanations are technically correct and well-aligned with the rubric.",
+        "strengths": [
+          "Accurately identifies the technical issue (uninitialized variable read) in pass-by-result.",
+          "Consistently ties explanations back to the function's code (`a = a + y`).",
+          "Provides clear, step-by-step reasoning for why pass-by-result is inapplicable.",
+          "Uses analogies and examples (e.g., undefined behavior) to clarify concepts."
+        ],
+        "weaknesses": [
+          "Does not address or correct the student's incorrect solutions for parts (a)-(d) of the problem, which were technically wrong per the reference rubric.",
+          "Lacks explicit comparison of the student's work to the reference rubric's requirements (e.g., ordered LHS/copyback and consistent final state)."
+        ],
+        "suggestions": [
+          "Explicitly address the student's incorrect solutions for parts (a)-(d) by referencing the rubric's requirements (e.g., ordered LHS/copyback).",
+          "Provide a worked example of a correct solution for one of the cases (a)-(d) to model the expected output format.",
+          "Clarify the distinction between pass-by-value, pass-by-reference, and pass-by-value-result in the context of the problem's requirements."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You're on the right track noticing that `a = a + y` uses the initial value of `a` on the right-hand side!",
+          "You're doing a great job analyzing how pass-by-result works!",
+          "Spot on! You've nailed it.",
+          "You've correctly identified that pass-by-result does not copy-in the initial values, which causes an issue when the function tries to read `a` before writing to it."
+        ],
+        "reasoning": "The tutor provides positive reinforcement and confirms the student's correct reasoning, but the feedback is largely evaluative (praise) rather than formative. The tutor does not explicitly identify errors in the student's initial solutions for parts (a)-(d) or provide actionable next steps for improvement. The feedback is consistent but lacks depth in guiding the student toward correcting their mistakes.",
+        "strengths": [
+          "Provides timely and positive reinforcement for correct reasoning.",
+          "Confirms the student's understanding of key concepts (e.g., uninitialized variables in pass-by-result).",
+          "Encourages the student to continue analyzing the problem."
+        ],
+        "weaknesses": [
+          "Feedback is primarily praise-based and lacks specific guidance for correcting errors in parts (a)-(d).",
+          "Does not explicitly address the student's incorrect solutions or provide actionable next steps.",
+          "Lacks consistency in providing detailed, formative feedback for all parts of the problem."
+        ],
+        "suggestions": [
+          "Provide specific, actionable feedback for the student's incorrect solutions in parts (a)-(d), referencing the rubric's requirements.",
+          "Use feedback to guide the student toward correcting their mistakes (e.g., 'Your solution for (a) is incorrect because it does not account for ordered LHS/copyback. Let's revisit the function's behavior step-by-step.').",
+          "Balance praise with constructive criticism to ensure the student understands both strengths and areas for improvement."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "In pass-by-result, formal parameters do *not* copy their initial values in from the caller when the function starts.",
+          "Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?",
+          "Because pass-by-result does not copy in initial values, `a` is uninitialized when the function starts."
+        ],
+        "reasoning": "The tutor occasionally demonstrates expert reasoning (e.g., explaining pass-by-result's behavior) but does not consistently model problem-solving processes. The tutor does not provide a worked example or think-aloud for solving parts (a)-(d) of the problem, which would have been an opportunity to model expert thinking. The modeling is limited to conceptual explanations rather than step-by-step demonstrations.",
+        "strengths": [
+          "Provides clear conceptual explanations of pass-by-result and its implications.",
+          "Uses the function's code (`a = a + y`) to illustrate the issue with uninitialized variables."
+        ],
+        "weaknesses": [
+          "Does not model the problem-solving process for parts (a)-(d) of the problem.",
+          "Lacks think-aloud or worked examples to demonstrate expert reasoning for the entire problem.",
+          "Modeling is limited to conceptual explanations rather than step-by-step demonstrations."
+        ],
+        "suggestions": [
+          "Provide a worked example for one of the cases (a)-(d) to model the expected solution format and reasoning.",
+          "Use think-aloud strategies to demonstrate how to approach the problem step-by-step (e.g., 'Let's walk through case (a) together. First, we need to track the values of `a` and `b` as they are passed by value...').",
+          "Model the process of comparing the student's work to the reference rubric to identify errors."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 88,
+        "evidence": [
+          "Look back at the very first line of the function body: `a = a + y`. Because pass-by-result does not copy in initial values, `a` is uninitialized when the function starts.",
+          "How does this fact\u2014that `a` is read before being assigned in the function's first line\u2014explain why the passed-by-result parameter passing scheme is not applicable here?",
+          "Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?"
+        ],
+        "reasoning": "The tutor provides some guidance and scaffolding by asking targeted questions to help the student analyze the problem. However, the coaching is inconsistent and does not adapt to the student's progress. The tutor does not provide hints or structured assistance for parts (a)-(d) of the problem, where the student's solutions were incorrect. The coaching is primarily focused on part 2 of the problem.",
+        "strengths": [
+          "Asks targeted questions to guide the student's reasoning (e.g., 'How does this fact explain why pass-by-result is not applicable?').",
+          "Provides conceptual scaffolding to help the student understand the issue with pass-by-result."
+        ],
+        "weaknesses": [
+          "Coaching is inconsistent and does not address the student's incorrect solutions for parts (a)-(d).",
+          "Lacks structured hints or step-by-step guidance for correcting the student's mistakes.",
+          "Does not adapt coaching to the student's progress or provide fading support."
+        ],
+        "suggestions": [
+          "Provide structured hints or step-by-step guidance for parts (a)-(d) to help the student correct their mistakes.",
+          "Adapt coaching to the student's progress (e.g., start with more guidance for difficult parts and fade support as the student demonstrates understanding).",
+          "Use scaffolding questions to guide the student through the problem-solving process (e.g., 'What happens to `a` and `b` when they are passed by value? How does this affect the final state of `x`, `y`, and `z`?')."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Look back at the very first line of the function body: `a = a + y`. Because pass-by-result does not copy in initial values, `a` is uninitialized when the function starts. Therefore, reading `a` on the right-hand side of `a = a + y` causes an immediate read of an uninitialized variable.",
+          "How does this fact\u2014that `a` is read before being assigned in the function's first line\u2014explain why the passed-by-result parameter passing scheme is not applicable here?",
+          "What happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?",
+          "If you have two parameters being copied back to the *same* actual variable in a specific order (left-to-right), what happens to the final value stored in that variable when the function returns?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning and articulate their understanding. The tutor asks questions that require the student to explain their thought process (e.g., 'How does this fact explain why pass-by-result is not applicable?'). However, the reflection prompts are primarily focused on part 2 of the problem and do not address the student's incorrect solutions for parts (a)-(d).",
+        "strengths": [
+          "Consistently asks the student to explain their reasoning and articulate their understanding.",
+          "Uses reflection prompts to deepen the student's understanding of key concepts (e.g., uninitialized variables in pass-by-result).",
+          "Encourages the student to think critically about the problem."
+        ],
+        "weaknesses": [
+          "Reflection prompts are primarily focused on part 2 of the problem and do not address the student's incorrect solutions for parts (a)-(d).",
+          "Lacks prompts for the student to reflect on their mistakes in parts (a)-(d) and how to correct them."
+        ],
+        "suggestions": [
+          "Ask the student to reflect on their solutions for parts (a)-(d) and identify where they went wrong (e.g., 'Can you walk me through your reasoning for case (a)? Where do you think the mistake might be?').",
+          "Prompt the student to compare their solutions to the reference rubric's requirements (e.g., 'How does your solution for case (a) address the requirement for ordered LHS/copyback?').",
+          "Encourage the student to articulate their understanding of the entire problem, not just part 2."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You're on the right track noticing that `a = a + y` uses the initial value of `a` on the right-hand side!",
+          "Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?",
+          "How does this fact\u2014that `a` is read before being assigned in the function's first line\u2014explain why the passed-by-result parameter passing scheme is not applicable here?",
+          "If you have two parameters being copied back to the *same* actual variable in a specific order (left-to-right), what happens to the final value stored in that variable when the function returns?"
+        ],
+        "reasoning": "The tutor creates opportunities for the student to engage actively and constructively by asking questions that require the student to analyze and explain their reasoning. However, the engagement is primarily focused on part 2 of the problem and does not invite the student to actively correct their mistakes in parts (a)-(d). The tutor does not create interactive opportunities (e.g., discussion or co-construction) for the student to engage with the entire problem.",
+        "strengths": [
+          "Creates opportunities for the student to engage actively by asking analytical questions.",
+          "Encourages the student to think critically and explain their reasoning.",
+          "Provides questions that require the student to construct their understanding (e.g., 'How does this fact explain why pass-by-result is not applicable?')."
+        ],
+        "weaknesses": [
+          "Engagement is primarily focused on part 2 of the problem and does not address the student's incorrect solutions for parts (a)-(d).",
+          "Lacks interactive opportunities (e.g., discussion or co-construction) for the student to engage with the entire problem.",
+          "Does not invite the student to actively correct their mistakes or engage in problem-solving for parts (a)-(d)."
+        ],
+        "suggestions": [
+          "Invite the student to actively correct their mistakes in parts (a)-(d) by asking them to walk through their reasoning step-by-step.",
+          "Create interactive opportunities for the student to engage with the entire problem (e.g., 'Let's work through case (a) together. What do you think happens to `x`, `y`, and `z` when they are passed by value?').",
+          "Encourage the student to engage in co-construction of solutions (e.g., 'Can you help me understand how to approach case (b)?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "In call-by-result (unlike call-by-value-result), values are only copied *out* to the actual parameters when the function returns, and nothing is copied *in* when the function starts.",
+          "Remember that in pass-by-result, formal parameters do *not* copy their initial values in from the caller when the function starts.",
+          "Because pass-by-result does not copy-in the initial values, any attempt to read a parameter like `a` before it has been assigned a value leads to using uninitialized data."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) regarding the specific concept of parameter passing mechanisms. The tutor correctly distinguishes between call-by-value-result and call-by-result, specifically highlighting the 'copy-out' nature of the latter. The tutor accurately identifies the critical flaw in the student's initial justification (that the function 'modifies in place' vs. the technical reason that parameters are uninitialized at entry). The tutor guides the student to the correct technical justification: that reading an uninitialized variable (`a` in `a = a + y`) causes undefined behavior. The tutor's explanations are technically accurate and align with the reference rubric's requirement for a 'pass-by-result read-before-initialization justification'.",
+        "strengths": [
+          "Accurately distinguishes between different parameter passing schemes.",
+          "Correctly identifies the specific technical reason (uninitialized read) why pass-by-result fails for this code.",
+          "Uses precise terminology (copy-in, copy-out, uninitialized)."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly correct the student's earlier, incorrect justifications for parts (a)-(d) or the initial justification for part 2, relying instead on guiding the student to the correct answer for part 2. While effective for part 2, it leaves the student's misconceptions about the other parts potentially unaddressed if they were incorrect (though the transcript doesn't show the tutor checking the math of parts a-d)."
+        ],
+        "suggestions": [
+          "Briefly verify the correctness of the student's calculations for parts (a)-(d) to ensure no computational errors are reinforced.",
+          "Explicitly contrast the student's initial 'in-place modification' misconception with the correct 'uninitialized read' explanation to solidify the conceptual shift."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You're on the right track noticing that `a = a + y` uses the initial value of `a` on the right-hand side!",
+          "Spot on! You've correctly identified that pass-by-result (copy-out) does not copy in the initial value, which causes an issue when the function tries to read `a` before writing to it.",
+          "You correctly noted that copy-back happens in a specific order (left-to-right). However, remember how pass-by-result handles the *beginning* of the function..."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. The feedback is not just praise; it validates specific correct insights ('on the right track', 'spot on') and immediately pivots to the next logical step or correction ('However, remember...'). The tutor helps the student understand their current performance by pinpointing exactly what they got right and what is missing (the initialization aspect). The feedback is clear and directly supports the learning goal of understanding parameter passing semantics.",
+        "strengths": [
+          "Feedback is specific and tied to the student's exact reasoning.",
+          "Balances positive reinforcement with corrective guidance.",
+          "Clearly indicates the next step in the reasoning process."
+        ],
+        "weaknesses": [
+          "The tutor does not provide feedback on the student's initial, incorrect justification for part 2, potentially leaving a misconception unaddressed until the student self-corrects via the tutor's prompting."
+        ],
+        "suggestions": [
+          "Explicitly state why the student's initial justification was insufficient before guiding them to the correct one."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "In call-by-result (unlike call-by-value-result), values are only copied *out* to the actual parameters when the function returns, and nothing is copied *in* when the function starts.",
+          "Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`)..."
+        ],
+        "reasoning": "The tutor provides definitions and points to specific lines of code, but does not demonstrate the expert thinking process of tracing the execution or deriving the answer. The tutor asks the student to look at the code and reason through it, rather than modeling the reasoning themselves. There is no worked example or think-aloud where the tutor shows how to trace the variables step-by-step. The tutor relies on the student to perform the cognitive work of tracing, which is good for coaching but means the modeling factor is low. The tutor does not 'show' how to analyze the parameter passing; they only define the terms and ask questions.",
+        "strengths": [
+          "Provides clear definitions of the parameter passing schemes."
+        ],
+        "weaknesses": [
+          "Lacks a worked example or think-aloud demonstration of how to trace variable values through the function.",
+          "Does not model the process of identifying the 'read-before-write' error; only asks the student to find it."
+        ],
+        "suggestions": [
+          "Provide a brief think-aloud example of tracing a simple function with pass-by-result to show how to identify uninitialized reads."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "In parameter passing (specifically call-by-value-result or call-by-result), what happens to the actual arguments when the function is called versus when it returns?",
+          "Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`)...",
+          "Given this behavior at the start of the function, what does that mean for *any* valid function call you could write using pass-by-result on this specific program?"
+        ],
+        "reasoning": "The tutor excels at coaching. They use a Socratic approach, asking targeted questions that guide the student to the correct conclusion without giving it away. The scaffolding is well-structured: first defining the mechanism, then directing attention to the specific line of code, then asking about the implication of reading an uninitialized variable, and finally asking for the general conclusion. The tutor adjusts the level of support based on the student's responses, providing hints when the student is stuck or off-track. This is a highly effective coaching strategy that promotes deep understanding.",
+        "strengths": [
+          "Uses effective Socratic questioning to guide student reasoning.",
+          "Scaffolds the problem by breaking it down into manageable steps (definition -> specific line -> implication -> general conclusion).",
+          "Adapts prompts to the student's level of understanding."
+        ],
+        "weaknesses": [
+          "None observed in the transcript."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "How does the choice of arguments in the function calls (`update(x, y)`, etc.) relate to the aliasing or duplication of variables when passed into `update(a, b)`?",
+          "How does this fact\u2014that `a` is read before being assigned in the function's first line\u2014explain why the passed-by-result parameter passing scheme is not applicable here?",
+          "Do you have any remaining questions about parameter passing mechanisms?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding and articulate their reasoning. The questions are not just 'what is the answer?' but 'how does this relate to...?' and 'what does this imply?'. The tutor also invites the student to summarize their understanding at the end. The student's responses show that they are engaging in reflection, explaining their thought processes and justifying their conclusions. The tutor's prompts are meaningful and encourage deeper cognitive processing.",
+        "strengths": [
+          "Asks open-ended questions that require the student to explain reasoning.",
+          "Encourages the student to connect specific code details to general concepts.",
+          "Invites the student to summarize and reflect on their learning at the end."
+        ],
+        "weaknesses": [
+          "Could have asked the student to reflect on their initial misconception to solidify the learning."
+        ],
+        "suggestions": [
+          "Ask the student to compare their initial justification with the final correct one to highlight the conceptual shift."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's take a closer look at question 2, though.",
+          "Look closely at the body of `update(a, b)`: what happens in the very first line...",
+          "Given this behavior at the start of the function, what does that mean for *any* valid function call..."
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is not passively receiving information; they are actively tracing code, analyzing implications, and constructing arguments. The tutor invites the student to engage in a dialogue about the code, moving from specific observations to general conclusions. The interaction is interactive, with the tutor and student building on each other's ideas. The student is required to do the cognitive work of tracing and reasoning, which is a high level of engagement (Constructive/Interactive on the ICAP ladder).",
+        "strengths": [
+          "Creates opportunities for the student to actively analyze code.",
+          "Encourages constructive engagement by asking the student to explain implications.",
+          "Fosters an interactive dialogue where the student's responses drive the next step."
+        ],
+        "weaknesses": [
+          "The student's initial response was a full solution, which might have been passive if the tutor had just accepted it. However, the tutor redirected to a deeper analysis, which increased engagement."
+        ],
+        "suggestions": [
+          "Could have asked the student to predict the outcome before tracing to increase active engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 91,
+        "evidence": [
+          "Teacher: In call-by-result (unlike call-by-value-result), values are only copied *out* to the actual parameters when the function returns, and nothing is copied *in* when the function starts.",
+          "Teacher: Spot on! You've correctly identified that pass-by-result (copy-out) does not copy in the initial value, which causes an issue when the function tries to read `a` before writing to it."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the differences between call-by-result and call-by-value-result, and how these differences affect the function's behavior. They correctly identify that pass-by-result does not copy in initial values, leading to undefined behavior when reading uninitialized variables. However, the tutor does not explicitly address the ordered LHS/copyback and consistent final state requirements from the rubric, which could be a minor weakness.",
+        "strengths": [
+          "Accurate explanation of parameter passing schemes",
+          "Correct identification of undefined behavior in pass-by-result",
+          "Clear and logical reasoning"
+        ],
+        "weaknesses": [
+          "Lack of explicit discussion on ordered LHS/copyback and consistent final state"
+        ],
+        "suggestions": [
+          "Explicitly address all rubric requirements, including ordered LHS/copyback and consistent final state"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You're on the right track noticing that `a = a + y` uses the initial value of `a` on the right-hand side!",
+          "Teacher: Spot on! You've correctly identified that pass-by-result (copy-out) does not copy in the initial value, which causes an issue when the function tries to read `a` before writing to it."
+        ],
+        "reasoning": "The tutor provides effective feedback by acknowledging the student's correct observations and guiding them toward a deeper understanding of the issue. They highlight the student's progress and provide specific, actionable insights. However, the feedback could be more comprehensive by explicitly connecting the student's responses to the learning goals and suggesting specific next steps.",
+        "strengths": [
+          "Acknowledges student's correct observations",
+          "Provides specific, actionable insights",
+          "Guides student toward deeper understanding"
+        ],
+        "weaknesses": [
+          "Lacks explicit connection to learning goals",
+          "Could suggest more specific next steps"
+        ],
+        "suggestions": [
+          "Explicitly connect feedback to learning goals",
+          "Provide more specific suggestions for improvement"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While they provide explanations and feedback, they do not demonstrate their own thought processes or work through examples step-by-step. This limits the student's opportunity to observe and learn from expert modeling.",
+        "strengths": [
+          "Provides clear explanations and feedback"
+        ],
+        "weaknesses": [
+          "Lacks explicit modeling of expert thinking",
+          "Does not work through examples step-by-step"
+        ],
+        "suggestions": [
+          "Incorporate explicit modeling of expert thinking",
+          "Work through examples step-by-step to demonstrate problem-solving processes"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?",
+          "Teacher: Now, look at the parameters `a` and `b` in the function calls listed in question 1 (like `update(x, y)`). What happens if the *same* variable is passed as both arguments (e.g., if we had `update(x, x)`) under a pass-by-result or pass-by-value-result scheme when the function returns? How does the order of copying back affect the final result?"
+        ],
+        "reasoning": "The tutor effectively coaches the student by asking targeted questions that guide them toward a deeper understanding of the material. They provide hints and scaffolding that help the student explore the concepts independently. However, the coaching could be more strategic by gradually withdrawing support as the student gains competence.",
+        "strengths": [
+          "Asks targeted, guiding questions",
+          "Provides hints and scaffolding",
+          "Encourages independent exploration"
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support more strategically"
+        ],
+        "suggestions": [
+          "Gradually withdraw support as student gains competence",
+          "Provide more opportunities for independent problem-solving"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 89,
+        "evidence": [
+          "Teacher: Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?",
+          "Teacher: Now, look at the parameters `a` and `b` in the function calls listed in question 1 (like `update(x, y)`). What happens if the *same* variable is passed as both arguments (e.g., if we had `update(x, x)`) under a pass-by-result or pass-by-value-result scheme when the function returns? How does the order of copying back affect the final result?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their understanding by asking thought-provoking questions. These prompts encourage the student to articulate their reasoning and evaluate their understanding. However, the reflection prompts could be more meaningful by explicitly asking the student to connect their responses to broader concepts or learning goals.",
+        "strengths": [
+          "Consistently prompts reflection",
+          "Asks thought-provoking questions",
+          "Encourages articulation of reasoning"
+        ],
+        "weaknesses": [
+          "Could connect reflection prompts to broader concepts",
+          "Could explicitly ask for evaluation of understanding"
+        ],
+        "suggestions": [
+          "Connect reflection prompts to broader concepts",
+          "Explicitly ask for evaluation of understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Look closely at the body of `update(a, b)`: what happens in the very first line of the function with parameter `a` (`a = a + y`), and what does that imply about whether `a`'s initial value needs to be available inside the function?",
+          "Student: In the very first line of the function `update(a, b)`, the statement `a = a + y` is executed. This line modifies the value of `a` by adding `y` to it."
+        ],
+        "reasoning": "The tutor creates opportunities for active and constructive engagement by asking questions that require the student to think critically and apply their knowledge. The student's responses demonstrate active participation and engagement with the material. However, the tutor could create more interactive opportunities by encouraging discussion, collaboration, or argumentation.",
+        "strengths": [
+          "Creates opportunities for active engagement",
+          "Encourages critical thinking and application",
+          "Student demonstrates active participation"
+        ],
+        "weaknesses": [
+          "Could create more interactive opportunities",
+          "Lacks encouragement of discussion or collaboration"
+        ],
+        "suggestions": [
+          "Encourage discussion, collaboration, or argumentation",
+          "Create more opportunities for interactive engagement"
+        ]
+      }
+    }
+  },
+  "aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          3,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 72.2
+  }
+}
