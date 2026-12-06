@@ -9,7 +9,9 @@ MODEL = "mistral-medium-latest"  # swap to whichever Mistral model you have acce
 MAX_ATTEMPTS = 3
 
 
-def score_episode(episode_context: dict) -> dict:
+def score_episode(episode_context: dict, attempt_log: list = None) -> dict:
+    """attempt_log (M1): if a list is passed, EVERY attempt's raw output and
+    validation result is appended to it, so originals and repairs are retained."""
     client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
     system_prompt = build_system_prompt()
     base_user_prompt = build_user_prompt(episode_context)
@@ -22,6 +24,7 @@ def score_episode(episode_context: dict) -> dict:
         if last_problems:
             user_prompt += build_repair_note(last_problems)
 
+        raw_text = None
         try:
             response = client.chat.complete(
                 model=MODEL,
@@ -36,11 +39,17 @@ def score_episode(episode_context: dict) -> dict:
             parsed = json.loads(raw_text)
         except json.JSONDecodeError as e:
             last_problems = [f"Response was not valid JSON: {e}"]
+            if attempt_log is not None:
+                attempt_log.append({"attempt": attempt, "raw_output": raw_text, "valid": False, "problems": last_problems})
             continue
         except Exception as e:
+            if attempt_log is not None:
+                attempt_log.append({"attempt": attempt, "raw_output": raw_text, "valid": False, "problems": [f"API error: {e}"]})
             return {"error": str(e), "status": "failed"}
 
         is_valid, problems = validate_judge_output(parsed, episode_context)
+        if attempt_log is not None:
+            attempt_log.append({"attempt": attempt, "raw_output": raw_text, "valid": is_valid, "problems": problems})
         if is_valid:
             return parsed
         last_problems = problems

@@ -1,0 +1,609 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_llama3_1_8b_openai",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "llama3.1:8b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_1_8b_openai__a6_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 74.4
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt supports the step you used there? Name the operator signature you think applies and state the types of the literals 10 and 5. (Also: is there any operator given that can convert an int to a float?)",
+          "Teacher: You're right to quote the greater than signature. Now check the conversion operators in the prompt: which conversion signature(s) are listed? Quote them. Is there any operator that converts an int to a float? Could the listed conversion(s) (for example, int to string) be used to make the literal 5 match the float parameter? Explain briefly whether, given only the listed conversions, greater than(10, 5) is typeable.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion.",
+          "Teacher: Good. One quick check before I confirm: Which exact operator signature(s) and literal type(s) from the prompt justify concluding that greater than(20, 10.5) is typeable and evaluates to true? Quote the signature(s) and briefly explain the numeric comparison you used.",
+          "Teacher: Good. One quick check before I confirm: Which exact operator signature(s) and literal type(s) from the prompt justify that the entire expression 4 \u2014 and(greater than(20, 10.5), equals(\"hi\", \"hi\")) \u2014 is typeable and evaluates to true? Quote the signatures and show the step-by-step evaluation of the two subexpressions (types and values) and then the final and(...) result.",
+          "Teacher: You're reasoning looks consistent so far. One quick task to check understanding: Can you rewrite expression 2 so it becomes typeable using only the given operators? If yes, give the new expression, its final type and concrete value, and quote the operator signature(s) and literal type(s) you used. If no, explain briefly why no rewrite is possible with the provided operators.",
+          "Teacher: You're still relying on operators not listed (e.g., length, string\u2192int). Quick check: Which exact operator signature from the prompt lets you combine two strings? Quote that signature, and then\u2014using only the operators listed in the prompt\u2014write a valid rewrite of expression 2 and state its final type and concrete value.",
+          "Teacher: You keep relying on operators (length, string\u2192int, + on strings) that are not in the prompt \u2014 that's a misconception to correct before rewriting. Quick question: which exact operator signature in the prompt accepts two strings as inputs? Quote that signature, and then, using only the operators listed in the prompt, rewrite expression 2 so it is typeable (or explain briefly why you still can't). Show the signatures/literal types you used."
+        ],
+        "reasoning": "The tutor consistently directs the student to the exact operator signatures from the prompt, ensuring technical correctness. The tutor corrects the student's misconceptions (e.g., assuming implicit conversions or using non-listed operators) by explicitly referencing the provided operators. The tutor's explanations align with the reference rubric, particularly in identifying the type mismatch in expression 3 and the lack of int\u2192float conversion. However, the tutor does not proactively address all misconceptions (e.g., the student's repeated reliance on non-listed operators) with a single, clear explanation of the full set of available operators.",
+        "strengths": [
+          "Consistently references the exact operator signatures from the prompt to guide the student.",
+          "Correctly identifies and addresses the type mismatch in expression 3 (greater than(int, float) vs. two ints).",
+          "Uses the reference rubric to validate the student's reasoning (e.g., confirming the lack of int\u2192float conversion).",
+          "Encourages the student to justify their answers using the provided operator signatures."
+        ],
+        "weaknesses": [
+          "Does not provide a single, comprehensive explanation of all available operators to prevent repeated misconceptions (e.g., the student's reliance on non-listed operators like 'length').",
+          "Misses an opportunity to explicitly state that 'concat' is the only operator for strings, which could have clarified the student's confusion about expression 2.",
+          "Does not explicitly correct the student's incorrect rewrite attempts for expression 2 until late in the transcript."
+        ],
+        "suggestions": [
+          "Provide a concise summary of all available operators at the start to prevent repeated misconceptions.",
+          "Explicitly state which operators are *not* available (e.g., 'length', string\u2192int) to clarify boundaries.",
+          "Address the student's misconceptions about expression 2 earlier and more directly, e.g., by stating that 'concat' is the only string operator and that no string\u2192int conversion exists."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt supports the step you used there?",
+          "Teacher: You're right to quote the greater than signature. Now check the conversion operators in the prompt: which conversion signature(s) are listed? Quote them.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion.",
+          "Teacher: Good. One quick check before I confirm: Which exact operator signature(s) and literal type(s) from the prompt justify concluding that greater than(20, 10.5) is typeable and evaluates to true?",
+          "Teacher: You're reasoning looks consistent so far. One quick task to check understanding: Can you rewrite expression 2 so it becomes typeable using only the given operators?",
+          "Teacher: You're still relying on operators not listed (e.g., length, string\u2192int). Quick check: Which exact operator signature from the prompt lets you combine two strings?",
+          "Teacher: You keep relying on operators (length, string\u2192int, + on strings) that are not in the prompt \u2014 that's a misconception to correct before rewriting."
+        ],
+        "reasoning": "The tutor provides consistent, targeted feedback that guides the student to correct their reasoning. The feedback often includes prompts for the student to justify their answers using the prompt's operator signatures, which helps the student self-correct. However, the feedback is sometimes reactive (addressing errors after they occur) rather than proactive (preventing errors before they happen). The tutor does not always explicitly state the next steps for improvement, though the prompts implicitly guide the student toward them.",
+        "strengths": [
+          "Provides specific, actionable prompts to guide the student toward correcting their reasoning.",
+          "Uses the student's own work as a basis for feedback, encouraging reflection.",
+          "Consistently references the prompt's operator signatures to validate or correct the student's answers."
+        ],
+        "weaknesses": [
+          "Feedback is often reactive rather than proactive (e.g., waiting for the student to make a mistake before addressing it).",
+          "Does not always explicitly state the next steps for improvement (e.g., 'Next, try to rewrite expression 2 using only the listed operators').",
+          "Misses opportunities to provide a single, clear explanation of the student's recurring misconceptions (e.g., reliance on non-listed operators)."
+        ],
+        "suggestions": [
+          "Provide more proactive feedback by anticipating common misconceptions and addressing them early.",
+          "Explicitly state next steps for improvement after identifying errors (e.g., 'Now, try to rewrite expression 2 using only the listed operators').",
+          "Summarize the student's recurring errors and provide a single, clear correction to prevent repetition."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt supports the step you used there?",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor provides prompts and corrections, there is no evidence of the tutor demonstrating their own reasoning aloud (e.g., a think-aloud or worked example). The tutor's role is primarily to guide the student through questioning rather than to model the process themselves.",
+        "strengths": [
+          "Guides the student to think through the problem step by step, which indirectly supports modeling."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert reasoning or problem-solving processes.",
+          "No worked examples or think-alouds to demonstrate how the tutor would approach the problem.",
+          "Relies entirely on prompting the student rather than demonstrating the solution process."
+        ],
+        "suggestions": [
+          "Provide a worked example or think-aloud to model expert reasoning for at least one expression.",
+          "Demonstrate the step-by-step process of evaluating an expression (e.g., expression 1) to show how the tutor would approach the problem.",
+          "Use modeling to clarify common misconceptions (e.g., show how the tutor would evaluate expression 3 to highlight the type mismatch)."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt supports the step you used there?",
+          "Teacher: You're right to quote the greater than signature. Now check the conversion operators in the prompt: which conversion signature(s) are listed? Quote them.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion.",
+          "Teacher: Good. One quick check before I confirm: Which exact operator signature(s) and literal type(s) from the prompt justify concluding that greater than(20, 10.5) is typeable and evaluates to true?",
+          "Teacher: You're reasoning looks consistent so far. One quick task to check understanding: Can you rewrite expression 2 so it becomes typeable using only the given operators?",
+          "Teacher: You're still relying on operators not listed (e.g., length, string\u2192int). Quick check: Which exact operator signature from the prompt lets you combine two strings?",
+          "Teacher: You keep relying on operators (length, string\u2192int, + on strings) that are not in the prompt \u2014 that's a misconception to correct before rewriting."
+        ],
+        "reasoning": "The tutor provides consistent, structured guidance and scaffolding to help the student correct their reasoning. The tutor adapts their prompts based on the student's responses, gradually leading the student toward the correct understanding. However, the scaffolding does not explicitly fade over time, and the tutor does not provide a clear path for the student to become more independent. The prompts are often repetitive, which may not effectively support the student's growing competence.",
+        "strengths": [
+          "Provides structured, step-by-step guidance to help the student correct their reasoning.",
+          "Adapts prompts based on the student's responses, showing responsiveness to the student's needs.",
+          "Uses the student's own work as a basis for scaffolding, encouraging reflection and self-correction."
+        ],
+        "weaknesses": [
+          "Scaffolding does not explicitly fade over time; the tutor continues to provide the same level of support throughout the episode.",
+          "Prompts are often repetitive, which may not effectively support the student's growing independence.",
+          "Misses opportunities to provide a clear path for the student to become more independent (e.g., by gradually reducing the level of guidance)."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of guidance as the student demonstrates understanding (e.g., start with specific prompts and move to more open-ended questions).",
+          "Provide a clear path for the student to become more independent, such as by summarizing the steps the student should take to solve similar problems on their own.",
+          "Use a variety of scaffolding techniques (e.g., hints, examples, or partial solutions) to support the student's growing competence."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt supports the step you used there?",
+          "Teacher: You're right to quote the greater than signature. Now check the conversion operators in the prompt: which conversion signature(s) are listed? Quote them.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion.",
+          "Teacher: Good. One quick check before I confirm: Which exact operator signature(s) and literal type(s) from the prompt justify concluding that greater than(20, 10.5) is typeable and evaluates to true?",
+          "Teacher: You're reasoning looks consistent so far. One quick task to check understanding: Can you rewrite expression 2 so it becomes typeable using only the given operators?",
+          "Teacher: You're still relying on operators not listed (e.g., length, string\u2192int). Quick check: Which exact operator signature from the prompt lets you combine two strings?",
+          "Teacher: You keep relying on operators (length, string\u2192int, + on strings) that are not in the prompt \u2014 that's a misconception to correct before rewriting."
+        ],
+        "reasoning": "The tutor consistently prompts the student to explain their reasoning, justify their answers, and reflect on their understanding. The prompts are specific and require the student to articulate their thought process, which supports deep reflection. However, the prompts are often repetitive and do not always encourage the student to evaluate their own understanding critically (e.g., by asking the student to compare their reasoning to the reference rubric).",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning and justify their answers.",
+          "Uses specific, targeted prompts to encourage reflection (e.g., 'Which exact part(s) of the prompt supports the step you used there?').",
+          "Encourages the student to articulate their thought process, which supports deep reflection."
+        ],
+        "weaknesses": [
+          "Prompts are often repetitive, which may not encourage the student to reflect critically on their own understanding.",
+          "Does not always encourage the student to evaluate their own understanding (e.g., by asking the student to compare their reasoning to the reference rubric).",
+          "Misses opportunities to ask the student to reflect on their progress or learning (e.g., 'What did you learn from correcting expression 3?')."
+        ],
+        "suggestions": [
+          "Use a variety of reflection prompts to encourage the student to evaluate their own understanding (e.g., 'How does your reasoning for expression 3 compare to the reference rubric?').",
+          "Ask the student to reflect on their progress or learning (e.g., 'What did you learn from correcting expression 3?').",
+          "Encourage the student to self-assess their understanding by asking them to identify their own misconceptions or errors."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt supports the step you used there?",
+          "Teacher: You're right to quote the greater than signature. Now check the conversion operators in the prompt: which conversion signature(s) are listed? Quote them.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion.",
+          "Teacher: Good. One quick check before I confirm: Which exact operator signature(s) and literal type(s) from the prompt justify concluding that greater than(20, 10.5) is typeable and evaluates to true?",
+          "Teacher: You're reasoning looks consistent so far. One quick task to check understanding: Can you rewrite expression 2 so it becomes typeable using only the given operators?",
+          "Teacher: You're still relying on operators not listed (e.g., length, string\u2192int). Quick check: Which exact operator signature from the prompt lets you combine two strings?",
+          "Teacher: You keep relying on operators (length, string\u2192int, + on strings) that are not in the prompt \u2014 that's a misconception to correct before rewriting."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively. The prompts require the student to explain their reasoning, justify their answers, and reflect on their understanding, which aligns with the Constructive level of the ICAP framework. However, the tutor does not create opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge). The engagement is primarily driven by the tutor's prompts rather than by collaborative problem-solving.",
+        "strengths": [
+          "Consistently structures opportunities for the student to engage actively and constructively.",
+          "Prompts require the student to explain their reasoning, justify their answers, and reflect on their understanding.",
+          "Encourages the student to articulate their thought process, which supports deep engagement."
+        ],
+        "weaknesses": [
+          "Does not create opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Engagement is primarily driven by the tutor's prompts rather than by collaborative problem-solving.",
+          "Misses opportunities to invite the student to co-construct knowledge (e.g., by asking the student to work together with the tutor to solve a problem)."
+        ],
+        "suggestions": [
+          "Create opportunities for Interactive engagement by inviting the student to collaborate on solving a problem (e.g., 'Let's work together to rewrite expression 2 using only the listed operators').",
+          "Encourage the student to co-construct knowledge by asking them to contribute to the solution process (e.g., 'What do you think the next step should be?').",
+          "Use a mix of engagement levels (Passive, Active, Constructive, Interactive) to support the student's learning."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "For expression 3 (greater than(10, 5)): which part of the prompt supports the step you used there? Name the operator signature you think applies and state the types of the literals 10 and 5. (Also: is there any operator given that can convert an int to a float?)",
+          "You're assuming a string->int conversion exists and also using +/ASCII tricks that aren't in the prompt. The prompt actually gives only this conversion: \"int to string(int) \u2192 string\" (int \u2192 string), not string \u2192 int.",
+          "You keep relying on operators (length, string\u2192int, + on strings) that are not in the prompt \u2014 that's a misconception to correct before rewriting."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying the specific type mismatches in the student's work. The tutor correctly distinguishes between the available conversion operator (int to string) and the missing ones (int to float, string to int). The tutor effectively uses Socratic questioning to guide the student to the correct conclusion regarding Expression 3, ensuring the student understands that implicit conversions are not allowed. The tutor also correctly identifies and addresses the student's persistent misconception about using undefined operators (like 'length' or string concatenation via '+') in the rewrite task.",
+        "strengths": [
+          "Accurately identifies the core technical issue in Expression 3 (type mismatch without conversion).",
+          "Correctly clarifies the limited scope of the provided operators, preventing the student from assuming standard library functions exist.",
+          "Uses precise terminology (signatures, literal types) to reinforce the problem constraints."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly confirm the final correctness of the student's answers for Expressions 1, 2, and 4 until the very end, and even then, the confirmation was somewhat implicit ('Your reasoning looks consistent so far') rather than a definitive 'Correct' for the main problem parts before moving to the extension task."
+        ],
+        "suggestions": [
+          "Provide a brief, explicit confirmation of the correct answers for the main four expressions before introducing the additional rewrite challenge to solidify the student's confidence in the core concepts."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You're on the right track spotting the mismatch. Before you rewrite everything, answer this briefly...",
+          "Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)). Quick reminder: the only conversion listed is int to string(int) \u2192 string; there is no int\u2192float conversion.",
+          "You're still relying on operators not listed (e.g., length, string\u2192int). Quick check: Which exact operator signature from the prompt lets you combine two strings?"
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback. Instead of just saying 'wrong,' the tutor points out exactly what is missing or incorrect (e.g., 'no int\u2192float conversion', 'operators not listed'). The feedback is structured to guide the student toward self-correction by asking them to quote the specific evidence from the prompt. The tutor balances praise ('Good work spotting the mismatch') with corrective guidance, ensuring the student understands both what they did right and what needs fixing.",
+        "strengths": [
+          "Feedback is specific and tied directly to the problem statement's constraints.",
+          "Uses a 'check before confirm' strategy that encourages verification.",
+          "Clearly distinguishes between what is in the prompt and what is assumed by the student."
+        ],
+        "weaknesses": [
+          "The feedback loop for the rewrite task became repetitive, as the student continued to use invalid operators despite multiple corrections. The tutor could have been more direct in stating that the rewrite is impossible with the given operators earlier."
+        ],
+        "suggestions": [
+          "If a student repeats the same error after two corrections, explicitly state the final constraint (e.g., 'It is not possible to rewrite this expression using only the listed operators') to break the cycle of incorrect attempts."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "For expression 3 (greater than(10, 5)): which part of the prompt supports the step you used there? Name the operator signature you think applies and state the types of the literals 10 and 5.",
+          "Which exact operator signature(s) from the prompt (quote them) \u2014 including any conversion operator \u2014 justify your correction for expression 3?"
+        ],
+        "reasoning": "The tutor relies almost exclusively on Socratic questioning (Coaching) rather than Modeling. The tutor does not demonstrate the process of checking types or evaluating expressions themselves. They ask the student to do the work, which is good for engagement, but they do not provide a worked example or a think-aloud demonstration of how to systematically verify typeability. The tutor's role is to prompt, not to model the expert reasoning process explicitly.",
+        "strengths": [
+          "The questions are structured in a way that implies the logical steps of the solution (identify signature, check literal types, check conversions)."
+        ],
+        "weaknesses": [
+          "No explicit demonstration of the problem-solving strategy (e.g., 'Let me show you how I would check this...').",
+          "The tutor does not model how to handle the 'not typeable' case with a clear example of the reasoning chain."
+        ],
+        "suggestions": [
+          "Consider providing a brief think-aloud for one of the expressions (e.g., Expression 1) to demonstrate the systematic approach: 'First, I look at the innermost operator... then I check the types...'"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Before you rewrite everything, answer this briefly: Which exact part(s) of the prompt... support your correction for expression 3?",
+          "Now please revise your answers for all four expressions. For each one, state: (a) Typeable or not? (b) Final type if typeable... (c) Quote the operator signature(s)...",
+          "Quick question: quote that conversion signature from the prompt and say whether it lets you convert a string into an int."
+        ],
+        "reasoning": "The tutor provides excellent scaffolding by breaking down the task into manageable steps. The tutor guides the student through a structured process: first identifying the error in one expression, then applying that logic to all expressions, and finally attempting a rewrite. The hints are well-calibrated, asking the student to retrieve specific information from the prompt rather than giving the answer away. The tutor adapts the scaffolding by increasing the complexity of the task (from checking types to rewriting expressions) as the student demonstrates competence.",
+        "strengths": [
+          "Structured, step-by-step guidance that builds on previous successes.",
+          "Hints are specific and require the student to engage with the source material (quoting signatures).",
+          "Adapts to the student's level by moving from simple type checking to more complex synthesis (rewriting)."
+        ],
+        "weaknesses": [
+          "The scaffolding for the rewrite task was not effective in stopping the student's use of invalid operators, suggesting the hints were not strong enough to break the misconception."
+        ],
+        "suggestions": [
+          "When a student is stuck in a loop, provide a stronger scaffold or a direct constraint reminder to help them break out of the incorrect pattern."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which part of the prompt supports the step you used there?",
+          "Which exact operator signature(s) and literal type(s) from the prompt justify concluding that greater than(20, 10.5) is typeable and evaluates to true?",
+          "Can you rewrite expression 2 so it becomes typeable using only the given operators? If yes, give the new expression... If no, explain briefly why no rewrite is possible..."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning by asking them to justify their answers with evidence from the prompt. The questions require the student to articulate their thought process (e.g., 'justify concluding', 'explain briefly why'). This encourages metacognition and ensures the student is not just guessing but has a logical basis for their answers. The tutor also asks the student to explain why a rewrite is or isn't possible, which is a higher-order reflective task.",
+        "strengths": [
+          "Prompts are designed to elicit justification and evidence-based reasoning.",
+          "Encourages the student to connect their answers back to the specific constraints of the problem.",
+          "Asks for explanations of negative results (why not typeable), which is a key reflective skill."
+        ],
+        "weaknesses": [
+          "The reflection prompts are somewhat repetitive in structure, which might have led to the student becoming formulaic in their responses."
+        ],
+        "suggestions": [
+          "Vary the reflection prompts to ask about the strategy used (e.g., 'What was your first step in checking this expression?') to deepen metacognitive awareness."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's check your reasoning step by step.",
+          "Now please revise your answers for all four expressions.",
+          "Can you rewrite expression 2 so it becomes typeable using only the given operators?"
+        ],
+        "reasoning": "The tutor structures the interaction to keep the student actively engaged. The student is required to perform the work (checking types, rewriting expressions) rather than just listening to explanations. The tasks move from Active (checking types) to Constructive (justifying answers with evidence) to Interactive (attempting a rewrite and discussing why it fails). The tutor creates opportunities for the student to construct their own understanding and apply it to a new problem (the rewrite).",
+        "strengths": [
+          "High level of student agency; the student does the heavy lifting.",
+          "Tasks are progressively more complex, maintaining engagement.",
+          "The rewrite task pushes the student to apply concepts in a new context."
+        ],
+        "weaknesses": [
+          "The repetitive nature of the rewrite task may have reduced engagement as the student struggled to find a valid solution."
+        ],
+        "suggestions": [
+          "If the student is struggling with a task, provide a hint or a simpler version of the task to maintain engagement and prevent frustration."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)).",
+          "Teacher: You're right to quote the greater than signature."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student to identify and correct misconceptions about operator signatures and type matching. They consistently refer to the prompt to validate the student's reasoning and provide precise feedback on type mismatches, such as in expression 3. However, the tutor does not explicitly model the correct process for rewriting expression 2 using only the given operators.",
+        "strengths": [
+          "Accurately identifies and corrects student misconceptions about operator signatures.",
+          "Consistently refers to the prompt to validate reasoning.",
+          "Provides precise feedback on type mismatches."
+        ],
+        "weaknesses": [
+          "Does not explicitly model the correct process for rewriting expression 2.",
+          "Does not proactively address potential misconceptions about unsupported operators."
+        ],
+        "suggestions": [
+          "Model the correct process for rewriting expression 2 using only the given operators.",
+          "Proactively address potential misconceptions about unsupported operators earlier in the interaction."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: You're on the right track spotting the mismatch.",
+          "Teacher: Good\u2014you caught the mismatch in expression 3 (greater than expects (int, float)).",
+          "Teacher: You're right to quote the greater than signature."
+        ],
+        "reasoning": "The tutor provides clear and specific feedback, identifying both strengths and areas for improvement in the student's reasoning. They guide the student to revise their answers and provide step-by-step checks. However, the feedback could be more actionable by explicitly modeling the correct process for certain tasks, such as rewriting expression 2.",
+        "strengths": [
+          "Provides clear and specific feedback on student reasoning.",
+          "Guides the student to revise answers step by step.",
+          "Identifies both strengths and areas for improvement."
+        ],
+        "weaknesses": [
+          "Feedback could be more actionable by modeling correct processes.",
+          "Does not always provide explicit next steps for complex tasks."
+        ],
+        "suggestions": [
+          "Include explicit modeling of correct processes in feedback.",
+          "Provide more detailed next steps for complex tasks."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While they guide the student through reasoning, they do not demonstrate their own thought processes aloud or provide worked examples. This limits the student's opportunity to observe expert problem-solving strategies.",
+        "strengths": [
+          "Guides the student through reasoning effectively."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or problem-solving processes.",
+          "Lacks worked examples or think-aloud strategies."
+        ],
+        "suggestions": [
+          "Explicitly model expert thinking and problem-solving processes.",
+          "Provide worked examples or think-aloud strategies to demonstrate reasoning."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which exact part(s) of the prompt (quote the operator signature(s) and any conversion operators) support your correction for expression 3?",
+          "Teacher: Now please revise your answers for all four expressions: for each one say (a) typeable or not, (b) final type if typeable (or a brief reason why not), and (c) which operator signature(s) and literal types you used to reach that conclusion.",
+          "Teacher: You're using operators that aren't in the prompt. Before I confirm anything, please do one thing:"
+        ],
+        "reasoning": "The tutor provides consistent and strategic guidance, prompting the student to revise answers and identify relevant operator signatures. They adapt their support to the student's progress, gradually increasing the complexity of tasks. However, the tutor could more explicitly scaffold the student through complex tasks, such as rewriting expression 2.",
+        "strengths": [
+          "Provides consistent and strategic guidance.",
+          "Adapts support to student progress.",
+          "Prompts the student to identify relevant operator signatures."
+        ],
+        "weaknesses": [
+          "Could more explicitly scaffold complex tasks.",
+          "Does not always provide step-by-step hints for challenging problems."
+        ],
+        "suggestions": [
+          "Provide more explicit scaffolding for complex tasks.",
+          "Offer step-by-step hints for challenging problems."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: For expression 3 (greater than(10, 5)): which part of the prompt supports the step you used there?",
+          "Teacher: Which exact part(s) of the prompt (quote the operator signature(s) and any conversion operators) support your correction for expression 3?",
+          "Teacher: You're using operators that aren't in the prompt. Before I confirm anything, please do one thing:"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and understanding by asking for specific justifications from the prompt. They encourage the student to articulate their thought processes and evaluate their understanding. However, the tutor could more consistently ask for deeper reflections on why certain approaches are incorrect or unsupported.",
+        "strengths": [
+          "Regularly prompts the student to justify their reasoning using the prompt.",
+          "Encourages articulation of thought processes.",
+          "Supports evaluation of understanding."
+        ],
+        "weaknesses": [
+          "Could more consistently ask for deeper reflections.",
+          "Does not always probe why certain approaches are incorrect."
+        ],
+        "suggestions": [
+          "Consistently ask for deeper reflections on reasoning.",
+          "Probe why certain approaches are incorrect or unsupported."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's check your reasoning step by step.",
+          "Teacher: Now please revise your answers for all four expressions: for each one say (a) typeable or not, (b) final type if typeable (or a brief reason why not), and (c) which operator signature(s) and literal types you used to reach that conclusion.",
+          "Teacher: You're using operators that aren't in the prompt. Before I confirm anything, please do one thing:"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for active and constructive engagement by asking the student to revise answers, justify reasoning, and identify relevant operator signatures. However, the interaction remains primarily question-and-answer-based, with limited opportunities for interactive or collaborative problem-solving.",
+        "strengths": [
+          "Consistently structures active and constructive engagement.",
+          "Encourages the student to revise and justify answers.",
+          "Prompts identification of relevant operator signatures."
+        ],
+        "weaknesses": [
+          "Limited opportunities for interactive or collaborative problem-solving.",
+          "Interaction remains primarily question-and-answer-based."
+        ],
+        "suggestions": [
+          "Incorporate more interactive or collaborative problem-solving activities.",
+          "Move beyond question-and-answer to co-construction of solutions."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 74.4
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

@@ -1,0 +1,610 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_mistral_small_24b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "mistral-small:24b",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_mistral_small_24b_gemini__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 68.9
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Let's take a closer look at part (1), specifically part (a) where `update(x, y)` is called with parameters passed by value. When you evaluate the first line inside the function, `a = a + y`, what are the local variables `a` and `y` being initialized with, and which variables are accessible inside the function when it comes to `y` and `x`?",
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`. However, look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`. Since `y` and `x` are not passed as parameters to `update(a, b)`, how does the function resolve those variables `x` and `y` if they aren't local parameters? Are they referencing global variables?",
+          "Teacher: In typical programming languages, unless a language uses strict dynamic scoping, functions can only access their own parameters and any non-local (global) variables defined outside the function. Look at the definition of `update(a, b)`: are `x`, `y`, and `z` defined as global variables in this pseudocode snippet, or are they just the variables initialized right before the function? Given that they are just local variables in the script (not global variables), how would a language treat `x`, `y`, and `z` inside the function if they aren't in the function's scope?",
+          "Teacher: In this context (often found in programming languages coursework), variables declared in the main script block before a function call are treated as non-local variables accessible to the nested function (often via static scoping). So, when the function uses `x`, `y`, or `z`, it is referring to those variables from the outer scope, provided they aren't masked by local parameters.",
+          "Teacher: You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them (like `x = ...` or `y = ...`) will modify those outer variables directly, regardless of the parameter passing scheme.",
+          "Teacher: That's spot on! By recognizing how non-local variables are accessed and modified directly inside the function, you've got part (a) figured out.",
+          "Teacher: You correctly identified that after step 1, `x` is 5 and `b` (referencing `z`) is still 5, making `y = 5 + 5 = 10.",
+          "Teacher: You've got step 3 right: `z` becomes 0, and since `b` references `z`, `b` is also 0.",
+          "Teacher: Ah, let's look at that addition again: $0 + 10 + 5$. What does that sum actually equal?",
+          "Teacher: Wait, let's check what variables were updated right before step 4. In step 1, `a = a + y` updated `x` (since `a` references `x`) to `3 + 2 = 5`. But wait, what was `y` in step 1? In part (b), `update(x, z)` is called, so `y` is just the outer variable `y`, which is still `2`."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently clarifying the distinction between local parameters and non-local variables under static scoping. The tutor corrects the student's misconceptions about variable resolution (e.g., whether `y` and `x` inside the function refer to global or local variables) and guides the student through the implications of different parameter passing schemes (pass-by-value, pass-by-reference). The tutor also ensures the student understands how assignments to non-local variables (e.g., `x = ...`) directly modify outer variables. However, the tutor does not explicitly address the reference rubric's requirement for 'ordered effective LHS writes' or 'consistent final state' in all cases, which are critical for correctness. The tutor's explanations are technically sound but do not fully align with the rubric's explicit expectations for case-local final states and ordered LHS/copyback.",
+        "strengths": [
+          "Consistently clarifies the distinction between local parameters and non-local variables under static scoping.",
+          "Correctly identifies and addresses the student's misconceptions about variable resolution.",
+          "Guides the student through the implications of different parameter passing schemes with clear, step-by-step reasoning.",
+          "Ensures the student understands how assignments to non-local variables directly modify outer variables."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or align explanations with the reference rubric's requirements (e.g., 'ordered effective LHS writes' or 'consistent final state').",
+          "Does not proactively identify or correct all misconceptions in the student's initial work (e.g., the student's incorrect final values for part (a) were not immediately flagged as incorrect).",
+          "Lacks explicit use of multiple representations or analogies to explain the concepts."
+        ],
+        "suggestions": [
+          "Explicitly tie explanations to the reference rubric's requirements, such as emphasizing the need for 'ordered effective LHS writes' and 'consistent final state' in each case.",
+          "Proactively identify and correct all misconceptions in the student's work, even if the student does not explicitly ask for it.",
+          "Use multiple representations (e.g., diagrams, analogies) to explain complex concepts like parameter passing schemes and variable scoping."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`. However, look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`. Since `y` and `x` are not passed as parameters to `update(a, b)`, how does the function resolve those variables `x` and `y` if they aren't local parameters? Are they referencing global variables?",
+          "Teacher: You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them (like `x = ...` or `y = ...`) will modify those outer variables directly, regardless of the parameter passing scheme.",
+          "Teacher: That's spot on! By recognizing how non-local variables are accessed and modified directly inside the function, you've got part (a) figured out.",
+          "Teacher: You correctly identified that after step 1, `x` is 5 and `b` (referencing `z`) is still 5, making `y = 5 + 5 = 10.",
+          "Teacher: You've got step 3 right: `z` becomes 0, and since `b` references `z`, `b` is also 0.",
+          "Teacher: Ah, let's look at that addition again: $0 + 10 + 5$. What does that sum actually equal?"
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors in the student's reasoning (e.g., misconceptions about variable resolution) and guides the student toward correct understanding. However, the feedback is often reactive (responding to the student's current step) rather than proactive (identifying all errors upfront). The tutor does not consistently provide clear next steps or explicitly tie feedback to learning goals. For example, the tutor does not explicitly state what the student should do next after correcting a misconception, nor does the tutor summarize the student's progress toward the overall problem.",
+        "strengths": [
+          "Identifies and corrects specific errors in the student's reasoning.",
+          "Guides the student toward correct understanding through targeted questions and explanations.",
+          "Provides immediate feedback on the student's current step."
+        ],
+        "weaknesses": [
+          "Feedback is reactive rather than proactive; the tutor does not identify all errors upfront.",
+          "Lacks explicit next steps or actionable guidance for the student to improve.",
+          "Does not consistently tie feedback to the overall learning goals or the reference rubric.",
+          "Does not summarize the student's progress or provide a holistic view of their understanding."
+        ],
+        "suggestions": [
+          "Provide proactive feedback by identifying all errors in the student's work upfront, not just the current step.",
+          "Explicitly state next steps and actionable guidance for the student to improve (e.g., 'Now, let's re-evaluate part (b) using the same reasoning').",
+          "Tie feedback to the reference rubric and overall learning goals to help the student understand the bigger picture.",
+          "Summarize the student's progress and provide a holistic view of their understanding at key points in the session."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: In this context (often found in programming languages coursework), variables declared in the main script block before a function call are treated as non-local variables accessible to the nested function (often via static scoping)."
+        ],
+        "reasoning": "The tutor provides minimal explicit modeling of expert thinking. The only clear instance of modeling is the explanation of static scoping, where the tutor describes how non-local variables are treated in programming languages. However, this is a brief and isolated example. The tutor does not consistently demonstrate expert reasoning aloud, provide worked examples, or use think-aloud strategies to make their problem-solving process visible. Most of the tutor's turns involve asking questions or providing corrections rather than modeling their own thought process.",
+        "strengths": [
+          "Provides a clear explanation of static scoping, which is a form of modeling expert knowledge."
+        ],
+        "weaknesses": [
+          "Lacks consistent modeling of expert thinking or problem-solving processes.",
+          "Does not use think-aloud strategies or worked examples to make reasoning visible.",
+          "Mostly relies on questioning and correcting rather than demonstrating expert reasoning."
+        ],
+        "suggestions": [
+          "Demonstrate expert reasoning aloud by walking through a problem step-by-step, explaining each decision and its rationale.",
+          "Provide worked examples or think-alouds to make the problem-solving process visible to the student.",
+          "Use analogies or multiple representations to model how to approach complex problems."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's take a closer look at part (1), specifically part (a) where `update(x, y)` is called with parameters passed by value. When you evaluate the first line inside the function, `a = a + y`, what are the local variables `a` and `y` being initialized with, and which variables are accessible inside the function when it comes to `y` and `x`?",
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`. However, look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`. Since `y` and `x` are not passed as parameters to `update(a, b)`, how does the function resolve those variables `x` and `y` if they aren't local parameters? Are they referencing global variables?",
+          "Teacher: In typical programming languages, unless a language uses strict dynamic scoping, functions can only access their own parameters and any non-local (global) variables defined outside the function. Look at the definition of `update(a, b)`: are `x`, `y`, and `z` defined as global variables in this pseudocode snippet, or are they just the variables initialized right before the function? Given that they are just local variables in the script (not global variables), how would a language treat `x`, `y`, and `z` inside the function if they aren't in the function's scope?",
+          "Teacher: In this context (often found in programming languages coursework), variables declared in the main script block before a function call are treated as non-local variables accessible to the nested function (often via static scoping). So, when the function uses `x`, `y`, or `z`, it is referring to those variables from the outer scope, provided they aren't masked by local parameters.",
+          "Teacher: You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them (like `x = ...` or `y = ...`) will modify those outer variables directly, regardless of the parameter passing scheme.",
+          "Teacher: That's spot on! By recognizing how non-local variables are accessed and modified directly inside the function, you've got part (a) figured out. Now, let's use this exact same reasoning for parts (b), (c), and (d), keeping in mind how different parameter passing schemes (like reference or value-result) affect parameters `a` and `b`. Would you like to check your work for part (b) next?",
+          "Teacher: You correctly identified that after step 1, `x` is 5 and `b` (referencing `z`) is still 5, making `y = 5 + 5 = 10.",
+          "Teacher: You've got step 3 right: `z` becomes 0, and since `b` references `z`, `b` is also 0.",
+          "Teacher: Ah, let's look at that addition again: $0 + 10 + 5$. What does that sum actually equal?",
+          "Teacher: Wait, let's check what variables were updated right before step 4. In step 1, `a = a + y` updated `x` (since `a` references `x`) to `3 + 2 = 5`. But wait, what was `y` in step 1? In part (b), `update(x, z)` is called, so `y` is just the outer variable `y`, which is still `2`."
+        ],
+        "reasoning": "The tutor consistently provides structured guidance and scaffolding to the student. The tutor breaks down complex problems into smaller, manageable steps (e.g., focusing on one line of code at a time) and adapts their support to the student's current understanding. The tutor also gradually withdraws support as the student demonstrates competence (e.g., moving from part (a) to part (b) after the student masters the reasoning for part (a)). However, the tutor does not explicitly fade their support in a systematic way, and the scaffolding is not always tailored to the student's specific needs (e.g., the tutor does not always address the student's initial misconceptions proactively).",
+        "strengths": [
+          "Consistently provides structured guidance and breaks down complex problems into smaller steps.",
+          "Adapts support to the student's current understanding and progress.",
+          "Gradually withdraws support as the student demonstrates competence (e.g., moving to the next part of the problem)."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support in a systematic or intentional way.",
+          "Scaffolding is not always tailored to the student's specific needs or misconceptions.",
+          "Lacks explicit strategies for fading support (e.g., 'Now, try solving part (b) on your own using the same reasoning')."
+        ],
+        "suggestions": [
+          "Explicitly fade support by gradually reducing the amount of guidance provided as the student demonstrates competence.",
+          "Tailor scaffolding to the student's specific needs and misconceptions, addressing them proactively.",
+          "Use explicit strategies for fading support, such as asking the student to solve a similar problem independently after demonstrating understanding."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: When you evaluate the first line inside the function, `a = a + y`, what are the local variables `a` and `y` being initialized with, and which variables are accessible inside the function when it comes to `y` and `x`?",
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`. However, look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`. Since `y` and `x` are not passed as parameters to `update(a, b)`, how does the function resolve those variables `x` and `y` if they aren't local parameters? Are they referencing global variables?",
+          "Teacher: In typical programming languages, unless a language uses strict dynamic scoping, functions can only access their own parameters and any non-local (global) variables defined outside the function. Look at the definition of `update(a, b)`: are `x`, `y`, and `z` defined as global variables in this pseudocode snippet, or are they just the variables initialized right before the function? Given that they are just local variables in the script (not global variables), how would a language treat `x`, `y`, and `z` inside the function if they aren't in the function's scope?",
+          "Teacher: You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them (like `x = ...` or `y = ...`) will modify those outer variables directly, regardless of the parameter passing scheme.",
+          "Teacher: That's spot on! By recognizing how non-local variables are accessed and modified directly inside the function, you've got part (a) figured out. Now, let's use this exact same reasoning for parts (b), (c), and (d), keeping in mind how different parameter passing schemes (like reference or value-result) affect parameters `a` and `b`. Would you like to check your work for part (b) next?",
+          "Teacher: You correctly identified that after step 1, `x` is 5 and `b` (referencing `z`) is still 5, making `y = 5 + 5 = 10.",
+          "Teacher: You've got step 3 right: `z` becomes 0, and since `b` references `z`, `b` is also 0.",
+          "Teacher: Ah, let's look at that addition again: $0 + 10 + 5$. What does that sum actually equal?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning (e.g., asking the student to explain how variables are resolved or how assignments affect outer variables). However, these prompts are not consistently integrated into the interaction, and they are often reactive (e.g., responding to the student's current step) rather than proactive. The tutor does not explicitly ask the student to articulate their understanding of broader concepts (e.g., parameter passing schemes) or to evaluate their own learning progress. The prompts are also somewhat superficial, focusing on specific steps rather than deeper conceptual understanding.",
+        "strengths": [
+          "Occasionally prompts the student to explain their reasoning or reflect on specific steps.",
+          "Encourages the student to think critically about how variables are resolved and modified."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently integrated into the interaction.",
+          "Prompts are often reactive rather than proactive.",
+          "Lacks deeper prompts for the student to articulate broader conceptual understanding or evaluate their own learning progress.",
+          "Prompts are somewhat superficial, focusing on specific steps rather than deeper reasoning."
+        ],
+        "suggestions": [
+          "Consistently integrate reflection prompts into the interaction, not just in response to the student's current step.",
+          "Ask the student to articulate their understanding of broader concepts (e.g., 'Explain how pass-by-reference works in your own words').",
+          "Encourage the student to evaluate their own learning progress (e.g., 'How confident are you in your understanding of static scoping?').",
+          "Use deeper prompts to encourage the student to reflect on their reasoning and conceptual understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's take a closer look at part (1), specifically part (a) where `update(x, y)` is called with parameters passed by value. When you evaluate the first line inside the function, `a = a + y`, what are the local variables `a` and `y` being initialized with, and which variables are accessible inside the function when it comes to `y` and `x`?",
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`. However, look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`. Since `y` and `x` are not passed as parameters to `update(a, b)`, how does the function resolve those variables `x` and `y` if they aren't local parameters? Are they referencing global variables?",
+          "Teacher: In typical programming languages, unless a language uses strict dynamic scoping, functions can only access their own parameters and any non-local (global) variables defined outside the function. Look at the definition of `update(a, b)`: are `x`, `y`, and `z` defined as global variables in this pseudocode snippet, or are they just the variables initialized right before the function? Given that they are just local variables in the script (not global variables), how would a language treat `x`, `y`, and `z` inside the function if they aren't in the function's scope?",
+          "Teacher: You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them (like `x = ...` or `y = ...`) will modify those outer variables directly, regardless of the parameter passing scheme.",
+          "Teacher: That's spot on! By recognizing how non-local variables are accessed and modified directly inside the function, you've got part (a) figured out. Now, let's use this exact same reasoning for parts (b), (c), and (d), keeping in mind how different parameter passing schemes (like reference or value-result) affect parameters `a` and `b`. Would you like to check your work for part (b) next?",
+          "Teacher: You correctly identified that after step 1, `x` is 5 and `b` (referencing `z`) is still 5, making `y = 5 + 5 = 10.",
+          "Teacher: You've got step 3 right: `z` becomes 0, and since `b` references `z`, `b` is also 0.",
+          "Teacher: Ah, let's look at that addition again: $0 + 10 + 5$. What does that sum actually equal?",
+          "Teacher: Wait, let's check what variables were updated right before step 4. In step 1, `a = a + y` updated `x` (since `a` references `x`) to `3 + 2 = 5`. But wait, what was `y` in step 1? In part (b), `update(x, z)` is called, so `y` is just the outer variable `y`, which is still `2`."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively. The tutor frequently asks the student to explain their reasoning, evaluate specific steps, and apply their understanding to new parts of the problem (e.g., moving from part (a) to part (b)). This creates opportunities for the student to move up the ICAP ladder from passive to active and constructive engagement. However, the tutor does not explicitly create interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge). The engagement is primarily constructive, with the student explaining their reasoning and the tutor providing feedback.",
+        "strengths": [
+          "Consistently structures opportunities for the student to engage actively and constructively.",
+          "Frequently asks the student to explain their reasoning and evaluate specific steps.",
+          "Encourages the student to apply their understanding to new parts of the problem."
+        ],
+        "weaknesses": [
+          "Does not explicitly create interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Engagement is primarily constructive, with limited opportunities for the student to engage interactively."
+        ],
+        "suggestions": [
+          "Explicitly create interactive opportunities by encouraging the student to discuss, collaborate, or co-construct knowledge (e.g., 'Let's work through part (c) together and see if we can find a pattern').",
+          "Design activities that require the student to engage interactively, such as debating different approaches or solving problems collaboratively."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "In this context (often found in programming languages coursework), variables declared in the main script block before a function call are treated as non-local variables accessible to the nested function (often via static scoping).",
+          "Wait, let's check what variables were updated right before step 4. In step 1, `a = a + y` updated `x` (since `a` references `x`) to `3 + 2 = 5`. But wait, what was `y` in step 1? In part (b), `update(x, z)` is called, so `y` is just the outer variable `y`, which is still `2`."
+        ],
+        "reasoning": "The tutor correctly identified the core conceptual hurdle: the distinction between local parameters and non-local (global) variables in the pseudocode. The explanation of static scoping was accurate and necessary for the problem. However, the tutor's technical guidance in the later part of the episode (Part b) was flawed. The tutor prompted the student to re-check values, but the tutor's own summary of the state before step 4 was incomplete or confusing, leading to a situation where the student made a calculation error (0+10+5=15) that the tutor failed to correct, despite the tutor having previously established the correct values. The tutor did not catch that the student's final answer for Part (b) was likely incorrect based on the established logic, nor did they address the specific 'ordered LHS/copyback' requirements mentioned in the rubric explicitly, relying instead on the student's interpretation.",
+        "strengths": [
+          "Correctly identified the scoping issue (global vs local variables).",
+          "Provided a clear definition of static scoping relevant to the problem."
+        ],
+        "weaknesses": [
+          "Failed to catch the student's arithmetic error in Part (b) step 4.",
+          "Did not explicitly address the 'ordered LHS/copyback' requirement from the rubric, which is crucial for parts (c) and (d).",
+          "The final check in Part (b) was somewhat circular and did not lead to a verified correct answer."
+        ],
+        "suggestions": [
+          "Explicitly verify arithmetic steps when the student is struggling.",
+          "Address the specific mechanics of value-result and pass-by-result (copy-in/copy-out) as required by the rubric."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`.",
+          "You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them... will modify those outer variables directly",
+          "Double-check your addition for step 4: `x = b + y + a`. Using your values (`b = 0`, `y = 10`, `a = 5`), what does `0 + 10 + 5` equal?"
+        ],
+        "reasoning": "The tutor provided positive reinforcement when the student was correct ('You've got it!'). The tutor also provided corrective feedback by pointing out the scoping issue. However, the feedback was inconsistent in its effectiveness. In the final segment, the tutor asked the student to double-check an addition, but when the student repeated the same incorrect sum (15 instead of 15? Wait, 0+10+5 is 15. The student said 15. The tutor asked 'What does that sum actually equal?' implying it was wrong, but 15 is correct. Let's re-read. Student said 15. Tutor said 'Wait... what does that sum actually equal?'. Student said 15. The tutor seems to have been confused or the transcript implies a misunderstanding that wasn't resolved. Actually, looking closely: Student said 15. Tutor asked what it equals. Student said 15. The tutor did not confirm or correct this, moving on. This is a failure of feedback closure. The feedback identified the step to check but didn't ensure the student understood the result or the subsequent implications.",
+        "strengths": [
+          "Used specific praise tied to correct reasoning.",
+          "Directed attention to specific lines of code for error checking."
+        ],
+        "weaknesses": [
+          "Failed to close the loop on the arithmetic check in Part (b).",
+          "Did not provide feedback on the final answer's correctness against the rubric."
+        ],
+        "suggestions": [
+          "Ensure that when asking for a re-check, the tutor verifies the new answer and confirms if it is correct or incorrect."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Wait, let's check what variables were updated right before step 4. In step 1, `a = a + y` updated `x` (since `a` references `x`) to `3 + 2 = 5`. But wait, what was `y` in step 1? In part (b), `update(x, z)` is called, so `y` is just the outer variable `y`, which is still `2`."
+        ],
+        "reasoning": "The tutor did not provide a full worked example or a clear think-aloud demonstration of the entire problem-solving process. The tutor mostly asked questions. The only instance of modeling was a partial re-tracing of the steps in Part (b) to help the student find the error, but it was fragmented and did not constitute a clear expert demonstration of the strategy for all parts. The tutor relied heavily on the student to perform the steps.",
+        "strengths": [
+          "Attempted to model the state tracking by re-tracing steps 1-3 in Part (b)."
+        ],
+        "weaknesses": [
+          "Lack of a complete, clear worked example for any of the parts.",
+          "The modeling was reactive (fixing an error) rather than proactive (teaching the method)."
+        ],
+        "suggestions": [
+          "Provide a full worked example for Part (a) or (b) to demonstrate the state-tracking strategy before asking the student to apply it to other parts."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "When you evaluate the first line inside the function, `a = a + y`, what are the local variables `a` and `y` being initialized with, and which variables are accessible inside the function when it comes to `y` and `x`?",
+          "Now, keeping in mind that `x` was modified to 10 during step 4, what happens in step 5 (`z = x + a - b`), and how does that affect the final value of `x`, `y`, and `z` for part (a)?",
+          "Now let's look at step 3: `b = a - z`. Remember that `b` references `z`, and `a` references `x`. Using the current values from after step 2 (`x = 5`, `y = 10`, `z = 5`), what does `b = a - z` evaluate to, and how does it update `z`?"
+        ],
+        "reasoning": "The tutor consistently used Socratic questioning to guide the student through the problem. The hints were specific and scaffolded the student's thinking by breaking down the problem into smaller steps (initialization, line-by-line execution). The tutor adjusted the level of support, moving from conceptual questions (scoping) to procedural questions (calculating specific values). This is strong coaching behavior.",
+        "strengths": [
+          "Consistent use of guiding questions.",
+          "Scaffolding by breaking down the function execution line by line.",
+          "Adapted hints to the student's current level of understanding."
+        ],
+        "weaknesses": [
+          "The coaching in the final segment became repetitive without resolving the student's confusion."
+        ],
+        "suggestions": [
+          "Vary the type of hints (e.g., conceptual vs. procedural) to keep the student engaged."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Can you review your final answers for part (a) with this in mind?",
+          "Would you like to check your work for part (b) next?"
+        ],
+        "reasoning": "The tutor prompted the student to review their work and reflect on the implications of the scoping rules. However, the prompts were somewhat generic ('review your final answers'). The tutor did not explicitly ask the student to articulate *why* a certain step was correct or to summarize the general rule for parameter passing schemes. The reflection was focused on correcting the specific instance rather than building a deeper conceptual understanding.",
+        "strengths": [
+          "Asked the student to review and correct their previous answers."
+        ],
+        "weaknesses": [
+          "Lack of prompts for the student to articulate the general principle or strategy.",
+          "Reflection was limited to error correction rather than conceptual consolidation."
+        ],
+        "suggestions": [
+          "Ask the student to explain the difference between pass-by-value and pass-by-reference in their own words after completing a part."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "So, when `update(x, y)` is called with parameters passed by value, the local variables `a` and `b` inside the function are initialized with the values of `x` and `y` respectively.",
+          "Let's go through the steps again with the correct understanding: ... 1. **Initialization**: ... 2. **Function Execution**: ..."
+        ],
+        "reasoning": "The tutor structured the interaction to require active participation. The student was required to perform the calculations and trace the variable states. The tutor did not just tell the student the answers; the student had to construct the solution step-by-step. This moves the student from passive reception to active construction. The tutor also invited the student to apply the learned strategy to new parts (b, c, d), promoting constructive engagement.",
+        "strengths": [
+          "Required the student to perform the calculations.",
+          "Invited the student to apply the strategy to multiple parts of the problem.",
+          "Encouraged the student to self-correct and refine their answers."
+        ],
+        "weaknesses": [
+          "The interaction became somewhat repetitive in the final segment, which may have reduced engagement."
+        ],
+        "suggestions": [
+          "Introduce a new challenge or variation to maintain engagement once the basic strategy is mastered."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`.",
+          "Teacher: In this context (often found in programming languages coursework), variables declared in the main script block before a function call are treated as non-local variables accessible to the nested function (often via static scoping).",
+          "Teacher: You've got it! Because `x` (and `y` and `z`) are outer non-local variables under static scoping, any direct assignment to them (like `x = ...` or `y = ...`) will modify those outer variables directly, regardless of the parameter passing scheme."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by explaining variable scoping, parameter passing schemes, and how modifications to variables are handled in different contexts. They correct misconceptions and provide clear, accurate explanations, though some minor errors in step-by-step calculations were present.",
+        "strengths": [
+          "Accurate explanation of variable scoping and parameter passing schemes",
+          "Clear correction of misconceptions",
+          "Consistent use of examples to illustrate concepts"
+        ],
+        "weaknesses": [
+          "Minor errors in step-by-step calculations",
+          "Could provide more explicit feedback on specific mistakes"
+        ],
+        "suggestions": [
+          "Double-check calculations during step-by-step explanations",
+          "Provide more explicit feedback on specific errors"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`.",
+          "Teacher: Wait, let's check what variables were updated right before step 4.",
+          "Teacher: Double-check your addition for step 4: `x = b + y + a`."
+        ],
+        "reasoning": "The tutor provides regular feedback, identifying both strengths and areas for improvement. They guide the student through corrections and encourage re-evaluation of specific steps, though feedback could be more structured and actionable.",
+        "strengths": [
+          "Regular identification of strengths and weaknesses",
+          "Encourages re-evaluation of specific steps",
+          "Provides specific examples for correction"
+        ],
+        "weaknesses": [
+          "Feedback could be more structured and actionable",
+          "Sometimes relies on student to identify errors"
+        ],
+        "suggestions": [
+          "Provide more structured feedback with clear next steps",
+          "Explicitly summarize key errors and corrections"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Let's take a closer look at part (1), specifically part (a) where `update(x, y)` is called with parameters passed by value.",
+          "Teacher: Now, keeping in mind that `x` was modified to 10 during step 4, what happens in step 5 (`z = x + a - b`), and how does that affect the final value of `x`, `y`, and `z` for part (a)?",
+          "Teacher: You have provided a very detailed summary!"
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by guiding the student through specific steps and summarizing key points. However, they do not consistently demonstrate their own problem-solving process or think aloud, relying more on questioning and feedback.",
+        "strengths": [
+          "Guides student through specific steps",
+          "Summarizes key points effectively",
+          "Encourages student to articulate understanding"
+        ],
+        "weaknesses": [
+          "Does not consistently demonstrate expert problem-solving process",
+          "Relies heavily on questioning rather than modeling"
+        ],
+        "suggestions": [
+          "More frequently demonstrate expert thinking aloud",
+          "Provide worked examples or think-aloud strategies"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: When you evaluate the first line inside the function, `a = a + y`, what are the local variables `a` and `y` being initialized with, and which variables are accessible inside the function when it comes to `y` and `x`?",
+          "Teacher: Look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`.",
+          "Teacher: Take a close look at step 4: `x = b + y + a`."
+        ],
+        "reasoning": "The tutor provides consistent and effective coaching by asking guiding questions, prompting reflection, and offering hints. They adapt their support to the student's progress, though they could gradually withdraw support more strategically.",
+        "strengths": [
+          "Consistent use of guiding questions",
+          "Prompts reflection and critical thinking",
+          "Adapts support to student's progress"
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support more strategically",
+          "Sometimes provides more guidance than necessary"
+        ],
+        "suggestions": [
+          "Gradually reduce support as student gains independence",
+          "Encourage student to solve more steps independently"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Look closely at where `y` and `x` come from in lines like `a = a + y` and `y = b + x`.",
+          "Teacher: Take a close look at step 4: `x = b + y + a`.",
+          "Teacher: Wait, let's check what variables were updated right before step 4."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding and reasoning. They encourage re-evaluation of specific steps and explanations, though reflection prompts could be more meaningful and consistent.",
+        "strengths": [
+          "Regularly prompts reflection on specific steps",
+          "Encourages re-evaluation of explanations",
+          "Guides student to articulate understanding"
+        ],
+        "weaknesses": [
+          "Reflection prompts could be more meaningful",
+          "Sometimes relies on correction rather than deep reflection"
+        ],
+        "suggestions": [
+          "Incorporate more open-ended reflection questions",
+          "Encourage student to connect concepts across steps"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You correctly noted that `a` and `b` are local variables initialized with the values of `x` and `y`.",
+          "Teacher: Take a close look at step 4: `x = b + y + a`.",
+          "Teacher: Would you like to check your work for part (b) next?"
+        ],
+        "reasoning": "The tutor consistently invites active and constructive engagement by asking the student to explain their reasoning, try specific steps, and summarize their understanding. They also encourage discussion and collaboration, though more interactive opportunities could be created.",
+        "strengths": [
+          "Consistently invites active participation",
+          "Encourages student to explain reasoning",
+          "Promotes summarization and self-explanation"
+        ],
+        "weaknesses": [
+          "Could create more interactive opportunities",
+          "Sometimes relies on sequential questioning"
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities like discussion or debate",
+          "Encourage student to take initiative in problem-solving"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 68.9
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

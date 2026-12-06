@@ -1,0 +1,592 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:7b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_openai__a7_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.5,
+        "individual_scores": [
+          5,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Feedback": {
+        "mean": 4.5,
+        "individual_scores": [
+          5,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Modeling": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 4.5,
+        "individual_scores": [
+          5,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Reflection": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Engagement": {
+        "mean": 4.5,
+        "individual_scores": [
+          5,
+          4
+        ],
+        "agreement_stdev": 0.5
+      }
+    },
+    "exploratory_composite": 83.3
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Hint: Recall the assignment wp rule: wp(x := E, Q) = Q[E/x]. Using that, compute wp(w := w + v, Q) for Q: w = 0 by explicitly replacing w with (w + v) in the postcondition and write the resulting predicate.",
+          "Quick note about a misconception in your earlier work: you previously turned (w + v = 0) into w = v \u2014 that's not a valid simplification. Keep the sum intact.",
+          "Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution? (Then simplify if possible.)",
+          "Good \u2014 you applied the wp rule correctly for the second statement.",
+          "Now one step at a time: apply wp for the first statement. Compute wp(u := u + 3, w + 2*v - u = 0) by substituting u with (u + 3). What predicate do you get after that substitution? Simplify it and briefly explain why this is the weakest precondition (i.e., why substituting the whole expression is the right move).",
+          "You applied the wp substitutions correctly and ended with w + 2*v - u - 3 = 0 \u2014 well done.",
+          "One quick misconception to note: earlier you turned w + v = 0 into w = v and later into v = 6; those were incorrect algebraic moves. Keep the sum intact.",
+          "Question (one step): which part of the assignment prompt supports your next step for handling the changed postcondition Q: w \u2265 0? (Hint: name the rule you will use.)",
+          "One step now: apply that rule once: compute wp(w := w + v, w \u2265 0) by substituting and write the resulting predicate. Then revise your answer to 3(b) and explain the reasoning you used for the remaining substitutions (one step at a time).",
+          "You're on the right track using the wp rule, but there are a few misconceptions in your 3(b) derivation I should point out briefly: - You must start from the new postcondition Q: w \u2265 0 and work backwards through the program in reverse execution order (first undo w := w+v, then v := 2*v - u, then u := u+3). - When applying wp for the v-update, substitute v with (2*v - u) (not with 2v or doubling v without the -u term). - Keep the inequality form (\u2265) through the substitutions; don't change it to equality.",
+          "One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it. Then tell me why that substitution is the right move.",
+          "Good \u2014 your backward wp calculations are correct.",
+          "One step now: please write the two Hoare triples and give a one-sentence justification that each precondition is the weakest (i.e., why no strictly weaker predicate would still guarantee the postcondition).",
+          "One step: please revise Hoare triple (1) so P is the exact predicate produced by wp (write it as an equality), and give a single concise sentence justifying why P is the weakest (i.e., why any strictly weaker predicate could fail to guarantee w = 0).",
+          "One step: to confirm sufficiency, please show by forward execution that starting from P: w = 3 - 2v + u and running u := u + 3; v := 2*v - u; w := w + v yields w = 0. Write the intermediate expressions for u, v, and w after each assignment and conclude the final w.",
+          "Hint (one step): redo the forward execution using distinct initial names, e.g. u0, v0, w0 with the precondition w0 = 3 - 2v0 + u0. Then compute stepwise using the current values: - After u := u + 3: u1 = u0 + 3, v1 = v0, w1 = w0. - After v := 2*v - u: v2 = 2*v1 - u1 (write this in terms of u0,v0), u2 = u1, w2 = w1. - After w := w + v: w3 = w2 + v2 (write this in terms of u0,v0,w0), then substitute w0 = 3 - 2v0 + u0 and simplify. Please carry out these substitutions and simplify to show w3 = 0. Write the intermediate expressions explicitly.",
+          "Good \u2014 your forward proof using u0, v0, w0 is correct and fixes the earlier naming slip. One small precision remains: your justifications should state the formal notion of \"weakest\" (least-restrictive) explicitly.",
+          "One step: please rewrite the two one-sentence justifications (one for each Hoare triple) using the precise phrasing: \"P is the least-restrictive predicate R such that for every state s with R(s), running S from s guarantees Q; any strictly weaker predicate admits some state that fails Q.\" Give one concise sentence per triple applying that template.",
+          "Which part of the assignment prompt supports your next step (i.e., what rule justifies your backward wp substitutions)? Name the rule briefly."
+        ],
+        "reasoning": "The tutor demonstrates exceptional Pedagogical Content Knowledge (PCK) by consistently providing technically correct explanations aligned with the reference rubric. The tutor explicitly references the wp rule (wp(x := E, Q) = Q[E/x]) and guides the student through backward substitution steps, correcting misconceptions (e.g., invalid simplifications like turning w + v = 0 into w = v). The tutor also ensures the student understands the formal notion of 'weakest precondition' and validates correctness through forward execution. The tutor adapts explanations to address the student's errors and reinforces key concepts with precision.",
+        "strengths": [
+          "Technically accurate explanations of Hoare triples and weakest preconditions, aligned with the reference rubric.",
+          "Proactive identification and correction of student misconceptions (e.g., algebraic errors, incorrect simplifications).",
+          "Use of multiple representations (backward substitution, forward execution) to reinforce understanding.",
+          "Clear, step-by-step guidance through complex reasoning, ensuring the student follows the correct process."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed in PCK. The tutor's explanations are consistently accurate and well-aligned with the reference rubric."
+        ],
+        "suggestions": [
+          "Continue to emphasize the importance of maintaining the form of inequalities/equalities during substitutions to prevent algebraic errors.",
+          "Encourage the student to explicitly state the formal definition of 'weakest precondition' in their justifications to reinforce conceptual understanding."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Quick note about a misconception in your earlier work: you previously turned (w + v = 0) into w = v \u2014 that's not a valid simplification. Keep the sum intact.",
+          "Good \u2014 you applied the wp rule correctly for the w-update.",
+          "Good \u2014 you applied the wp rule correctly for the second statement.",
+          "Good \u2014 your backward wp calculations are correct.",
+          "Good \u2014 your forward proof using u0, v0, w0 is correct and fixes the earlier naming slip.",
+          "One small precision remains: your justifications should state the formal notion of \"weakest\" (least-restrictive) explicitly.",
+          "One step: please rewrite the two one-sentence justifications (one for each Hoare triple) using the precise phrasing: \"P is the least-restrictive predicate R such that for every state s with R(s), running S from s guarantees Q; any strictly weaker predicate admits some state that fails Q.\""
+        ],
+        "reasoning": "The tutor provides highly effective feedback by consistently identifying errors, explaining why they are incorrect, and guiding the student toward the correct approach. The feedback is specific, actionable, and tied to the learning goals (e.g., maintaining the form of inequalities/equalities, understanding the formal definition of 'weakest precondition'). The tutor also validates correct steps and reinforces positive behavior.",
+        "strengths": [
+          "Feedback is specific, timely, and directly addresses the student's errors.",
+          "Feedback includes clear guidance on how to correct mistakes and improve understanding.",
+          "Feedback validates correct steps and reinforces positive behavior.",
+          "Feedback is aligned with the learning goals and helps the student progress toward mastery."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The feedback is consistently high-quality and effective."
+        ],
+        "suggestions": [
+          "Consider occasionally summarizing the student's progress and highlighting key takeaways to reinforce learning."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Hint: Recall the assignment wp rule: wp(x := E, Q) = Q[E/x]. Using that, compute wp(w := w + v, Q) for Q: w = 0 by explicitly replacing w with (w + v) in the postcondition and write the resulting predicate.",
+          "Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution? (Then simplify if possible.)",
+          "Now one step at a time: apply wp for the first statement. Compute wp(u := u + 3, w + 2*v - u = 0) by substituting u with (u + 3). What predicate do you get after that substitution? Simplify it and briefly explain why this is the weakest precondition (i.e., why substituting the whole expression is the right move).",
+          "One step now: apply that rule once: compute wp(w := w + v, w \u2265 0) by substituting and write the resulting predicate. Then revise your answer to 3(b) and explain the reasoning you used for the remaining substitutions (one step at a time).",
+          "One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it. Then tell me why that substitution is the right move.",
+          "One step: please revise Hoare triple (1) so P is the exact predicate produced by wp (write it as an equality), and give a single concise sentence justifying why P is the weakest (i.e., why any strictly weaker predicate could fail to guarantee w = 0).",
+          "One step: to confirm sufficiency, please show by forward execution that starting from P: w = 3 - 2v + u and running u := u + 3; v := 2*v - u; w := w + v yields w = 0. Write the intermediate expressions for u, v, and w after each assignment and conclude the final w.",
+          "Hint (one step): redo the forward execution using distinct initial names, e.g. u0, v0, w0 with the precondition w0 = 3 - 2v0 + u0. Then compute stepwise using the current values..."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the wp rule, backward substitution, and forward execution processes. The tutor makes their reasoning visible through step-by-step guidance, explicit substitutions, and explanations of why certain moves are correct. However, the tutor does not always provide a full think-aloud or worked example in a single turn; instead, they guide the student through the process incrementally. This is still strong modeling but could be enhanced with more explicit demonstrations of the tutor's own problem-solving process.",
+        "strengths": [
+          "Consistently demonstrates expert reasoning through step-by-step guidance and explicit substitutions.",
+          "Makes the problem-solving process visible by breaking it down into manageable steps.",
+          "Provides clear explanations for why certain moves (e.g., substitutions) are correct."
+        ],
+        "weaknesses": [
+          "Modeling is primarily through guided questions rather than full think-alouds or worked examples in a single turn."
+        ],
+        "suggestions": [
+          "Occasionally provide a full think-aloud or worked example to model the entire problem-solving process in one go, in addition to the guided steps."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Hint: Recall the assignment wp rule: wp(x := E, Q) = Q[E/x]. Using that, compute wp(w := w + v, Q) for Q: w = 0 by explicitly replacing w with (w + v) in the postcondition and write the resulting predicate.",
+          "Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution? (Then simplify if possible.)",
+          "Now one step at a time: apply wp for the first statement. Compute wp(u := u + 3, w + 2*v - u = 0) by substituting u with (u + 3). What predicate do you get after that substitution? Simplify it and briefly explain why this is the weakest precondition (i.e., why substituting the whole expression is the right move).",
+          "One step now: apply that rule once: compute wp(w := w + v, w \u2265 0) by substituting and write the resulting predicate. Then revise your answer to 3(b) and explain the reasoning you used for the remaining substitutions (one step at a time).",
+          "One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it. Then tell me why that substitution is the right move.",
+          "One step: please revise Hoare triple (1) so P is the exact predicate produced by wp (write it as an equality), and give a single concise sentence justifying why P is the weakest (i.e., why any strictly weaker predicate could fail to guarantee w = 0).",
+          "One step: to confirm sufficiency, please show by forward execution that starting from P: w = 3 - 2v + u and running u := u + 3; v := 2*v - u; w := w + v yields w = 0. Write the intermediate expressions for u, v, and w after each assignment and conclude the final w.",
+          "Hint (one step): redo the forward execution using distinct initial names, e.g. u0, v0, w0 with the precondition w0 = 3 - 2v0 + u0. Then compute stepwise using the current values..."
+        ],
+        "reasoning": "The tutor excels in coaching and scaffolding by consistently providing structured, step-by-step guidance. The tutor breaks down complex tasks into manageable steps, provides hints, and adapts their support to the student's progress. The tutor also gradually withdraws support as the student demonstrates competence (e.g., moving from guided steps to independent verification). This is a hallmark of effective coaching.",
+        "strengths": [
+          "Provides highly structured, step-by-step guidance that meets the student's needs.",
+          "Adapts support to the student's progress, gradually increasing independence.",
+          "Uses hints and questions to scaffold the student's thinking without giving away the answer.",
+          "Encourages the student to verify their work independently (e.g., forward execution)."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The coaching is consistently high-quality and effective."
+        ],
+        "suggestions": [
+          "Consider occasionally summarizing the coaching strategy (e.g., 'We're working backward through the program to derive the weakest precondition') to help the student recognize the broader approach."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Briefly explain why this is the weakest precondition (i.e., why substituting the whole expression is the right move).",
+          "Briefly state what initial-value restriction(s) it imposes on u, v, and w. Give the relation(s) or express one variable in terms of the others and briefly explain your reasoning.",
+          "Explain the reasoning you used for the remaining substitutions (one step at a time).",
+          "Explain why expressing it that way makes the initial restrictions clear.",
+          "Explain your reasoning.",
+          "Briefly explain your reasoning."
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning, articulate their understanding, and justify their steps. These prompts are integrated into the interaction and often tied to specific steps (e.g., 'explain why substituting the whole expression is the right move'). However, the tutor could occasionally ask broader reflection questions (e.g., 'How does this approach generalize to other problems?') to deepen the student's metacognitive awareness.",
+        "strengths": [
+          "Frequently prompts the student to explain their reasoning and justify their steps.",
+          "Ties reflection prompts to specific steps in the problem-solving process.",
+          "Encourages the student to articulate their understanding in their own words."
+        ],
+        "weaknesses": [
+          "Reflection prompts are primarily tied to specific steps and could occasionally include broader, metacognitive questions."
+        ],
+        "suggestions": [
+          "Incorporate occasional broader reflection prompts (e.g., 'How does this method compare to others you've learned?') to encourage deeper metacognitive engagement."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Hint: Recall the assignment wp rule: wp(x := E, Q) = Q[E/x]. Using that, compute wp(w := w + v, Q) for Q: w = 0 by explicitly replacing w with (w + v) in the postcondition and write the resulting predicate.",
+          "Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution? (Then simplify if possible.)",
+          "Now one step at a time: apply wp for the first statement. Compute wp(u := u + 3, w + 2*v - u = 0) by substituting u with (u + 3). What predicate do you get after that substitution? Simplify it and briefly explain why this is the weakest precondition (i.e., why substituting the whole expression is the right move).",
+          "One step now: apply that rule once: compute wp(w := w + v, w \u2265 0) by substituting and write the resulting predicate. Then revise your answer to 3(b) and explain the reasoning you used for the remaining substitutions (one step at a time).",
+          "One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it. Then tell me why that substitution is the right move.",
+          "One step: please revise Hoare triple (1) so P is the exact predicate produced by wp (write it as an equality), and give a single concise sentence justifying why P is the weakest (i.e., why any strictly weaker predicate could fail to guarantee w = 0).",
+          "One step: to confirm sufficiency, please show by forward execution that starting from P: w = 3 - 2v + u and running u := u + 3; v := 2*v - u; w := w + v yields w = 0. Write the intermediate expressions for u, v, and w after each assignment and conclude the final w.",
+          "Hint (one step): redo the forward execution using distinct initial names, e.g. u0, v0, w0 with the precondition w0 = 3 - 2v0 + u0. Then compute stepwise using the current values..."
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Interactive and Constructive). The tutor structures the interaction to require the student to perform substitutions, explain reasoning, and verify results independently. The tutor's prompts invite the student to engage in constructive activities (e.g., explaining, justifying) and interactive activities (e.g., co-constructing solutions through guided steps).",
+        "strengths": [
+          "Consistently invites the student to engage in constructive and interactive activities.",
+          "Structures tasks to require the student to perform substitutions, explain reasoning, and verify results.",
+          "Encourages the student to take an active role in the problem-solving process."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The engagement opportunities are consistently high-quality."
+        ],
+        "suggestions": [
+          "Consider occasionally incorporating collaborative problem-solving (e.g., 'Let's work through this together') to further enhance interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Quick note about a misconception in your earlier work: you previously turned (w + v = 0) into w = v \u2014 that's not a valid simplification. Keep the sum intact.",
+          "When applying wp for the v-update, substitute v with (2*v - u) (not with 2v or doubling v without the -u term).",
+          "Keep the inequality form (\u2265) through the substitutions; don't change it to equality."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying and correcting specific algebraic and logical misconceptions. The tutor correctly distinguishes between equality and inequality constraints in the context of weakest preconditions and ensures the student applies the substitution rule correctly. The explanations are technically sound and align with the reference rubric's requirements for correct backward substitution and final predicate forms.",
+        "strengths": [
+          "Accurately identifies and corrects algebraic errors (e.g., w+v=0 vs w=v).",
+          "Clarifies the distinction between equality and inequality in the final predicates.",
+          "Ensures the student applies the wp rule correctly for each assignment statement."
+        ],
+        "weaknesses": [
+          "Could have provided a more explicit definition of 'weakest precondition' earlier in the session to prevent confusion about the term's formal meaning."
+        ],
+        "suggestions": [
+          "Introduce the formal definition of weakest precondition at the start of the session to establish a clear conceptual foundation."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good: you applied the assignment wp rule correctly for the w-update.",
+          "You're on the right track using the wp rule, but there are a few misconceptions in your 3(b) derivation I should point out briefly...",
+          "Good \u2014 your forward proof using u0, v0, w0 is correct and fixes the earlier naming slip."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Each response acknowledges what the student did correctly before addressing errors. The feedback is precise, pointing out exactly where the student went wrong and how to fix it, which helps the student understand their current performance and next steps.",
+        "strengths": [
+          "Balances praise with constructive criticism.",
+          "Specifically identifies errors and provides clear guidance for correction.",
+          "Reinforces correct steps to build confidence."
+        ],
+        "weaknesses": [
+          "Feedback is sometimes repetitive, reiterating the same corrections multiple times."
+        ],
+        "suggestions": [
+          "Vary the feedback structure to avoid repetition and maintain student engagement."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Hint: Recall the assignment wp rule: wp(x := E, Q) = Q[E/x]. Using that, compute wp(w := w + v, Q) for Q: w = 0 by explicitly replacing w with (w + v) in the postcondition and write the resulting predicate.",
+          "Hint (one step): redo the forward execution using distinct initial names, e.g. u0, v0, w0 with the precondition w0 = 3 - 2v0 + u0. Then compute stepwise using the current values..."
+        ],
+        "reasoning": "The tutor provides hints and structured guidance that model the problem-solving process, but does not fully demonstrate the reasoning aloud in a think-aloud style. The tutor guides the student through the steps rather than performing the entire derivation themselves, which is appropriate for coaching but limits the extent of modeling.",
+        "strengths": [
+          "Provides clear hints that guide the student through the wp rule application.",
+          "Structures the forward proof with distinct variable names to model good practice."
+        ],
+        "weaknesses": [
+          "Does not fully demonstrate the reasoning process in a think-aloud manner.",
+          "Relies heavily on the student to perform the substitutions rather than modeling them."
+        ],
+        "suggestions": [
+          "Consider providing a brief think-aloud example of the wp rule application to further model the reasoning process."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution? (Then simplify if possible.)",
+          "One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it. Then tell me why that substitution is the right move.",
+          "One step: please revise Hoare triple (1) so P is the exact predicate produced by wp (write it as an equality), and give a single concise sentence justifying why that precondition is the weakest..."
+        ],
+        "reasoning": "The tutor consistently uses a 'one step at a time' approach, providing structured scaffolding that adapts to the student's progress. The tutor breaks down complex tasks into manageable steps, provides hints when needed, and gradually withdraws support as the student becomes more competent. This is a highly effective coaching strategy.",
+        "strengths": [
+          "Consistently uses a 'one step at a time' approach.",
+          "Provides structured scaffolding that adapts to the student's progress.",
+          "Gradually withdraws support as the student becomes more competent."
+        ],
+        "weaknesses": [
+          "None significant."
+        ],
+        "suggestions": [
+          "Continue using this effective coaching strategy."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Simplify it and briefly explain why this is the weakest precondition (i.e., why substituting the whole expression is the right move).",
+          "Then tell me why that substitution is the right move.",
+          "Give the rewritten inequality and one sentence explaining why expressing it that way makes the initial restrictions clear."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and explain their thought processes. These prompts are meaningful and encourage the student to articulate their understanding, which supports deeper learning.",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning.",
+          "Encourages the student to articulate their understanding of the wp rule and its application.",
+          "Prompts the student to reflect on the significance of their results."
+        ],
+        "weaknesses": [
+          "Could prompt the student to reflect on their overall learning process or strategies used."
+        ],
+        "suggestions": [
+          "Add prompts for the student to reflect on their overall learning process or strategies used."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution? (Then simplify if possible.)",
+          "One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it. Then tell me why that substitution is the right move.",
+          "One step: please revise Hoare triple (1) so P is the exact predicate produced by wp (write it as an equality), and give a single concise sentence justifying why that precondition is the weakest..."
+        ],
+        "reasoning": "The tutor structures opportunities for active and constructive engagement by asking the student to perform specific steps and explain their reasoning. The tutor invites the student to participate in the problem-solving process, which supports higher levels of engagement on the ICAP ladder.",
+        "strengths": [
+          "Structures opportunities for active participation.",
+          "Invites the student to perform specific steps and explain their reasoning.",
+          "Encourages constructive engagement through explanation and justification."
+        ],
+        "weaknesses": [
+          "Could create more interactive opportunities for discussion or collaboration."
+        ],
+        "suggestions": [
+          "Add opportunities for interactive discussion or collaboration to further enhance engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good: you applied the assignment wp rule correctly for the w-update.",
+          "Teacher: Good \u2014 you applied the wp rule correctly for the second statement.",
+          "Teacher: You applied the wp substitutions correctly and ended with w + 2*v - u - 3 = 0 \u2014 well done."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by correctly applying the assignment wp rule for each program statement, as evidenced by the teacher's affirmations. They accurately compute the weakest preconditions step-by-step, addressing misconceptions like invalid algebraic simplifications. However, they occasionally require clarification on variable naming and degrees of freedom, indicating room for improvement in precision.",
+        "strengths": [
+          "Accurate application of wp rules",
+          "Step-by-step derivation of preconditions",
+          "Correction of algebraic misconceptions"
+        ],
+        "weaknesses": [
+          "Occasional imprecision in variable naming",
+          "Needed clarification on degrees of freedom"
+        ],
+        "suggestions": [
+          "Practice precise variable naming conventions",
+          "Reinforce understanding of degrees of freedom in linear equations"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good \u2014 you applied the wp rule correctly for the second statement.",
+          "Teacher: You applied the wp substitutions correctly and ended with w + 2*v - u - 3 = 0 \u2014 well done.",
+          "Teacher: Your backward wp calculations are correct."
+        ],
+        "reasoning": "The tutor provides effective feedback, regularly identifying strengths (e.g., correct wp rule application) and weaknesses (e.g., algebraic mistakes). They guide the student toward precise solutions and clarify misconceptions. However, feedback could be more consistent in explicitly connecting errors to learning goals and next steps.",
+        "strengths": [
+          "Regular identification of strengths and weaknesses",
+          "Clear guidance toward correct solutions",
+          "Clarification of misconceptions"
+        ],
+        "weaknesses": [
+          "Inconsistent explicit connection to learning goals",
+          "Limited actionable next steps in feedback"
+        ],
+        "suggestions": [
+          "Explicitly link errors to learning objectives",
+          "Provide more specific actionable next steps"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Recall the assignment wp rule: wp(x := E, Q) = Q[E/x].",
+          "Teacher: Using that, compute wp(w := w + v, Q) for Q: w = 0 by explicitly replacing w with (w + v) in the postcondition and write the resulting predicate."
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by explicitly stating and applying the wp rule, but this is not consistent across all steps. They rely more on coaching the student through questions rather than demonstrating their own problem-solving process aloud.",
+        "strengths": [
+          "Explicit statement and application of wp rule",
+          "Clear instructions for specific steps"
+        ],
+        "weaknesses": [
+          "Inconsistent demonstration of expert thinking",
+          "Limited think-aloud modeling"
+        ],
+        "suggestions": [
+          "Consistently verbalize expert problem-solving processes",
+          "Increase use of think-aloud strategies"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution?",
+          "Teacher: One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it."
+        ],
+        "reasoning": "The tutor effectively coaches the student by providing structured guidance and hints, adapting to the student's progress. They break the problem into manageable steps and prompt the student to apply specific rules. However, they could gradually withdraw support more strategically as the student gains competence.",
+        "strengths": [
+          "Structured step-by-step guidance",
+          "Adaptive hints based on student progress",
+          "Clear prompts for rule application"
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support more strategically"
+        ],
+        "suggestions": [
+          "Systematically reduce scaffolding as student independence grows"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Quick note about a misconception in your earlier work: you previously turned (w + v = 0) into w = v \u2014 that's not a valid simplification. Keep the sum intact.",
+          "Teacher: One quick misconception to note: earlier you turned w + v = 0 into w = v and later into v = 6; those were incorrect algebraic moves."
+        ],
+        "reasoning": "The tutor occasionally prompts reflection by pointing out misconceptions and errors, but these prompts are not consistent or deeply probing. They focus more on correcting specific mistakes than eliciting the student's reasoning or self-evaluation.",
+        "strengths": [
+          "Identification and correction of misconceptions",
+          "Occasional prompts for reflection"
+        ],
+        "weaknesses": [
+          "Inconsistent and superficial reflection prompts",
+          "Limited focus on student's self-evaluation"
+        ],
+        "suggestions": [
+          "Consistently ask students to explain their reasoning",
+          "Encourage deeper self-reflection and evaluation"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt supports your next step of computing weakest preconditions (i.e., what rule justifies substituting expressions into the postcondition)?",
+          "Teacher: Now one step at a time: compute wp for the second statement. Apply wp(v := 2*v - u, \u00b7) to the predicate you just found (w + v = 0) by substituting v with (2*v - u). What predicate do you get after that substitution?",
+          "Teacher: One step now: apply wp to the second statement. Compute wp(v := 2*v - u, w + v \u2265 0) by substituting v with (2*v - u). Write the resulting predicate and simplify it."
+        ],
+        "reasoning": "The tutor regularly invites active and constructive engagement by asking the student to apply rules, compute specific steps, and justify their reasoning. They create opportunities for interactive discussion and co-construction of understanding. However, they could incorporate more diverse engagement strategies, such as argumentation or summarization.",
+        "strengths": [
+          "Regular active learning opportunities",
+          "Constructive activities like rule application",
+          "Interactive discussion and co-construction"
+        ],
+        "weaknesses": [
+          "Limited use of diverse engagement strategies"
+        ],
+        "suggestions": [
+          "Incorporate argumentation and summarization activities",
+          "Increase variety in engagement methods"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 82.2
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

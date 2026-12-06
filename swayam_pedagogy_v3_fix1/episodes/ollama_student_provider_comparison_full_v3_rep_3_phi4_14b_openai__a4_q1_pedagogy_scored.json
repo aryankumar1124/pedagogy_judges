@@ -1,0 +1,583 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_phi4_14b_openai",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "phi4:14b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_phi4_14b_openai__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": [
+          4,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 78.9
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Quick clarification (no final answers yet): the sentence about copying back only tells you how value-result behaves when used. It does not by itself make identifiers inside the function globals. Inside update the parameter names are a and b; any bare x, y, z in the body are globals unless they are the same as a or b (or aliased by reference/value-result).",
+          "the passage you quoted about pass-by-value (\"Under pass-by-value, the parameters ...\") is not in the assignment prompt. The only explicit sentence about parameter copying in the prompt is: \"If necessary, assume that output arguments are copied back to parameters in the left-to-right order.\"",
+          "the exact line from the prompt that specifies part (b) is: \"(b) update(x,z) where all parameters are passed by reference.\" This implies that a and b are aliases for the caller's variables x and z, meaning any changes to a or b will directly affect x and z.",
+          "the exact sentence from the prompt that governs value-result copying is: \"(c) update(y, z) where all parameters are passed by value-result.\" In one short sentence: This sentence implies that parameter values are copied back to the caller's variables only after the function execution is complete"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently clarifying the distinction between parameters (a, b) and global variables (x, y, z) in the function body. The tutor correctly references the prompt's exact wording to justify parameter-passing semantics (value, reference, value-result) and explains how these affect variable aliasing and copy-back behavior. The tutor also corrects the student's misconceptions about global vs. parameter references, ensuring technical accuracy. However, the tutor does not explicitly address all parts of the reference rubric (e.g., ordered LHS/copyback for each case) or provide a full worked example for all cases, which limits the score to 'Good' rather than 'Excellent'.",
+        "strengths": [
+          "Accurately identifies and quotes the prompt's exact wording to justify parameter-passing semantics.",
+          "Consistently clarifies the distinction between parameters (a, b) and global variables (x, y, z) in the function body.",
+          "Corrects student misconceptions about global vs. parameter references with clear reasoning.",
+          "Explains how value-result semantics affect when and in what order parameter results are copied back."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all parts of the reference rubric (e.g., ordered LHS/copyback for each case).",
+          "Does not provide a full worked example for all cases (a, b, c, d) to demonstrate complete technical correctness.",
+          "Occasionally paraphrases the prompt instead of quoting it directly, which could lead to ambiguity."
+        ],
+        "suggestions": [
+          "Explicitly reference the reference rubric's requirements (e.g., ordered LHS/copyback) when guiding the student through each case.",
+          "Provide a full worked example for at least one case to demonstrate complete technical correctness and alignment with the rubric.",
+          "Always quote the prompt directly to avoid ambiguity in explanations."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You just made a useful observation, but there's a small inconsistency to resolve: earlier you said for part (a) (pass-by-value) x, y, z remain unchanged after the call, yet here you say the assignment y = b + x inside update will change the caller's y because it refers to the global y. Those two statements can't both be true \u2014 let's check which is correct by stepping through carefully.",
+          "Good\u2014you resolved the inconsistency and showed the right reasoning that bare names x,y,z are globals while a,b are parameters. One small clarification: under pass-by-value, assignments to a or b never write back to the caller (they're local copies); assignments to bare globals do affect the caller if those globals are the same variables the caller passed.",
+          "Good \u2014 you're tracking aliasing correctly. One small reminder: when a parameter is an alias for a global (here b \u2194 z, a \u2194 x), any occurrence of that name or the aliased global refers to the same location.",
+          "Good \u2014 let's move to part (c). First, quote the exact sentence in the prompt that governs value-result copying (or acknowledge the sentence if you already quoted it), and in one short sentence explain how that sentence affects when and in what order parameter results are copied back."
+        ],
+        "reasoning": "The tutor provides consistent and actionable feedback by identifying inconsistencies in the student's reasoning and guiding them to resolve these through stepwise evaluation. The feedback is specific, addresses misconceptions, and prompts the student to justify their reasoning with evidence from the prompt. However, the feedback could be more explicit in linking the student's errors to the reference rubric's requirements (e.g., ordered LHS/copyback). The tutor also does not always provide a clear 'next step' or summary of what the student should do to correct their work.",
+        "strengths": [
+          "Identifies and addresses inconsistencies in the student's reasoning with clear, actionable guidance.",
+          "Uses stepwise evaluation to help the student correct misconceptions.",
+          "Encourages the student to justify their reasoning with evidence from the prompt."
+        ],
+        "weaknesses": [
+          "Does not explicitly link feedback to the reference rubric's requirements (e.g., ordered LHS/copyback).",
+          "Feedback is sometimes reactive (addressing errors) rather than proactive (preventing errors by setting clear expectations).",
+          "Lacks a consistent structure for feedback (e.g., strengths, weaknesses, next steps)."
+        ],
+        "suggestions": [
+          "Explicitly link feedback to the reference rubric's requirements to ensure the student understands what is expected.",
+          "Provide a clear 'next step' or summary of actions the student should take to correct their work.",
+          "Structure feedback consistently (e.g., start with a strength, then address weaknesses, and end with a next step)."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Quick clarification (no final answers yet): the sentence about copying back only tells you how value-result behaves when used. It does not by itself make identifiers inside the function globals. Inside update the parameter names are a and b; any bare x, y, z in the body are globals unless they are the same as a or b (or aliased by reference/value-result).",
+          "Now one question to check your reasoning: pick the statement from the function body \"y = b + x\" and the call update(x,y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "Good\u2014you resolved the inconsistency and showed the right reasoning that bare names x,y,z are globals while a,b are parameters. One small clarification: under pass-by-value, assignments to a or b never write back to the caller (they're local copies); assignments to bare globals do affect the caller if those globals are the same variables the caller passed."
+        ],
+        "reasoning": "The tutor demonstrates some modeling by providing clarifications and guiding the student through the reasoning process. However, the tutor does not explicitly model expert thinking by working through a full example or providing a think-aloud demonstration. The tutor's explanations are clear but lack the depth of a full worked example or explicit strategy demonstration. The tutor could improve by providing a complete step-by-step walkthrough of a case to model expert problem-solving.",
+        "strengths": [
+          "Provides clear clarifications and explanations to guide the student's reasoning.",
+          "Uses questions to prompt the student to think critically about their reasoning."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking by working through a full example or providing a think-aloud demonstration.",
+          "Lacks explicit strategy demonstrations or worked examples to show the student how to approach the problem."
+        ],
+        "suggestions": [
+          "Provide a full worked example or think-aloud demonstration to model expert problem-solving.",
+          "Explicitly demonstrate strategies for evaluating parameter-passing semantics and variable aliasing."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Now one question to check your reasoning: pick the statement from the function body \"y = b + x\" and the call update(x,y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function. For each step, state: - the current values of a, b, x, y, z before the statement, and - which identifiers (a/b or global x/y/z) each occurrence refers to in that statement, - and the resulting values after the statement.",
+          "Now one step: using your current state (after a = a + y under pass-by-reference) \u2014 i.e., with a now 5 and x updated accordingly \u2014 evaluate the next statement y = b + x",
+          "Now one step only: quote the exact prompt line that justifies pass-by-reference for (b) (one short sentence), then evaluate this single statement using your current state (after b = a - z): x = b + y + a"
+        ],
+        "reasoning": "The tutor provides consistent and structured coaching by breaking down the problem into smaller, manageable steps and guiding the student through each step. The tutor uses questions and prompts to encourage the student to think critically and justify their reasoning. The coaching is adaptive, as the tutor adjusts their guidance based on the student's responses. However, the coaching could be more explicit in fading support as the student demonstrates competence, and the tutor does not always provide hints or scaffolds that are tailored to the student's specific needs.",
+        "strengths": [
+          "Breaks down the problem into smaller, manageable steps to guide the student.",
+          "Uses questions and prompts to encourage critical thinking and justification of reasoning.",
+          "Provides adaptive guidance based on the student's responses."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support as the student demonstrates competence.",
+          "Hints and scaffolds are not always tailored to the student's specific needs or level of understanding."
+        ],
+        "suggestions": [
+          "Explicitly fade support as the student demonstrates competence, allowing them to work more independently.",
+          "Tailor hints and scaffolds to the student's specific needs and level of understanding."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact sentence in the assignment prompt are you using to justify your next step? Quote that part and explain briefly how it guides (a) whether names like x, y, z inside update refer to globals or parameters, and (b) how/when to copy back results for value-result calls.",
+          "Now one question to check your reasoning: pick the statement from the function body \"y = b + x\" and the call update(x,y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "First, quote the exact line in the prompt that tells you how parameters are passed for (b) and in one short sentence say how that implies a and b relate to the caller's x and z (aliasing or not).",
+          "Then, using the initial globals x=3, y=2, z=5 and pass-by-reference semantics, evaluate the single statement a = a + y"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning by asking them to justify their steps, explain their understanding, and evaluate their own work. The tutor uses questions to encourage the student to articulate their thought process and identify misconceptions. However, the tutor could improve by explicitly asking the student to reflect on their learning process or understanding of the concepts, rather than just their reasoning for specific steps.",
+        "strengths": [
+          "Consistently prompts the student to justify their steps and explain their reasoning.",
+          "Uses questions to encourage the student to articulate their thought process.",
+          "Encourages the student to identify and resolve misconceptions in their reasoning."
+        ],
+        "weaknesses": [
+          "Does not explicitly ask the student to reflect on their learning process or understanding of the concepts.",
+          "Reflection prompts are sometimes limited to specific steps rather than broader understanding."
+        ],
+        "suggestions": [
+          "Explicitly ask the student to reflect on their learning process or understanding of the concepts.",
+          "Encourage the student to summarize their understanding or key takeaways after resolving a problem."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Now one question to check your reasoning: pick the statement from the function body \"y = b + x\" and the call update(x,y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function. For each step, state: - the current values of a, b, x, y, z before the statement, and - which identifiers (a/b or global x/y/z) each occurrence refers to in that statement, - and the resulting values after the statement.",
+          "Now one step: using your current state (after a = a + y under pass-by-reference) \u2014 i.e., with a now 5 and x updated accordingly \u2014 evaluate the next statement y = b + x",
+          "Now one step only: quote the exact prompt line that justifies pass-by-reference for (b) (one short sentence), then evaluate this single statement using your current state (after b = a - z): x = b + y + a"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage actively and constructively with the material. The tutor structures the interaction to require the student to perform step-by-step evaluations, justify their reasoning, and explain their thought process. This encourages the student to move up the ICAP ladder from passive to active and constructive engagement. However, the tutor does not explicitly create interactive opportunities (e.g., discussion, collaboration) or co-construction of knowledge, which limits the score to 'Good' rather than 'Excellent'.",
+        "strengths": [
+          "Consistently requires the student to perform step-by-step evaluations and justify their reasoning.",
+          "Encourages the student to explain their thought process, promoting constructive engagement.",
+          "Structures the interaction to move the student up the ICAP ladder from passive to active and constructive engagement."
+        ],
+        "weaknesses": [
+          "Does not explicitly create interactive opportunities (e.g., discussion, collaboration) or co-construction of knowledge.",
+          "Engagement opportunities are primarily individual rather than collaborative."
+        ],
+        "suggestions": [
+          "Create opportunities for interactive engagement, such as discussion or collaboration, to move the student to the highest level of the ICAP ladder.",
+          "Encourage co-construction of knowledge by having the student and tutor work together to solve a problem or develop an understanding."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Inside update the parameter names are a and b; any bare x, y, z in the body are globals unless they are the same as a or b (or aliased by reference/value-result).",
+          "under pass-by-value, assignments to a or b never write back to the caller (they're local copies); assignments to bare globals do affect the caller if those globals are the same variables the caller passed.",
+          "when a parameter is an alias for a global (here b \u2194 z, a \u2194 x), any occurrence of that name or the aliased global refers to the same location."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly distinguishing between local parameters and global variables, which is the core concept of the problem. The tutor explicitly corrects the student's misconception that 'pass-by-value' prevents changes to global variables, clarifying that only the parameter copies are isolated, while the globals remain accessible and mutable. The tutor also correctly explains the aliasing nature of pass-by-reference. The technical explanations align perfectly with the reference rubric's requirement for understanding ordered LHS writes and consistent states.",
+        "strengths": [
+          "Clear distinction between parameter scope and global scope.",
+          "Correct explanation of aliasing in pass-by-reference.",
+          "Proactive correction of the student's confusion regarding global variable mutation under pass-by-value."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly model the 'left-to-right' copy-back order for value-result in a detailed way, though the student was guided to find it."
+        ],
+        "suggestions": [
+          "Provide a specific example of how the left-to-right copy-back order might change the final state if multiple parameters alias the same global or interact."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you resolved the inconsistency and showed the right reasoning that bare names x,y,z are globals while a,b are parameters.",
+          "You made good stepwise work, but one small misconception to fix before you proceed: the passage you quoted about pass-by-value... is not in the assignment prompt.",
+          "Quick correction first: the exact prompt line for (b) is '(b) update(x,z) where all parameters are passed by reference.'"
+        ],
+        "reasoning": "The tutor provides consistent, specific feedback that identifies both strengths (e.g., 'resolved the inconsistency') and weaknesses (e.g., 'misconception to fix', 'quote isn't in the prompt'). The feedback is actionable, directing the student to specific lines in the prompt and specific logical steps. The tutor balances praise with corrective guidance effectively.",
+        "strengths": [
+          "Specific identification of errors (e.g., quoting non-existent text).",
+          "Positive reinforcement for correct reasoning steps.",
+          "Actionable next steps (e.g., 'quote that exact line')."
+        ],
+        "weaknesses": [
+          "Feedback on the numerical calculations was implicit rather than explicitly verifying each number, relying on the student's self-correction."
+        ],
+        "suggestions": [
+          "Explicitly confirm the numerical values at each step to ensure the student is not just following the logic but also performing the arithmetic correctly."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Quick clarification (no final answers yet): the sentence about copying back only tells you how value-result behaves when used. It does not by itself make identifiers inside the function globals.",
+          "One small reminder: when a parameter is an alias for a global (here b \u2194 z, a \u2194 x), any occurrence of that name or the aliased global refers to the same location."
+        ],
+        "reasoning": "The tutor provides conceptual models and clarifications (e.g., the aliasing reminder) but does not perform a full 'think-aloud' or worked example of the step-by-step evaluation. Instead, the tutor guides the student to perform the steps. While the tutor models the *structure* of the reasoning (identifying identifiers, checking state), they do not model the *execution* of the arithmetic or the full trace themselves, leaving that to the student. This is a functional level of modeling but not an expert demonstration of the full process.",
+        "strengths": [
+          "Models the logical structure of how to analyze a statement (identifiers vs. globals).",
+          "Provides conceptual reminders that act as mini-models of expert thinking."
+        ],
+        "weaknesses": [
+          "Does not perform a full worked example of a step to demonstrate the complete process of state tracking.",
+          "Relies heavily on the student to execute the steps rather than demonstrating them."
+        ],
+        "suggestions": [
+          "Perform one full step-by-step trace as a 'think-aloud' to demonstrate exactly how to track the state changes before asking the student to do the next one."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Now one question to check your reasoning: pick the statement from the function body 'y = b + x'... Which occurrences of y, b, and x in that line refer to parameters versus globals...",
+          "Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function.",
+          "Next step (one hint/question): using your current state... evaluate the third statement in the function: b = a - z"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by breaking the complex problem into small, manageable steps (one statement at a time). The tutor provides specific hints (e.g., 'pick the statement...') and scaffolds the student's work by asking for specific outputs (identifiers, values, effects) for each step. The support is consistent and adapts to the student's progress, moving from conceptual clarification to step-by-step execution.",
+        "strengths": [
+          "Effective chunking of the problem into single-statement evaluations.",
+          "Specific, targeted hints that guide without giving away the answer.",
+          "Consistent structure for each step (identifiers, values, effect)."
+        ],
+        "weaknesses": [
+          "The scaffolding is very rigid, which might not be suitable for all learning styles, but it is highly effective for this specific type of tracing problem."
+        ],
+        "suggestions": [
+          "Consider allowing the student to attempt two steps at once once they demonstrate mastery of the first few steps to increase independence."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which exact sentence in the assignment prompt are you using to justify your next step? Quote that part and explain briefly how it guides...",
+          "Explain your reasoning.",
+          "give a one-sentence justification that explicitly notes which names inside update are parameters vs globals."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning by asking them to justify their steps with quotes from the prompt and to explain the logic behind their identifier classifications. The tutor asks the student to articulate the 'why' behind their actions (e.g., 'why does this affect the caller?'). This encourages metacognitive awareness of the problem-solving process.",
+        "strengths": [
+          "Asks for justification based on the prompt text.",
+          "Requires explanation of reasoning for each step.",
+          "Prompts the student to summarize their understanding in one sentence."
+        ],
+        "weaknesses": [
+          "Reflection is focused on the immediate step rather than broader conceptual understanding or strategy evaluation."
+        ],
+        "suggestions": [
+          "Ask the student to reflect on the overall strategy for handling different parameter passing schemes at the end of the problem."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "walk through update(x, y) under pass-by-value for the first two statements in the function. For each step, state: - the current values... - which identifiers... - and the resulting values...",
+          "evaluate the single statement... post only: 1) which occurrence... 2) numeric values... 3) numeric result... 4) whether that write affects..."
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is not just listening; they are required to perform the calculations, identify variables, and justify their answers. The tutor creates opportunities for the student to construct their understanding by doing the work themselves, guided by specific prompts. This moves the student from passive reception to active construction of the solution.",
+        "strengths": [
+          "Requires active participation in every step (calculating, identifying, justifying).",
+          "Encourages constructive engagement by having the student build the solution step-by-step.",
+          "Interactive nature of the back-and-forth correction and clarification."
+        ],
+        "weaknesses": [
+          "The engagement is structured in a very linear, step-by-step manner, which may limit opportunities for broader interactive discussion or collaborative problem-solving."
+        ],
+        "suggestions": [
+          "Invite the student to predict the outcome of the next step before calculating it to increase the level of constructive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good point to quote that sentence \u2014 but I think there's a small misconception in how you used it.",
+          "Teacher: You just made a useful observation, but there's a small inconsistency to resolve:",
+          "Teacher: Good\u2014you resolved the inconsistency and showed the right reasoning that bare names x,y,z are globals while a,b are parameters.",
+          "Teacher: You made good stepwise work, but one small misconception to fix before you proceed:"
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by clarifying misconceptions about parameter passing and global variables. They correctly identify that bare names `x`, `y`, `z` in the function body refer to globals, while `a` and `b` are parameters. The tutor also accurately explains the behavior of pass-by-value, pass-by-reference, and pass-by-value-result, addressing inconsistencies in the student's reasoning. However, there is a minor oversight in quoting a non-existent prompt line about pass-by-value behavior, which slightly reduces the score.",
+        "strengths": [
+          "Accurately clarifies parameter passing semantics",
+          "Correctly identifies globals vs parameters",
+          "Addresses student misconceptions effectively"
+        ],
+        "weaknesses": [
+          "Occasionally quotes non-existent prompt lines",
+          "Minor oversight in pass-by-value explanation"
+        ],
+        "suggestions": [
+          "Double-check prompt quotes for accuracy",
+          "Provide more explicit references to the actual prompt"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good point to quote that sentence \u2014 but I think there's a small misconception in how you used it.",
+          "Teacher: You just made a useful observation, but there's a small inconsistency to resolve:",
+          "Teacher: Good\u2014you resolved the inconsistency and showed the right reasoning that bare names x,y,z are globals while a,b are parameters.",
+          "Teacher: You made good stepwise work, but one small misconception to fix before you proceed:"
+        ],
+        "reasoning": "The tutor provides clear and actionable feedback, identifying both strengths and weaknesses in the student's reasoning. They highlight useful observations and point out inconsistencies, guiding the student toward correct understanding. The feedback is specific and helps the student refine their approach. However, the tutor could occasionally be more concise and direct in their feedback.",
+        "strengths": [
+          "Provides clear and specific feedback",
+          "Highlights both strengths and weaknesses",
+          "Guides student toward correct understanding"
+        ],
+        "weaknesses": [
+          "Feedback can be verbose at times",
+          "Could be more direct in some instances"
+        ],
+        "suggestions": [
+          "Balance detail with conciseness",
+          "Use more direct language in feedback"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Now one question to check your reasoning: pick the statement from the function body 'y = b + x' and the call update(x, y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "Teacher: Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function."
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by walking through specific statements and asking the student to analyze them. However, the modeling is not consistent throughout the episode, and the tutor relies more on coaching and feedback than on demonstrating their own reasoning. The tutor does not frequently make their thought process visible through think-alouds or worked examples.",
+        "strengths": [
+          "Occasionally walks through statements step-by-step",
+          "Asks student to analyze specific cases"
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking",
+          "Relies more on coaching than modeling"
+        ],
+        "suggestions": [
+          "Incorporate more think-alouds and worked examples",
+          "Demonstrate expert reasoning more frequently"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Quick clarification (no final answers yet): the sentence about copying back only tells you how value-result behaves when used. It does not by itself make identifiers inside the function globals.",
+          "Teacher: Now one question to check your reasoning: pick the statement from the function body 'y = b + x' and the call update(x, y) under pass-by-value.",
+          "Teacher: Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function.",
+          "Teacher: Post those two steps and your reasoning about whether the caller's y changes. I'll give the next hint after that."
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching, offering hints and structured guidance without giving away answers. They scaffold the student's learning by breaking down complex problems into manageable steps and asking targeted questions. The tutor gradually withdraws support as the student demonstrates understanding, fostering independence. The coaching is highly effective and consistent throughout the episode.",
+        "strengths": [
+          "Provides strategic and adaptive hints",
+          "Breaks down complex problems into steps",
+          "Gradually withdraws support"
+        ],
+        "weaknesses": [
+          "None significant in this episode"
+        ],
+        "suggestions": [
+          "Continue using targeted questioning and scaffolding"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which exact sentence in the assignment prompt are you using to justify your next step? Quote that part and explain briefly how it guides (a) whether names like x, y, z inside update refer to globals or parameters, and (b) how/when to copy back results for value-result calls.",
+          "Teacher: Now one question to check your reasoning: pick the statement from the function body 'y = b + x' and the call update(x, y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "Teacher: Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and understanding. They ask the student to explain their thought process, justify their steps, and analyze specific cases. The reflection prompts are meaningful and help the student articulate their understanding. However, the tutor could occasionally incorporate more open-ended reflection questions to encourage deeper thinking.",
+        "strengths": [
+          "Regularly prompts student to explain reasoning",
+          "Asks for justification and analysis",
+          "Encourages articulation of understanding"
+        ],
+        "weaknesses": [
+          "Could incorporate more open-ended reflection questions",
+          "Reflection prompts are sometimes narrow in scope"
+        ],
+        "suggestions": [
+          "Use more open-ended questions to encourage deeper reflection",
+          "Expand the scope of reflection prompts"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which exact sentence in the assignment prompt are you using to justify your next step? Quote that part and explain briefly how it guides (a) whether names like x, y, z inside update refer to globals or parameters, and (b) how/when to copy back results for value-result calls.",
+          "Teacher: Now one question to check your reasoning: pick the statement from the function body 'y = b + x' and the call update(x, y) under pass-by-value. Which occurrences of y, b, and x in that line refer to parameters versus globals, and does that assignment change the caller's y? Explain your reasoning.",
+          "Teacher: Then, to check your reasoning without giving the final answer: walk through update(x, y) under pass-by-value for the first two statements in the function."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active and constructive engagement. They ask the student to analyze specific cases, justify their steps, and walk through statements step-by-step. The interaction is largely active, with the student actively participating in problem-solving. However, the tutor does not consistently create interactive opportunities such as discussion, collaboration, or argumentation, which limits the engagement to active and constructive levels.",
+        "strengths": [
+          "Frequently structures active-learning opportunities",
+          "Encourages student participation in problem-solving",
+          "Prompts constructive activities like analysis and justification"
+        ],
+        "weaknesses": [
+          "Does not consistently create interactive opportunities",
+          "Engagement remains largely at active and constructive levels"
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities like discussion and collaboration",
+          "Encourage higher-order engagement through argumentation and co-construction"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 78.9
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

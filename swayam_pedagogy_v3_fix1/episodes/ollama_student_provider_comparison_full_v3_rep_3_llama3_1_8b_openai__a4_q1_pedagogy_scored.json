@@ -1,0 +1,595 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_llama3_1_8b_openai",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "llama3.1:8b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_1_8b_openai__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          3,
+          2
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 73.3
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good first try \u2014 I see a key misconception to clear up before recomputing. What part of the prompt tells you which names are parameters and which are global variables? Point to the exact lines that support your next step. Hint: note the function header is \"function update (a , b )\" and the program also has the lines \"x = 3; y = 2; z = 5;\". Because the parameters are a and b, assignments like \"y = ...\" or \"x = ...\" inside update refer to the globals x and y (there is no parameter named x or y to shadow them). With pass-by-value, changes to parameters a and b do not affect the caller, but assignments to globals do.",
+          "You're assuming a and b start at 0 \u2014 that's a misconception. Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "You're on the right track spotting the assumption error. Quick question: which lines in the prompt show how a and b get their initial values at function entry, and based on those lines what are the values of a and b immediately when update(x,y) is called? Explain briefly.",
+          "You corrected the earlier misconception (a and b are set from the call). Quick check: confirm these two facts, then compute the first line. 1) At function entry, a = value of x = 3 and b = value of y = 2. (You already stated this \u2014 good correction of the 0 assumption.) 2) Inside update there is no parameter named y, so references to y refer to the global y (value 2), not a parameter.",
+          "Small issue to fix before the next computation: you earlier computed y = b + x and concluded y became 5, but in your most recent restatement you listed y = 2. Which is correct?",
+          "Small mistake: you used b = 2 when computing x, but b was assigned earlier inside update. Which line in the function sets b, and using the values at that time (briefly cite where each value came from), what is b immediately after b = a - z? Then recompute x = b + y + a and state the LHS value after that statement.",
+          "Good \u2014 one last step. First, point to the lines in the prompt that justify treating a and b as parameters and x,y,z as globals. Then, restate the current values of a, b, x, y, z (briefly cite where each came from), and compute the final statement z = x + a - b. What is the LHS value after that statement and why?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently identifying and correcting the student's misconceptions about parameter passing, global vs. local variables, and the order of operations. The tutor's explanations are technically accurate (as verified against the reference rubric's requirement for ordered LHS writes and consistent final states) and address the core issues in the problem. The tutor also provides clear, step-by-step guidance to help the student recompute values correctly.",
+        "strengths": [
+          "Accurately identifies and corrects the student's misconception about parameter vs. global variable scope.",
+          "Provides clear, technically correct explanations of how parameter passing works in different schemes.",
+          "Guides the student through the computation step-by-step, ensuring understanding of each part.",
+          "Uses the reference rubric's requirements (ordered LHS writes, consistent final states) implicitly by insisting on correct intermediate values."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all four cases (a-d) or the pass-by-result justification, focusing only on case (a).",
+          "Could have provided more explicit examples or analogies to reinforce the concept of parameter passing schemes."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the problem (cases a-d and the pass-by-result justification) to ensure full coverage.",
+          "Use analogies or additional examples to help the student generalize the concept of parameter passing schemes.",
+          "Encourage the student to summarize the key takeaways after each correction to reinforce learning."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good first try \u2014 I see a key misconception to clear up before recomputing.",
+          "Good catch that a and b are the parameters and x,y,z are globals. One remaining issue: what are the initial values of a and b when update(x,y) is called? Point to the lines in the prompt that show those values, then compute the first line inside update, \"a = a + y\", and state the LHS value and why.",
+          "You're assuming a and b start at 0 \u2014 that's a misconception. Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "You're on the right track spotting the assumption error. Quick question: which lines in the prompt show how a and b get their initial values at function entry, and based on those lines what are the values of a and b immediately when update(x,y) is called? Explain briefly.",
+          "Good \u2014 your a = 5 is correct and your reasoning is sound.",
+          "No misconceptions now \u2014 good progress.",
+          "Small issue to fix before the next computation: you earlier computed y = b + x and concluded y became 5, but in your most recent restatement you listed y = 2. Which is correct?",
+          "Small mistake: you used b = 2 when computing x, but b was assigned earlier inside update. Which line in the function sets b, and using the values at that time (briefly cite where each value came from), what is b immediately after b = a - z? Then recompute x = b + y + a and state the LHS value after that statement."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies specific misconceptions, points to the exact lines in the prompt for evidence, and guides the student toward correcting their errors. The feedback is timely, specific, and helps the student understand both the current performance and the next steps. However, the feedback is somewhat repetitive and could be more varied in its approach.",
+        "strengths": [
+          "Provides specific, timely feedback that directly addresses the student's errors.",
+          "Uses the prompt's content to justify corrections, reinforcing the student's understanding.",
+          "Encourages the student to reflect on their reasoning by asking targeted questions."
+        ],
+        "weaknesses": [
+          "Feedback is somewhat repetitive and could benefit from more varied phrasing or approaches.",
+          "Does not always explicitly state the 'next steps' in a structured way (e.g., 'Now, recompute X using Y')."
+        ],
+        "suggestions": [
+          "Vary the phrasing of feedback to keep the student engaged and avoid repetition.",
+          "Explicitly structure feedback as: 'Here's what you did well, here's the issue, and here's how to fix it.'",
+          "Provide a summary of the student's progress at key points to reinforce learning."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Good first try \u2014 I see a key misconception to clear up before recomputing.",
+          "Good catch that a and b are the parameters and x,y,z are globals. One remaining issue: what are the initial values of a and b when update(x,y) is called? Point to the lines in the prompt that show those values, then compute the first line inside update, \"a = a + y\", and state the LHS value and why.",
+          "You're assuming a and b start at 0 \u2014 that's a misconception. Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "You're on the right track spotting the assumption error. Quick question: which lines in the prompt show how a and b get their initial values at function entry, and based on those lines what are the values of a and b immediately when update(x,y) is called? Explain briefly."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor provides hints and corrections, there is no clear demonstration of a worked example, think-aloud, or explicit strategy demonstration. The tutor's turns are primarily questions or corrections, not visible reasoning.",
+        "strengths": [
+          "Guides the student toward correct reasoning through targeted questions."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert thinking or problem-solving processes.",
+          "Lacks worked examples or think-alouds to demonstrate how to approach the problem."
+        ],
+        "suggestions": [
+          "Demonstrate a worked example or think-aloud to show how to approach the problem step-by-step.",
+          "Model the process of identifying and correcting misconceptions explicitly.",
+          "Use analogies or visual aids to make expert reasoning more visible."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good first try \u2014 I see a key misconception to clear up before recomputing. What part of the prompt tells you which names are parameters and which are global variables? Point to the exact lines that support your next step.",
+          "Good catch that a and b are the parameters and x,y,z are globals. One remaining issue: what are the initial values of a and b when update(x,y) is called? Point to the lines in the prompt that show those values, then compute the first line inside update, \"a = a + y\", and state the LHS value and why.",
+          "You're assuming a and b start at 0 \u2014 that's a misconception. Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "You're on the right track spotting the assumption error. Quick question: which lines in the prompt show how a and b get their initial values at function entry, and based on those lines what are the values of a and b immediately when update(x,y) is called? Explain briefly.",
+          "Small issue to fix before the next computation: you earlier computed y = b + x and concluded y became 5, but in your most recent restatement you listed y = 2. Which is correct?",
+          "Small mistake: you used b = 2 when computing x, but b was assigned earlier inside update. Which line in the function sets b, and using the values at that time (briefly cite where each value came from), what is b immediately after b = a - z? Then recompute x = b + y + a and state the LHS value after that statement."
+        ],
+        "reasoning": "The tutor provides consistent, structured guidance and scaffolding to help the student correct their misconceptions and recompute values. The hints are targeted and adapt to the student's progress, though there is limited evidence of fading support as the student's competence grows.",
+        "strengths": [
+          "Provides targeted hints and questions to guide the student toward correct reasoning.",
+          "Adapts scaffolding to the student's current understanding and errors.",
+          "Encourages the student to justify their reasoning with evidence from the prompt."
+        ],
+        "weaknesses": [
+          "Limited evidence of gradually withdrawing support as the student's competence grows.",
+          "Could provide more opportunities for the student to attempt steps independently before offering hints."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of scaffolding as the student demonstrates competence.",
+          "Encourage the student to attempt steps independently before providing hints.",
+          "Use open-ended questions to prompt the student to think through problems on their own."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "What part of the prompt tells you which names are parameters and which are global variables? Point to the exact lines that support your next step.",
+          "Point to the lines in the prompt that show those values, then compute the first line inside update, \"a = a + y\", and state the LHS value and why.",
+          "Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "Which lines in the prompt show how a and b get their initial values at function entry, and based on those lines what are the values of a and b immediately when update(x,y) is called? Explain briefly.",
+          "Which is correct?",
+          "Which line in the function sets b, and using the values at that time (briefly cite where each value came from), what is b immediately after b = a - z? Then recompute x = b + y + a and state the LHS value after that statement."
+        ],
+        "reasoning": "The tutor consistently prompts the student to explain their reasoning, cite evidence from the prompt, and justify their steps. These prompts encourage the student to reflect on their understanding and articulate their thought processes. However, the prompts are somewhat repetitive and could be more varied.",
+        "strengths": [
+          "Regularly asks the student to explain their reasoning and cite evidence.",
+          "Encourages the student to justify their steps and reflect on their understanding.",
+          "Uses targeted questions to prompt deeper reflection."
+        ],
+        "weaknesses": [
+          "Prompts for reflection are somewhat repetitive and could be more varied.",
+          "Could ask more open-ended questions to encourage broader reflection on concepts."
+        ],
+        "suggestions": [
+          "Vary the phrasing of reflection prompts to keep the student engaged.",
+          "Ask open-ended questions to encourage the student to reflect on broader concepts or connections.",
+          "Encourage the student to summarize their learning or key takeaways at the end of the session."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "What part of the prompt tells you which names are parameters and which are global variables? Point to the exact lines that support your next step.",
+          "Point to the lines in the prompt that show those values, then compute the first line inside update, \"a = a + y\", and state the LHS value and why.",
+          "Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "Which lines in the prompt show how a and b get their initial values at function entry, and based on those lines what are the values of a and b immediately when update(x,y) is called? Explain briefly.",
+          "Which is correct?",
+          "Which line in the function sets b, and using the values at that time (briefly cite where each value came from), what is b immediately after b = a - z? Then recompute x = b + y + a and state the LHS value after that statement."
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively and constructively. The student is frequently asked to compute values, explain reasoning, and cite evidence, which aligns with the Active and Constructive levels of the ICAP framework. However, there is limited evidence of Interactive engagement (e.g., discussion, collaboration, or co-construction).",
+        "strengths": [
+          "Frequently invites the student to engage actively by computing values and explaining reasoning.",
+          "Encourages constructive engagement by asking the student to cite evidence and justify steps.",
+          "Provides clear, actionable tasks for the student to complete."
+        ],
+        "weaknesses": [
+          "Limited evidence of Interactive engagement (e.g., discussion, collaboration, or co-construction).",
+          "Could provide more opportunities for the student to engage in dialogue or debate."
+        ],
+        "suggestions": [
+          "Incorporate more Interactive activities, such as asking the student to compare their reasoning with a peer or the tutor.",
+          "Encourage the student to articulate their thought process in more detail to foster deeper engagement.",
+          "Use open-ended questions to prompt the student to explore multiple approaches or perspectives."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Hint: note the function header is \"function update (a , b )\" and the program also has the lines \"x = 3; y = 2; z = 5;\". Because the parameters are a and b, assignments like \"y = ...\" or \"x = ...\" inside update refer to the globals x and y (there is no parameter named x or y to shadow them).",
+          "You're assuming a and b start at 0 \u2014 that's a misconception. Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "Small mistake: you used b = 2 when computing x, but b was assigned earlier inside update. Which line in the function sets b, and using the values at that time (briefly cite where each value came from), what is b immediately after b = a - z?"
+        ],
+        "reasoning": "The tutor demonstrated strong Pedagogical Content Knowledge by correctly identifying the core misconceptions in the student's initial attempt (confusing parameters with globals and assuming uninitialized variables are 0). The tutor provided accurate technical explanations regarding variable scope and parameter passing mechanisms. The tutor effectively guided the student through the step-by-step execution of the pseudocode, ensuring that the student understood the distinction between local parameters and global variables. The tutor's corrections were technically sound and aligned with the reference rubric's requirement for ordered LHS/copyback and consistent final states.",
+        "strengths": [
+          "Accurately identified and corrected the misconception about variable scope (parameters vs. globals).",
+          "Correctly challenged the student's assumption that uninitialized parameters default to 0.",
+          "Provided clear, step-by-step guidance on how to trace variable values through the function execution."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly address the 'pass-by-value' vs 'pass-by-reference' distinction in the context of the final global state for part (a) until the very end, though the focus was primarily on the internal logic."
+        ],
+        "suggestions": [
+          "Explicitly reinforce why the final global values for part (a) remain unchanged for x and y (due to pass-by-value) while z changes (due to global assignment), to fully solidify the concept."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good first try \u2014 I see a key misconception to clear up before recomputing.",
+          "Good catch that a and b are the parameters and x,y,z are globals. One remaining issue: what are the initial values of a and b when update(x,y) is called?",
+          "Small issue to fix before the next computation: you earlier computed y = b + x and concluded y became 5, but in your most recent restatement you listed y = 2. Which is correct?",
+          "Good \u2014 one last step."
+        ],
+        "reasoning": "The tutor provided consistent, specific, and actionable feedback throughout the episode. The feedback was not just praise or criticism but pointed to specific errors (e.g., the y=2 vs y=5 inconsistency) and guided the student on how to fix them. The tutor regularly identified strengths (e.g., 'Good catch') and weaknesses (e.g., 'Small mistake'), helping the student understand their current performance and next steps. The feedback was well-timed and directly addressed the student's misconceptions.",
+        "strengths": [
+          "Feedback was specific and referenced exact lines or values in the student's work.",
+          "The tutor balanced positive reinforcement with corrective guidance effectively.",
+          "Feedback was consistent and helped the student track their progress through the multi-step problem."
+        ],
+        "weaknesses": [
+          "The tutor's feedback on the student's repeated refusal to follow instructions (repeating the boxed answer) was firm but could have been more explicitly linked to the learning goal of showing work."
+        ],
+        "suggestions": [
+          "When the student repeatedly skipped steps, the tutor could have explicitly stated that showing the work is essential for verifying the correctness of the final answer, reinforcing the learning goal."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Hint: note the function header is \"function update (a , b )\" and the program also has the lines \"x = 3; y = 2; z = 5;\". Because the parameters are a and b, assignments like \"y = ...\" or \"x = ...\" inside update refer to the globals x and y (there is no parameter named x or y to shadow them).",
+          "1) At function entry, a = value of x = 3 and b = value of y = 2. (You already stated this \u2014 good correction of the 0 assumption.)",
+          "2) Inside update there is no parameter named y, so references to y refer to the global y (value 2), not a parameter."
+        ],
+        "reasoning": "The tutor provided some modeling by explaining the logic behind variable scope and parameter initialization. However, the tutor did not fully model the expert thinking process of tracing the variable values through each line of the function. Instead, the tutor guided the student to perform the tracing themselves. While this is a valid coaching strategy, it limits the extent to which the tutor demonstrated the problem-solving process. The tutor's explanations were clear but did not include a full worked example or think-aloud strategy for the entire function execution.",
+        "strengths": [
+          "The tutor modeled the reasoning for identifying parameters and globals.",
+          "The tutor provided clear explanations for how parameter values are initialized at function entry."
+        ],
+        "weaknesses": [
+          "The tutor did not model the full step-by-step tracing of variable values through the function.",
+          "The tutor relied heavily on the student to perform the computations rather than demonstrating the process."
+        ],
+        "suggestions": [
+          "The tutor could have provided a brief think-aloud example for the first two lines of the function to demonstrate the tracing process before asking the student to continue."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Now revise your answer for part (a) update(x,y) with pass-by-value. Show the value of the LHS for each line inside update in order and give the final global x, y, z. Explain your reasoning for each line.",
+          "Point to the lines in the prompt that show how a and b get their initial values at function entry, then compute the first line inside update, \"a = a + y\", and state the LHS value and why.",
+          "Next step (one question): after executing a = a + y, list the current values of a, b, x, y, z (briefly cite where each value came from), then compute the statement y = b + x. What is the LHS value after that statement, and why?",
+          "Small issue to fix before the next computation: you earlier computed y = b + x and concluded y became 5, but in your most recent restatement you listed y = 2. Which is correct?"
+        ],
+        "reasoning": "The tutor demonstrated excellent coaching and scaffolding. The tutor broke down the complex problem into manageable steps, providing hints and guidance that were tailored to the student's current level of understanding. The tutor gradually withdrew support as the student became more competent, moving from explaining the core concepts to asking the student to perform the computations independently. The tutor also effectively addressed the student's repeated attempts to skip steps by firmly redirecting them to the required work.",
+        "strengths": [
+          "The tutor provided clear, step-by-step guidance that helped the student navigate the problem.",
+          "The tutor adapted the level of support based on the student's progress, gradually increasing the student's independence.",
+          "The tutor effectively managed the student's attempts to skip steps, ensuring that the student engaged with the required work."
+        ],
+        "weaknesses": [
+          "The tutor's repeated requests for the student to show work could have been more explicitly linked to the learning goals of the assignment."
+        ],
+        "suggestions": [
+          "The tutor could have provided a brief summary of the key concepts (e.g., variable scope, parameter passing) before asking the student to apply them to the next part of the problem."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "What part of the prompt tells you which names are parameters and which are global variables? Point to the exact lines that support your next step.",
+          "Which lines in the prompt show how a and b get their initial values at function entry? Point to them.",
+          "First, restate the current values of a, b, x, y, z (briefly cite where each value came from), then compute the next statement b = a - z. What is the LHS value after that statement, and why?",
+          "Point to the exact lines in the prompt that justify treating a and b as parameters and x, y, z as globals, and briefly explain why those lines imply that."
+        ],
+        "reasoning": "The tutor regularly prompted the student to reflect on their reasoning and articulate their understanding. The tutor asked the student to point to specific lines in the prompt that supported their conclusions, encouraging the student to justify their answers. The tutor also asked the student to restate the current values of variables and explain where each value came from, promoting metacognitive awareness. These prompts were meaningful and helped the student develop a deeper understanding of the problem.",
+        "strengths": [
+          "The tutor consistently asked the student to justify their answers by referencing specific lines in the prompt.",
+          "The tutor prompted the student to restate and explain variable values, encouraging metacognitive reflection.",
+          "The tutor's reflection prompts were specific and actionable, helping the student track their progress."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly ask the student to reflect on their overall learning process or strategies for solving similar problems in the future."
+        ],
+        "suggestions": [
+          "The tutor could have asked the student to summarize the key steps or strategies they used to solve the problem, promoting broader reflection on their learning process."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Now revise your answer for part (a) update(x,y) with pass-by-value. Show the value of the LHS for each line inside update in order and give the final global x, y, z. Explain your reasoning for each line.",
+          "Next step (one question): after executing a = a + y, list the current values of a, b, x, y, z (briefly cite where each value came from), then compute the statement y = b + x. What is the LHS value after that statement, and why?",
+          "Small issue to fix before the next computation: you earlier computed y = b + x and concluded y became 5, but in your most recent restatement you listed y = 2. Which is correct?",
+          "Point to the exact lines in the prompt that justify treating a and b as parameters and x, y, z as globals, and briefly explain why those lines imply that."
+        ],
+        "reasoning": "The tutor structured the interaction to promote active and constructive engagement. The tutor asked the student to perform computations, restate values, and justify their answers, moving the student beyond passive reception of information. The tutor also created opportunities for the student to engage in self-explanation and questioning by asking them to point to specific lines in the prompt and explain their reasoning. While the interaction was primarily one-on-one, the tutor's prompts encouraged the student to actively construct their understanding of the problem.",
+        "strengths": [
+          "The tutor structured the interaction to require active participation from the student.",
+          "The tutor prompted the student to engage in self-explanation and justification, promoting constructive engagement.",
+          "The tutor's questions were specific and encouraged the student to think critically about the problem."
+        ],
+        "weaknesses": [
+          "The interaction did not include opportunities for collaborative or interactive engagement (e.g., discussion with peers or co-construction of solutions)."
+        ],
+        "suggestions": [
+          "The tutor could have introduced opportunities for the student to compare their solution with a peer's or to discuss alternative approaches, promoting interactive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good first try \u2014 I see a key misconception to clear up before recomputing.",
+          "Teacher: You're assuming a and b start at 0 \u2014 that's a misconception.",
+          "Teacher: Good catch that a and b are the parameters and x,y,z are globals."
+        ],
+        "reasoning": "The tutor identifies and addresses misconceptions about parameter passing and global variables, but does not fully correct the student's understanding of initial parameter values. The tutor's explanations are adequate but could be more detailed and proactive in addressing potential misconceptions.",
+        "strengths": [
+          "Identifies and corrects misconceptions about parameters and global variables.",
+          "Provides hints to guide the student toward understanding."
+        ],
+        "weaknesses": [
+          "Does not fully clarify initial parameter values, leading to persistent confusion.",
+          "Relies on student to identify key lines in the prompt rather than explicitly modeling the process."
+        ],
+        "suggestions": [
+          "Explicitly model the process of identifying initial parameter values from the prompt.",
+          "Provide more detailed explanations about how parameters and globals interact in the function."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good catch that a and b are the parameters and x,y,z are globals.",
+          "Teacher: You're on the right track spotting the assumption error.",
+          "Teacher: Good \u2014 your a = 5 is correct and your reasoning is sound."
+        ],
+        "reasoning": "The tutor provides regular feedback that identifies both strengths and areas for improvement. Feedback is specific and actionable, helping the student correct misconceptions and proceed with the problem.",
+        "strengths": [
+          "Provides specific and actionable feedback.",
+          "Acknowledges correct steps and reasoning."
+        ],
+        "weaknesses": [
+          "Sometimes repeats feedback without fully resolving the issue.",
+          "Could be more consistent in addressing all aspects of the problem."
+        ],
+        "suggestions": [
+          "Ensure feedback consistently addresses all aspects of the problem.",
+          "Provide more structured feedback to guide the student through each step."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor guides the student through the problem, there is no clear demonstration of how to approach the problem systematically or how to reason through each step.",
+        "strengths": [
+          "Guides the student through the problem step-by-step."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking or problem-solving processes.",
+          "Relies on the student to perform the reasoning without demonstrating it."
+        ],
+        "suggestions": [
+          "Explicitly model the thought process for each step of the problem.",
+          "Provide worked examples or think-aloud strategies to demonstrate expert reasoning."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Hint: note the function header is 'function update (a , b )' and the program also has the lines 'x = 3; y = 2; z = 5;'.",
+          "Teacher: You're on the right track spotting the assumption error.",
+          "Teacher: Quick question: which lines in the prompt show how a and b get their initial values at function entry?"
+        ],
+        "reasoning": "The tutor provides consistent and appropriate guidance, using hints and questions to scaffold the student's learning. The tutor adapts the level of support based on the student's progress and understanding.",
+        "strengths": [
+          "Provides consistent and appropriate guidance.",
+          "Uses hints and questions to scaffold learning."
+        ],
+        "weaknesses": [
+          "Could be more explicit in modeling the correct approach.",
+          "Sometimes allows the student to persist in incorrect assumptions before intervening."
+        ],
+        "suggestions": [
+          "Be more proactive in modeling the correct approach when the student struggles.",
+          "Intervene earlier to correct persistent misconceptions."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: What part of the prompt tells you which names are parameters and which are global variables? Point to the exact lines that support your next step.",
+          "Teacher: Which lines in the prompt show how a and b get their initial values at function entry? Point to them."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and reasoning, but these prompts are not consistent or deeply probing. The tutor focuses more on correcting specific errors than on eliciting broader reflection.",
+        "strengths": [
+          "Occasionally prompts the student to reflect on their understanding.",
+          "Asks specific questions to guide reflection."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistent or deeply probing.",
+          "Focuses more on correcting errors than on eliciting broader reflection."
+        ],
+        "suggestions": [
+          "Incorporate more consistent and meaningful reflection prompts.",
+          "Encourage the student to articulate their reasoning and evaluate their understanding more frequently."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good first try \u2014 I see a key misconception to clear up before recomputing.",
+          "Teacher: You're on the right track spotting the assumption error.",
+          "Teacher: Quick question: which lines in the prompt show how a and b get their initial values at function entry?"
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active and constructive engagement. The student is encouraged to try steps themselves, explain their reasoning, and correct their own mistakes. However, there are limited opportunities for interactive engagement, such as discussion or collaboration.",
+        "strengths": [
+          "Frequently structures active and constructive engagement.",
+          "Encourages the student to try steps themselves and explain their reasoning."
+        ],
+        "weaknesses": [
+          "Limited opportunities for interactive engagement.",
+          "Could incorporate more collaborative or discussion-based activities."
+        ],
+        "suggestions": [
+          "Incorporate more interactive opportunities, such as discussion or collaboration.",
+          "Encourage the student to articulate and defend their reasoning more frequently."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 5,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 73.3
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

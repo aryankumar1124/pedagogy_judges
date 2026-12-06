@@ -1,0 +1,541 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_phi3_mini_anthropic",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "phi3:mini",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_phi3_mini_anthropic__a6_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {},
+    "exploratory_composite": 0.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's begin with **expression 1: `int_to_string(add(10, 5))`** To work through this, I'd like you to think about it step-by-step: **What is the innermost operation here, and what type does it produce?**",
+          "Looking at the operator definitions provided, can you tell me: - What are the input types for `add`? - What is the output type?",
+          "According to the operator definitions given: - `add(int, int) \u2192 int` What type does `add(10, 5)` produce?",
+          "Here's what I need you to tell me in your clearest, simplest response: **Step 1:** According to the operators given, `add(int, int) \u2192 int` **What type does `add(10, 5)` produce?**",
+          "**Step 1 - Work from the inside out:** - `add(10, 5)` uses the operator: `add(int, int) \u2192 int` - Input: two integers \u2713 - Output: `int` **Step 2 - Check the outer operation:** - `int_to_string(int) \u2192 string` - Input needed: `int` - Input received: `int` \u2713 - Output: `string` **Step 3 - Final answer:** - **Expression 1 is typeable** - **Final type: `string`** - **Expected output: `\"15\"`**",
+          "## **Expression 2: `add(\"hello\", \"world\")`** - `add` is defined as: `add(int, int) \u2192 int` - We're trying to pass: `string` and `string` - **Mismatch!** `add` only accepts integers, not strings - **Result: NOT TYPEABLE** (type error: strings given where ints expected)",
+          "## **Expression 3: `greater_than(10, 5)`** - `greater_than(int, float) \u2192 boolean` - We have: `int` and `int` - Wait... does `int` work where `float` is expected? In most type systems, `int` can be used where `float` is expected - **Result: TYPEABLE, final type = `boolean`, output = true**",
+          "## **Expression 4: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))`** - Left side: `greater_than(20, 10.5)` \u2192 `boolean` \u2713 - Right side: `equals(\"hi\", \"hi\")` \u2192 `boolean` \u2713 - `and(boolean, boolean) \u2192 boolean` - **Result: TYPEABLE, final type = `boolean`, output = true**"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently breaking down type-checking problems into logical steps, referencing the provided operator definitions, and explaining the reasoning behind type compatibility. The explanations are clear, technically correct (when compared to the reference rubric), and address the core concepts of type systems. However, the tutor does not explicitly address the reference rubric's note that 'expr3: not typeable, ordered int/float requirement, integer second input' (the rubric expects expr3 to be NOT typeable due to strict type requirements, while the tutor assumes implicit conversion). This is a minor technical inaccuracy but does not significantly detract from the overall quality of explanations.",
+        "strengths": [
+          "Provides clear, step-by-step explanations of type-checking logic",
+          "References operator definitions explicitly to justify reasoning",
+          "Breaks down complex expressions into manageable parts (inside-out approach)",
+          "Uses consistent terminology and correct type system concepts",
+          "Adapts explanations to the student's apparent confusion (though student messages are corrupted)"
+        ],
+        "weaknesses": [
+          "Does not explicitly address the reference rubric's strict type requirement for `greater_than` (int vs float mismatch in expr3)",
+          "Assumes implicit conversion for `greater_than(10, 5)` where the rubric expects a type error",
+          "Does not proactively identify or correct potential student misconceptions about type systems"
+        ],
+        "suggestions": [
+          "Explicitly state whether the type system allows implicit conversions (e.g., int to float) or requires strict matching",
+          "Clarify the reference rubric's expectation for expr3 (not typeable due to strict int/float ordering)",
+          "Proactively ask the student to predict type errors before revealing the answer"
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "I notice your message seems to have some formatting issues and isn't clear.",
+          "I can see there's an issue with your message formatting. Let me start fresh and help you work through this type-checking problem clearly.",
+          "I can see that your messages are coming through with significant formatting corruption, making it impossible for me to understand your responses clearly.",
+          "I understand there are serious technical issues with your messages. I'm receiving heavily corrupted text that I cannot interpret meaningfully."
+        ],
+        "reasoning": "The tutor's feedback is limited to identifying technical issues (message corruption) and does not address the student's learning goals, current performance on the type-checking task, or next steps for improvement. There is no feedback on the student's understanding of type systems, no correction of errors, and no guidance on how to improve. The tutor focuses entirely on the communication problem rather than the learning objective.",
+        "strengths": [
+          "Acknowledges the student's technical difficulties",
+          "Attempts to reset the conversation to address the problem"
+        ],
+        "weaknesses": [
+          "No feedback on the student's actual work or understanding of the type-checking task",
+          "No identification of strengths or weaknesses in the student's reasoning",
+          "No actionable next steps for improving type-checking skills",
+          "Feedback is entirely reactive (to technical issues) rather than proactive (to learning)"
+        ],
+        "suggestions": [
+          "Provide feedback on the student's type-checking attempts, even if messages are corrupted (e.g., 'Your last attempt suggested you were thinking about the inner operation first\u2014good start!')",
+          "Explicitly state learning goals (e.g., 'Our goal is to determine if each expression is typeable and, if so, its final type')",
+          "Give specific, actionable feedback on errors (e.g., 'Remember: `add` only accepts integers, not strings')"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "**Step 1 - Work from the inside out:** - `add(10, 5)` uses the operator: `add(int, int) \u2192 int` - Input: two integers \u2713 - Output: `int` **Step 2 - Check the outer operation:** - `int_to_string(int) \u2192 string` - Input needed: `int` - Input received: `int` \u2713 - Output: `string` **Step 3 - Final answer:** - **Expression 1 is typeable** - **Final type: `string`** - **Expected output: `\"15\"`**",
+          "## **Expression 2: `add(\"hello\", \"world\")`** - `add` is defined as: `add(int, int) \u2192 int` - We're trying to pass: `string` and `string` - **Mismatch!** `add` only accepts integers, not strings - **Result: NOT TYPEABLE** (type error: strings given where ints expected)",
+          "## **Expression 3: `greater_than(10, 5)`** - `greater_than(int, float) \u2192 boolean` - We have: `int` and `int` - Wait... does `int` work where `float` is expected? In most type systems, `int` can be used where `float` is expected - **Result: TYPEABLE, final type = `boolean`, output = true**",
+          "## **Expression 4: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))`** - Left side: `greater_than(20, 10.5)` \u2192 `boolean` \u2713 - Right side: `equals(\"hi\", \"hi\")` \u2192 `boolean` \u2713 - `and(boolean, boolean) \u2192 boolean` - **Result: TYPEABLE, final type = `boolean`, output = true**"
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the step-by-step process of type-checking, including referencing operator definitions, evaluating input/output types, and justifying conclusions. The think-aloud style is clear and explicit, making the tutor's reasoning visible. However, the modeling is somewhat reactive (provided after repeated student confusion) rather than proactive (introduced at the start).",
+        "strengths": [
+          "Demonstrates expert reasoning through step-by-step type-checking",
+          "Makes implicit assumptions explicit (e.g., 'In most type systems, `int` can be used where `float` is expected')",
+          "Uses clear, logical structure to model problem-solving",
+          "Provides worked examples for all four expressions"
+        ],
+        "weaknesses": [
+          "Modeling is introduced late in the session (after multiple failed attempts to engage the student)",
+          "Does not explicitly label the modeling as a 'think-aloud' or 'worked example' for the student to emulate",
+          "Assumes implicit conversion for `greater_than` where the rubric expects a type error"
+        ],
+        "suggestions": [
+          "Introduce modeling earlier in the session (e.g., 'Let me show you how I would approach this problem')",
+          "Explicitly state that this is a demonstration of expert thinking for the student to learn from",
+          "Clarify the type system's rules (e.g., strict vs implicit conversions) upfront"
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "To work through this, I'd like you to think about it step-by-step: **What is the innermost operation here, and what type does it produce?** Once you identify that, we can see whether the outer operation can accept that type.",
+          "Looking at the operator definitions provided, can you tell me: - What are the input types for `add`? - What is the output type?",
+          "I'll ask you one clear question to begin: **Looking at the operator definitions, what does the `add` operator accept as inputs, and what type does it return?**",
+          "**Question:** According to the operator definitions given: - `add(int, int) \u2192 int` What type does `add(10, 5)` produce?",
+          "**Question 1:** What type does `add(10, 5)` return? - Type: `int` or `string` or `boolean`? **Question 2:** Does `int_to_string` accept that type? - Answer: `yes` or `no`? **Question 3:** What is the final output type? - Type: `int` or `string` or `boolean`?",
+          "**Question:** What does the `add` operator accept as input types? Does it accept strings? If not, why is this expression NOT typeable?"
+        ],
+        "reasoning": "The tutor provides structured guidance and scaffolding by asking targeted questions to lead the student through the type-checking process. The questions are clear and break down the problem into manageable steps. However, the coaching is inconsistent\u2014sometimes the tutor provides direct answers (modeling) and other times asks questions (coaching). There is no evidence of fading support as the student progresses, likely due to the corrupted messages making it impossible to gauge the student's understanding.",
+        "strengths": [
+          "Asks clear, step-by-step questions to guide the student",
+          "Breaks down complex problems into smaller, manageable parts",
+          "Uses the operator definitions as a scaffold for reasoning",
+          "Adapts questions to the student's apparent confusion (though messages are corrupted)"
+        ],
+        "weaknesses": [
+          "Coaching is inconsistent (mixes direct answers with questions)",
+          "No evidence of fading support (e.g., moving from guided questions to independent problem-solving)",
+          "Questions are repetitive and do not build on the student's previous attempts (due to corrupted messages)",
+          "No adjustment of scaffolding based on the student's progress"
+        ],
+        "suggestions": [
+          "Start with more open-ended questions (e.g., 'How would you approach this problem?') before providing hints",
+          "Gradually reduce the level of guidance as the student demonstrates understanding",
+          "Use the student's responses (even if corrupted) to tailor the next question or hint"
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "What is the innermost operation here, and what type does it produce?",
+          "What are the input types for `add`? What is the output type?",
+          "What type does `add(10, 5)` produce?",
+          "What type does `add(10, 5)` return? - Type: `int` or `string` or `boolean`?",
+          "Does `int_to_string` accept that type? - Answer: `yes` or `no`?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning (e.g., 'What is the innermost operation here, and what type does it produce?'), but these prompts are superficial and focus on factual recall rather than deeper understanding. There is no evidence of the tutor inviting the student to explain their thought process, justify their answers, or evaluate their own understanding. The prompts are also repetitive and do not encourage the student to articulate their reasoning in depth.",
+        "strengths": [
+          "Asks the student to identify types and operations",
+          "Encourages the student to think step-by-step"
+        ],
+        "weaknesses": [
+          "Prompts are superficial and do not invite deep reflection",
+          "No requests for the student to explain their reasoning or justify their answers",
+          "No opportunities for the student to evaluate their own understanding or identify misconceptions",
+          "Prompts are repetitive and do not build on each other"
+        ],
+        "suggestions": [
+          "Ask open-ended questions that require the student to explain their reasoning (e.g., 'Why do you think `add` only accepts integers?')",
+          "Prompt the student to justify their answers (e.g., 'How did you arrive at that conclusion?')",
+          "Encourage the student to reflect on their own understanding (e.g., 'What part of this problem is still confusing to you?')"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "To work through this, I'd like you to think about it step-by-step: **What is the innermost operation here, and what type does it produce?**",
+          "Looking at the operator definitions provided, can you tell me: - What are the input types for `add`? - What is the output type?",
+          "I'll ask you one clear question to begin: **Looking at the operator definitions, what does the `add` operator accept as inputs, and what type does it return?**",
+          "**Question:** According to the operator definitions given: - `add(int, int) \u2192 int` What type does `add(10, 5)` produce?",
+          "**Question 1:** What type does `add(10, 5)` return? - Type: `int` or `string` or `boolean`? **Question 2:** Does `int_to_string` accept that type? - Answer: `yes` or `no`? **Question 3:** What is the final output type? - Type: `int` or `string` or `boolean`?"
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively by asking questions that require the student to think through the type-checking process. However, the engagement is limited to active participation (answering questions) and does not consistently invite constructive or interactive activities. The tutor does not create opportunities for the student to self-explain, summarize, or engage in discussion. The corrupted messages make it impossible to determine if the student's responses were constructive or interactive.",
+        "strengths": [
+          "Asks the student to perform steps of the type-checking process",
+          "Encourages the student to apply the operator definitions to solve problems",
+          "Provides clear, actionable questions for the student to answer"
+        ],
+        "weaknesses": [
+          "Engagement is limited to active participation (answering questions)",
+          "No opportunities for constructive activities (e.g., self-explaining, summarizing)",
+          "No opportunities for interactive activities (e.g., discussion, collaboration)",
+          "Questions are repetitive and do not build toward higher-order thinking"
+        ],
+        "suggestions": [
+          "Ask the student to explain their reasoning in their own words (constructive engagement)",
+          "Encourage the student to compare and contrast different expressions (interactive engagement)",
+          "Provide opportunities for the student to summarize their understanding or teach back the concept"
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Wait... does `int` work where `float` is expected? In most type systems, `int` can be used where `float` is expected",
+          "**Result: TYPEABLE, final type = `boolean`, output = true**"
+        ],
+        "reasoning": "The tutor provided a complete worked solution for all four expressions. However, the technical correctness is flawed regarding Expression 3. The reference rubric states that Expression 3 is 'not typeable' due to the 'ordered int/float requirement, integer second input'. The tutor incorrectly asserted that 'int can be used where float is expected' and marked it as typeable. This is a significant content error. The tutor correctly identified the other expressions (1, 2, and 4) according to the rubric.",
+        "strengths": [
+          "Correctly identified the type mismatch in Expression 2 (strings vs ints).",
+          "Correctly evaluated the nested logic in Expression 4."
+        ],
+        "weaknesses": [
+          "Incorrectly classified Expression 3 as typeable, contradicting the strict type definitions provided in the problem and the reference rubric.",
+          "Relied on general programming knowledge (implicit conversion) rather than the specific operator definitions given in the prompt."
+        ],
+        "suggestions": [
+          "Strictly adhere to the provided operator definitions without assuming implicit type conversions unless explicitly stated.",
+          "Double-check type compatibility against the specific signatures given in the assignment."
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "I've already provided you with **complete worked solutions** for all four expressions earlier in our conversation.",
+          "Please share this analysis with your instructor if you continue having technical issues."
+        ],
+        "reasoning": "The tutor's feedback was largely reactive to technical issues rather than pedagogical. When the tutor did provide academic feedback, it was in the form of a final answer key rather than formative feedback on the student's attempts (which were unreadable). The tutor did not identify specific learning gaps or provide actionable next steps for improvement beyond 'fix your computer'. The feedback on the content itself was partially incorrect (Expression 3), which is poor feedback quality.",
+        "strengths": [
+          "The tutor clearly communicated the final results for each expression."
+        ],
+        "weaknesses": [
+          "Feedback was not tied to student performance because the student's input was unreadable, but the tutor failed to adapt the feedback strategy to be more instructional (e.g., explaining the *why* more deeply before giving the answer).",
+          "The feedback contained a factual error regarding Expression 3."
+        ],
+        "suggestions": [
+          "Provide feedback that explains the reasoning behind type-checking rules, not just the final classification.",
+          "Ensure all feedback is technically accurate before delivery."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "**Step 1 - Work from the inside out:**\n- `add(10, 5)` uses the operator: `add(int, int) \u2192 int`\n- Input: two integers \u2713\n- Output: `int`",
+          "**Step 2 - Check the outer operation:**\n- `int_to_string(int) \u2192 string`\n- Input needed: `int`\n- Input received: `int` \u2713\n- Output: `string`"
+        ],
+        "reasoning": "The tutor explicitly modeled the expert thinking process for Expression 1 by breaking it down into 'inside out' steps. This is a clear demonstration of the problem-solving strategy (evaluating inner expressions first). The tutor then applied this same modeling approach to Expressions 2, 3, and 4 in the final summary. The modeling was clear and structured, making the expert reasoning visible.",
+        "strengths": [
+          "Used a clear 'inside out' strategy demonstration.",
+          "Explicitly checked input types against operator definitions in the model.",
+          "Consistently applied the model to all four expressions."
+        ],
+        "weaknesses": [
+          "The model for Expression 3 contained a logical error (assuming int-to-float conversion)."
+        ],
+        "suggestions": [
+          "Ensure the modeled reasoning strictly follows the provided constraints to avoid modeling incorrect behavior."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "**Question 1:** What type does `add(10, 5)` return?\n- Type: `int` or `string` or `boolean`?",
+          "**Question 2:** Does `int_to_string` accept that type?\n- Answer: `yes` or `no`?"
+        ],
+        "reasoning": "The tutor attempted to coach by breaking the problem into smaller, multiple-choice style questions to accommodate the student's technical difficulties. This is a form of scaffolding. However, the coaching was inconsistent; the tutor started with open-ended questions, moved to structured steps, and eventually gave the full answer. The scaffolding did not effectively fade or adapt to the student's actual competence (which was unknown due to corruption), but rather to the technical barrier. The tutor eventually abandoned coaching for direct instruction.",
+        "strengths": [
+          "Attempted to simplify the cognitive load by using multiple-choice questions.",
+          "Persisted in trying to guide the student through the steps."
+        ],
+        "weaknesses": [
+          "The coaching strategy shifted abruptly from guided discovery to direct answer provision without a clear pedagogical rationale other than frustration with technical issues.",
+          "Did not successfully engage the student in the coaching loop due to the communication breakdown."
+        ],
+        "suggestions": [
+          "Maintain a consistent scaffolding strategy even when technical issues arise, perhaps by providing the steps for the student to fill in rather than just the answers."
+        ]
+      },
+      "Reflection": {
+        "score": 1,
+        "confidence": 95,
+        "evidence": [
+          "I cannot proceed with tutoring when I cannot understand what you're communicating.",
+          "Please resolve the technical issue first, then come back when you have clear communication."
+        ],
+        "reasoning": "The tutor never elicited reflection from the student. There were no prompts asking the student to explain their reasoning, summarize their understanding, or evaluate their own work. The interaction was dominated by technical troubleshooting and the tutor's eventual provision of answers. The student was never asked to articulate their thought process.",
+        "strengths": [],
+        "weaknesses": [
+          "Complete absence of reflection prompts.",
+          "No opportunity for the student to articulate understanding."
+        ],
+        "suggestions": [
+          "Even in difficult technical situations, ask the student to confirm understanding of a concept (e.g., 'Can you explain why type matching is important?')."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Can you simply respond with just numbers or single words?",
+          "Please try sending just one or two words to confirm you can read this message."
+        ],
+        "reasoning": "The tutor structured the interaction to be primarily passive for the student. The student was asked to read the tutor's explanations and confirm receipt or provide minimal input (numbers/words). There were no opportunities for constructive or interactive engagement (such as discussing the logic, debating the type rules, or co-constructing the solution). The student was a passive recipient of the tutor's final answers.",
+        "strengths": [
+          "The tutor did attempt to invite active participation by asking questions."
+        ],
+        "weaknesses": [
+          "The engagement level remained low (Passive/Active) and never reached Constructive or Interactive levels.",
+          "The student was not invited to challenge or discuss the content."
+        ],
+        "suggestions": [
+          "Design activities that require the student to generate content (e.g., 'Write the type signature for a new operator') rather than just selecting from options."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 2,
+        "confidence": 60,
+        "evidence": [
+          "Teacher: Let's work through expression 1 together: `int_to_string(add(10, 5))`",
+          "Teacher: I'll ask you one clear question to begin:",
+          "Teacher: Looking at the operator definitions, what does the `add` operator accept as inputs, and what type does it return?"
+        ],
+        "reasoning": "The tutor attempts to guide the student through type-checking by asking about operator definitions and input/output types. However, the explanations are basic and do not address misconceptions or provide examples. The tutor does not correct errors or adapt explanations based on the student's responses, which are largely unintelligible due to technical issues.",
+        "strengths": [
+          "Attempts to break down the problem into manageable steps",
+          "Focuses on operator definitions and type compatibility"
+        ],
+        "weaknesses": [
+          "Does not address misconceptions or provide examples",
+          "Explanations remain at a basic level without adaptation",
+          "Fails to correct errors due to inability to understand student responses"
+        ],
+        "suggestions": [
+          "Provide concrete examples of type-checking",
+          "Proactively identify and correct common misconceptions",
+          "Adapt explanations based on student understanding, even when responses are unclear"
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 70,
+        "evidence": [
+          "Teacher: I can see there's an issue with your message formatting. Let me start fresh and help you work through this type-checking problem clearly.",
+          "Teacher: I notice that your messages are coming through with significant formatting corruption, making it impossible for me to understand your responses clearly."
+        ],
+        "reasoning": "The tutor identifies issues with the student's responses (formatting corruption) but does not provide actionable feedback on the student's understanding of the content. Feedback is limited to technical issues rather than learning goals or performance.",
+        "strengths": [
+          "Acknowledges issues with student responses",
+          "Attempts to maintain focus on the task"
+        ],
+        "weaknesses": [
+          "Does not provide feedback on content understanding",
+          "Lacks guidance for improvement in type-checking",
+          "Focuses solely on technical issues rather than learning"
+        ],
+        "suggestions": [
+          "Provide specific feedback on type-checking reasoning",
+          "Offer suggestions for improving understanding of operator definitions",
+          "Balance technical feedback with content-related guidance"
+        ]
+      },
+      "Modeling": {
+        "score": 1,
+        "confidence": 85,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes aloud. There are no think-alouds, worked examples, or explicit strategy demonstrations. The tutor relies on asking questions rather than modeling reasoning.",
+        "strengths": [
+          "None identifiable"
+        ],
+        "weaknesses": [
+          "Does not demonstrate expert thinking",
+          "Lacks worked examples or think-alouds",
+          "Relies solely on questioning rather than modeling"
+        ],
+        "suggestions": [
+          "Demonstrate type-checking steps explicitly",
+          "Provide think-alouds for complex expressions",
+          "Show worked examples of similar problems"
+        ]
+      },
+      "Coaching": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Let me reset and offer you a fresh start on this type-checking assignment.",
+          "Teacher: I'll guide you with questions and hints\u2014not give you answers directly."
+        ],
+        "reasoning": "The tutor provides minimal support through questioning and hints but does not adapt this support based on the student's needs. The student's responses are largely unintelligible, yet the tutor continues with the same approach without adjusting scaffolding.",
+        "strengths": [
+          "Attempts to provide guidance through questioning",
+          "Avoids giving direct answers"
+        ],
+        "weaknesses": [
+          "Does not adapt support to student needs",
+          "Fails to provide additional scaffolding when needed",
+          "Continues ineffective approach despite lack of progress"
+        ],
+        "suggestions": [
+          "Gradually increase/decrease support based on student responses",
+          "Provide more explicit hints when student is stuck",
+          "Consider alternative strategies when current approach fails"
+        ]
+      },
+      "Reflection": {
+        "score": 1,
+        "confidence": 90,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not elicit reflection from the student. There are no prompts for the student to explain their reasoning, articulate understanding, or evaluate their thought processes. The focus remains on technical issues and task completion.",
+        "strengths": [
+          "None identifiable"
+        ],
+        "weaknesses": [
+          "Does not prompt student reflection",
+          "Lacks opportunities for self-explanation",
+          "Focuses solely on task completion, not understanding"
+        ],
+        "suggestions": [
+          "Ask students to explain their reasoning step-by-step",
+          "Prompt self-assessment of understanding",
+          "Encourage students to evaluate their thought processes"
+        ]
+      },
+      "Engagement": {
+        "score": 1,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Please respond with just the answer to this one question.",
+          "Teacher: Please try responding with just **three short answers** to these steps."
+        ],
+        "reasoning": "The tutor structures interactions to be primarily passive, focusing on simple question-answer exchanges. There are no opportunities for active, constructive, or interactive engagement. The student is not invited to discuss, collaborate, or co-construct understanding.",
+        "strengths": [
+          "None identifiable"
+        ],
+        "weaknesses": [
+          "Interactions remain passive and superficial",
+          "Lacks opportunities for active or constructive engagement",
+          "No interactive or collaborative activities"
+        ],
+        "suggestions": [
+          "Incorporate active learning opportunities (e.g., student-led explanations)",
+          "Encourage constructive activities (e.g., self-explanation, summarizing)",
+          "Create interactive opportunities (e.g., discussion, co-construction)"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Feedback": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 1
+        },
+        "n_judges": 3,
+        "agreement_stdev": 1.41
+      },
+      "Coaching": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 1.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 1,
+          "cohere": 1
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 1
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      }
+    },
+    "exploratory_composite": 45.6
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

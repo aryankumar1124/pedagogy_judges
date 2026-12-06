@@ -57,6 +57,12 @@ def get_episode_context(data: dict, episode_id: str) -> dict:
             lines.append(f"{speaker}: {content}")
 
     tutor_turn_count = sum(1 for m in messages if m.get("role") == "teacher")
+    # Full, unsplit tutor messages (M1 fix): the evidence validator must check
+    # quotes against COMPLETE tutor messages, including later paragraphs.
+    teacher_messages = [(m.get("content") or "").strip() for m in messages
+                        if m.get("role") == "teacher" and (m.get("content") or "").strip()]
+    student_messages = [(m.get("content") or "").strip() for m in messages
+                        if m.get("role") != "teacher" and (m.get("content") or "").strip()]
 
     return {
         "episode_id": episode_id,
@@ -66,6 +72,8 @@ def get_episode_context(data: dict, episode_id: str) -> dict:
         "problem_statement": (episode.get("prompt") or "").strip(),
         "reference": _format_reference(episode),
         "transcript_text": "\n\n".join(lines),
+        "teacher_messages": teacher_messages,
+        "student_messages": student_messages,
         "tutor_turn_count": tutor_turn_count,
         "message_count": len(messages),
         "outcome": episode.get("outcome"),

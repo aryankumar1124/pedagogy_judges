@@ -1,0 +1,604 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_phi3_mini_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "phi3:mini",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_phi3_mini_gemini__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 1,
+        "individual_scores": [
+          1
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 1,
+        "individual_scores": [
+          1
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 33.3
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "For part (a), we are looking at the pseudocode function `update(x,y)` where all parameters are passed by **value**.",
+          "When we call `update(x, y)` where `x = 3` and `y = 2`, and parameters are passed by **value**, copies of the values of `x` and `y` are given to the function parameters `a` and `b`. This means `a` starts with the value `3` and `b` starts with the value `2`.",
+          "For line 1 inside the function (`a = a + y`), since $a = 3$ and $y = 2$, we compute $3 + 2 = 5$, so $a$ becomes $5$.",
+          "For the second line, `y = b + x`, we have $b = 2$ and $x = 3$. Adding those together ($2 + 3$), what is the resulting value for $y$?",
+          "1. Initial values: $x = 3$, $y = 2$, $z = 5$. Passed by value means `a = 3`, `b = 2`. 2. `a = a + y` $\\rightarrow$ $a = 3 + 2 = 5$. 3. `y = b + x` $\\rightarrow$ $y = 2 + 3 = 5$. 4. `b = a - z` $\\rightarrow$ $b = 5 - 5 = 0$. 5. `x = b + y + a` $\\rightarrow$ $x = 0 + 5 + 5 = 10$. 6. `z = x + a - b` $\\rightarrow$ $z = 10 + 5 - 0 = 15$. Because parameters are passed by value, the local modifications inside `update(x, y)` do not change the caller's original variables $x$, $y$, and $z$ unless specified by copy-back. For part (a) (pass-by-value), the original values remain unchanged: **$x = 3, y = 2, z = 5$**.",
+          "When parameters are passed by reference (`update(x, z)`), any changes to `a` or `b` inside the function directly update the variables they refer to (`x` and `z`). If you trace through the execution with pass-by-reference, the final values turn out to be: - $x = 10$ - $y = 2$ (since `y` was not passed as an argument, its original value is unchanged) - $z = 15$",
+          "In pass-by-result, the final values of the parameters are copied back to the caller's arguments *when the function exits*. If the same variable (or two aliased variables) is passed to both parameters `a` and `b` at the same time, copying back two different final values to the same variable creates an ambiguity\u2014we wouldn't know which parameter's final value should overwrite the other."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by accurately explaining the behavior of pass-by-value, pass-by-reference, and pass-by-result parameter passing schemes. The tutor breaks down the execution of the pseudocode step-by-step, correctly identifying the initial values, intermediate computations, and final states for each case. The explanations align with the reference rubric's requirements for ordered LHS writes and consistent final states. The tutor also provides a clear justification for why pass-by-result is inapplicable, addressing the aliasing issue.",
+        "strengths": [
+          "Accurately explains the differences between pass-by-value and pass-by-reference.",
+          "Provides step-by-step execution traces for the pseudocode, showing intermediate values.",
+          "Correctly identifies the final states for variables in each scenario.",
+          "Explains the ambiguity in pass-by-result due to aliasing, which aligns with the reference rubric."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all four cases (a, b, c, d) in the problem statement, though the provided cases are handled well.",
+          "The explanation for pass-by-result could be more explicit about the technical conflict (e.g., read-before-initialization or copy-back ambiguity)."
+        ],
+        "suggestions": [
+          "Explicitly walk through all four cases (a, b, c, d) to ensure full coverage of the problem.",
+          "Clarify the technical conflict in pass-by-result by referencing the reference rubric's requirement for 'read-before-initialization justification'."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's focus purely on the math/code: from the line `x = 3; y = 2; z = 5;`, the initial value of `x` is `3`.",
+          "Since you're still seeing these random text artifacts, let's just look at the calculation directly: We have $a = 3$ and $y = 2$. The line is `a = a + y ;`. If you add $3 + 2$, what number do you get for the new value of $a$?",
+          "Since you're continuing to experience issues with formatting artifacts, let's spell out this first step completely: For line 1 inside the function (`a = a + y`), since $a = 3$ and $y = 2$, we compute $3 + 2 = 5$, so $a$ becomes $5$.",
+          "Since you are continuing to see formatting artifacts in your responses, let's work through this step-by-step together. For the second line, `y = b + x`, we have $b = 2$ and $x = 3$. Adding those together ($2 + 3$), what is the resulting value for $y$?",
+          "Since your messages continue to be filled with unrelated text artifacts, let's walk through part (b) directly. When parameters are passed by reference (`update(x, z)`), any changes to `a` or `b` inside the function directly update the variables they refer to (`x` and `z`). If you trace through the execution with pass-by-reference, the final values turn out to be: - $x = 10$ - $y = 2$ (since `y` was not passed as an argument, its original value is unchanged) - $z = 15$",
+          "Since you are experiencing persistent formatting artifacts in your responses, let's look closely at why **pass-by-result** fails here. In pass-by-result, the final values of the parameters are copied back to the caller's arguments *when the function exits*. If the same variable (or two aliased variables) is passed to both parameters `a` and `b` at the same time, copying back two different final values to the same variable creates an ambiguity\u2014we wouldn't know which parameter's final value should overwrite the other."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors in the student's responses (e.g., formatting artifacts) and guides the student toward correct understanding. However, the feedback is often reactive (addressing the student's issues) rather than proactive (providing structured, actionable next steps). The tutor does not consistently tie feedback to learning goals or explicitly state what the student should do next.",
+        "strengths": [
+          "Identifies the student's persistent issue (formatting artifacts) and adapts the approach to address it.",
+          "Provides corrective feedback by breaking down steps and clarifying calculations.",
+          "Explains the reasoning behind the final values for pass-by-reference and pass-by-result."
+        ],
+        "weaknesses": [
+          "Feedback is often reactive and does not consistently provide actionable next steps for the student.",
+          "Lacks explicit connection to learning goals or criteria for success.",
+          "Does not consistently invite the student to self-correct or reflect on their mistakes."
+        ],
+        "suggestions": [
+          "Provide more structured feedback that includes: (1) what the student did well, (2) where they went wrong, and (3) what they should do next.",
+          "Encourage the student to self-correct by asking them to re-explain or re-calculate after providing hints.",
+          "Explicitly tie feedback to the learning objectives of the assignment (e.g., understanding parameter passing schemes)."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "For line 1 inside the function (`a = a + y`), since $a = 3$ and $y = 2$, we compute $3 + 2 = 5$, so $a$ becomes $5$.",
+          "1. Initial values: $x = 3$, $y = 2$, $z = 5$. Passed by value means `a = 3`, `b = 2`. 2. `a = a + y` $\\rightarrow$ $a = 3 + 2 = 5$. 3. `y = b + x` $\\rightarrow$ $y = 2 + 3 = 5$. 4. `b = a - z` $\\rightarrow$ $b = 5 - 5 = 0$. 5. `x = b + y + a` $\\rightarrow$ $x = 0 + 5 + 5 = 10$. 6. `z = x + a - b` $\\rightarrow$ $z = 10 + 5 - 0 = 15$.",
+          "When parameters are passed by reference (`update(x, z)`), any changes to `a` or `b` inside the function directly update the variables they refer to (`x` and `z`). If you trace through the execution with pass-by-reference, the final values turn out to be: - $x = 10$ - $y = 2$ (since `y` was not passed as an argument, its original value is unchanged) - $z = 15$",
+          "In pass-by-result, the final values of the parameters are copied back to the caller's arguments *when the function exits*. If the same variable (or two aliased variables) is passed to both parameters `a` and `b` at the same time, copying back two different final values to the same variable creates an ambiguity\u2014we wouldn't know which parameter's final value should overwrite the other."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the step-by-step execution of the pseudocode. The tutor makes their reasoning visible through explicit calculations, intermediate value tracking, and explanations of parameter passing schemes. This aligns with the definition of Modeling, as the tutor is not just providing answers but showing how to arrive at them.",
+        "strengths": [
+          "Demonstrates expert reasoning through step-by-step execution traces.",
+          "Makes intermediate calculations and logic explicit (e.g., showing how `a` and `b` are updated).",
+          "Explains the implications of parameter passing schemes (value, reference, result) clearly."
+        ],
+        "weaknesses": [
+          "Does not always use think-alouds or worked examples for every part of the problem (e.g., cases c and d are not explicitly modeled).",
+          "Could provide more varied representations (e.g., diagrams, analogies) to enhance modeling."
+        ],
+        "suggestions": [
+          "Model all four cases (a, b, c, d) explicitly to ensure full coverage.",
+          "Use think-alouds or worked examples for each case to make the reasoning even more visible.",
+          "Incorporate analogies or diagrams to explain parameter passing schemes (e.g., comparing pass-by-value to making a photocopy of a document)."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's focus on the assignment question. For part (a), we are looking at the pseudocode function `update(x,y)` where all parameters are passed by **value**. To get started, what are the initial values of `x`, `y`, and `z` given at the very beginning of the pseudocode?",
+          "Let's keep it simple: Looking at the beginning of the assignment prompt, what are the starting values assigned to `x`, `y`, and `z`?",
+          "Let's look right at the very first line of the prompt: `x = 3; y = 2; z = 5;`. Knowing that `x = 3`, `y = 2`, and `z = 5`, can you tell me what value `x` starts with?",
+          "Let's break down the first step of part (a) clearly. When we call `update(x, y)` where `x = 3` and `y = 2`, and parameters are passed by **value**, copies of the values of `x` and `y` are given to the function parameters `a` and `b`. This means `a` starts with the value `3` and `b` starts with the value `2`.",
+          "Let's work through this step-by-step together. For the second line, `y = b + x`, we have $b = 2$ and $x = 3$. Adding those together ($2 + 3$), what is the resulting value for $y$?",
+          "Since you're continuing to experience issues with formatting artifacts, let's spell out this first step completely: For line 1 inside the function (`a = a + y`), since $a = 3$ and $y = 2$, we compute $3 + 2 = 5$, so $a$ becomes $5$.",
+          "Since you are continuing to see formatting artifacts in your responses, let's walk through part (b) directly."
+        ],
+        "reasoning": "The tutor provides coaching by breaking down the problem into smaller, manageable steps and guiding the student through them. However, the coaching is somewhat inconsistent. The tutor often provides the next step or the answer directly rather than fading support or inviting the student to take the next step independently. The coaching does not show clear evidence of scaffolding that adapts to the student's progress.",
+        "strengths": [
+          "Breaks down complex problems into smaller, sequential steps.",
+          "Provides hints and guidance to help the student understand the next step.",
+          "Adapts the approach to address the student's persistent issue (formatting artifacts)."
+        ],
+        "weaknesses": [
+          "Often provides the answer or next step directly instead of fading support.",
+          "Does not consistently invite the student to attempt the next step independently.",
+          "Lacks clear evidence of scaffolding that adapts to the student's growing competence."
+        ],
+        "suggestions": [
+          "Use more open-ended questions to invite the student to take the next step independently (e.g., 'What do you think happens next?').",
+          "Gradually reduce the level of support as the student demonstrates understanding.",
+          "Encourage the student to attempt calculations or explanations before providing the answer."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "can you tell me what value `x` starts with?",
+          "what are the starting values assigned to `x`, `y`, and `z`?",
+          "what does `a` become after this line executes?",
+          "what is the resulting value for $y$?",
+          "Can you think of why pass-by-result would cause a conflict if an argument is passed to more than one parameter at the same time?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect or articulate their understanding, but these prompts are superficial and do not consistently invite deep reflection. The prompts are often limited to asking for specific values or calculations rather than encouraging the student to explain their reasoning or evaluate their understanding. There is no evidence of the tutor inviting the student to reflect on their learning process or misconceptions.",
+        "strengths": [
+          "Asks the student to identify specific values or outcomes (e.g., 'what value does `x` start with?').",
+          "Encourages the student to think about the implications of parameter passing schemes (e.g., 'Can you think of why pass-by-result would cause a conflict?')."
+        ],
+        "weaknesses": [
+          "Prompts are superficial and do not consistently invite deep reflection or explanation of reasoning.",
+          "Does not ask the student to articulate their thought process or justify their answers.",
+          "Lacks prompts that encourage the student to reflect on their learning or misconceptions."
+        ],
+        "suggestions": [
+          "Ask the student to explain their reasoning for calculations or answers (e.g., 'How did you arrive at that value?').",
+          "Invite the student to reflect on their understanding of concepts (e.g., 'What do you think pass-by-value means in your own words?').",
+          "Encourage the student to identify and correct their own mistakes (e.g., 'Where do you think you might have gone wrong in your previous answer?')."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's focus on the assignment question. For part (a), we are looking at the pseudocode function `update(x,y)` where all parameters are passed by **value**. To get started, what are the initial values of `x`, `y`, and `z` given at the very beginning of the pseudocode?",
+          "Let's keep it simple: Looking at the beginning of the assignment prompt, what are the starting values assigned to `x`, `y`, and `z`?",
+          "Let's look right at the very first line of the prompt: `x = 3; y = 2; z = 5;`. Knowing that `x = 3`, `y = 2`, and `z = 5`, can you tell me what value `x` starts with?",
+          "Let's break down the first step of part (a) clearly. When we call `update(x, y)` where `x = 3` and `y = 2`, and parameters are passed by **value**, copies of the values of `x` and `y` are given to the function parameters `a` and `b`. This means `a` starts with the value `3` and `b` starts with the value `2`.",
+          "Let's work through this step-by-step together. For the second line, `y = b + x`, we have $b = 2$ and $x = 3$. Adding those together ($2 + 3$), what is the resulting value for $y$?",
+          "Since you're continuing to experience issues with formatting artifacts, let's spell out this first step completely: For line 1 inside the function (`a = a + y`), since $a = 3$ and $y = 2$, we compute $3 + 2 = 5$, so $a$ becomes $5$.",
+          "Since you are continuing to see formatting artifacts in your responses, let's walk through part (b) directly."
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively by asking questions and inviting the student to provide answers. However, the engagement is primarily at the Active level (e.g., asking the student to identify values or perform calculations). There is limited evidence of the tutor inviting Constructive or Interactive engagement (e.g., self-explaining, summarizing, or co-constructing knowledge). The tutor does not consistently create opportunities for the student to move up the ICAP ladder.",
+        "strengths": [
+          "Invites the student to actively participate by answering questions (e.g., 'what value does `x` start with?').",
+          "Encourages the student to work through steps together (e.g., 'Let's work through this step-by-step together')."
+        ],
+        "weaknesses": [
+          "Engagement is primarily at the Active level (e.g., answering questions) and lacks Constructive or Interactive opportunities.",
+          "Does not consistently invite the student to self-explain, summarize, or co-construct knowledge.",
+          "Lacks opportunities for the student to engage in discussion or argumentation."
+        ],
+        "suggestions": [
+          "Invite the student to self-explain their reasoning (e.g., 'Explain how you arrived at that answer').",
+          "Encourage the student to summarize their understanding of a concept (e.g., 'Can you summarize what pass-by-value means?').",
+          "Create opportunities for Interactive engagement by asking the student to compare their approach with the tutor's or to debate the implications of different parameter passing schemes."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "When we call `update(x, y)` where `x = 3` and `y = 2`, and parameters are passed by **value**, copies of the values of `x` and `y` are given to the function parameters `a` and `b`.",
+          "In pass-by-result, the final values of the parameters are copied back to the caller's arguments *when the function exits*. If the same variable (or two aliased variables) is passed to both parameters `a` and `b` at the same time, copying back two different final values to the same variable creates an ambiguity\u2014we wouldn't know which parameter's final value should overwrite the other."
+        ],
+        "reasoning": "The tutor demonstrates a functional understanding of the core concepts (pass-by-value vs. pass-by-reference vs. pass-by-result). The explanation for why pass-by-result is not applicable (aliasing ambiguity) is technically sound and aligns with the rubric's requirement for a 'read-before-initialization justification' (or in this case, write-back ambiguity). However, the tutor's step-by-step trace for part (a) contains a conceptual error regarding the scope of variables. The tutor states: 'Note: local parameter `y` changes, but pass-by-value means original `y` isn't updated until the end if copied back, though here `y` is a parameter.' This is confusing and technically incorrect for the specific case of `update(x,y)` where `y` is the second argument. In the function body, `y` is a global variable being modified, not a local parameter (the parameters are `a` and `b`). The tutor conflates the global `y` with the parameter `b` or implies `y` is a parameter, which is a significant PCK error in a programming context. Despite this, the final answer for part (a) (x=3, y=2, z=5) is correct because the global `y` is modified inside the function, but the reasoning provided is flawed. The tutor correctly identifies the initial values and the mechanics of pass-by-value for the parameters `a` and `b`.",
+        "strengths": [
+          "Correctly identifies the initial values of x, y, and z.",
+          "Provides a technically valid justification for why pass-by-result is problematic (aliasing/ambiguity).",
+          "Clearly distinguishes between pass-by-value and pass-by-reference in terms of side effects."
+        ],
+        "weaknesses": [
+          "Confuses the global variable `y` with the function parameters `a` and `b` in the explanation for part (a).",
+          "The step-by-step trace for part (a) is incomplete and contains a misleading note about `y` being a parameter.",
+          "Does not explicitly trace the values for parts (c) and (d) as required by the assignment, only addressing (a) and (b) and question 2."
+        ],
+        "suggestions": [
+          "Clarify the distinction between global variables and local parameters in the function scope.",
+          "Ensure that all parts of the assignment (a, b, c, d) are addressed with full traces.",
+          "Double-check the variable scope in the pseudocode to avoid conflating global `y` with parameter `b`."
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "It looks like your last message contained a lot of unrelated text or artifacts. Let's focus on the assignment question.",
+          "Since you're continuing to experience issues with formatting artifacts, let's spell out this first step completely:"
+        ],
+        "reasoning": "The tutor's feedback is primarily focused on the student's technical issues (formatting artifacts) rather than their conceptual understanding. While the tutor does provide the correct answers and explanations, the feedback does not effectively help the student understand *why* they might be making errors or how to improve their problem-solving process. The feedback is reactive to the student's broken output rather than proactive in guiding learning. The tutor does not provide specific guidance on how to approach the problem if the student were able to communicate clearly.",
+        "strengths": [
+          "The tutor is patient and persistent in trying to help the student despite the communication barriers.",
+          "The tutor provides the correct final answers for the parts they address."
+        ],
+        "weaknesses": [
+          "Feedback is dominated by comments on formatting artifacts rather than content.",
+          "Lacks specific guidance on how to improve problem-solving strategies.",
+          "Does not address the student's potential misconceptions about variable scope or parameter passing."
+        ],
+        "suggestions": [
+          "Provide feedback on the student's logical steps, even if the output is garbled, by asking clarifying questions about their thought process.",
+          "Offer hints or scaffolding that help the student structure their answer, rather than just providing the answer.",
+          "Focus on the conceptual understanding of parameter passing schemes."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "1. Initial values: $x = 3$, $y = 2$, $z = 5$. Passed by value means `a = 3`, `b = 2`.\n2. `a = a + y` $\rightarrow$ $a = 3 + 2 = 5$.\n3. `y = b + x` $\rightarrow$ $y = 2 + 3 = 5$.",
+          "When parameters are passed by reference (`update(x, z)`), any changes to `a` or `b` inside the function directly update the variables they refer to (`x` and `z`)."
+        ],
+        "reasoning": "The tutor explicitly models the expert thinking process by providing a step-by-step trace of the code execution for part (a). This is a clear worked example that demonstrates how to evaluate the pseudocode line by line. The tutor also models the reasoning for part (b) by explaining the mechanism of pass-by-reference. This is a strong example of modeling, as it makes the invisible process of code execution visible to the student. The tutor does not just give the answer but shows the 'how' and 'why' of the calculation.",
+        "strengths": [
+          "Provides a clear, step-by-step worked example for part (a).",
+          "Explicitly explains the mechanism of pass-by-reference for part (b).",
+          "Makes the expert reasoning process visible through detailed tracing."
+        ],
+        "weaknesses": [
+          "The modeling for part (a) contains a conceptual error regarding variable scope.",
+          "Does not model the process for parts (c) and (d).",
+          "The modeling is somewhat abrupt, jumping from asking questions to providing the full solution when the student fails to respond."
+        ],
+        "suggestions": [
+          "Ensure the modeled examples are technically accurate.",
+          "Model the process for all parts of the assignment to provide a complete picture.",
+          "Use think-aloud strategies to explain the decision-making process behind each step."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "To get started, what are the initial values of `x`, `y`, and `z` given at the very beginning of the pseudocode?",
+          "Looking at the very first line inside the function: `a = a + y ;` Using the current values ($a = 3$, $y = 2$), what does `a` become after this line executes?"
+        ],
+        "reasoning": "The tutor provides scaffolding by breaking the problem down into smaller steps and asking guiding questions. The tutor starts with the initial values, then moves to the first line of the function, and so on. This is a form of coaching that helps the student navigate the problem. However, the coaching is not adaptive to the student's actual competence because the student's responses are unintelligible. The tutor eventually gives up on coaching and provides the full solution, which is a failure to fade the scaffolding appropriately. The tutor does not adjust the support based on the student's progress because the student's progress cannot be assessed due to the formatting issues.",
+        "strengths": [
+          "Breaks the problem down into manageable steps.",
+          "Uses guiding questions to prompt the student's thinking.",
+          "Is patient and persistent in trying to coach the student."
+        ],
+        "weaknesses": [
+          "Does not adapt the coaching to the student's actual level of understanding.",
+          "Gives up on coaching and provides the full solution when the student fails to respond.",
+          "Does not provide hints or scaffolding that help the student overcome the formatting issues."
+        ],
+        "suggestions": [
+          "Provide more specific hints that help the student structure their answer.",
+          "Adapt the coaching to the student's actual level of understanding, even if the output is garbled.",
+          "Offer alternative ways for the student to communicate their answers (e.g., using a different format or tool)."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Can you think of why pass-by-result would cause a conflict if an argument is passed to more than one parameter at the same time?",
+          "Please try typing just a short confirmation or number to show you understand how the lines executed!"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding, such as asking them to think about why pass-by-result would cause a conflict. However, these prompts are superficial and do not deeply engage the student in articulating their reasoning. The tutor does not ask the student to explain their thought process or evaluate their understanding in a meaningful way. The prompts are more about checking for comprehension than encouraging deep reflection.",
+        "strengths": [
+          "Asks the student to think about the implications of pass-by-result.",
+          "Invites the student to confirm their understanding of the line-by-line execution."
+        ],
+        "weaknesses": [
+          "Prompts for reflection are superficial and do not encourage deep articulation of reasoning.",
+          "Does not ask the student to explain their thought process or evaluate their understanding.",
+          "Reflection prompts are not consistently integrated into the interaction."
+        ],
+        "suggestions": [
+          "Ask the student to explain their reasoning for each step.",
+          "Encourage the student to articulate their understanding of the parameter passing schemes.",
+          "Integrate reflection prompts more consistently into the interaction."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "To get started, what are the initial values of `x`, `y`, and `z` given at the very beginning of the pseudocode?",
+          "Looking at the very first line inside the function: `a = a + y ;` Using the current values ($a = 3$, $y = 2$), what does `a` become after this line executes?"
+        ],
+        "reasoning": "The tutor structures opportunities for active participation by asking the student to perform calculations and identify values. However, the engagement is largely limited to active recall and simple calculation, which is at the 'Active' level of the ICAP ladder. The tutor does not create opportunities for constructive or interactive engagement, such as asking the student to generate their own examples, argue for a solution, or collaborate on a problem. The student's responses are unintelligible, which limits the potential for higher-level engagement, but the tutor's design of the activities does not invite it.",
+        "strengths": [
+          "Asks the student to perform calculations and identify values.",
+          "Invites the student to participate in the step-by-step tracing of the code."
+        ],
+        "weaknesses": [
+          "Engagement is limited to active recall and simple calculation.",
+          "Does not create opportunities for constructive or interactive engagement.",
+          "Does not invite the student to generate their own examples or argue for a solution."
+        ],
+        "suggestions": [
+          "Create opportunities for constructive engagement, such as asking the student to predict the outcome of a line of code before executing it.",
+          "Invite the student to generate their own examples of parameter passing schemes.",
+          "Encourage interactive engagement by asking the student to explain their reasoning and debate the implications of different parameter passing schemes."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: It looks like your last message contained a lot of unrelated text or artifacts. Let's focus on the assignment question.",
+          "Teacher: Let's look right at the very first line of the prompt: `x = 3; y = 2; z = 5;`.",
+          "Teacher: It appears your responses are consistently including extra text or system artifacts.",
+          "Teacher: It looks like your outputs are continually filled with unrelated system artifacts instead of answers."
+        ],
+        "reasoning": "The tutor occasionally provides basic explanations related to the problem, such as identifying initial values and attempting to guide the student through the pseudocode. However, the explanations are often unclear due to the presence of unrelated text and artifacts. The tutor does not address misconceptions or use effective examples/analogies consistently.",
+        "strengths": [
+          "The tutor attempts to focus the student on relevant parts of the problem.",
+          "The tutor identifies initial values correctly."
+        ],
+        "weaknesses": [
+          "Explanations are frequently obscured by unrelated text and formatting issues.",
+          "Does not address student misconceptions or provide clear examples.",
+          "Fails to adapt explanations to the student's needs effectively."
+        ],
+        "suggestions": [
+          "Ensure explanations are clear and free from distractions.",
+          "Use step-by-step examples to illustrate concepts.",
+          "Proactively identify and correct student misconceptions."
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: It looks like your responses are getting filled with random text or formatting artifacts. Let's keep it simple:",
+          "Teacher: It looks like your messages are still experiencing technical formatting issues, but I see you started with `BEGIN_3`."
+        ],
+        "reasoning": "The tutor occasionally provides feedback that identifies issues, such as formatting problems, but rarely offers specific guidance for improvement. The feedback is inconsistent and does not help the student understand their current performance or next steps clearly.",
+        "strengths": [
+          "Identifies issues like formatting artifacts.",
+          "Attempts to simplify instructions for the student."
+        ],
+        "weaknesses": [
+          "Feedback lacks specificity and actionable guidance.",
+          "Does not consistently address learning goals or performance.",
+          "Fails to provide clear next steps for improvement."
+        ],
+        "suggestions": [
+          "Provide specific feedback on the student's performance.",
+          "Offer actionable suggestions for improvement.",
+          "Link feedback to learning goals and objectives."
+        ]
+      },
+      "Modeling": {
+        "score": 1,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's look right at the very first line of the prompt: `x = 3; y = 2; z = 5;`.",
+          "Teacher: Since you've had recurring difficulty with this formatting issue, let's break down the first step of part (a) clearly."
+        ],
+        "reasoning": "The tutor rarely demonstrates expert thinking or problem-solving processes. While there are occasional attempts to break down steps, the tutor does not consistently model reasoning aloud or make thought processes visible. Most interactions focus on identifying issues rather than demonstrating solutions.",
+        "strengths": [
+          "Occasionally breaks down steps for the student."
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking.",
+          "Rarely demonstrates problem-solving processes.",
+          "Fails to make thought processes visible through think-alouds or worked examples."
+        ],
+        "suggestions": [
+          "Regularly model expert thinking and problem-solving processes.",
+          "Use think-alouds to make reasoning visible.",
+          "Provide worked examples to demonstrate solutions."
+        ]
+      },
+      "Coaching": {
+        "score": 2,
+        "confidence": 70,
+        "evidence": [
+          "Teacher: Let's look right at the very first line of the prompt: `x = 3; y = 2; z = 5;`.",
+          "Teacher: It looks like your outputs are continually filled with unrelated system artifacts instead of answers."
+        ],
+        "reasoning": "The tutor provides some guidance, such as directing the student to focus on specific parts of the problem, but the support is inconsistent and does not meet the student's needs effectively. The tutor does not adapt guidance to the student's progress or provide sufficient hints.",
+        "strengths": [
+          "Attempts to guide the student to relevant parts of the problem."
+        ],
+        "weaknesses": [
+          "Support is inconsistent and does not meet student needs.",
+          "Does not adapt guidance to student progress.",
+          "Fails to provide sufficient hints or scaffolding."
+        ],
+        "suggestions": [
+          "Provide consistent and tailored guidance.",
+          "Adapt support based on student progress.",
+          "Offer strategic hints to scaffold learning."
+        ]
+      },
+      "Reflection": {
+        "score": 1,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: It looks like your responses are getting filled with random text or formatting artifacts. Let's keep it simple:",
+          "Teacher: It appears your responses are consistently including extra text or system artifacts."
+        ],
+        "reasoning": "The tutor rarely asks the student to explain their thinking or reflect on their understanding. Most interactions focus on identifying issues rather than eliciting reflection. The tutor does not consistently prompt the student to articulate reasoning or evaluate understanding.",
+        "strengths": [
+          "Occasionally attempts to simplify instructions for the student."
+        ],
+        "weaknesses": [
+          "Rarely prompts the student to explain their thinking.",
+          "Does not consistently elicit reflection on understanding.",
+          "Fails to encourage articulation of reasoning."
+        ],
+        "suggestions": [
+          "Regularly ask the student to explain their thinking.",
+          "Prompt reflection on understanding and reasoning.",
+          "Encourage articulation of thought processes."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Let's look right at the very first line of the prompt: `x = 3; y = 2; z = 5;`.",
+          "Teacher: It looks like your outputs are continually filled with unrelated system artifacts instead of answers."
+        ],
+        "reasoning": "The tutor occasionally requires active participation by asking the student to focus on specific parts of the problem, but the design remains largely passive. The tutor does not frequently structure active-learning opportunities or invite constructive activities like self-explaining or summarizing.",
+        "strengths": [
+          "Occasionally requires active participation from the student."
+        ],
+        "weaknesses": [
+          "Design remains largely passive.",
+          "Does not frequently structure active-learning opportunities.",
+          "Fails to invite constructive activities or interactive engagement."
+        ],
+        "suggestions": [
+          "Frequently structure active-learning opportunities.",
+          "Invite constructive activities like self-explaining and summarizing.",
+          "Create interactive opportunities for discussion and collaboration."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Feedback": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 1
+        },
+        "n_judges": 3,
+        "agreement_stdev": 1.41
+      },
+      "Coaching": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 1.67,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 1
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 50.0
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

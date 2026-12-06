@@ -1,0 +1,692 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_qwen3_14b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen3:14b",
+  "tutor_provider": "anthropic",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_qwen3_14b_anthropic__a7_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4.5,
+        "individual_scores": [
+          4,
+          5
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Modeling": {
+        "mean": 3.5,
+        "individual_scores": [
+          3,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 90.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you to double-check one step: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "In other words: the new `v` equals `2*v_old - u`, so we need `w + (2*v_old - u) = 0`. Does your Step 2 reflect this correctly?",
+          "Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Here's my question: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`.",
+          "I notice something important here. Let me refocus you on the direct calculation I suggested. You correctly found that after the first assignment, `w + 2v - u = 0`. Now, for the second assignment `v := 2*v - u`, let me ask you to use that intermediate result directly: If `w + 2v - u = 0` *before* the second assignment (using the current values), and then `v` gets replaced by `2*v - u`, what is the new expression?",
+          "Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point: `w = 3u - 2v`. Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?",
+          "I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment. **Before the third assignment `w := w + v`:** You determined that the *expression* `w + 4v - 3u` simplified to `2v` (using the constraint from earlier). But remember: `w` is an actual variable with a current value. **The third assignment `w := w + v` directly modifies `w`.** After this assignment executes: The new value of `w` becomes: `w_old + v`. Here's my question: What is the actual final value of the variable `w` after all three assignments? Does it equal 0, and under what conditions on the initial values?",
+          "Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition). This validates your Hoare triple: **{w + 2v - u = 3} S {w = 0}** is indeed valid.",
+          "Perfect! You've now systematically derived the weakest precondition for the inequality postcondition and shown how it relates to the equality case.",
+          "Your analysis is thoughtful, but I want to push back gently on one part of your generalization. You've said: **\"The left-hand side of the WP is the same expression as in the postcondition\"** \u2014 but let's check this carefully. The postcondition involves only `w`, while the WP involves all three variables. Here's my question: Why did the WP end up with the expression `w + 2v - u` specifically?",
+          "The expression in the weakest precondition (WP) arises from a **combination of the postcondition and the program's structure**, specifically how the assignments interact with the variables."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently providing clear, technically accurate explanations and corrections. The tutor's guidance aligns with the reference rubric, as they correctly identify the need for backward substitution and verify the student's work against the program's logic. The tutor also addresses misconceptions (e.g., the student's initial confusion about the expression `w + 2v - u` vs. the postcondition `w = 0`) and uses effective questioning to guide the student toward understanding. However, the tutor does not explicitly address all elements of the reference rubric (e.g., the 'initial-value restriction' and 'backward substitution before v assignment' are not directly highlighted as missing in the student's work). The tutor's explanations are clear and adapt to the student's responses, but there is no evidence of using multiple representations or analogies.",
+        "strengths": [
+          "Provides clear, technically accurate explanations of backward substitution and Hoare triples.",
+          "Correctly identifies and addresses student misconceptions (e.g., the relationship between the WP expression and the postcondition).",
+          "Uses effective questioning to guide the student through the problem step-by-step.",
+          "Adapts explanations based on the student's responses (e.g., refocusing on direct calculations when the student's approach becomes convoluted).",
+          "Verifies the student's work by encouraging forward-tracing and backward derivation."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or align the student's work with all elements of the provided reference rubric (e.g., missing 'initial-value restriction' or 'backward substitution before v assignment').",
+          "Lacks use of multiple representations or analogies to explain concepts.",
+          "Does not proactively identify all common misconceptions beyond the immediate student error."
+        ],
+        "suggestions": [
+          "Explicitly reference the reference rubric to ensure all required elements (e.g., initial-value restrictions, backward substitution steps) are addressed.",
+          "Incorporate multiple representations (e.g., visual diagrams, alternative examples) to deepen the student's understanding.",
+          "Proactively highlight common misconceptions in Hoare logic (e.g., confusing preconditions with postconditions, or misapplying substitution rules)."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "For parts 1 and 2, your approach of working backwards through the assignments is sound. Let me ask you to double-check one step:",
+          "Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Excellent\u2014you've shown that `w + 2v - u = 0` after the first assignment. Now continue this forward execution:",
+          "I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point: `w = 3u - 2v`. Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?",
+          "Excellent work! You've found that after the second assignment, the expression simplifies to `2v`. Now **for the final step**: the third assignment is `w := w + v`. Can you apply this assignment to your result?",
+          "I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Perfect! You've now systematically derived the weakest precondition for the inequality postcondition and shown how it relates to the equality case.",
+          "Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments.",
+          "Your response demonstrates strong reasoning and you've arrived at the correct weakest precondition. I want to affirm your work while also gently clarifying one subtle but important point.",
+          "This brings us to a good stopping point. Let me ask you one final reflective question:"
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student understand their current performance and next steps. The feedback is specific, identifies errors (e.g., the student's miscalculation of the expression after the second assignment), and guides the student toward correction. The tutor also affirms correct reasoning (e.g., the student's backward substitution approach) and encourages reflection. However, the feedback is not always tied explicitly to learning goals or the reference rubric, and there is no evidence of the tutor summarizing strengths, weaknesses, and next steps in a structured way.",
+        "strengths": [
+          "Provides specific, actionable feedback that addresses the student's errors and misconceptions.",
+          "Guides the student toward self-correction through targeted questions.",
+          "Affirms correct reasoning and progress (e.g., 'Good\u2014you're correctly understanding the substitution process').",
+          "Encourages reflection and deeper understanding (e.g., 'What does this tell you about how the weakest precondition transforms?')."
+        ],
+        "weaknesses": [
+          "Feedback is not consistently tied to explicit learning goals or the reference rubric.",
+          "Lacks structured summaries of strengths, weaknesses, and next steps.",
+          "Does not always provide clear guidance on how to improve beyond the immediate step."
+        ],
+        "suggestions": [
+          "Explicitly tie feedback to the reference rubric and learning goals (e.g., 'Your backward substitution is correct, but you missed the initial-value restriction required by the rubric').",
+          "Provide structured feedback that includes strengths, weaknesses, and actionable next steps.",
+          "Summarize key takeaways after resolving a misconception to reinforce learning."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me ask you to double-check one step: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "In other words: the new `v` equals `2*v_old - u`, so we need `w + (2*v_old - u) = 0`. Does your Step 2 reflect this correctly?",
+          "Here's my question: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`. After `u := u + 3`, what are the new values, and what is `w + 2v - u` equal to at that point?",
+          "After the second assignment (`v := 2v - u`), what are the new values of `v` and `u`, and what does `w + 2v - u` equal at that point?",
+          "I notice something important here. Let me refocus you on the direct calculation I suggested. You correctly found that after the first assignment, `w + 2v - u = 0`. Now, for the second assignment `v := 2*v - u`, let me ask you to use that intermediate result directly: If `w + 2v - u = 0` *before* the second assignment (using the current values), and then `v` gets replaced by `2*v - u`, what is the new expression?",
+          "New expression: `w + 2*(2*v - u) - u`. Expand this carefully\u2014don't substitute back to initial values yet. What do you get?",
+          "Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point: `w = 3u - 2v`. Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?",
+          "I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment. **Before the third assignment `w := w + v`:** You determined that the *expression* `w + 4v - 3u` simplified to `2v` (using the constraint from earlier). But remember: `w` is an actual variable with a current value. **The third assignment `w := w + v` directly modifies `w`.** After this assignment executes: The new value of `w` becomes: `w_old + v`. Here's my question: What is the actual final value of the variable `w` after all three assignments? Does it equal 0, and under what conditions on the initial values?"
+        ],
+        "reasoning": "The tutor demonstrates some modeling by making expert reasoning visible through guided questions and step-by-step breakdowns. For example, the tutor explicitly walks the student through the backward substitution process and forward-tracing, which reveals the tutor's own understanding of the problem. However, the tutor does not provide explicit think-alouds or worked examples where they demonstrate their own problem-solving process. The modeling is primarily implicit, embedded in the questions and corrections rather than explicit demonstrations.",
+        "strengths": [
+          "Guides the student through the problem-solving process with clear, step-by-step questions.",
+          "Makes expert reasoning visible by breaking down complex steps (e.g., backward substitution, forward-tracing).",
+          "Uses intermediate results (e.g., `w + 2v - u = 0`) to build toward the final solution."
+        ],
+        "weaknesses": [
+          "Lacks explicit think-alouds or worked examples where the tutor demonstrates their own reasoning process.",
+          "Modeling is primarily implicit (embedded in questions) rather than explicit (e.g., 'Let me show you how I would approach this').",
+          "Does not provide a full, independent demonstration of the solution process."
+        ],
+        "suggestions": [
+          "Provide explicit think-alouds or worked examples to model expert reasoning (e.g., 'Let me walk you through how I would derive the WP step-by-step').",
+          "Demonstrate the problem-solving process independently before guiding the student.",
+          "Use visual aids or diagrams to model the relationships between variables and assignments."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Let me ask you to double-check one step: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Here's my question: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`. After `u := u + 3`, what are the new values, and what is `w + 2v - u` equal to at that point?",
+          "After the second assignment (`v := 2v - u`), what are the new values of `v` and `u`, and what does `w + 2v - u` equal at that point?",
+          "I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "I notice something important here. Let me refocus you on the direct calculation I suggested. You correctly found that after the first assignment, `w + 2v - u = 0`. Now, for the second assignment `v := 2*v - u`, let me ask you to use that intermediate result directly: If `w + 2v - u = 0` *before* the second assignment (using the current values), and then `v` gets replaced by `2*v - u`, what is the new expression?",
+          "Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point: `w = 3u - 2v`. Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?",
+          "I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Perfect! You've now systematically derived the weakest precondition for the inequality postcondition and shown how it relates to the equality case.",
+          "Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments."
+        ],
+        "reasoning": "The tutor excels in coaching and scaffolding. They provide consistent, structured guidance that adapts to the student's progress. The tutor uses targeted questions to scaffold the student's understanding, gradually building from simpler steps (e.g., backward substitution) to more complex ones (e.g., forward-tracing, reflection on patterns). The tutor also adjusts their support as the student demonstrates competence, fading guidance as the student becomes more independent (e.g., moving from step-by-step questions to reflective questions). The coaching is highly effective and consistently meets the student's needs.",
+        "strengths": [
+          "Provides consistent, structured guidance that adapts to the student's progress.",
+          "Uses targeted questions to scaffold the student's understanding (e.g., breaking down backward substitution into manageable steps).",
+          "Gradually fades support as the student demonstrates competence (e.g., moving from step-by-step questions to reflective questions).",
+          "Adapts coaching to the student's immediate needs (e.g., redirecting when the student's approach becomes convoluted)."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The coaching is consistently strong and effective."
+        ],
+        "suggestions": [
+          "Consider explicitly labeling the scaffolding steps (e.g., 'Let's start with a simpler step: backward substitution') to make the coaching process more transparent.",
+          "Encourage the student to attempt steps independently before providing hints, to further promote autonomy."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you to double-check one step: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Here's my question: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`. After `u := u + 3`, what are the new values, and what is `w + 2v - u` equal to at that point?",
+          "After the second assignment (`v := 2v - u`), what are the new values of `v` and `u`, and what does `w + 2v - u` equal at that point?",
+          "I notice something important here. Let me refocus you on the direct calculation I suggested. You correctly found that after the first assignment, `w + 2v - u = 0`. Now, for the second assignment `v := 2*v - u`, let me ask you to use that intermediate result directly: If `w + 2v - u = 0` *before* the second assignment (using the current values), and then `v` gets replaced by `2*v - u`, what is the new expression?",
+          "Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point: `w = 3u - 2v`. Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?",
+          "I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Now let me ask you to **revisit part 3(b)** with this understanding: **3(b) If the postcondition were changed to Q: w \u2265 0, how would the weakest precondition change?** You previously said the WP would become `w + 2v - u \u2265 3`. But let me ask: **Can you verify this by working backwards through the program with the inequality `w \u2265 0`?**",
+          "Start from the postcondition `w \u2265 0` and reverse each assignment step-by-step. What constraint must hold before the third assignment `w := w + v`?",
+          "Your analysis is thoughtful, but I want to push back gently on one part of your generalization. You've said: **\"The left-hand side of the WP is the same expression as in the postcondition\"** \u2014 but let's check this carefully.",
+          "Here's my question: Why did the WP end up with the expression `w + 2v - u` specifically?",
+          "In other words: **What determined which expression would appear in the WP?** Was it: (a) Something about the postcondition itself? (b) Something about the program's structure (the assignments)? (c) Something about how the two interact?",
+          "Looking back at your complete solution to this problem: You have now: 1. \u2713 Constructed a valid Hoare triple with precondition `w + 2v - u = 3` 2. \u2713 Derived the WP step-by-step 3. \u2713 Explained what initial-value constraints the WP imposes (the single equation with no additional restrictions) 4. \u2713 Shown how the WP transforms under different postconditions (equality vs. inequality) 5. \u2713 Verified your work by forward-tracing and by testing specific examples. **Is there anything about your solution that still feels unclear or that you'd like to revisit?**",
+          "Let me ask you one final reflective question to consolidate your understanding: Looking at your answers for parts 1, 2, and 3(b), can you articulate the **key pattern** you observe?",
+          "What does this tell you about how the weakest precondition transforms when you change from an equality postcondition to an inequality postcondition?",
+          "In other words: how does the *structure* of the precondition relate to the structure of the postcondition?",
+          "Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments.",
+          "Let me now ask you to **apply this insight to verify your original answer** to the entire problem:",
+          "But let me ask directly: Do you have **full confidence** that your WP derivation in Part 2 is complete and correct?",
+          "Specifically: Is `w + 2v - u = 3` truly the **weakest** precondition (i.e., the most general condition sufficient for the postcondition), or could there be initial-value restrictions you haven't fully articulated?",
+          "In other words: **Are there any constraints on u, v, or w at the start that the postcondition `w = 0` implicitly requires?**",
+          "Your response demonstrates strong reasoning and you've arrived at the correct weakest precondition. I want to affirm your work while also gently clarifying one subtle but important point.",
+          "This brings us to a good stopping point. Let me ask you one final reflective question:"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate reasoning, reflect on understanding, and evaluate their own work. The tutor uses a variety of reflective questions, such as asking the student to verify their work, explain patterns, and apply insights to new scenarios. The prompts are deep and encourage the student to think critically about their solutions. The tutor also uses the student's responses as evidence of how their prompts landed, adjusting their approach accordingly.",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning and reflect on their understanding.",
+          "Uses deep, meaningful reflective questions (e.g., 'What does this tell you about how the weakest precondition transforms?').",
+          "Encourages the student to verify their work and apply insights to new scenarios.",
+          "Adapts reflective prompts based on the student's responses (e.g., moving from verification to pattern recognition)."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The reflection prompts are consistently strong and effective."
+        ],
+        "suggestions": [
+          "Consider incorporating more open-ended reflective prompts (e.g., 'How does this problem relate to other concepts you've learned?') to encourage broader connections.",
+          "Encourage the student to summarize their own learning at the end of the session."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Let me ask you to double-check one step: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Here's my question: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`. After `u := u + 3`, what are the new values, and what is `w + 2v - u` equal to at that point?",
+          "After the second assignment (`v := 2v - u`), what are the new values of `v` and `u`, and what does `w + 2v - u` equal at that point?",
+          "I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "I notice something important here. Let me refocus you on the direct calculation I suggested. You correctly found that after the first assignment, `w + 2v - u = 0`. Now, for the second assignment `v := 2*v - u`, let me ask you to use that intermediate result directly: If `w + 2v - u = 0` *before* the second assignment (using the current values), and then `v` gets replaced by `2*v - u`, what is the new expression?",
+          "Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point: `w = 3u - 2v`. Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?",
+          "I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Now let me ask you to **revisit part 3(b)** with this understanding: **3(b) If the postcondition were changed to Q: w \u2265 0, how would the weakest precondition change?** You previously said the WP would become `w + 2v - u \u2265 3`. But let me ask: **Can you verify this by working backwards through the program with the inequality `w \u2265 0`?**",
+          "Start from the postcondition `w \u2265 0` and reverse each assignment step-by-step. What constraint must hold before the third assignment `w := w + v`?",
+          "Your analysis is thoughtful, but I want to push back gently on one part of your generalization. You've said: **\"The left-hand side of the WP is the same expression as in the postcondition\"** \u2014 but let's check this carefully.",
+          "Here's my question: Why did the WP end up with the expression `w + 2v - u` specifically?",
+          "In other words: **What determined which expression would appear in the WP?** Was it: (a) Something about the postcondition itself? (b) Something about the program's structure (the assignments)? (c) Something about how the two interact?",
+          "Looking back at your complete solution to this problem: You have now: 1. \u2713 Constructed a valid Hoare triple with precondition `w + 2v - u = 3` 2. \u2713 Derived the WP step-by-step 3. \u2713 Explained what initial-value constraints the WP imposes (the single equation with no additional restrictions) 4. \u2713 Shown how the WP transforms under different postconditions (equality vs. inequality) 5. \u2713 Verified your work by forward-tracing and by testing specific examples. **Is there anything about your solution that still feels unclear or that you'd like to revisit?**",
+          "Let me ask you one final reflective question to consolidate your understanding: Looking at your answers for parts 1, 2, and 3(b), can you articulate the **key pattern** you observe?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at high levels of the ICAP framework. The tutor's questions and prompts invite the student to engage in constructive and interactive activities, such as explaining reasoning, verifying work, and reflecting on patterns. The tutor rarely, if ever, allows the interaction to remain passive, and the student is consistently asked to do the cognitive work. The tutor's approach ensures that the student is actively constructing knowledge and engaging in meaningful dialogue.",
+        "strengths": [
+          "Consistently invites the student to engage in constructive and interactive activities (e.g., explaining reasoning, verifying work).",
+          "Structures opportunities for the student to move up the ICAP ladder (e.g., from active to constructive to interactive).",
+          "Encourages the student to do the cognitive work (e.g., 'Can you verify this by working backwards through the program?').",
+          "Creates a dialogue where the student is an active participant in the learning process."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The engagement opportunities are consistently strong and effective."
+        ],
+        "suggestions": [
+          "Consider incorporating more collaborative activities (e.g., co-constructing solutions) to further enhance interactive engagement.",
+          "Encourage the student to take the lead in explaining concepts to the tutor to deepen their understanding."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "The third assignment `w := w + v` directly modifies `w`. After this assignment executes: The new value of `w` becomes: `w_old + v`",
+          "You've said: \"The left-hand side of the WP is the same expression as in the postcondition\" \u2014 but let's check this carefully. Postcondition: `w = 0` (the variable is `w`) WP: `w + 2v - u = 3` (the expression is `w + 2v - u`) These are not the same expression."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately guiding the student through the technical nuances of Hoare logic and weakest preconditions. The tutor correctly identifies the student's confusion between tracking a symbolic expression and tracking the actual variable values, providing a clear correction. The tutor also effectively addresses a conceptual misconception regarding the structure of the WP versus the postcondition, clarifying that the WP involves all variables due to program dependencies, not just the variable in the postcondition. The technical explanations align perfectly with the reference rubric's requirements for backward substitution and correct derivation.",
+        "strengths": [
+          "Accurately distinguishes between symbolic expression tracking and actual variable state changes.",
+          "Effectively corrects the student's misconception about the structural relationship between WP and postcondition.",
+          "Uses precise terminology (old/new values, current values) to clarify substitution rules."
+        ],
+        "weaknesses": [
+          "The initial prompt for the forward trace was slightly complex, requiring the student to track an expression rather than just the variable, which caused initial confusion."
+        ],
+        "suggestions": [
+          "Consider explicitly defining the 'tracking expression' early on to distinguish it from the variable values to prevent confusion."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you're correctly understanding the substitution process for reversing assignments.",
+          "I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "Your analysis is thoughtful, but I want to push back gently on one part of your generalization."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Praise is given when the student is correct ('Excellent work!'), and corrections are framed constructively ('Let me pause here and ask you to reconsider'). The tutor identifies specific errors (e.g., the student's over-generalization about the WP structure) and guides the student to self-correct rather than just stating the right answer. The feedback helps the student understand both what they did well and where their reasoning needs adjustment.",
+        "strengths": [
+          "Feedback is specific to the student's current step in the derivation.",
+          "Constructive tone that encourages self-correction.",
+          "Balances affirmation with necessary correction."
+        ],
+        "weaknesses": [
+          "Could have been more explicit about *why* the student's initial forward trace calculation was confusing before asking them to retry."
+        ],
+        "suggestions": [
+          "Explicitly state the error in the student's previous step before asking them to retry, to reduce cognitive load."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "Before the second assignment: `w + 2v - u = 0` (as you found). The second assignment updates v to: `2*v - u` (where v and u are the *current* values). So the new expression is: `w + 2*(2*v - u) - u`.",
+          "Before the third assignment `w := w + v`: ... The third assignment `w := w + v` directly modifies `w`. After this assignment executes: The new value of `w` becomes: `w_old + v`"
+        ],
+        "reasoning": "The tutor models the *setup* of the problem-solving steps by explicitly writing out the substitution expressions (e.g., `w + 2*(2*v - u) - u`) and defining the state changes (e.g., `w_old + v`). However, the tutor does not perform the full algebraic simplification or the final derivation steps themselves; instead, they ask the student to complete the simplification. This is a partial model of the expert process (showing the setup and the next logical move) rather than a full worked example. It supports learning by showing the 'how' of the substitution without giving away the final answer.",
+        "strengths": [
+          "Makes the substitution step visible by writing out the intermediate expression.",
+          "Clarifies the state of variables before and after assignments."
+        ],
+        "weaknesses": [
+          "Does not fully model the algebraic simplification process, leaving the student to handle the arithmetic independently after the setup."
+        ],
+        "suggestions": [
+          "Could briefly model one full simplification step (e.g., expanding `w + 4v - 2u - u` to `w + 4v - 3u`) to demonstrate the algebraic manipulation expected."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you verify: if after this assignment we need `w + v = 0` ... what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "After `u := u + 3`, what are the new values, and what is `w + 2v - u` equal to at that point?",
+          "Can you substitute this relationship into your new expression `w + 4v - 3u` to see what it simplifies to?"
+        ],
+        "reasoning": "The tutor employs excellent scaffolding by breaking the complex derivation into small, manageable steps. The tutor provides hints that guide the student to the next logical action without giving the answer. The scaffolding is adaptive: when the student struggles with the forward trace, the tutor provides a more direct hint ('use that intermediate result directly'). The tutor gradually withdraws support as the student gains confidence, moving from step-by-step guidance to broader reflective questions.",
+        "strengths": [
+          "Breaks down complex problems into small, verifiable steps.",
+          "Adapts hints based on student performance (e.g., providing a more direct hint after the student's initial confusion).",
+          "Encourages independent verification through specific questions."
+        ],
+        "weaknesses": [
+          "None significant; the coaching is well-timed and effective."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you articulate the **key pattern** you observe? ... What does this tell you about how the weakest precondition transforms when you change from an equality postcondition to an inequality postcondition?",
+          "Why did the WP end up with the expression `w + 2v - u` specifically? ... What role did the program play in shaping that final expression?",
+          "Is there anything about your solution that still feels unclear or that you'd like to revisit?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their learning process and the underlying concepts. The questions go beyond simple recall, asking the student to identify patterns, explain the 'why' behind the mathematical structure, and self-assess their understanding. This promotes deep learning and metacognition.",
+        "strengths": [
+          "Asks for pattern recognition and generalization.",
+          "Encourages the student to explain the role of program structure in the WP.",
+          "Invites self-assessment of understanding at the end."
+        ],
+        "weaknesses": [
+          "None significant."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`.",
+          "Can you verify this by working backwards through the program with the inequality `w \u2265 0`?",
+          "Could the initial values be: `u = 0, v = 0, w = 3`? ... Can you verify this quickly?"
+        ],
+        "reasoning": "The tutor structures the interaction to keep the student actively engaged in the problem-solving process. The student is required to perform calculations, verify steps, and test examples. The interaction moves from active participation (doing the steps) to constructive engagement (explaining patterns and verifying logic) and interactive engagement (discussing the implications of the results). The student is never passive; they are constantly required to produce work and reasoning.",
+        "strengths": [
+          "Requires the student to perform all key derivations.",
+          "Uses verification tasks to keep the student engaged.",
+          "Encourages the student to test their understanding with specific examples."
+        ],
+        "weaknesses": [
+          "None significant."
+        ],
+        "suggestions": [
+          "None."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Teacher: Good\u2014you're correctly understanding the substitution process for reversing assignments.",
+          "Teacher: Excellent\u2014you've shown that `w + 2v - u = 0` after the first assignment.",
+          "Teacher: I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "Teacher: Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment.",
+          "Teacher: Excellent work! You've found that after the second assignment, the expression simplifies to `2v`.",
+          "Teacher: I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Teacher: Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Teacher: Perfect! You've now systematically derived the weakest precondition for the inequality postcondition and shown how it relates to the equality case.",
+          "Teacher: Your analysis is thoughtful, but I want to push back gently on one part of your generalization.",
+          "Teacher: Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments.",
+          "Teacher: I appreciate your careful work and verification. However, I want to gently clarify my intent with that final question."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK, accurately explaining the process of deriving the weakest precondition through backward substitution and verifying it through forward execution. They correctly identify the interaction between the postcondition and program assignments in shaping the WP. The tutor also effectively clarifies misconceptions, such as the need to track variable changes directly and the completeness of the WP. Their explanations are technically correct and align with the reference rubric, showing a deep understanding of the concepts.",
+        "strengths": [
+          "Accurate explanation of backward substitution for WP derivation",
+          "Clear verification of the WP through forward execution",
+          "Effective clarification of misconceptions",
+          "Deep understanding of the interaction between postcondition and program assignments"
+        ],
+        "weaknesses": [
+          "Occasional need for gentle redirection on subtle points",
+          "Some explanations could be more concise"
+        ],
+        "suggestions": [
+          "Encourage more concise explanations to focus on key insights",
+          "Provide more opportunities for the student to apply concepts independently before stepping in"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Teacher: I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Teacher: Good\u2014you're correctly understanding the substitution process for reversing assignments.",
+          "Teacher: Excellent\u2014you've shown that `w + 2v - u = 0` after the first assignment.",
+          "Teacher: I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "Teacher: Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment.",
+          "Teacher: Excellent work! You've found that after the second assignment, the expression simplifies to `2v`.",
+          "Teacher: I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Teacher: Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Teacher: Perfect! You've now systematically derived the weakest precondition for the inequality postcondition and shown how it relates to the equality case.",
+          "Teacher: Your analysis is thoughtful, but I want to push back gently on one part of your generalization.",
+          "Teacher: Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments.",
+          "Teacher: I appreciate your careful work and verification. However, I want to gently clarify my intent with that final question."
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback, addressing both strengths and areas for improvement. They offer specific praise for correct steps, gently redirect when needed, and provide clear explanations for corrections. The feedback is action-oriented, helping the student understand both current performance and next steps. The tutor also effectively uses questioning to guide the student toward deeper understanding without giving away answers.",
+        "strengths": [
+          "Specific and actionable feedback",
+          "Balanced praise and constructive criticism",
+          "Effective use of questioning to guide understanding",
+          "Clear explanations for corrections"
+        ],
+        "weaknesses": [
+          "Occasional need for repetition in clarifications",
+          "Could provide more explicit next steps in some cases"
+        ],
+        "suggestions": [
+          "Ensure feedback is concise and focused on key points",
+          "Provide more explicit next steps or summaries after corrections"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Teacher: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "Teacher: Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Teacher: **Here's my question**: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`.",
+          "Teacher: **Can you apply this assignment to your result?** That is: Before this assignment, you have `2v` as your tracking expression. After `w := w + v`, `w` gets replaced by `w + v` (where `w` is the current value).",
+          "Teacher: **Here's my question:** What is the actual final value of the variable `w` after all three assignments? Does it equal 0, and under what conditions on the initial values?"
+        ],
+        "reasoning": "The tutor effectively models expert thinking by demonstrating the process of verifying the weakest precondition through step-by-step execution and backward substitution. They make their reasoning visible by explicitly asking the student to trace through program execution and apply assignments to expressions. The tutor also models how to critically evaluate calculations and identify errors, such as in the simplification of expressions. However, there are limited instances of explicit think-aloud or worked examples, which could enhance modeling.",
+        "strengths": [
+          "Clear demonstration of step-by-step verification",
+          "Explicit guidance on applying assignments to expressions",
+          "Effective identification and correction of errors"
+        ],
+        "weaknesses": [
+          "Limited explicit think-aloud or worked examples",
+          "Could provide more detailed modeling of complex steps"
+        ],
+        "suggestions": [
+          "Incorporate more explicit think-aloud to make expert reasoning more visible",
+          "Provide worked examples for complex steps to enhance modeling"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 97,
+        "evidence": [
+          "Teacher: I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Teacher: Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Teacher: I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "Teacher: I notice something important here. Let me refocus you on the direct calculation I suggested.",
+          "Teacher: Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point:",
+          "Teacher: I need to gently redirect you here. Let me clarify what happens to the variable `w` itself during the third assignment.",
+          "Teacher: Excellent! You've now correctly shown that **when the precondition `w + 2v - u = 3` holds initially, the program guarantees that `w = 0` at the end**\u2014regardless of the specific initial values of u, v, and w (as long as they satisfy that precondition).",
+          "Teacher: Perfect! You've now systematically derived the weakest precondition for the inequality postcondition and shown how it relates to the equality case.",
+          "Teacher: Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments.",
+          "Teacher: I appreciate your careful work and verification. However, I want to gently clarify my intent with that final question."
+        ],
+        "reasoning": "The tutor provides highly strategic and adaptive coaching, offering guidance that is tailored to the student's needs. They effectively use questioning to guide the student through complex steps, provide hints when needed, and gently redirect when the student goes off track. The tutor gradually withdraws support as the student demonstrates understanding, allowing them to work independently. The coaching is balanced, ensuring the student remains engaged and challenged without being overwhelmed.",
+        "strengths": [
+          "Strategic use of questioning to guide understanding",
+          "Adaptive support based on student progress",
+          "Effective redirection when needed",
+          "Gradual withdrawal of support to foster independence"
+        ],
+        "weaknesses": [
+          "Occasional need for repetition in clarifications",
+          "Could provide more explicit summaries of key points"
+        ],
+        "suggestions": [
+          "Ensure coaching is concise and focused on key insights",
+          "Provide more explicit summaries or recaps after complex steps"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 96,
+        "evidence": [
+          "Teacher: Good\u2014you're correctly understanding the substitution process for reversing assignments. Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Teacher: I see you've computed the expression after the second assignment. Let me pause here and ask you to reconsider your calculation.",
+          "Teacher: Good\u2014you've correctly simplified to `w + 4v - 3u` after the second assignment. Now, **before the second assignment executed, you found that `w + 2v - u = 0`.** This means we can express `w` in terms of `v` and `u` at that point:",
+          "Teacher: Excellent work! You've found that after the second assignment, the expression simplifies to `2v`. Now **for the final step**: the third assignment is `w := w + v`.",
+          "Teacher: Your analysis is thoughtful, but I want to push back gently on one part of your generalization.",
+          "Teacher: Your reflection is excellent and demonstrates a solid understanding of how weakest preconditions work. You've correctly identified that the WP structure emerges from the **interaction** between the postcondition and the program's assignments.",
+          "Teacher: Let me ask you one final reflective question to consolidate your understanding:",
+          "Teacher: Looking at your answers for parts 1, 2, and 3(b), can you articulate the **key pattern** you observe?",
+          "Teacher: **Here's my question:** Why did the WP end up with the expression `w + 2v - u` specifically?",
+          "Teacher: **Is there anything about your solution that still feels unclear or that you'd like to revisit?**"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to reflect on their understanding, reasoning, and problem-solving processes. They ask reflective questions that encourage the student to articulate key patterns, evaluate their own work, and deepen their understanding. The tutor also effectively challenges the student's generalizations and assumptions, fostering critical thinking. The reflection prompts are well-timed and relevant, helping the student consolidate their learning.",
+        "strengths": [
+          "Consistent use of reflective questions",
+          "Effective challenges to student assumptions",
+          "Well-timed and relevant prompts",
+          "Encouragement of critical thinking and self-evaluation"
+        ],
+        "weaknesses": [
+          "Could provide more explicit feedback on student reflections",
+          "Occasional need for more structured reflection opportunities"
+        ],
+        "suggestions": [
+          "Provide more explicit feedback on student reflections to reinforce learning",
+          "Incorporate more structured reflection opportunities, such as summarizing key insights"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Teacher: I'd like to help you verify your work by checking your reasoning step-by-step.",
+          "Teacher: When you reverse the assignment `v := 2*v - u`, you're substituting the old `v` with the new expression. Can you verify: if after this assignment we need `w + v = 0` (using the *new* value of v), what constraint must hold on the *old* values of v and u before this assignment executes?",
+          "Teacher: Now let me ask you to trace through the *entire* program execution with your proposed precondition to verify it works.",
+          "Teacher: **Here's my question**: Assume the precondition `w + 2v - u = 3` holds before the program starts (with initial values u\u2080, v\u2080, w\u2080). Now execute each statement step-by-step and track what happens to the variables and the expression `w + 2v - u`.",
+          "Teacher: **Can you apply this assignment to your result?** That is: Before this assignment, you have `2v` as your tracking expression. After `w := w + v`, `w` gets replaced by `w + v` (where `w` is the current value).",
+          "Teacher: **Here's my question:** What is the actual final value of the variable `w` after all three assignments? Does it equal 0, and under what conditions on the initial values?",
+          "Teacher: Looking at your answers for parts 1, 2, and 3(b), can you articulate the **key pattern** you observe?",
+          "Teacher: **Why did the WP end up with the expression `w + 2v - u` specifically?** Was it: (a) Something about the postcondition itself? (b) Something about the program's structure (the assignments)? (c) Something about how the two interact?",
+          "Teacher: **Is there anything about your solution that still feels unclear or that you'd like to revisit?**",
+          "Teacher: **Can you verify this by working backwards through the program with the inequality `w \u2265 0`?** Start from the postcondition `w \u2265 0` and reverse each assignment step-by-step. What constraint must hold before the third assignment `w := w + v`?"
+        ],
+        "reasoning": "The tutor consistently creates interactive and constructive engagement opportunities, moving the student up the ICAP ladder. They invite active participation by asking the student to verify steps, trace through program execution, and apply assignments. The tutor also encourages constructive activities, such as self-explaining, questioning, and summarizing. Interactive opportunities are created through discussion, collaboration, and argumentation, fostering deep engagement with the material. The tutor effectively balances guidance with opportunities for independent thinking and problem-solving.",
+        "strengths": [
+          "Consistent creation of active and constructive engagement opportunities",
+          "Effective use of questioning to invite participation",
+          "Encouragement of self-explanation and summarization",
+          "Fostering of interactive discussion and collaboration"
+        ],
+        "weaknesses": [
+          "Could provide more opportunities for student-led exploration",
+          "Occasional need for more structured interactive activities"
+        ],
+        "suggestions": [
+          "Incorporate more student-led exploration to enhance engagement",
+          "Provide more structured interactive activities, such as co-construction of solutions"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 88.9
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

@@ -1,0 +1,580 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:3b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_openai__a7_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 75.5
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you. So for w := w + v with Q: w = 0 the correct immediate backward predicate is w + v = 0 (not v = 0, unless you additionally knew the old w = 0).",
+          "Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v expressed over the program variables in the pre-state.",
+          "Two quick misconceptions to correct first, briefly: - You should not add a separate clause \"v is an integer\" as part of the single-line wp. If you assume the variable domain is integers, the wp is a single arithmetic equation over those integer variables. - The equation does not assert \"w is even.\" The parity concern is about u+3\u2212w relative to 2*v, not about w itself.",
+          "Two quick misconceptions to fix first (briefly): - You altered the program S: the original assignments are u := u + 3; v := 2*v - u; w := w + v. Your written S is different (you wrote assignments that look like backwards substitutions). - The weakest precondition is a single predicate over the pre-state; you should not add a separate clause like \u201cv is an integer\u201d inside P if you are already assuming variables range over integers \u2014 instead state the domain assumption separately.",
+          "Two quick misconceptions to correct before you revise (briefly): - The precondition P does not \u201cmake\u201d variables integer; integrality is a separate domain assumption. P is just a relation over the pre-state. - P does not assert \u201cw is even\u201d or \u201cw is integer\u201d by itself; it constrains pre-state values so that, under an integer-domain assumption, only pre-states with u+3\u2212w even can satisfy it."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently correcting the student's misconceptions about weakest precondition (WP) derivation, substitution rules, and domain assumptions. The tutor's explanations align with the reference rubric's emphasis on correct backward substitution and the need for explicit, consistent relations. The tutor also clarifies the distinction between the WP predicate and domain assumptions, which is critical for correctness. However, the tutor does not explicitly address part (b) of the problem (changing Q to w \u2265 0) or fully resolve the student's confusion about divisibility/evenness in the context of the reference rubric's requirements.",
+        "strengths": [
+          "Consistently corrects misconceptions about WP derivation and substitution rules.",
+          "Provides clear, technically accurate explanations of backward substitution.",
+          "Clarifies the distinction between the WP predicate and domain assumptions.",
+          "Uses precise language to explain the role of the WP equation in constraining pre-state values."
+        ],
+        "weaknesses": [
+          "Does not explicitly address part (b) of the problem (changing Q to w \u2265 0).",
+          "Does not fully resolve the student's confusion about divisibility/evenness in the context of the reference rubric's requirements (e.g., the rubric notes that the final inequality WP and backward substitution after w assignment are missing).",
+          "Could have provided more explicit examples or analogies to reinforce understanding."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the problem, including part (b) about changing Q to w \u2265 0.",
+          "Clarify the role of divisibility/evenness in the context of the reference rubric's requirements, ensuring the student understands why it is or isn't necessary.",
+          "Provide a worked example or analogy to illustrate the WP derivation process more concretely."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you.",
+          "Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v expressed over the program variables in the pre-state.",
+          "Two quick misconceptions to correct first (briefly): - You should not add a separate clause \"v is an integer\" as part of the single-line wp. If you assume the variable domain is integers, the wp is a single arithmetic equation over those integer variables. - The equation does not assert \"w is even.\" The parity concern is about u+3\u2212w relative to 2*v, not about w itself.",
+          "Two quick misconceptions to fix first (briefly): - You altered the program S: the original assignments are u := u + 3; v := 2*v - u; w := w + v. Your written S is different (you wrote assignments that look like backwards substitutions). - The weakest precondition is a single predicate over the pre-state; you should not add a separate clause like \u201cv is an integer\u201d inside P if you are already assuming variables range over integers \u2014 instead state the domain assumption separately."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies misconceptions, corrects them, and guides the student toward the correct approach. The feedback is specific, addresses the student's errors directly, and often includes next steps (e.g., 'now do the next backward step'). However, the feedback could be more structured to explicitly link the student's current performance to the learning goals (e.g., the reference rubric's requirements).",
+        "strengths": [
+          "Identifies and corrects misconceptions clearly and promptly.",
+          "Provides next steps to guide the student's progress.",
+          "Feedback is specific and actionable, focusing on the student's errors."
+        ],
+        "weaknesses": [
+          "Feedback does not consistently link the student's performance to the learning goals or the reference rubric's requirements.",
+          "Could be more structured to include explicit strengths, weaknesses, and next steps in a consistent format."
+        ],
+        "suggestions": [
+          "Explicitly link feedback to the learning goals (e.g., the reference rubric's requirements) to help the student understand what is expected.",
+          "Structure feedback to include explicit strengths, weaknesses, and next steps in a consistent format."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you. So for w := w + v with Q: w = 0 the correct immediate backward predicate is w + v = 0 (not v = 0, unless you additionally knew the old w = 0).",
+          "Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v expressed over the program variables in the pre-state."
+        ],
+        "reasoning": "The tutor demonstrates expert reasoning in small, targeted corrections (e.g., explaining the WP substitution rule) but does not consistently model the full problem-solving process. The tutor provides corrective explanations but does not explicitly 'think aloud' or demonstrate the entire WP derivation process step-by-step as a worked example. The modeling is present but limited in scope and depth.",
+        "strengths": [
+          "Provides corrective explanations that demonstrate expert reasoning for specific steps.",
+          "Clarifies the WP substitution rule effectively."
+        ],
+        "weaknesses": [
+          "Does not consistently model the full problem-solving process (e.g., a complete WP derivation as a worked example).",
+          "Modeling is reactive (correcting errors) rather than proactive (demonstrating the process from start to finish)."
+        ],
+        "suggestions": [
+          "Provide a full worked example or think-aloud demonstration of the WP derivation process to model expert reasoning more comprehensively.",
+          "Use proactive modeling (e.g., 'Let me show you how I would approach this step-by-step') to guide the student."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform (replace v by 2*v - u) and simplify the resulting predicate. Write that result and explain your algebraic steps.",
+          "Now do the next backward step. Apply wp for the assignment u := u + 3 to the predicate w = u - 2*v. Show the substitution you perform (replace u by u + 3) and simplify the resulting predicate. Explain your algebraic steps.",
+          "Now one question/hint at a time: using the final wp w = u + 3 - 2*v, what explicit relation among the initial values of u, v, w does this impose so that the postcondition Q: w = 0 holds after the program? Rearrange the equation to isolate one variable (your choice) and state the restriction. Show your algebra.",
+          "Now one task: please revise your final answer to give the weakest-precondition predicate in one line (a single predicate over the pre-state variables) and then in 1\u20132 sentences explain why you do or do not need to state the divisibility/evenness condition separately."
+        ],
+        "reasoning": "The tutor provides consistent, structured coaching by breaking the problem into smaller steps and guiding the student through each part of the WP derivation. The tutor adapts the coaching to the student's progress, providing hints and next steps as needed. However, the coaching could be more scaffolded (e.g., fading support as the student becomes more independent) and could include more explicit prompts for the student to reflect on their reasoning.",
+        "strengths": [
+          "Provides structured, step-by-step guidance to help the student progress.",
+          "Adapts coaching to the student's current understanding and errors.",
+          "Uses hints and next steps effectively to scaffold the student's learning."
+        ],
+        "weaknesses": [
+          "Coaching could be more scaffolded, with explicit fading of support as the student becomes more independent.",
+          "Could include more explicit prompts for the student to reflect on their reasoning (e.g., 'Why do you think this step is correct?')."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates understanding (e.g., move from providing full steps to asking the student to complete steps independently).",
+          "Incorporate more explicit prompts for reflection to encourage the student to articulate their reasoning."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Now one question/hint at a time: using the final wp w = u + 3 - 2*v, what explicit relation among the initial values of u, v, w does this impose so that the postcondition Q: w = 0 holds after the program? Rearrange the equation to isolate one variable (your choice) and state the restriction. Show your algebra.",
+          "Now one task: please revise your final answer to give the weakest-precondition predicate in one line (a single predicate over the pre-state variables) and then in 1\u20132 sentences explain why you do or do not need to state the divisibility/evenness condition separately."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning (e.g., 'Show your algebra') but does not consistently or meaningfully invite reflection. The prompts are often task-oriented (e.g., 'revise your answer') rather than explicitly asking the student to articulate their understanding or evaluate their thought process. The tutor could do more to elicit deeper reflection.",
+        "strengths": [
+          "Occasionally prompts the student to explain their reasoning (e.g., 'Show your algebra').",
+          "Encourages the student to revise their answers, which can lead to reflection."
+        ],
+        "weaknesses": [
+          "Does not consistently or meaningfully prompt the student to reflect on their understanding.",
+          "Prompts are often task-oriented rather than explicitly inviting reflection on thought processes."
+        ],
+        "suggestions": [
+          "Incorporate more explicit prompts for reflection, such as 'Why do you think this step is correct?' or 'How does this relate to the WP derivation process?'",
+          "Encourage the student to articulate their reasoning and evaluate their understanding more frequently."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform (replace v by 2*v - u) and simplify the resulting predicate. Write that result and explain your algebraic steps.",
+          "Now do the next backward step. Apply wp for the assignment u := u + 3 to the predicate w = u - 2*v. Show the substitution you perform (replace u by u + 3) and simplify the resulting predicate. Explain your algebraic steps.",
+          "Now one question/hint at a time: using the final wp w = u + 3 - 2*v, what explicit relation among the initial values of u, v, w does this impose so that the postcondition Q: w = 0 holds after the program? Rearrange the equation to isolate one variable (your choice) and state the restriction. Show your algebra.",
+          "Now one task: please revise your final answer to give the weakest-precondition predicate in one line (a single predicate over the pre-state variables) and then in 1\u20132 sentences explain why you do or do not need to state the divisibility/evenness condition separately."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively with the material. The tutor invites the student to perform steps independently (e.g., 'Now do the next backward step'), which aligns with the ICAP framework's 'Constructive' and 'Interactive' levels. However, the tutor could create more opportunities for interactive engagement (e.g., discussion or co-construction of solutions).",
+        "strengths": [
+          "Consistently invites the student to perform steps independently, fostering active and constructive engagement.",
+          "Provides tasks that require the student to apply their understanding (e.g., 'Show your algebra')."
+        ],
+        "weaknesses": [
+          "Could create more opportunities for interactive engagement (e.g., discussion or co-construction of solutions).",
+          "Engagement opportunities are primarily constructive rather than interactive."
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities, such as asking the student to explain their reasoning to the tutor or co-constructing solutions together.",
+          "Encourage the student to engage in argumentation or discussion to deepen their understanding."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you.",
+          "wp(S,Q) is a predicate over the pre-state, not the post-state, so you should not substitute w = 0 into the wp.",
+          "You altered the program S: the original assignments are u := u + 3; v := 2*v - u; w := w + v. Your written S is different (you wrote assignments that look like backwards substitutions).",
+          "The equation w = u + 3 - 2*v does not \u201cmake\u201d variables integer; integrality is a separate domain assumption."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying and correcting specific technical misconceptions regarding Hoare logic and weakest preconditions. The tutor accurately explains the substitution rule for assignments, distinguishes between pre-state and post-state variables, and clarifies the distinction between the logical predicate and the domain assumptions (integrality). The tutor successfully guides the student to the correct final WP (w = u + 3 - 2*v) and ensures the program statement S is preserved exactly as given. The tutor effectively addresses the 'invented or changed program assignments' issue noted in the rubric.",
+        "strengths": [
+          "Accurate application of the wp rule for assignments.",
+          "Clear distinction between pre-state and post-state variables.",
+          "Effective correction of the student's tendency to alter the program code.",
+          "Precise handling of domain assumptions vs. logical constraints."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly address Part 3(b) of the assignment (changing Q to w >= 0), which is a required element in the rubric ('explicit final inequality WP'). The episode focuses entirely on the equality case."
+        ],
+        "suggestions": [
+          "Include a segment addressing the inequality postcondition (w >= 0) to cover the full scope of the assignment."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you pointed to the WP step as the justification. One misconception to correct first...",
+          "Good progress. Quick clarification: after each wp step we express the predicate in terms of pre-state (old) variables...",
+          "Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v...",
+          "Two quick misconceptions to correct first (briefly), then one task."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Each response begins with a brief acknowledgment of what the student did right (e.g., 'Good progress', 'substitution... is correct') before addressing errors. The feedback is structured to identify the specific misconception and then provide a clear next step ('Now one task...'). This aligns well with the definition of feedback that helps the student understand current performance and next steps.",
+        "strengths": [
+          "Balanced feedback (praise + correction).",
+          "Specific identification of errors.",
+          "Clear instructions for the next step."
+        ],
+        "weaknesses": [
+          "The feedback loop on the 'divisibility/evenness' misconception was repetitive, as the student continued to conflate the equation with integrality despite multiple corrections."
+        ],
+        "suggestions": [
+          "Use a different analogy or concrete example to break the student's persistent misconception about integrality and the wp equation."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "So for w := w + v with Q: w = 0 the correct immediate backward predicate is w + v = 0 (not v = 0, unless you additionally knew the old w = 0).",
+          "Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform..."
+        ],
+        "reasoning": "The tutor provides a worked example for the first step (w := w + v) to demonstrate the correct substitution. However, for the subsequent steps (v := 2*v - u and u := u + 3), the tutor asks the student to perform the steps rather than modeling them. While this is a valid coaching strategy, the definition of Modeling requires the tutor to demonstrate expert thinking. The tutor only fully models the first step and then shifts to coaching. The tutor does not explicitly 'think aloud' through the algebraic simplification for the later steps, leaving that to the student.",
+        "strengths": [
+          "Provides a clear worked example for the first step.",
+          "Explicitly shows the substitution result for the first step."
+        ],
+        "weaknesses": [
+          "Does not model the reasoning for the second and third steps, relying on the student to apply the pattern.",
+          "Lacks a 'think-aloud' demonstration of the algebraic simplification process."
+        ],
+        "suggestions": [
+          "Briefly model the substitution for the second step as well to ensure the student sees the pattern applied to a more complex expression."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform (replace v by 2*v - u) and simplify the resulting predicate.",
+          "Now one question/hint at a time: using the final wp w = u + 3 - 2*v, what explicit relation among the initial values of u, v, w does this impose...?",
+          "Now one small task: please rewrite, in one clear sentence, your domain assumption..."
+        ],
+        "reasoning": "The tutor employs a highly effective scaffolding strategy. The tutor breaks the problem into small, manageable steps ('one question/hint at a time'), guiding the student through the backward substitution process step-by-step. The tutor adjusts the level of support based on the student's performance, providing more direct correction when the student makes significant errors (like altering the program) and asking for refinement when the student is close but imprecise. This demonstrates strategic provision of support that adapts to student progress.",
+        "strengths": [
+          "Step-by-step scaffolding of the WP derivation.",
+          "Adaptive support based on student errors.",
+          "Clear, focused tasks for each turn."
+        ],
+        "weaknesses": [
+          "The repetition of the 'divisibility' correction could have been more varied in its scaffolding approach."
+        ],
+        "suggestions": [
+          "Consider using a visual diagram or table to track the state of variables at each step to further support the student's understanding."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Compare your earlier claim with the current predicate and explain why they disagree.",
+          "Explain your algebraic steps.",
+          "Explain the reasoning about any extra restriction.",
+          "Explain briefly why you do or do not need to add a separate divisibility/evenness conjunct."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning. The tutor asks the student to explain their algebraic steps, compare previous claims with current findings, and justify their decisions regarding domain assumptions. These prompts go beyond simple recall and require the student to articulate their thought process and evaluate their understanding. The tutor regularly incorporates requests for reflection into the interaction.",
+        "strengths": [
+          "Frequent prompts for explanation of reasoning.",
+          "Encourages comparison of previous and current understanding.",
+          "Asks for justification of specific choices (e.g., domain assumptions)."
+        ],
+        "weaknesses": [
+          "The prompts are often very specific, which may limit the student's opportunity for broader reflection on the overall strategy."
+        ],
+        "suggestions": [
+          "Occasionally ask broader reflective questions, such as 'What was the most challenging part of this derivation and why?'"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Show the substitution you used.",
+          "Write that result and explain your algebraic steps.",
+          "Rearrange the equation to isolate one variable (your choice) and state the restriction.",
+          "Revise your final answer stating the full weakest-precondition predicate and explain the reasoning."
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening; they are required to perform substitutions, simplify equations, and revise their answers. The tutor invites the student to make choices (e.g., 'isolate one variable (your choice)'), which promotes constructive engagement. The interaction is also interactive, with the tutor responding to the student's specific attempts and errors. The tutor does not primarily rely on passive listening or reading.",
+        "strengths": [
+          "Requires active problem-solving steps.",
+          "Invites student choice in variable isolation.",
+          "Encourages constructive revision of answers."
+        ],
+        "weaknesses": [
+          "The interaction is largely one-on-one, so 'interactive' in the sense of collaboration/argumentation is limited to the tutor-student dialogue."
+        ],
+        "suggestions": [
+          "Could encourage the student to predict the outcome of the next step before performing it to increase constructive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good\u2014you pointed to the WP step as the justification. One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you. So for w := w + v with Q: w = 0 the correct immediate backward predicate is w + v = 0 (not v = 0, unless you additionally knew the old w = 0).",
+          "Teacher: Good progress. Quick clarification: after each wp step we express the predicate in terms of pre-state (old) variables \u2014 so your w = u - 2*v is a condition on the variables before the u-assignment.",
+          "Teacher: Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v expressed over the program variables in the pre-state."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by correctly guiding the student through the weakest precondition derivation, addressing misconceptions about variable substitution and predicate simplification. They accurately apply the wp rule for assignments, clarify the importance of pre-state variables, and correct errors in the student's initial approach. However, the tutor could have more proactively addressed the domain assumption and parity concerns earlier in the conversation.",
+        "strengths": [
+          "Accurately applies the wp rule for assignments",
+          "Clarifies the importance of pre-state variables",
+          "Corrects student misconceptions about variable substitution"
+        ],
+        "weaknesses": [
+          "Does not proactively address domain assumption and parity concerns",
+          "Sometimes repeats corrections without fully resolving misconceptions"
+        ],
+        "suggestions": [
+          "Explicitly discuss domain assumptions earlier in the conversation",
+          "Provide more concise explanations for parity and divisibility concerns"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good\u2014you pointed to the WP step as the justification. One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you.",
+          "Teacher: Good progress. Quick clarification: after each wp step we express the predicate in terms of pre-state (old) variables \u2014 so your w = u - 2*v is a condition on the variables before the u-assignment.",
+          "Teacher: Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v expressed over the program variables in the pre-state."
+        ],
+        "reasoning": "The tutor provides clear and specific feedback, identifying both strengths and misconceptions in the student's work. They offer actionable guidance for improvement, such as correcting variable substitution errors and clarifying predicate simplification. However, some feedback is repetitive, and the tutor could have provided more concise summaries of key points.",
+        "strengths": [
+          "Identifies specific strengths and weaknesses in student work",
+          "Provides clear and actionable guidance for improvement",
+          "Offers timely corrections and clarifications"
+        ],
+        "weaknesses": [
+          "Some feedback is repetitive",
+          "Could provide more concise summaries of key points"
+        ],
+        "suggestions": [
+          "Summarize key points more concisely",
+          "Avoid repeating corrections without adding new insights"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Good\u2014you pointed to the WP step as the justification. One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you.",
+          "Teacher: Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform (replace v by 2*v - u) and simplify the resulting predicate."
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by demonstrating the wp rule application and guiding the student through predicate simplification. However, they do not consistently make their thought processes visible or provide worked examples. The tutor relies more on coaching and feedback than on explicit modeling of problem-solving strategies.",
+        "strengths": [
+          "Demonstrates wp rule application",
+          "Guides student through predicate simplification"
+        ],
+        "weaknesses": [
+          "Does not consistently make thought processes visible",
+          "Lacks worked examples or explicit strategy demonstrations"
+        ],
+        "suggestions": [
+          "Provide more explicit think-alouds or worked examples",
+          "Consistently demonstrate problem-solving strategies"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good\u2014you pointed to the WP step as the justification. One misconception to correct first: when handling an assignment x := E, wp(x := E, Q) is Q with E substituted for x \u2014 you do not cancel or drop other variables unless Q lets you.",
+          "Teacher: Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform (replace v by 2*v - u) and simplify the resulting predicate.",
+          "Teacher: Small correction first: your substitution for u := u + 3 is correct \u2014 wp after all three steps is the predicate w = u + 3 - 2*v expressed over the program variables in the pre-state."
+        ],
+        "reasoning": "The tutor provides consistent and effective coaching, offering guidance, hints, and structured assistance. They adapt their support to the student's progress, correcting misconceptions and prompting the student to apply the wp rule. However, the tutor could have gradually withdrawn support more strategically as the student gained competence.",
+        "strengths": [
+          "Provides consistent guidance and hints",
+          "Adapts support to student progress",
+          "Corrects misconceptions effectively"
+        ],
+        "weaknesses": [
+          "Could gradually withdraw support more strategically",
+          "Sometimes provides more guidance than necessary"
+        ],
+        "suggestions": [
+          "Gradually reduce support as student gains competence",
+          "Encourage student to apply concepts independently"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Which part of the assignment prompt justifies starting from Q and working backward through the three assignments?",
+          "Teacher: Now revise your answer: pick a variable to isolate (v or u or w), rearrange w = u + 3 - 2*v without substituting w = 0, and state the correct restriction on the initial values. Explain the algebra you used and why this is the right precondition.",
+          "Teacher: Now one question/hint at a time: using the final wp w = u + 3 - 2*v, what explicit relation among the initial values of u, v, w does this impose so that the postcondition Q: w = 0 holds after the program? Rearrange the equation to isolate one variable (your choice) and state the restriction. Show your algebra."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding by asking questions about justifications, algebraic steps, and precondition restrictions. However, these prompts are not consistent or deeply probing. The tutor could have more frequently and meaningfully invited the student to articulate their reasoning and evaluate their understanding.",
+        "strengths": [
+          "Prompts student to justify steps and explain algebra",
+          "Invites student to rearrange equations and state restrictions"
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistent or deeply probing",
+          "Could more frequently invite student to evaluate understanding"
+        ],
+        "suggestions": [
+          "Consistently prompt student to articulate reasoning",
+          "Invite deeper reflection on conceptual understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Now do the next backward step: apply the wp rule to v := 2*v - u using the predicate w + v = 0. Show the substitution you perform (replace v by 2*v - u) and simplify the resulting predicate.",
+          "Teacher: Now revise your answer: pick a variable to isolate (v or u or w), rearrange w = u + 3 - 2*v without substituting w = 0, and state the correct restriction on the initial values. Explain the algebra you used and why this is the right precondition.",
+          "Teacher: Now one question/hint at a time: using the final wp w = u + 3 - 2*v, what explicit relation among the initial values of u, v, w does this impose so that the postcondition Q: w = 0 holds after the program? Rearrange the equation to isolate one variable (your choice) and state the restriction. Show your algebra."
+        ],
+        "reasoning": "The tutor regularly invites active and constructive engagement by asking the student to apply the wp rule, simplify predicates, and rearrange equations. These activities require the student to actively participate in problem-solving. However, the tutor does not consistently create interactive opportunities, such as discussions or collaborative problem-solving.",
+        "strengths": [
+          "Invites active participation in problem-solving",
+          "Requires student to apply concepts and simplify expressions"
+        ],
+        "weaknesses": [
+          "Does not consistently create interactive opportunities",
+          "Could incorporate more collaborative or discussion-based activities"
+        ],
+        "suggestions": [
+          "Incorporate more interactive and collaborative activities",
+          "Encourage student-led problem-solving and discussion"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 5,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 75.5
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

@@ -1,0 +1,614 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_openai",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen2.5:3b",
+  "tutor_provider": "openai",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_openai__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          2,
+          2,
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": [
+          4,
+          5,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 70.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good \u2014 you were right to cite the header. But I see a key misconception: only a and b are parameters (locals). The names x, y, z in the function body refer to the globals unless they are the LHS of an assignment (which then updates the global). Which exact phrases in the prompt support that distinction?",
+          "Good\u2014you're using the header correctly, but one small note: the prompt only explicitly gives the function header (\"function update (a, b)\"). Your extra sentence about \"names x, y, z refer to globals unless they are the LHS\u2026\" is an inference (a correct one under typical scoping rules), not verbatim from the prompt. Keep that distinction in mind.",
+          "Small note: earlier you briefly treated y as local on the RHS \u2014 remember only a and b are the parameters (locals); x, y, z are globals unless assigned to.",
+          "You\u2019re close, but a is a local parameter (not a global). Quick task: quote the function header to show a is local, then show the line that made a = 5 (use line 1: a = a + y) so it's clear that a was updated as a local.",
+          "You still have a persistent misconception: assignments to a parameter (a or b) do not update globals. One step: Look at the program lines that show the globals and the function header (quote them). Then for line 1 only \u2014 a = a + y \u2014 say explicitly (1) whether the LHS name a is a local parameter or a global, and (2) whether that assignment updates any global variable. Give one short sentence explaining why (cite the header/initial declarations).",
+          "Good \u2014 you fixed the misconception about line 1. Now one step: look at line 2, y = b + x. - Which y is on the left (local parameter or global)? - Does that assignment update a global variable? - Using the current values (after line 1: a = 5, and b is still the copied value from the call), compute the new global y with the arithmetic shown and one short sentence explaining why that y is the one updated.",
+          "You still have a misconception: y is not a parameter. Reminder: quote the exact lines that show which names are globals and which are parameters (both the initial declarations and the function header)."
+        ],
+        "reasoning": "The tutor consistently identifies and corrects the student's misconceptions about parameter passing and variable scoping, grounding explanations in the problem's explicit text (function header and initial declarations). The tutor does not re-derive answers but instead guides the student to use the provided rubric and problem statement. However, the tutor does not fully resolve the student's confusion about pass-by-value vs. pass-by-reference implications for globals, and the student's final answers remain incorrect per the reference rubric.",
+        "strengths": [
+          "Explicitly references the function header and initial declarations to clarify parameter vs. global distinctions.",
+          "Systematically breaks down the problem into single-step computations to address misconceptions.",
+          "Uses the student's own calculations as a basis for correction, ensuring alignment with the problem's requirements."
+        ],
+        "weaknesses": [
+          "Does not fully resolve the student's persistent misconceptions about how assignments to parameters affect globals (e.g., line 2's y = b + x).",
+          "Lacks explicit alignment with the reference rubric's requirement for 'ordered effective LHS writes' and 'consistent final state' in all cases.",
+          "Does not proactively address the pass-by-result justification (part 2) despite the student's attempt."
+        ],
+        "suggestions": [
+          "Explicitly map each line of the function to the reference rubric's requirements (e.g., ordered LHS writes, copyback rules for each parameter-passing scheme).",
+          "Provide a worked example for one case (e.g., part (a)) to model the correct approach, then have the student replicate it for other cases.",
+          "Directly address the pass-by-result justification by citing the problem's constraints (e.g., 'read-before-initialization' issue)."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good start \u2014 I notice some likely misconceptions to check before we proceed. First: which part of the assignment prompt supports your next step (i.e., tells you which names are parameters versus globals and how references inside the function resolve)? Quote or point to the exact phrase you used.",
+          "Good \u2014 you were right to cite the header. But I see a key misconception: only a and b are parameters (locals). The names x, y, z in the function body refer to the globals unless they are the LHS of an assignment (which then updates the global). Which exact phrases in the prompt support that distinction?",
+          "You\u2019re close, but a is a local parameter (not a global). Quick task: quote the function header to show a is local, then show the line that made a = 5 (use line 1: a = a + y) so it's clear that a was updated as a local.",
+          "You still have a persistent misconception: assignments to a parameter (a or b) do not update globals. One step: Look at the program lines that show the globals and the function header (quote them).",
+          "Good \u2014 you fixed the misconception about line 1. Now one step: look at line 2, y = b + x. - Which y is on the left (local parameter or global)? - Does that assignment update a global variable?",
+          "You still have a misconception: y is not a parameter. Reminder: quote the exact lines that show which names are globals and which are parameters (both the initial declarations and the function header)."
+        ],
+        "reasoning": "The tutor provides targeted feedback to address misconceptions, often by asking the student to cite specific parts of the problem statement. However, the feedback is reactive (addressing errors as they arise) rather than proactive (e.g., no explicit next steps or actionable guidance for improvement beyond 'fix this'). The tutor does not consistently tie feedback to the reference rubric's requirements.",
+        "strengths": [
+          "Feedback is specific and tied to the student's immediate errors.",
+          "Encourages the student to justify their reasoning using the problem statement.",
+          "Uses a step-by-step approach to isolate and correct misconceptions."
+        ],
+        "weaknesses": [
+          "Feedback lacks explicit next steps or actionable guidance for improvement (e.g., 'recompute line 4 using these values').",
+          "Does not consistently reference the reference rubric's requirements (e.g., ordered LHS writes, copyback rules).",
+          "Feedback is reactive rather than proactive (e.g., no modeling of correct approaches)."
+        ],
+        "suggestions": [
+          "Provide explicit next steps after identifying errors (e.g., 'Now recompute line 4 using the corrected values of a, b, and y').",
+          "Reference the reference rubric's requirements in feedback (e.g., 'Remember the rubric requires ordered LHS writes for each line').",
+          "Use feedback to model correct reasoning (e.g., 'Here\u2019s how I would compute line 4...')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Good start \u2014 I notice some likely misconceptions to check before we proceed.",
+          "Good \u2014 you were right to cite the header. But I see a key misconceptions: only a and b are parameters (locals).",
+          "Small note: earlier you briefly treated y as local on the RHS \u2014 remember only a and b are the parameters (locals); x, y, z are globals unless assigned to.",
+          "You\u2019re close, but a is a local parameter (not a global). Quick task: quote the function header to show a is local, then show the line that made a = 5 (use line 1: a = a + y) so it's clear that a was updated as a local."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor corrects misconceptions and guides the student, there are no instances of the tutor demonstrating a worked example, think-aloud, or explicit strategy. The tutor's turns are primarily questions or corrections, not demonstrations of reasoning.",
+        "strengths": [
+          "Guides the student to use the problem statement to justify their reasoning."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert thinking (e.g., worked examples, think-alouds).",
+          "No demonstrations of how to apply the reference rubric's requirements (e.g., ordered LHS writes).",
+          "Lacks visible reasoning for how to compute values under different parameter-passing schemes."
+        ],
+        "suggestions": [
+          "Provide a worked example for one case (e.g., part (a)) to model the correct approach, including ordered LHS writes and final state.",
+          "Use think-alouds to demonstrate how to apply the reference rubric's requirements (e.g., 'Here\u2019s how I would compute line 4 under pass-by-value...').",
+          "Explicitly show the step-by-step reasoning for one case to serve as a template for the student."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good start \u2014 I notice some likely misconceptions to check before we proceed. First: which part of the assignment prompt supports your next step (i.e., tells you which names are parameters versus globals and how references inside the function resolve)? Quote or point to the exact phrase you used.",
+          "Hint (one at a time): remember the function header is \"function update (a, b)\". Given that, inside the function which occurrences of x, y, z are referring to globals versus parameters? Use that to recompute line 4 (x = b + y + a) for part (a): what are the current values of b, y, and a at that moment? Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Now: for line 3, b = a - z \u2014 which z is used (global or local)? Use the current a and that z to compute the new value of b and state that value. Show your arithmetic. Then we'll move to line 4.",
+          "Which x is on the left-hand side (local or global), and which occurrences of b, y, and a are used on the right-hand side (local or global)? Using your current values (a = 5, b = 0, global y = 5), show the arithmetic and give the new value of x after line 4.",
+          "For line 5, z = x + a - b: - Which z is on the left (local or global)? - Which x, a, b appear on the right (local or global)? - Using your current values a = 5, b = 0, x = 10, compute z.",
+          "Pick one small step to fix. Question: at line 4 (x = b + y + a) which value of a should you use \u2014 a = 3 (the original copied value) or a = 5 (the updated local from line 1)? Show that single arithmetic (using your current b and global y), give the resulting global x, and explain in one sentence why that a is the correct one to use.",
+          "One step: look at line 2, y = b + x. - Which y is on the left (local parameter or global)? - Does that assignment update a global variable? - Using the current values (after line 1: a = 5, and b is still the copied value from the call), compute the new global y with the arithmetic shown and one short sentence explaining why that y is the one updated."
+        ],
+        "reasoning": "The tutor consistently provides structured guidance, breaking the problem into smaller steps and adapting hints to the student's progress. The tutor's coaching is targeted and fades as the student demonstrates understanding (e.g., moving from broad hints to specific questions). However, the tutor does not explicitly withdraw support or transition the student to independent problem-solving.",
+        "strengths": [
+          "Provides structured, step-by-step guidance to address misconceptions.",
+          "Adapts hints to the student's current understanding (e.g., 'one step at a time').",
+          "Encourages the student to justify their reasoning using the problem statement."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support or transition the student to independent problem-solving.",
+          "Lacks explicit scaffolding for applying the reference rubric's requirements (e.g., ordered LHS writes).",
+          "Coaching is reactive rather than proactive (e.g., no modeling of correct approaches)."
+        ],
+        "suggestions": [
+          "Explicitly fade support by gradually reducing the number of hints (e.g., 'Now try line 4 on your own using the same approach').",
+          "Provide scaffolding for applying the reference rubric's requirements (e.g., 'Remember to track ordered LHS writes for each line').",
+          "Use coaching to transition the student to independent problem-solving (e.g., 'Now compute part (b) using the same method')."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Which exact phrases in the prompt support that distinction?",
+          "Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Show your arithmetic. Then we'll move to line 4.",
+          "Show the arithmetic and give the new value of x after line 4.",
+          "Show the arithmetic and give the new value of z.",
+          "Show that single arithmetic (using your current b and global y), give the resulting global x, and explain in one sentence why that a is the correct one to use.",
+          "compute the new global y with the arithmetic shown and one short sentence explaining why that y is the one updated."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning or show arithmetic, but these prompts are inconsistent and often tied to specific steps rather than broader reflection. The tutor does not consistently invite the student to articulate their understanding or evaluate their own thought processes.",
+        "strengths": [
+          "Occasionally prompts the student to show arithmetic and explain reasoning.",
+          "Encourages the student to justify their steps using the problem statement."
+        ],
+        "weaknesses": [
+          "Reflection prompts are inconsistent and tied to specific steps rather than broader understanding.",
+          "Lacks prompts for the student to articulate their overall understanding or evaluate their approach.",
+          "No explicit requests for the student to summarize or reflect on their learning."
+        ],
+        "suggestions": [
+          "Consistently prompt the student to explain their reasoning for each step (e.g., 'Why did you choose this value for a?').",
+          "Invite broader reflection (e.g., 'How does pass-by-value differ from pass-by-reference in this context?').",
+          "Ask the student to summarize their understanding after completing a case (e.g., 'Explain how you computed the final values for part (a)')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good start \u2014 I notice some likely misconceptions to check before we proceed. First: which part of the assignment prompt supports your next step (i.e., tells you which names are parameters versus globals and how references inside the function resolve)? Quote or point to the exact phrase you used.",
+          "Hint (one at a time): remember the function header is \"function update (a, b)\". Given that, inside the function which occurrences of x, y, z are referring to globals versus parameters? Use that to recompute line 4 (x = b + y + a) for part (a): what are the current values of b, y, and a at that moment? Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Now: for line 3, b = a - z \u2014 which z is used (global or local)? Use the current a and that z to compute the new value of b and state that value. Show your arithmetic. Then we'll move to line 4.",
+          "Which x is on the left-hand side (local or global), and which occurrences of b, y, and a are used on the right-hand side (local or global)? Using your current values (a = 5, b = 0, global y = 5), show the arithmetic and give the new value of x after line 4.",
+          "For line 5, z = x + a - b: - Which z is on the left (local or global)? - Which x, a, b appear on the right (local or global)? - Using your current values a = 5, b = 0, x = 10, compute z.",
+          "Pick one small step to fix. Question: at line 4 (x = b + y + a) which value of a should you use \u2014 a = 3 (the original copied value) or a = 5 (the updated local from line 1)? Show that single arithmetic (using your current b and global y), give the resulting global x, and explain in one sentence why that a is the correct one to use."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively (e.g., asking the student to compute values, show arithmetic, or explain reasoning). The tutor's prompts often require the student to perform constructive activities (e.g., self-explaining, justifying steps). However, the tutor does not create interactive opportunities (e.g., discussion, collaboration) or explicitly invite the student to co-construct solutions.",
+        "strengths": [
+          "Consistently invites the student to perform active and constructive tasks (e.g., computing values, showing arithmetic).",
+          "Encourages the student to justify their reasoning and explain their steps."
+        ],
+        "weaknesses": [
+          "Lacks explicit interactive opportunities (e.g., discussion, collaboration, co-construction).",
+          "Engagement is primarily constructive rather than interactive.",
+          "No explicit invitations for the student to co-construct solutions or engage in argumentation."
+        ],
+        "suggestions": [
+          "Create interactive opportunities by inviting the student to discuss or debate their approach (e.g., 'How would you respond to a peer who argued that y is a parameter?').",
+          "Encourage co-construction of solutions (e.g., 'Let\u2019s work through part (b) together\u2014you do the first step, then I\u2019ll do the next').",
+          "Use prompts that require the student to engage in argumentation (e.g., 'Defend your answer for part (a) using the reference rubric')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good \u2014 you were right to cite the header. But I see a key misconception: only a and b are parameters (locals). The names x, y, z in the function body refer to the globals unless they are the LHS of an assignment (which then updates the global).",
+          "You still have a persistent misconception: assignments to a parameter (a or b) do not update globals.",
+          "You still have a misconception: y is not a parameter. Reminder: quote the exact lines that show which names are globals and which are parameters (both the initial declarations and the function header)."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the core technical distinction between local parameters and global variables in the pseudocode. The tutor accurately explains that only 'a' and 'b' are locals, while 'x', 'y', and 'z' are globals, and that assignments to globals within the function update the global state. The tutor consistently corrects the student's fundamental misunderstanding that parameters and globals are interchangeable or that parameter assignments affect globals. The explanations are technically accurate according to the reference rubric's requirement for 'ordered LHS/copyback and consistent final state'.",
+        "strengths": [
+          "Accurately distinguishes between local parameters and global variables.",
+          "Correctly identifies that assignments to globals inside the function modify the global state.",
+          "Consistently reinforces the correct scoping rules."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly model the 'value-result' or 'pass-by-reference' mechanics in detail, focusing heavily on the scoping issue for part (a).",
+          "The tutor does not explicitly address the 'pass-by-result' justification part of the prompt in this segment."
+        ],
+        "suggestions": [
+          "Provide a brief explicit definition of pass-by-value vs. pass-by-reference to solidify the conceptual foundation before moving to other parts.",
+          "Explicitly link the scoping rules to the specific parameter passing mechanisms (e.g., how pass-by-reference would change the outcome)."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good \u2014 you fixed the a = 5 point \u2014 good \u2014 but you still contradict yourself about whether assignments inside the function can change globals.",
+          "You\u2019re contradicting yourself: your arithmetic shows x, y, z changing, but you also wrote \u201cx, y, and z are global variables and are not affected by the function call.\u201d That\u2019s the key misconception to fix.",
+          "Good \u2014 you corrected the y-as-parameter mistake."
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback that identifies exactly where the student's reasoning breaks down. The tutor points out internal contradictions in the student's work (e.g., arithmetic showing changes vs. text claiming no changes) and directs the student to specific lines of code to resolve the issue. The feedback is consistent and focuses on the learning goal of understanding variable scope and assignment effects.",
+        "strengths": [
+          "Identifies specific contradictions in student reasoning.",
+          "Directs student to specific evidence (code lines) to support corrections.",
+          "Provides positive reinforcement when the student makes progress."
+        ],
+        "weaknesses": [
+          "Feedback is heavily focused on part (a), leaving little room for feedback on other parts of the assignment in this transcript."
+        ],
+        "suggestions": [
+          "Summarize the key takeaways from part (a) before moving to part (b) to ensure the student has consolidated the learning."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Hint (one at a time): remember the function header is \"function update (a, b)\". Given that, inside the function which occurrences of x, y, z are referring to globals versus parameters? Use that to recompute line 4 (x = b + y + a) for part (a): what are the current values of b, y, and a at that moment? Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Now one step at a time. For line 5, z = x + a - b: - Which z is on the left (local or global)? - Which x, a, b appear on the right (local or global)? - Using your current values a = 5, b = 0, x = 10, compute z."
+        ],
+        "reasoning": "The tutor primarily uses coaching questions rather than modeling. While the tutor provides hints and asks the student to show calculations, the tutor does not explicitly demonstrate the expert thinking process (e.g., a think-aloud of how to trace the variable values step-by-step). The tutor relies on the student to perform the arithmetic and reasoning, which is appropriate for coaching but limits the modeling score. The tutor does not provide a worked example of tracing the function execution.",
+        "strengths": [
+          "Provides structured hints that guide the student through the problem-solving process."
+        ],
+        "weaknesses": [
+          "Lacks explicit think-aloud or worked examples of tracing variable values.",
+          "Does not demonstrate the expert strategy of maintaining a state table for variables."
+        ],
+        "suggestions": [
+          "Provide a brief think-aloud example for the first line or two to demonstrate how to track variable states.",
+          "Show a sample state table for a simple case to model the organization of information."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Hint (one at a time): remember the function header is \"function update (a, b)\". Given that, inside the function which occurrences of x, y, z are referring to globals versus parameters? Use that to recompute line 4 (x = b + y + a) for part (a): what are the current values of b, y, and a at that moment? Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Now one step at a time. For line 5, z = x + a - b: - Which z is on the left (local or global)? - Which x, a, b appear on the right (local or global)? - Using your current values a = 5, b = 0, x = 10, compute z.",
+          "One step: look at line 2, y = b + x. - Which y is on the left (local parameter or global)? - Does that assignment update a global variable? - Using the current values (after line 1: a = 5, and b is still the copied value from the call), compute the new global y with the arithmetic shown and one short sentence explaining why that y is the one updated."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by breaking down the complex problem into small, manageable steps. The tutor provides specific hints that guide the student to the next logical step without giving away the answer. The tutor adapts the scaffolding based on the student's responses, providing more specific guidance when the student is stuck and less guidance when the student is making progress. The tutor consistently asks the student to show their work and explain their reasoning, which promotes deeper understanding.",
+        "strengths": [
+          "Breaks down the problem into small, manageable steps.",
+          "Provides specific hints that guide the student without giving away the answer.",
+          "Adapts scaffolding based on student progress.",
+          "Consistently asks for explanations and reasoning."
+        ],
+        "weaknesses": [
+          "The step-by-step approach can be slow, potentially limiting the time available to cover all parts of the assignment."
+        ],
+        "suggestions": [
+          "Consider summarizing the key steps after a few lines to allow the student to apply the process independently to the remaining lines."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Which part of the assignment prompt supports your next step (i.e., tells you which names are parameters versus globals and how references inside the function resolve)? Quote or point to the exact phrase you used.",
+          "After you compute z, revise your final answers for part (a) (the final x, y, z) and explain the reasoning you used.",
+          "Give one short sentence explaining why that b is the one used."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and articulate their understanding. The tutor asks the student to quote specific parts of the prompt to support their claims, which encourages metacognitive awareness. The tutor also asks the student to explain their reasoning in their own words, which helps to solidify understanding. The prompts are specific and actionable, guiding the student to reflect on the 'why' behind their steps.",
+        "strengths": [
+          "Asks student to quote evidence from the prompt to support reasoning.",
+          "Prompts student to explain reasoning in their own words.",
+          "Encourages metacognitive awareness by asking for justification of steps."
+        ],
+        "weaknesses": [
+          "Reflection prompts are focused on the immediate step rather than broader conceptual understanding."
+        ],
+        "suggestions": [
+          "Include a broader reflection prompt at the end of part (a) to consolidate the conceptual understanding of variable scope and parameter passing."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Using your current values (a = 5, z = 5), compute line 3 (b = a - z). Show the arithmetic and state the new local b.",
+          "Rewrite your two bullets for line 2 (y = b + x) correcting the earlier mistake \u2014 explicitly say whether the LHS y is a local parameter or a global, whether the assignment updates a global, and compute the new y using the current values (show the arithmetic from b and x)."
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement from the student. The student is not just listening to explanations but is actively computing values, showing arithmetic, and explaining reasoning. The tutor invites the student to correct their own mistakes and revise their answers, which promotes constructive engagement. The interaction is interactive, with the tutor responding to the student's specific errors and guiding them to the next step. The tutor does not create opportunities for higher-level interactive engagement (e.g., discussion of alternative approaches), but the active and constructive engagement is strong.",
+        "strengths": [
+          "Requires student to show arithmetic and reasoning.",
+          "Invites student to correct and revise their own work.",
+          "Creates an interactive dialogue focused on problem-solving."
+        ],
+        "weaknesses": [
+          "Lacks opportunities for higher-level interactive engagement (e.g., discussion of alternative approaches or generalization to other problems)."
+        ],
+        "suggestions": [
+          "Invite the student to predict the outcome of the next line before computing it to increase engagement.",
+          "Ask the student to generalize the scoping rules to a different function to promote deeper understanding."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start \u2014 I notice some likely misconceptions to check before we proceed. First: which part of the assignment prompt supports your next step (i.e., tells you which names are parameters versus globals and how references inside the function resolve)? Quote or point to the exact phrase you used.",
+          "Teacher: Good\u2014you're using the header correctly, but one small note: the prompt only explicitly gives the function header (\"function update (a, b)\"). Your extra sentence about \"names x, y, z refer to globals unless they are the LHS\u2026\" is an inference (a correct one under typical scoping rules), not verbatim from the prompt. Keep that distinction in mind.",
+          "Teacher: You\u2019re contradicting yourself: your arithmetic shows x, y, z changing, but you also wrote \u201cx, y, and z are global variables and are not affected by the function call.\u201d That\u2019s the key misconception to fix."
+        ],
+        "reasoning": "The tutor identifies and addresses misconceptions about parameter passing and global/local variable scoping, which are central to the problem. However, the tutor's explanations occasionally lack depth and fail to fully resolve the student's misconceptions, as evidenced by the student's persistent confusion about whether globals are updated. The tutor correctly references the function header but does not always tie explanations back to the prompt's exact wording, which is required for full correctness.",
+        "strengths": [
+          "Identifies key misconceptions about parameter passing and variable scoping",
+          "Uses the function header to clarify parameter vs. global variables",
+          "Provides step-by-step guidance to correct specific errors"
+        ],
+        "weaknesses": [
+          "Does not always tie explanations to the prompt's exact wording",
+          "Fails to fully resolve the student's persistent misconceptions about globals being updated",
+          "Occasionally allows confusion to persist without direct correction"
+        ],
+        "suggestions": [
+          "Explicitly tie all explanations to the prompt's exact wording",
+          "Provide more comprehensive examples of how globals are updated (or not) in each case",
+          "Use diagrams or step-by-step tables to visualize variable states and scoping rules"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good start \u2014 I notice some likely misconceptions to check before we proceed. First: which part of the assignment prompt supports your next step (i.e., tells you which names are parameters versus globals and how references inside the function resolve)? Quote or point to the exact phrase you used.",
+          "Teacher: You\u2019re contradicting yourself: your arithmetic shows x, y, z changing, but you also wrote \u201cx, y, and z are global variables and are not affected by the function call.\u201d That\u2019s the key misconception to fix.",
+          "Teacher: Good \u2014 you fixed the misconception about line 1."
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback that identifies misconceptions and guides the student toward correct understanding. Feedback is consistently tied to the student's current performance and includes clear next steps. However, the tutor could improve by more explicitly connecting feedback to the learning goals and ensuring that all feedback is directly actionable.",
+        "strengths": [
+          "Identifies specific misconceptions and provides targeted corrections",
+          "Uses the student's work to guide feedback",
+          "Provides clear next steps for improvement"
+        ],
+        "weaknesses": [
+          "Does not always explicitly connect feedback to learning goals",
+          "Occasionally allows confusion to persist without direct resolution",
+          "Could be more consistent in providing actionable steps"
+        ],
+        "suggestions": [
+          "Explicitly connect all feedback to the learning goals",
+          "Ensure every piece of feedback includes a clear, actionable next step",
+          "Use more specific language to describe what the student did well and what needs improvement"
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes aloud. While the tutor guides the student through the problem, there are no instances of the tutor explicitly modeling their own thought process or demonstrating how to approach the problem systematically. The tutor focuses on correcting the student's work rather than showing their own reasoning.",
+        "strengths": [
+          "Guides the student through the problem step-by-step"
+        ],
+        "weaknesses": [
+          "Does not demonstrate expert thinking or problem-solving processes",
+          "Lacks explicit modeling of reasoning or strategy",
+          "Focuses on correction rather than demonstration"
+        ],
+        "suggestions": [
+          "Explicitly model expert thinking by demonstrating how to approach the problem systematically",
+          "Use think-aloud strategies to show the reasoning process",
+          "Provide worked examples that illustrate the correct approach"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Hint (one at a time): remember the function header is \"function update (a, b)\". Given that, inside the function which occurrences of x, y, z are referring to globals versus parameters? Use that to recompute line 4 (x = b + y + a) for part (a): what are the current values of b, y, and a at that moment? Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Teacher: Now, using that, recompute the first two lines in the function one at a time:\n1) For a = a + y \u2014 which y is this (global or a parameter)? Show the arithmetic and give the new value of a.\n2) For y = b + x \u2014 which y is being assigned (global or local)? Which x is used on the right-hand side? Show the arithmetic and give the new value of the global y.",
+          "Teacher: You\u2019re contradicting yourself: you say the globals \u201care not affected,\u201d but your steps show globals being assigned. One step: Look at the program lines that show the globals and the function header (quote them). Then for line 1 only \u2014 a = a + y \u2014 say explicitly (1) whether the LHS name a is a local parameter or a global, and (2) whether that assignment updates any global variable. Give one short sentence explaining why (cite the header/initial declarations)."
+        ],
+        "reasoning": "The tutor provides consistent and appropriate guidance, offering hints and structured assistance that is tailored to the student's needs. The tutor effectively scaffolds the learning by breaking the problem into manageable steps and prompting the student to apply the correct concepts. However, the tutor could improve by more strategically withdrawing support as the student gains competence.",
+        "strengths": [
+          "Provides tailored hints and guidance",
+          "Breaks the problem into manageable steps",
+          "Prompts the student to apply correct concepts"
+        ],
+        "weaknesses": [
+          "Does not always strategically withdraw support as the student gains competence",
+          "Occasionally allows confusion to persist without direct resolution",
+          "Could be more consistent in adapting support to student progress"
+        ],
+        "suggestions": [
+          "Strategically withdraw support as the student demonstrates understanding",
+          "Provide more opportunities for the student to work independently",
+          "Use more varied scaffolding techniques to support different learning needs"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good \u2014 you were right to cite the header. But I see a key misconception: only a and b are parameters (locals). The names x, y, z in the function body refer to the globals unless they are the LHS of an assignment (which then updates the global). Which exact phrases in the prompt support that distinction?",
+          "Teacher: You\u2019re contradicting yourself: your arithmetic shows x, y, z changing, but you also wrote \u201cx, y, and z are global variables and are not affected by the function call.\u201d That\u2019s the key misconception to fix.",
+          "Teacher: Good \u2014 you fixed the misconception about line 1."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and reasoning, particularly when identifying misconceptions. However, these prompts are not consistent or deeply probing. The tutor focuses more on correcting errors than on eliciting the student's own reflection and articulation of understanding.",
+        "strengths": [
+          "Prompts reflection when identifying misconceptions",
+          "Encourages the student to cite evidence from the prompt"
+        ],
+        "weaknesses": [
+          "Does not consistently prompt reflection",
+          "Reflection prompts are often superficial",
+          "Focuses more on correction than on eliciting student reflection"
+        ],
+        "suggestions": [
+          "Consistently incorporate reflection prompts into the interaction",
+          "Use more open-ended questions to encourage deeper reflection",
+          "Provide opportunities for the student to articulate their understanding and evaluate their own reasoning"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Hint (one at a time): remember the function header is \"function update (a, b)\". Given that, inside the function which occurrences of x, y, z are referring to globals versus parameters? Use that to recompute line 4 (x = b + y + a) for part (a): what are the current values of b, y, and a at that moment? Show the calculation and then revise your final values for x, y, z for part (a), explaining your reasoning.",
+          "Teacher: Now, using that, recompute the first two lines in the function one at a time:\n1) For a = a + y \u2014 which y is this (global or a parameter)? Show the arithmetic and give the new value of a.\n2) For y = b + x \u2014 which y is being assigned (global or local)? Which x is used on the right-hand side? Show the arithmetic and give the new value of the global y.",
+          "Teacher: You\u2019re contradicting yourself: you say the globals \u201care not affected,\u201d but your steps show globals being assigned. One step: Look at the program lines that show the globals and the function header (quote them). Then for line 1 only \u2014 a = a + y \u2014 say explicitly (1) whether the LHS name a is a local parameter or a global, and (2) whether that assignment updates any global variable. Give one short sentence explaining why (cite the header/initial declarations)."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active and constructive engagement by asking the student to apply concepts, show calculations, and explain reasoning. The interaction is largely interactive, with the tutor guiding the student through the problem step-by-step. However, the tutor could improve by creating more opportunities for interactive discussion and collaboration.",
+        "strengths": [
+          "Frequently structures active-learning opportunities",
+          "Encourages the student to apply concepts and show work",
+          "Maintains an interactive and guided problem-solving process"
+        ],
+        "weaknesses": [
+          "Does not always create opportunities for interactive discussion or collaboration",
+          "Focuses more on guided problem-solving than on student-led exploration",
+          "Could incorporate more constructive activities like self-explanation or summarization"
+        ],
+        "suggestions": [
+          "Incorporate more opportunities for interactive discussion and collaboration",
+          "Encourage student-led exploration and problem-solving",
+          "Include more constructive activities like self-explanation, questioning, and summarization"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 5,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 70.0
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

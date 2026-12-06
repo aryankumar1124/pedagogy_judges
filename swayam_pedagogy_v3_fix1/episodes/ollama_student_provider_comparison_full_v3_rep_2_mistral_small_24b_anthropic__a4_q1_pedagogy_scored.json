@@ -1,0 +1,657 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_mistral_small_24b_anthropic",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "mistral-small:24b",
+  "tutor_provider": "anthropic",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_mistral_small_24b_anthropic__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.5,
+        "individual_scores": [
+          2,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 75.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good\u2014you've identified the key principle correctly: **a and b are local copies, so changes to them don't affect the originals**.",
+          "But now I need you to look more carefully at what happens *inside* the function. Let me ask: When the function executes `y = b + x`, is it modifying the *local parameter* `y` (which doesn't exist in this call), or is it modifying the *global variable* `y`?",
+          "Your trace for part (a) looks solid now. Let me confirm your reasoning on one specific line to make sure the logic is tight: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 5 + 5` \u2192 `x = 10`** Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "For part (b), I want you to **double-check step 3** using the same verification approach you just used: **In step 3, you wrote: `b = a - z` \u2192 `z = 5 - 5` \u2192 `z = 0`** Here's my question: At the moment step 3 executes, what is the current value of `z` (the one on the *right-hand side* of the equation)?",
+          "Good\u2014your understanding of which variables are being modified is now clearer. But let me ask you to verify **step 4** using the same careful approach: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 8 + 5` \u2192 `x = 13`** At the moment step 4 executes, what are the current values of `b`, `y`, and `a`?",
+          "Excellent\u2014your reasoning for part (a) is now solid. Good work verifying those intermediate values.",
+          "For part (b), I want you to reconsider your mapping. You wrote `update(x,z)` with reference passing. Can you clarify: if `a` is a reference to the first argument and `b` is a reference to the second argument, which global variables do `a` and `b` refer to in this call?",
+          "Good progress on part (c)! Your understanding of when initial values are copied is correct. However, I need to ask you to reconsider **what happens at the end of the function** with pass-by-value-result.",
+          "You wrote: 'Only the parameters passed to the function (`y` and `z`) are updated based on the final values of the local parameters (`a` and `b`).' This shows you understand that pass-by-value-result only affects the *arguments* passed in\u2014not other global variables.",
+          "Now, **for part (d): `update(y,x)` with reference passing**, apply this same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`?",
+          "I need to pause you here on part (d) because there's a **critical error** in your reasoning that will affect your understanding of why pass-by-result is problematic. Let me ask you to reconsider **step 1** in part (d): **Step 1: `a = a + y`** You wrote: `a = 2 + 2` -> `a = 4` But here's my question: **At this moment, when the code `a = a + y` executes, what is the current value of the global variable `y`?**",
+          "Good catch on step 1 in part (d)! You've now correctly identified that **`a` and `y` refer to the same location**, so `a = a + y` becomes `y = y + y`.",
+          "However, I need to ask you to reconsider **step 4** in your trace for part (d). Let me verify your work: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 1 + 6 + 6` \u2192 `x = 13`** At this point, what is the current value of `x` on the *right-hand side* of the equation?",
+          "Actually, your calculation seems correct here. But let me ask: **When you evaluate `b + y + a` on the right side, are you using the value of `b` that refers to `x`, or are you using the separate value `b`?** With reference passing, `b` IS `x`. So `b = 1` means `x = 1` at that moment. Your trace appears correct.",
+          "Now let's move forward. You've completed parts (a) and (b) carefully. **For part (c) and (d), I want you to apply this same verification strategy**, but there's one key difference with **pass-by-value-result** that you need to be careful about.",
+          "Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?** Specifically, for part (c) where you call `update(y, z)`: - Before the function starts executing, what are the initial values that should be copied into the local parameters `a` and `b`?",
+          "Good\u2014your understanding of when initial values are copied is correct. However, I need to ask you to reconsider **what happens at the end of the function** with pass-by-value-result. You wrote: 'The final values of the global variables `x`, `y`, and `z` are updated based on the modifications made to the local parameters `a` and `b`.' Here's my question: **After the function executes, which variables get copied back to the original arguments?**",
+          "In pass-by-value-result: - You called `update(y, z)`, so the parameters `a` and `b` correspond to which original variables? - At the end of the function, the final values of `a` and `b` are copied *back* to those original variables. - But what about the global variable `x`? Should it be affected by the function call?",
+          "Excellent! Your reasoning for part (c) is now **correct and well-articulated**. You've clearly identified the key insight: 'Only the parameters passed to the function (`y` and `z`) are updated based on the final values of the local parameters (`a` and `b`).'",
+          "Now, **for part (d): `update(y, x)` with reference passing**, apply the same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`?",
+          "I need to pause you here on part (d) because there's a **critical error** in your reasoning that will affect your understanding of why pass-by-result is problematic. Let me ask you to reconsider **step 1** in part (d): **Step 1: `a = a + y`** You wrote: `a = 2 + 2` -> `a = 4` But here's my question: **At this moment, when the code `a = a + y` executes, what is the current value of the global variable `y`?** Think carefully: - `a` is a *reference* to `y`, so they point to the same memory location - In step 1, we're executing `a = a + y` - This means: modify `y` (since `a` refers to `y`) by adding the current value of `y` to itself But here's the issue: **`y` appears on both sides of the assignment.** Can you re-trace step 1, and then step 2, being very careful about what value `y` has *when you need to use it* versus *when it gets modified*? What does `y` equal after step 1 completes?",
+          "Good catch on step 1 in part (d)! You've now correctly identified that **`a` and `y` refer to the same location**, so `a = a + y` becomes `y = y + y`. However, I need to ask you to reconsider **step 4** in your trace for part (d). Let me verify your work: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 1 + 6 + 6` \u2192 `x = 13`** At this point, what is the current value of `x` on the *right-hand side* of the equation?",
+          "Your reasoning for part (a) is now solid. Good work verifying those intermediate values. For part (b), I want you to **double-check step 3** using the same verification approach you just used: **In step 3, you wrote: `b = a - z` \u2192 `z = 5 - 5` \u2192 `z = 0`** Here's my question: At the moment step 3 executes, what is the current value of `z` (the one on the *right-hand side* of the equation)? Remember: `z` is a global variable, and it was not modified in steps 1 or 2. So when you evaluate `a - z`, what value of `z` should you use?",
+          "Good\u2014your understanding of which variables are being modified is now clearer. But let me ask you to verify **step 4** using the same careful approach: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 8 + 5` \u2192 `x = 13`** Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "Excellent verification work on part (b). Your step-by-step confirmation of each variable's value is exactly the right approach.",
+          "Now let's move forward. You've completed parts (a) and (b) carefully. **For part (c) and (d), I want you to apply this same verification strategy**, but there's one key difference with **pass-by-value-result** that you need to be careful about. Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?** Specifically, for part (c) where you call `update(y, z)`: - Before the function starts executing, what are the initial values that should be copied into the local parameters `a` and `b`? Think about this carefully, then trace through part (c) again with those correct initial values.",
+          "Good progress on part (c)! Your understanding of when initial values are copied is correct. However, I need to ask you to reconsider **what happens at the end of the function** with pass-by-value-result. You wrote: 'The final values of the global variables `x`, `y`, and `z` are updated based on the modifications made to the local parameters `a` and `b`.' Here's my question: **After the function executes, which variables get copied back to the original arguments?** In pass-by-value-result: - You called `update(y, z)`, so the parameters `a` and `b` correspond to which original variables? - At the end of the function, the final values of `a` and `b` are copied *back* to those original variables. - But what about the global variable `x`? Should it be affected by the function call? Can you reconsider what the **final state** of `x`, `y`, and `z` should be after the function returns?",
+          "Excellent! Your reasoning for part (c) is now **correct and well-articulated**. You've clearly identified the key insight: 'Only the parameters passed to the function (`y` and `z`) are updated based on the final values of the local parameters (`a` and `b`).' This shows you understand that pass-by-value-result only affects the *arguments* passed in\u2014not other global variables.",
+          "Now, **for part (d): `update(y, x)` with reference passing**, apply the same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`? Once you've traced through part (d), we can address **part (2)**: Why is pass-by-value-result not applicable for this program? For part (2), think about this: You just correctly solved part (c) with `update(y, z)` and pass-by-value-result. But the prompt says pass-by-result is 'not applicable.' Can you identify a **specific problem** that would make pass-by-result problematic in this particular function? (Hint: Look at what the function does with global variables and parameters.)",
+          "I need to pause you here on part (d) because there's a **critical error** in your reasoning that will affect your understanding of why pass-by-result is problematic. Let me ask you to reconsider **step 1** in part (d): **Step 1: `a = a + y`** You wrote: `a = 2 + 2` -> `a = 4` But here's my question: **At this moment, when the code `a = a + y` executes, what is the current value of the global variable `y`?** Think carefully: - `a` is a *reference* to `y`, so they point to the same memory location - In step 1, we're executing `a = a + y` - This means: modify `y` (since `a` refers to `y`) by adding the current value of `y` to itself But here's the issue: **`y` appears on both sides of the assignment.** Can you re-trace step 1, and then step 2, being very careful about what value `y` has *when you need to use it* versus *when it gets modified*? What does `y` equal after step 1 completes?",
+          "Good catch on step 1 in part (d)! You've now correctly identified that **`a` and `y` refer to the same location**, so `a = a + y` becomes `y = y + y`. However, I need to ask you to reconsider **step 4** in your trace for part (d). Let me verify your work: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 1 + 6 + 6` \u2192 `x = 13`** At this point, what is the current value of `x` on the *right-hand side* of the equation?",
+          "Actually, your calculation seems correct here. But let me ask: **When you evaluate `b + y + a` on the right side, are you using the value of `b` that refers to `x`, or are you using the separate value `b`?** With reference passing, `b` IS `x`. So `b = 1` means `x = 1` at that moment. Your trace appears correct.",
+          "Now let's move forward. You've completed parts (a) and (b) carefully. **For part (c) and (d), I want you to apply this same verification strategy**, but there's one key difference with **pass-by-value-result** that you need to be careful about. Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?** Specifically, for part (c) where you call `update(y, z)`: - Before the function starts executing, what are the initial values that should be copied into the local parameters `a` and `b`? Think about this carefully, then trace through part (c) again with those correct initial values.",
+          "Good progress on part (c)! Your understanding of when initial values are copied is correct. However, I need to ask you to reconsider **what happens at the end of the function** with pass-by-value-result. You wrote: 'The final values of the global variables `x`, `y`, and `z` are updated based on the modifications made to the local parameters `a` and `b`.' Here's my question: **After the function executes, which variables get copied back to the original arguments?** In pass-by-value-result: - You called `update(y, z)`, so the parameters `a` and `b` correspond to which original variables? - At the end of the function, the final values of `a` and `b` are copied *back* to those original variables. - But what about the global variable `x`? Should it be affected by the function call? Can you reconsider what the **final state** of `x`, `y`, and `z` should be after the function returns?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently guiding the student through complex parameter-passing mechanisms (by value, by reference, by value-result) with precise, technically accurate explanations. The tutor's corrections align with the reference rubric's requirements (e.g., ordered LHS writes, consistent final states) and address the student's misconceptions about variable scoping and aliasing. The tutor does not merely provide answers but scaffolds the student's understanding through targeted questions (e.g., 'What is the current value of `y` at this point?'). However, the tutor occasionally allows the student to persist in minor errors (e.g., part (d) step 4) before correcting them, which slightly reduces the consistency of the PCK delivery.",
+        "strengths": [
+          "Technically accurate explanations of parameter-passing mechanisms (by value, reference, value-result).",
+          "Effective use of targeted questions to guide the student toward self-correction (e.g., 'What is the current value of `z` on the right-hand side?').",
+          "Clear identification of key insights (e.g., 'Only the parameters passed to the function are updated based on the final values of the local parameters').",
+          "Adapts explanations to the student's evolving understanding (e.g., revisiting part (c) after the student grasps pass-by-value-result)."
+        ],
+        "weaknesses": [
+          "Occasionally allows the student to persist in errors (e.g., part (d) step 4) before correcting them, which could confuse the student.",
+          "Does not explicitly reference the checking rubric's requirements (e.g., ordered LHS writes) in feedback, though the corrections implicitly address them.",
+          "Some explanations are verbose and could be more concise without losing clarity."
+        ],
+        "suggestions": [
+          "Explicitly tie corrections to the reference rubric's requirements (e.g., 'Remember, the rubric requires ordered LHS writes for each line').",
+          "Address errors more promptly to prevent the student from building on incorrect reasoning.",
+          "Use more concise language in explanations to maintain focus on the key concepts."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you've identified the key principle correctly: **a and b are local copies, so changes to them don't affect the originals**.",
+          "But now I need you to look more carefully at what happens *inside* the function. Let me ask: When the function executes `y = b + x`, is it modifying the *local parameter* `y` (which doesn't exist in this call), or is it modifying the *global variable* `y`?",
+          "Your trace for part (a) looks solid now. Let me confirm your reasoning on one specific line to make sure the logic is tight: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 5 + 5` \u2192 `x = 10`** Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "For part (b), I want you to **double-check step 3** using the same verification approach you just used: **In step 3, you wrote: `b = a - z` \u2192 `z = 5 - 5` \u2192 `z = 0`** Here's my question: At the moment step 3 executes, what is the current value of `z` (the one on the *right-hand side* of the equation)?",
+          "Good\u2014your understanding of which variables are being modified is now clearer. But let me ask you to verify **step 4** using the same careful approach: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 8 + 5` \u2192 `x = 13`** Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`?",
+          "Excellent\u2014your reasoning for part (a) is now solid. Good work verifying those intermediate values.",
+          "For part (b), I want you to reconsider your mapping. You wrote `update(x,z)` with reference passing. Can you clarify: if `a` is a reference to the first argument and `b` is a reference to the second argument, which global variables do `a` and `b` refer to in this call?",
+          "Good progress on part (c)! Your understanding of when initial values are copied is correct. However, I need to ask you to reconsider **what happens at the end of the function** with pass-by-value-result.",
+          "You wrote: 'Only the parameters passed to the function (`y` and `z`) are updated based on the final values of the local parameters (`a` and `b`).' This shows you understand that pass-by-value-result only affects the *arguments* passed in\u2014not other global variables.",
+          "Now, **for part (d): `update(y,x)` with reference passing**, apply the same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`?",
+          "I need to pause you here on part (d) because there's a **critical error** in your reasoning that will affect your understanding of why pass-by-result is problematic. Let me ask you to reconsider **step 1** in part (d): **Step 1: `a = a + y`** You wrote: `a = 2 + 2` -> `a = 4` But here's my question: **At this moment, when the code `a = a + y` executes, what is the current value of the global variable `y`?**",
+          "Good catch on step 1 in part (d)! You've now correctly identified that **`a` and `y` refer to the same location**, so `a = a + y` becomes `y = y + y`.",
+          "However, I need to ask you to reconsider **step 4** in your trace for part (d). Let me verify your work: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 1 + 6 + 6` \u2192 `x = 13`** At this point, what is the current value of `x` on the *right-hand side* of the equation?",
+          "Actually, your calculation seems correct here. But let me ask: **When you evaluate `b + y + a` on the right side, are you using the value of `b` that refers to `x`, or are you using the separate value `b`?** With reference passing, `b` IS `x`. So `b = 1` means `x = 1` at that moment. Your trace appears correct.",
+          "Now let's move forward. You've completed parts (a) and (b) carefully. **For part (c) and (d), I want you to apply this same verification strategy**, but there's one key difference with **pass-by-value-result** that you need to be careful about.",
+          "Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?** Specifically, for part (c) where you call `update(y, z)`: - Before the function starts executing, what are the initial values that should be copied into the local parameters `a` and `b`? Think about this carefully, then trace through part (c) again with those correct initial values.",
+          "Good progress on part (c)! Your understanding of when initial values are copied is correct. However, I need to ask you to reconsider **what happens at the end of the function** with pass-by-value-result. You wrote: 'The final values of the global variables `x`, `y`, and `z` are updated based on the modifications made to the local parameters `a` and `b`.' Here's my question: **After the function executes, which variables get copied back to the original arguments?** In pass-by-value-result: - You called `update(y, z)`, so the parameters `a` and `b` correspond to which original variables? - At the end of the function, the final values of `a` and `b` are copied *back* to those original variables. - But what about the global variable `x`? Should it be affected by the function call? Can you reconsider what the **final state** of `x`, `y`, and `z` should be after the function returns?",
+          "Excellent! Your reasoning for part (c) is now **correct and well-articulated**. You've clearly identified the key insight: 'Only the parameters passed to the function (`y` and `z`) are updated based on the final values of the local parameters (`a` and `b`).' This shows you understand that pass-by-value-result only affects the *arguments* passed in\u2014not other global variables.",
+          "Now, **for part (d): `update(y, x)` with reference passing**, apply the same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`? Once you've traced through part (d), we can address **part (2)**: Why is pass-by-value-result not applicable for this program? For part (2), think about this: You just correctly solved part (c) with `update(y, z)` and pass-by-value-result. But the prompt says pass-by-result is 'not applicable.' Can you identify a **specific problem** that would make pass-by-result problematic in this particular function? (Hint: Look at what the function does with global variables and parameters.)"
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that helps the student understand their current performance and next steps. The feedback is specific, targeting errors in reasoning (e.g., 'At this moment, what is the current value of `z`?') and guiding the student toward self-correction. The tutor also reinforces correct reasoning (e.g., 'Your reasoning for part (a) is now solid'). However, the feedback could be more explicit about the learning goals (e.g., understanding parameter-passing mechanisms) and could occasionally provide more direct guidance on next steps rather than relying solely on questions.",
+        "strengths": [
+          "Feedback is specific and targets the student's errors directly (e.g., 'At this moment, what is the current value of `z`?').",
+          "Reinforces correct reasoning and progress (e.g., 'Your reasoning for part (a) is now solid').",
+          "Guides the student toward self-correction through targeted questions rather than providing answers outright.",
+          "Consistently addresses the student's current performance and provides next steps (e.g., 'Let's start with one of these\u2014which would you like to reconsider first?')."
+        ],
+        "weaknesses": [
+          "Feedback is sometimes overly verbose, which could dilute its impact.",
+          "Does not always explicitly state the learning goals or how the feedback connects to broader concepts (e.g., parameter-passing mechanisms).",
+          "Occasionally relies too heavily on questions without providing enough direct guidance, which may leave the student unsure of how to proceed."
+        ],
+        "suggestions": [
+          "Make feedback more concise and direct to increase clarity and impact.",
+          "Explicitly connect feedback to learning goals (e.g., 'This error highlights the importance of understanding how pass-by-value-result affects variable visibility').",
+          "Balance questions with direct guidance to ensure the student knows how to proceed (e.g., 'Try re-tracing step 3 with the current value of `z` as 5')."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Good\u2014you've identified the key principle correctly: **a and b are local copies, so changes to them don't affect the originals**.",
+          "But now I need you to look more carefully at what happens *inside* the function. Let me ask: When the function executes `y = b + x`, is it modifying the *local parameter* `y` (which doesn't exist in this call), or is it modifying the *global variable* `y`?",
+          "Your trace for part (a) looks solid now. Let me confirm your reasoning on one specific line to make sure the logic is tight: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 5 + 5` \u2192 `x = 10`** Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "For part (b), I want you to **double-check step 3** using the same verification approach you just used: **In step 3, you wrote: `b = a - z` \u2192 `z = 5 - 5` \u2192 `z = 0`** Here's my question: At the moment step 3 executes, what is the current value of `z` (the one on the *right-hand side* of the equation)?",
+          "Good\u2014your understanding of which variables are being modified is now clearer. But let me ask you to verify **step 4** using the same careful approach: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 8 + 5` \u2192 `x = 13`** Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`?",
+          "Excellent\u2014your reasoning for part (a) is now solid. Good work verifying those intermediate values.",
+          "For part (b), I want you to reconsider your mapping. You wrote `update(x,z)` with reference passing. Can you clarify: if `a` is a reference to the first argument and `b` is a reference to the second argument, which global variables do `a` and `b` refer to in this call?"
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor provides corrections and asks guiding questions, there is no evidence of the tutor demonstrating their own reasoning aloud (e.g., think-alouds, worked examples, or explicit strategy demonstrations). The tutor's approach is primarily Socratic, relying on questions to guide the student rather than modeling the expert process.",
+        "strengths": [
+          "The tutor's questions implicitly guide the student toward modeling their own reasoning (e.g., 'Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`?')."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert thinking or problem-solving processes (e.g., think-alouds, worked examples).",
+          "The tutor does not demonstrate their own reasoning aloud, which would help the student understand the expert approach.",
+          "The tutor relies heavily on questions rather than showing how an expert would approach the problem."
+        ],
+        "suggestions": [
+          "Incorporate think-alouds or worked examples to model expert reasoning (e.g., 'Let me show you how I would trace through this step-by-step').",
+          "Demonstrate explicit strategy use (e.g., 'Here's how I approach parameter-passing problems: first, I identify which variables are being modified...').",
+          "Provide a worked example of a similar problem to illustrate the expert process."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you refine your reasoning by checking a few key points.",
+          "Let's start with one of these\u2014which would you like to reconsider first?",
+          "Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to in each line? Are they local parameters or global variables?",
+          "Once you confirm that step, I'd like you to apply this same careful reasoning to **part (b): `update(x, z)` with reference passing**.",
+          "In this case, which global variables do `a` and `b` *refer to*? And crucially\u2014does the function still modify the global variables `y`, `z`, and `x` the same way it did in part (a)?",
+          "Can you recalculate from step 3 onward?",
+          "Once you verify these three values, you'll know whether your calculation in step 4 is correct.",
+          "Now let's move forward. You've completed parts (a) and (b) carefully. **For part (c) and (d), I want you to apply this same verification strategy**, but there's one key difference with **pass-by-value-result** that you need to be careful about.",
+          "Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?**",
+          "Can you reconsider what the **final state** of `x`, `y`, and `z` should be after the function returns?",
+          "Now, **for part (d): `update(y, x)` with reference passing**, apply the same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`?",
+          "I need to pause you here on part (d) because there's a **critical error** in your reasoning that will affect your understanding of why pass-by-result is problematic. Let me ask you to reconsider **step 1** in part (d): **Step 1: `a = a + y`**",
+          "Can you re-trace step 1, and then step 2, being very careful about what value `y` has *when you need to use it* versus *when it gets modified*? What does `y` equal after step 1 completes?",
+          "Good catch on step 1 in part (d)! You've now correctly identified that **`a` and `y` refer to the same location**, so `a = a + y` becomes `y = y + y`.",
+          "However, I need to ask you to reconsider **step 4** in your trace for part (d). Let me verify your work: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 1 + 6 + 6` \u2192 `x = 13`** At this point, what is the current value of `x` on the *right-hand side* of the equation?"
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching, offering structured guidance and hints that fade as the student demonstrates understanding. The tutor asks targeted questions to scaffold the student's reasoning (e.g., 'Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to?') and adjusts the level of support based on the student's progress. The tutor also encourages the student to apply the same reasoning to new problems (e.g., 'apply this same careful reasoning to part (b)'). However, the coaching could be more explicit about the fading of support and the gradual withdrawal of hints as the student becomes more independent.",
+        "strengths": [
+          "Provides structured guidance and hints that are tailored to the student's current understanding.",
+          "Encourages the student to apply reasoning to new problems (e.g., 'apply this same careful reasoning to part (b)').",
+          "Asks targeted questions to scaffold the student's reasoning (e.g., 'Can you trace through part (a) again...').",
+          "Adapts the level of support based on the student's progress (e.g., moving from basic corrections to more complex reasoning)."
+        ],
+        "weaknesses": [
+          "Coaching is not always explicit about the fading of support or the gradual withdrawal of hints.",
+          "The tutor could more explicitly state when they are reducing support to encourage independence.",
+          "Occasionally, the coaching relies too heavily on questions without providing enough direct guidance, which may leave the student unsure of how to proceed."
+        ],
+        "suggestions": [
+          "Explicitly state when support is being faded (e.g., 'Now that you've mastered this step, try applying it to the next part without my guidance').",
+          "Provide more direct guidance when the student is struggling, then gradually reduce it as the student demonstrates understanding.",
+          "Use a mix of questions and direct explanations to ensure the student knows how to proceed."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to in each line? Are they local parameters or global variables?",
+          "Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "Can you recalculate from step 3 onward?",
+          "Once you verify these three values, you'll know whether your calculation in step 4 is correct.",
+          "Can you reconsider what the **final state** of `x`, `y`, and `z` should be after the function returns?",
+          "Can you re-trace step 1, and then step 2, being very careful about what value `y` has *when you need to use it* versus *when it gets modified*? What does `y` equal after step 1 completes?",
+          "At this point, what is the current value of `x` on the *right-hand side* of the equation?"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning and articulate their thought processes. The tutor asks the student to verify their work (e.g., 'Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`?'), trace through steps again (e.g., 'Can you trace through part (a) again...'), and reconsider their conclusions (e.g., 'Can you reconsider what the final state of `x`, `y`, and `z` should be...'). These prompts encourage the student to engage in constructive reflection. However, the tutor could occasionally ask the student to reflect on broader concepts or their learning process, not just the immediate problem.",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning and verify their work.",
+          "Asks the student to trace through steps again to encourage reflection (e.g., 'Can you trace through part (a) again...').",
+          "Encourages the student to reconsider their conclusions (e.g., 'Can you reconsider what the final state...').",
+          "Prompts the student to articulate their thought processes (e.g., 'Walk me through this...')."
+        ],
+        "weaknesses": [
+          "Reflection prompts are primarily focused on the immediate problem and could occasionally address broader concepts or the student's learning process.",
+          "The tutor does not explicitly ask the student to reflect on their own learning or understanding of the concepts.",
+          "Reflection prompts could be more varied to encourage deeper or more metacognitive reflection."
+        ],
+        "suggestions": [
+          "Incorporate prompts that encourage the student to reflect on broader concepts (e.g., 'How does this example illustrate the difference between pass-by-value and pass-by-reference?').",
+          "Ask the student to reflect on their own learning process (e.g., 'What was the most challenging part of this problem for you?').",
+          "Use a mix of problem-specific and metacognitive reflection prompts to encourage deeper understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me help you refine your reasoning by checking a few key points.",
+          "Let's start with one of these\u2014which would you like to reconsider first?",
+          "Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to in each line? Are they local parameters or global variables?",
+          "Once you confirm that step, I'd like you to apply this same careful reasoning to **part (b): `update(x, z)` with reference passing**.",
+          "In this case, which global variables do `a` and `b` *refer to*? And crucially\u2014does the function still modify the global variables `y`, `z`, and `x` the same way it did in part (a)?",
+          "Can you recalculate from step 3 onward?",
+          "Once you verify these three values, you'll know whether your calculation in step 4 is correct.",
+          "Now let's move forward. You've completed parts (a) and (b) carefully. **For part (c) and (d), I want you to apply this same verification strategy**, but there's one key difference with **pass-by-value-result** that you need to be careful about.",
+          "Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?**",
+          "Can you reconsider what the **final state** of `x`, `y`, and `z` should be after the function returns?",
+          "Now, **for part (d): `update(y, x)` with reference passing**, apply the same careful verification approach: 1. Which global variables do `a` and `b` refer to now? 2. Trace through each step, verifying the current values of all variables before they're used. 3. At the end, what are the final values of `x`, `y`, and `z`?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively with the material. The tutor invites the student to trace through steps, verify their work, and apply their reasoning to new problems, which aligns with the ICAP framework's Active and Constructive levels. The tutor also encourages the student to take the lead in choosing which part to address next (e.g., 'Let's start with one of these\u2014which would you like to reconsider first?'), which promotes Interactive engagement. However, the tutor could occasionally create more explicit opportunities for the student to engage in co-construction or discussion, which would further enhance the Interactive level of engagement.",
+        "strengths": [
+          "Consistently invites the student to engage actively with the material (e.g., 'Can you trace through part (a) again...').",
+          "Encourages the student to apply their reasoning to new problems (e.g., 'apply this same careful reasoning to part (b)').",
+          "Promotes Constructive engagement by asking the student to verify their work and explain their reasoning.",
+          "Encourages Interactive engagement by allowing the student to choose which part to address next (e.g., 'Let's start with one of these\u2014which would you like to reconsider first?')."
+        ],
+        "weaknesses": [
+          "Engagement opportunities are primarily at the Active and Constructive levels, with fewer explicit opportunities for Interactive engagement (e.g., co-construction or discussion).",
+          "The tutor could occasionally create more explicit opportunities for the student to engage in co-construction or collaborative problem-solving.",
+          "Engagement prompts could be more varied to include more Interactive activities."
+        ],
+        "suggestions": [
+          "Incorporate more explicit opportunities for Interactive engagement, such as co-construction of solutions or collaborative problem-solving.",
+          "Encourage the student to discuss their reasoning with the tutor or to co-construct solutions together.",
+          "Use a mix of Active, Constructive, and Interactive engagement prompts to maximize learning."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "When the function executes `y = b + x`, is it modifying the *local parameter* `y` (which doesn't exist in this call), or is it modifying the *global variable* `y`?",
+          "In pass-by-value-result, when does the *initial* value of a parameter get set?",
+          "The issue: Line 2 should logically see the effect of line 1 (since line 1 modified `x`), but with pass-by-value-result, it doesn't. It sees the stale, original value of global `x` instead of the updated local `a`."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the core misconceptions in the student's work, specifically the confusion between local parameters and global variables. The tutor accurately explains the mechanics of pass-by-value, pass-by-reference, and pass-by-value-result, including the critical 'visibility' or 'stale value' issue in pass-by-value-result. The explanations are technically correct and align with the reference rubric's requirement for understanding ordered effective LHS writes and final states.",
+        "strengths": [
+          "Accurately distinguishes between local parameter modifications and global variable modifications.",
+          "Correctly identifies the specific technical flaw in pass-by-value-result regarding global variable visibility.",
+          "Uses precise terminology (e.g., 'stale value', 'local copy', 'reference')."
+        ],
+        "weaknesses": [
+          "The tutor sometimes relies on the student to perform the full trace rather than modeling the complex aliasing interactions themselves, which can be risky if the student is still confused."
+        ],
+        "suggestions": [
+          "Consider providing a small, simplified worked example of pass-by-value-result with global variable reads to solidify the concept before asking the student to apply it to the complex problem."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you've identified the key principle correctly: **a and b are local copies, so changes to them don't affect the originals**.",
+          "Excellent verification work on part (b). Your step-by-step confirmation of each variable's value is exactly the right approach.",
+          "Your reasoning for part (c) is now **correct and well-articulated**."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. They acknowledge correct reasoning explicitly and pinpoint exactly where errors occur (e.g., specific steps in the trace). The feedback guides the student toward the next step by asking targeted verification questions rather than just saying 'wrong'.",
+        "strengths": [
+          "Feedback is specific to the student's work (citing specific steps and values).",
+          "Balances praise with corrective guidance.",
+          "Clearly indicates when the student has reached a correct understanding."
+        ],
+        "weaknesses": [
+          "Could be more explicit about the learning goal for Part 2 until the very end, where the tutor finally distills the core issue."
+        ],
+        "suggestions": [
+          "Reinforce the 'why' behind the feedback by connecting it back to the general principles of parameter passing schemes."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me ask you to verify **step 4** using the same careful approach: **In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 8 + 5` \u2192 `x = 13`** At the moment step 4 executes, what are the current values of `b`, `y`, and `a`?",
+          "Consider `update(x, y)` with pass-by-value-result: - Line 1: `a = a + y` modifies local `a` (a copy of `x`) - Line 2: `y = b + x` reads the **global** `x` (not the modified local `a`)"
+        ],
+        "reasoning": "The tutor models the *process* of verification (checking variable values at specific points in time) rather than just giving the answer. In the final turn, the tutor provides a mini-worked example of the pass-by-value-result issue to illustrate the concept. However, the tutor does not fully model the complete trace for the student; they rely heavily on the student to execute the steps after the tutor sets up the verification framework.",
+        "strengths": [
+          "Models the 'verification strategy' (checking values before use).",
+          "Provides a concrete, simplified scenario to illustrate the abstract concept in Part 2."
+        ],
+        "weaknesses": [
+          "Does not fully model the complex aliasing trace for Part (d), leaving the student to struggle with the execution details."
+        ],
+        "suggestions": [
+          "Consider thinking aloud through one full complex trace (like Part d) to demonstrate how to handle the simultaneous updates of aliased variables."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask: **In pass-by-value-result, when does the *initial* value of a parameter get set?**",
+          "Here's my question: **At the moment step 3 executes, what is the current value of `z` (the one on the *right-hand side* of the equation)?**",
+          "Can you now write a concise justification for part (2) that captures this idea: > Pass-by-value-result is not applicable because [complete this sentence in 2-3 sentences...]"
+        ],
+        "reasoning": "The tutor uses effective scaffolding by breaking down the problem into manageable verification steps. They provide hints that guide the student to the correct logic without giving away the final answer. The scaffolding is adjusted based on the student's progress, moving from basic variable identification to complex aliasing issues.",
+        "strengths": [
+          "Uses targeted questions to guide the student's thinking.",
+          "Provides a structured framework for verification (check values at each step).",
+          "Offers a sentence frame to help the student articulate the final concept."
+        ],
+        "weaknesses": [
+          "The scaffolding for Part (d) was somewhat repetitive, as the student struggled with the same aliasing concept multiple times."
+        ],
+        "suggestions": [
+          "If the student struggles with a concept twice, consider providing a more direct example or a different analogy before asking them to try again."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "Can you articulate: Why does this mismatch between \"what the function should see\" and \"what it actually sees\" make pass-by-value-result unsuitable for this function?",
+          "Can you now write a concise justification for part (2) that captures this idea..."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning and articulate their understanding. They ask the student to verify their own work and explain the 'why' behind the mechanics. This encourages metacognition and deeper understanding rather than just procedural compliance.",
+        "strengths": [
+          "Regularly asks the student to explain their reasoning.",
+          "Prompts the student to articulate the underlying principles (e.g., visibility, aliasing).",
+          "Encourages self-verification of intermediate steps."
+        ],
+        "weaknesses": [
+          "The prompts for reflection are sometimes very specific, which might limit the student's opportunity to reflect on the broader strategy."
+        ],
+        "suggestions": [
+          "Ask the student to summarize the general rule for pass-by-value-result after they have solved the specific problem."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's start with one of these\u2014which would you like to reconsider first?",
+          "Once you correct that, the rest of the trace should cascade correctly. Can you recalculate from step 3 onward?",
+          "Try to focus on: **the function modifies parameters locally but reads those same variables as globals, creating a visibility problem.**"
+        ],
+        "reasoning": "The tutor structures the interaction to be highly active and constructive. The student is required to perform the traces, verify values, and articulate the final justification. The tutor creates opportunities for the student to engage with the material at the 'Constructive' level of the ICAP framework by asking them to explain and justify their reasoning.",
+        "strengths": [
+          "Student is actively involved in solving the problem, not just listening.",
+          "Opportunities for constructive engagement (explaining, justifying).",
+          "Interactive dialogue where the tutor responds to the student's specific attempts."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-on-one tutoring, so 'Interactive' (collaborative) engagement is limited to the tutor-student dialogue."
+        ],
+        "suggestions": [
+          "Could ask the student to predict the outcome of a step before executing it to increase active engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: I can see you've worked through all the cases systematically. Let me help you refine your reasoning by checking a few key points.",
+          "Teacher: Good\u2014you've identified the key principle correctly: **a and b are local copies, so changes to them don't affect the originals**.",
+          "Teacher: Excellent\u2014you've now identified a **critical insight**: the function modifies *global* variables `x`, `y`, and `z` directly, separate from the parameters `a` and `b`."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through the pseudocode's parameter passing mechanisms. They correctly identify the distinction between local parameter copies and global variable modifications, addressing a critical misconception in the student's initial reasoning. The tutor's explanations are clear and directly tied to the reference rubric, ensuring technical correctness.",
+        "strengths": [
+          "Accurately identifies local vs. global variable modifications",
+          "Uses specific lines of code to illustrate key points",
+          "Connects explanations to the student's existing work"
+        ],
+        "weaknesses": [
+          "Does not explicitly discuss ordered LHS writes or copyback order",
+          "Could provide more proactive identification of potential misconceptions"
+        ],
+        "suggestions": [
+          "Explicitly mention the importance of ordered LHS writes",
+          "Proactively highlight common pitfalls in each parameter passing scheme"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Let me ask: When parameters are passed by value, which variables inside the function (a and b) are being modified, and which global variables can those modifications actually affect?",
+          "Teacher: I want you to reconsider your mapping. You wrote `update(x,z)` with reference passing. Can you clarify: if `a` is a reference to the first argument and `b` is a reference to the second argument, which global variables do `a` and `b` refer to in this call?",
+          "Teacher: In step 4, you wrote: `x = b + y + a` \u2192 `x = 0 + 8 + 5` \u2192 `x = 13`. Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?"
+        ],
+        "reasoning": "The tutor provides targeted feedback that identifies specific issues in the student's reasoning and guides them toward correct understanding. The feedback is actionable, focusing on key points like variable mapping and value verification. However, the tutor could more explicitly connect the feedback to the overall learning goals and next steps.",
+        "strengths": [
+          "Identifies specific errors in the student's reasoning",
+          "Provides clear questions to guide correction",
+          "Uses concrete examples from the student's work"
+        ],
+        "weaknesses": [
+          "Does not explicitly state learning goals or next steps",
+          "Could provide more consistent feedback across all cases"
+        ],
+        "suggestions": [
+          "Explicitly connect feedback to learning objectives",
+          "Provide a summary of key takeaways after each case"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Here's my question: When the function executes `y = b + x`, is it modifying the *local parameter* `y` (which doesn't exist in this call), or is it modifying the *global variable* `y`?",
+          "Teacher: Look at your function call again: `update(x, y)` means `a` refers to `x` and `b` refers to `y`. But the function also uses `y`, `z`, and `x` directly\u2014these are *global* variables, not parameters."
+        ],
+        "reasoning": "The tutor demonstrates some modeling by making their thought process visible when clarifying the distinction between local parameters and global variables. However, the modeling is not consistent across the entire interaction and lacks explicit demonstrations of expert problem-solving strategies for each case. The tutor primarily asks questions rather than showing their own reasoning.",
+        "strengths": [
+          "Clarifies key distinctions between local and global variables",
+          "Uses specific code examples to illustrate points"
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking",
+          "Lacks explicit demonstrations of problem-solving strategies"
+        ],
+        "suggestions": [
+          "Provide more explicit think-alouds for each case",
+          "Demonstrate step-by-step reasoning for complex scenarios"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to in each line? Are they local parameters or global variables?",
+          "Teacher: Once you confirm that step, I'd like you to apply this same careful reasoning to **part (b): `update(x, z)` with reference passing**.",
+          "Teacher: Let me ask you to reconsider **step 1** in part (d): **Step 1: `a = a + y`**. You wrote: `a = 2 + 2` \u2192 `a = 4`. But here's my question: **At this moment, when the code `a = a + y` executes, what is the current value of the global variable `y`?**"
+        ],
+        "reasoning": "The tutor provides effective coaching by asking targeted questions that guide the student toward discovering key insights. The questions are scaffolded appropriately, building on previous understanding. However, the tutor could more explicitly adjust the level of support based on the student's progress and gradually withdraw scaffolding as the student becomes more independent.",
+        "strengths": [
+          "Asks targeted questions to guide discovery",
+          "Scaffolds effectively based on student responses",
+          "Encourages independent problem-solving"
+        ],
+        "weaknesses": [
+          "Does not explicitly adjust support based on student progress",
+          "Could provide more opportunities for independent practice"
+        ],
+        "suggestions": [
+          "Explicitly fade scaffolding as student gains competence",
+          "Incorporate more opportunities for student-led exploration"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to in each line? Are they local parameters or global variables?",
+          "Teacher: Walk me through this: At this point in the execution, what are the current values of `b`, `y`, and `a`? Can you verify that each one has the value you used?",
+          "Teacher: What does `y` equal after step 1 completes?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and articulate their understanding. The prompts are meaningful and encourage the student to think critically about their work. However, the tutor could incorporate more opportunities for the student to evaluate their own understanding and connect their learning to broader concepts.",
+        "strengths": [
+          "Regularly prompts reflection on specific steps",
+          "Encourages verification of intermediate values",
+          "Focuses on critical thinking and articulation"
+        ],
+        "weaknesses": [
+          "Does not consistently prompt self-evaluation",
+          "Could connect reflections to broader conceptual understanding"
+        ],
+        "suggestions": [
+          "Incorporate more self-assessment prompts",
+          "Connect reflections to overarching learning goals"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 89,
+        "evidence": [
+          "Teacher: Let's start with one of these\u2014which would you like to reconsider first?",
+          "Teacher: Can you trace through part (a) again, being careful about which `y` and `x` the function is referring to in each line?",
+          "Teacher: Once you've traced through part (d), we can address **part (2)**: Why is pass-by-value-result not applicable for this program?"
+        ],
+        "reasoning": "The tutor creates opportunities for active and constructive engagement by asking the student to choose which part to reconsider first and guiding them through detailed tracing exercises. The interaction is primarily interactive, with the tutor and student co-constructing understanding. However, the tutor could incorporate more opportunities for the student to take the lead and engage in higher-order thinking activities like summarizing or questioning.",
+        "strengths": [
+          "Encourages student choice and active participation",
+          "Facilitates co-construction of understanding",
+          "Maintains a collaborative and interactive tone"
+        ],
+        "weaknesses": [
+          "Does not consistently invite higher-order thinking activities",
+          "Could provide more opportunities for student-led discussion"
+        ],
+        "suggestions": [
+          "Incorporate more student-led summarizing and questioning",
+          "Encourage the student to articulate connections between cases"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 75.6
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

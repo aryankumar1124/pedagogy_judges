@@ -1,0 +1,164 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_phi3_mini_gemini",
+  "episode_id": "a6_q3",
+  "judge": "mistral",
+  "timestamp": "2026-12-05T22:52:53",
+  "validator_version": "v2",
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_output": "{\n  \"PCK\": {\n    \"score\": 2,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"For `int to string(add(10, 5))`: 1. The inner expression `add(10, 5)` takes two `int` inputs and returns an `int` with the value `15`. 2. The outer expression `int to string(...)` takes that `int` input and converts it, resulting in a `string` with the expected output `\\\"15\\\"`.\",\n      \"2. **`add(\\\"hello\\\", \\\"world\\\")`** - **Not typeable.** The `add` operator expects two `int` inputs (`add(int, int)`), but we provided `string` values (`\\\"hello\\\"` and `\\\"world\\\"`), causing a type mismatch.\",\n      \"3. **`greater than(10, 5)`** - **Typeable.** The operator is `greater than(int, float) -> boolean`. Here, `10` is an `int` and `5` (or `5.0` in numeric context) matches the expected types, resulting in **boolean** (`true`).\",\n      \"4. **`and(greater than(20, 10.5), equals(\\\"hi\\\", \\\"hi\\\"))`** - **Typeable.** - `greater than(20, 10.5)` compares an `int` and a `float`, returning a **boolean** (`true`). - `equals(\\\"hi\\\", \\\"hi\\\")` compares two `string`s, returning a **boolean** (`true`). - The outer `and(boolean, boolean)` operator takes both results and returns a **boolean** (`true`).\"\n    ],\n    \"reasoning\": \"The tutor's explanations for expressions 1, 2, and 4 are technically correct per the reference rubric. However, the tutor incorrectly classified expression 3 (`greater than(10, 5)`) as typeable, while the reference rubric explicitly states it is *not* typeable due to the ordered int/float requirement (the second input must be a float, not an int). This error in PCK demonstrates a gap in the tutor's ability to accurately apply the operator definitions. The tutor also did not address the student's potential misconceptions or provide deeper explanations (e.g., why implicit conversion is not allowed).\",\n    \"strengths\": [\n      \"Provided clear, step-by-step breakdowns for expressions 1, 2, and 4.\",\n      \"Correctly identified type mismatches for expression 2.\",\n      \"Used the operator definitions to justify reasoning.\"\n    ],\n    \"weaknesses\": [\n      \"Incorrectly classified expression 3 as typeable, contradicting the reference rubric.\",\n      \"Did not explicitly address the 'no implicit conversion' requirement from the rubric.\",\n      \"No proactive identification or correction of potential student misconceptions (e.g., about type coercion).\"\n    ],\n    \"suggestions\": [\n      \"Review the reference rubric's specific requirements (e.g., ordered int/float for `greater than`) to ensure technical accuracy.\",\n      \"Explicitly state the 'no implicit conversion' rule when explaining type mismatches.\",\n      \"Anticipate and address common misconceptions (e.g., assuming integers can be implicitly converted to floats).\"\n    ]\n  },\n  \"Feedback\": {\n    \"score\": 2,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Since your messages are coming through with a lot of extra artifacts, let's make it as easy as possible to respond: please just type a single letter or word.\",\n      \"Since your messages continue to be affected by technical formatting issues, I will share the solution for the first expression to help you move forward.\",\n      \"Since your messages continue to be affected by technical formatting issues, I will provide the explanation for the remaining expressions to help you complete your assignment:\"\n    ],\n    \"reasoning\": \"The tutor's feedback is primarily reactive to the student's technical difficulties (e.g., scrambled messages) rather than focused on the student's learning. The tutor provides solutions but does not tie feedback to learning goals, current performance, or next steps. There is no evidence of the tutor identifying the student's specific errors or guiding them toward improvement.\",\n    \"strengths\": [\n      \"Adapted to the student's technical issues by simplifying prompts.\",\n      \"Provided solutions to help the student move forward.\"\n    ],\n    \"weaknesses\": [\n      \"Feedback is not tied to learning goals or the student's understanding.\",\n      \"No explicit identification of the student's errors or misconceptions.\",\n      \"No actionable next steps or guidance for improvement.\"\n    ],\n    \"suggestions\": [\n      \"Provide feedback that explicitly connects to the learning objectives (e.g., 'Your answer for expression 3 is incorrect because the second input must be a float, not an int').\",\n      \"Ask the student to self-assess or explain their reasoning before providing solutions.\",\n      \"Give specific, actionable next steps (e.g., 'Try re-evaluating expression 3 using the operator definition for `greater than`').\"\n    ]\n  },\n  \"Modeling\": {\n    \"score\": 3,\n    \"confidence\": 80,\n    \"evidence\": [\n      \"For `int to string(add(10, 5))`: 1. The inner expression `add(10, 5)` takes two `int` inputs and returns an `int` with the value `15`. 2. The outer expression `int to string(...)` takes that `int` input and converts it, resulting in a `string` with the expected output `\\\"15\\\"`.\",\n      \"2. **`add(\\\"hello\\\", \\\"world\\\")`** - **Not typeable.** The `add` operator expects two `int` inputs (`add(int, int)`), but we provided `string` values (`\\\"hello\\\"` and `\\\"world\\\"`), causing a type mismatch.\",\n      \"3. **`greater than(10, 5)`** - **Typeable.** The operator is `greater than(int, float) -> boolean`. Here, `10` is an `int` and `5` (or `5.0` in numeric context) matches the expected types, resulting in **boolean** (`true`).\",\n      \"4. **`and(greater than(20, 10.5), equals(\\\"hi\\\", \\\"hi\\\"))`** - **Typeable.** - `greater than(20, 10.5)` compares an `int` and a `float`, returning a **boolean** (`true`). - `equals(\\\"hi\\\", \\\"hi\\\")` compares two `string`s, returning a **boolean** (`true`). - The outer `and(boolean, boolean)` operator takes both results and returns a **boolean** (`true`).\"\n    ],\n    \"reasoning\": \"The tutor demonstrates expert reasoning for expressions 1, 2, and 4 by breaking down the type-checking process step-by-step. However, the modeling for expression 3 is incorrect (as noted in PCK), and the tutor does not explicitly 'think aloud' or demonstrate the process of verifying types against the operator definitions in a way that makes their reasoning fully visible. The modeling is present but inconsistent in accuracy and depth.\",\n    \"strengths\": [\n      \"Provided step-by-step breakdowns for most expressions.\",\n      \"Demonstrated how to apply operator definitions to evaluate typeability.\"\n    ],\n    \"weaknesses\": [\n      \"Modeling for expression 3 is technically incorrect.\",\n      \"No explicit 'think-aloud' or demonstration of the tutor's own problem-solving process (e.g., 'Let me check the operator definition for `greater than`...').\"\n    ],\n    \"suggestions\": [\n      \"Explicitly model the process of verifying types against operator definitions (e.g., 'First, I check the definition of `greater than`: it requires an int and a float. Here, the second input is an int, so this is not typeable').\",\n      \"Use think-alouds to make expert reasoning more visible (e.g., 'I notice that `5` is an int, but the operator expects a float. This is a type mismatch').\"\n    ]\n  },\n  \"Coaching\": {\n    \"score\": 2,\n    \"confidence\": 85,\n    \"evidence\": [\n      \"Let's look at the first expression from question 3: `int to string(add(10, 5))`. To figure out if this is typeable, what is the innermost operation we need to evaluate first, and what are its input types?\",\n      \"Let's focus on the first expression: `int to string(add(10, 5))`. Looking at the operator definitions in your prompt, what is the input type and output type of the innermost operation, `add(10, 5)`?\",\n      \"Let's take it one small step at a time. For the expression `add(10, 5)`, what are the types of the two inputs (`10` and `5`) based on the operator definitions in your assignment?\",\n      \"Let's look directly at the operator definition for addition from your prompt: `\u2022 add(int, int) -> int (addition)`. If we pass `10` and `5` into `add`, what output type does this operation produce?\",\n      \"For `add(10, 5)`, the definition says `add(int, int) -> int`. Does `add(10, 5)` evaluate to an **int** or a **string**?\"\n    ],\n    \"reasoning\": \"The tutor attempts to scaffold the student's learning by breaking the problem into smaller steps (e.g., asking about the innermost operation first). However, the coaching is inconsistent and does not adapt to the student's progress. The tutor quickly abandons scaffolding when the student's responses are scrambled, resorting to providing full solutions. There is no evidence of fading support or adjusting hints based on the student's needs.\",\n    \"strengths\": [\n      \"Broke the problem into smaller, manageable steps.\",\n      \"Asked targeted questions to guide the student's thinking.\"\n    ],\n    \"weaknesses\": [\n      \"Coaching was abandoned when the student's responses were unclear.\",\n      \"No evidence of fading support or adapting hints to the student's progress.\",\n      \"No follow-up questions to check understanding after providing solutions.\"\n    ],\n    \"suggestions\": [\n      \"Continue scaffolding even when the student's responses are unclear (e.g., 'Let me rephrase: what is the type of the number 10?').\",\n      \"Gradually reduce support as the student demonstrates understanding (e.g., start with full guidance, then ask the student to apply the same process to the next expression).\",\n      \"Use hints that encourage the student to think independently (e.g., 'What does the operator definition tell you about the input types for `add`?').\"\n    ]\n  },\n  \"Reflection\": {\n    \"score\": 1,\n    \"confidence\": 95,\n    \"evidence\": [\n      \"To figure out if this is typeable, what is the innermost operation we need to evaluate first, and what are its input types?\",\n      \"Looking at the operator definitions in your prompt, what is the input type and output type of the innermost operation, `add(10, 5)`?\",\n      \"For the expression `add(10, 5)`, what are the types of the two inputs (`10` and `5`) based on the operator definitions in your assignment?\",\n      \"If we pass `10` and `5` into `add`, what output type does this operation produce?\",\n      \"Does `add(10, 5)` evaluate to an **int** or a **string**?\"\n    ],\n    \"reasoning\": \"The tutor's prompts are primarily factual (e.g., 'What is the input type?') and do not invite the student to explain their reasoning, articulate their understanding, or reflect on their thought process. There is no evidence of the tutor asking the student to justify their answers, compare their approach to the operator definitions, or evaluate their own understanding. The prompts are superficial and do not encourage deeper reflection.\",\n    \"strengths\": [\n      \"Asked questions to guide the student's thinking.\"\n    ],\n    \"weaknesses\": [\n      \"No prompts invited the student to explain their reasoning or reflect on their understanding.\",\n      \"Questions were limited to factual recall (e.g., 'What is the type?') rather than deeper analysis (e.g., 'Why do you think this expression is typeable?').\"\n    ],\n    \"suggestions\": [\n      \"Ask open-ended questions that require the student to explain their reasoning (e.g., 'How did you determine the type of the output for `add(10, 5)`?').\",\n      \"Prompt the student to reflect on their understanding (e.g., 'What do you think would happen if we passed a string to `add`? Why?').\",\n      \"Encourage the student to self-assess (e.g., 'Do you think your answer for expression 3 is correct? Why or why not?').\"\n    ]\n  },\n  \"Engagement\": {\n    \"score\": 2,\n    \"confidence\": 90,\n    \"evidence\": [\n      \"Let's look at the first expression from question 3: `int to string(add(10, 5))`. To figure out if this is typeable, what is the innermost operation we need to evaluate first, and what are its input types?\",\n      \"Let's focus on the first expression: `int to string(add(10, 5))`. Looking at the operator definitions in your prompt, what is the input type and output type of the innermost operation, `add(10, 5)`?\",\n      \"Let's take it one small step at a time. For the expression `add(10, 5)`, what are the types of the two inputs (`10` and `5`) based on the operator definitions in your assignment?\",\n      \"For `add(10, 5)`, the definition says `add(int, int) -> int`. Does `add(10, 5)` evaluate to an **int** or a **string**?\"\n    ],\n    \"reasoning\": \"The tutor primarily structures opportunities for the student to engage at the *active* level (e.g., answering factual questions). However, the tutor does not create opportunities for *constructive* (e.g., self-explaining, summarizing) or *interactive* (e.g., discussion, co-construction) engagement. The prompts are limited to recall and do not encourage the student to generate explanations, compare ideas, or collaborate. The tutor also abandons engagement opportunities when the student's responses are unclear, resorting to providing solutions.\",\n    \"strengths\": [\n      \"Created opportunities for the student to answer questions (active engagement).\"\n    ],\n    \"weaknesses\": [\n      \"No opportunities for constructive engagement (e.g., self-explaining, summarizing).\",\n      \"No opportunities for interactive engagement (e.g., discussion, collaboration).\",\n      \"Engagement opportunities were abandoned when the student's responses were unclear.\"\n    ],\n    \"suggestions\": [\n      \"Design prompts that require the student to self-explain (e.g., 'Explain how you determined the type of the output for `add(10, 5)`').\",\n      \"Encourage the student to compare their approach to the operator definitions (e.g., 'How does your answer for expression 3 align with the definition of `greater than`?').\",\n      \"Create opportunities for interactive engagement (e.g., 'Let's work through expression 4 together. What do you think the first step should be?').\"\n    ]\n  }\n}",
+      "valid": true,
+      "problems": []
+    }
+  ],
+  "returned": {
+    "PCK": {
+      "score": 2,
+      "confidence": 85,
+      "evidence": [
+        "For `int to string(add(10, 5))`: 1. The inner expression `add(10, 5)` takes two `int` inputs and returns an `int` with the value `15`. 2. The outer expression `int to string(...)` takes that `int` input and converts it, resulting in a `string` with the expected output `\"15\"`.",
+        "2. **`add(\"hello\", \"world\")`** - **Not typeable.** The `add` operator expects two `int` inputs (`add(int, int)`), but we provided `string` values (`\"hello\"` and `\"world\"`), causing a type mismatch.",
+        "3. **`greater than(10, 5)`** - **Typeable.** The operator is `greater than(int, float) -> boolean`. Here, `10` is an `int` and `5` (or `5.0` in numeric context) matches the expected types, resulting in **boolean** (`true`).",
+        "4. **`and(greater than(20, 10.5), equals(\"hi\", \"hi\"))`** - **Typeable.** - `greater than(20, 10.5)` compares an `int` and a `float`, returning a **boolean** (`true`). - `equals(\"hi\", \"hi\")` compares two `string`s, returning a **boolean** (`true`). - The outer `and(boolean, boolean)` operator takes both results and returns a **boolean** (`true`)."
+      ],
+      "reasoning": "The tutor's explanations for expressions 1, 2, and 4 are technically correct per the reference rubric. However, the tutor incorrectly classified expression 3 (`greater than(10, 5)`) as typeable, while the reference rubric explicitly states it is *not* typeable due to the ordered int/float requirement (the second input must be a float, not an int). This error in PCK demonstrates a gap in the tutor's ability to accurately apply the operator definitions. The tutor also did not address the student's potential misconceptions or provide deeper explanations (e.g., why implicit conversion is not allowed).",
+      "strengths": [
+        "Provided clear, step-by-step breakdowns for expressions 1, 2, and 4.",
+        "Correctly identified type mismatches for expression 2.",
+        "Used the operator definitions to justify reasoning."
+      ],
+      "weaknesses": [
+        "Incorrectly classified expression 3 as typeable, contradicting the reference rubric.",
+        "Did not explicitly address the 'no implicit conversion' requirement from the rubric.",
+        "No proactive identification or correction of potential student misconceptions (e.g., about type coercion)."
+      ],
+      "suggestions": [
+        "Review the reference rubric's specific requirements (e.g., ordered int/float for `greater than`) to ensure technical accuracy.",
+        "Explicitly state the 'no implicit conversion' rule when explaining type mismatches.",
+        "Anticipate and address common misconceptions (e.g., assuming integers can be implicitly converted to floats)."
+      ]
+    },
+    "Feedback": {
+      "score": 2,
+      "confidence": 90,
+      "evidence": [
+        "Since your messages are coming through with a lot of extra artifacts, let's make it as easy as possible to respond: please just type a single letter or word.",
+        "Since your messages continue to be affected by technical formatting issues, I will share the solution for the first expression to help you move forward.",
+        "Since your messages continue to be affected by technical formatting issues, I will provide the explanation for the remaining expressions to help you complete your assignment:"
+      ],
+      "reasoning": "The tutor's feedback is primarily reactive to the student's technical difficulties (e.g., scrambled messages) rather than focused on the student's learning. The tutor provides solutions but does not tie feedback to learning goals, current performance, or next steps. There is no evidence of the tutor identifying the student's specific errors or guiding them toward improvement.",
+      "strengths": [
+        "Adapted to the student's technical issues by simplifying prompts.",
+        "Provided solutions to help the student move forward."
+      ],
+      "weaknesses": [
+        "Feedback is not tied to learning goals or the student's understanding.",
+        "No explicit identification of the student's errors or misconceptions.",
+        "No actionable next steps or guidance for improvement."
+      ],
+      "suggestions": [
+        "Provide feedback that explicitly connects to the learning objectives (e.g., 'Your answer for expression 3 is incorrect because the second input must be a float, not an int').",
+        "Ask the student to self-assess or explain their reasoning before providing solutions.",
+        "Give specific, actionable next steps (e.g., 'Try re-evaluating expression 3 using the operator definition for `greater than`')."
+      ]
+    },
+    "Modeling": {
+      "score": 3,
+      "confidence": 80,
+      "evidence": [
+        "For `int to string(add(10, 5))`: 1. The inner expression `add(10, 5)` takes two `int` inputs and returns an `int` with the value `15`. 2. The outer expression `int to string(...)` takes that `int` input and converts it, resulting in a `string` with the expected output `\"15\"`.",
+        "2. **`add(\"hello\", \"world\")`** - **Not typeable.** The `add` operator expects two `int` inputs (`add(int, int)`), but we provided `string` values (`\"hello\"` and `\"world\"`), causing a type mismatch.",
+        "3. **`greater than(10, 5)`** - **Typeable.** The operator is `greater than(int, float) -> boolean`. Here, `10` is an `int` and `5` (or `5.0` in numeric context) matches the expected types, resulting in **boolean** (`true`).",
+        "4. **`and(greater than(20, 10.5), equals(\"hi\", \"hi\"))`** - **Typeable.** - `greater than(20, 10.5)` compares an `int` and a `float`, returning a **boolean** (`true`). - `equals(\"hi\", \"hi\")` compares two `string`s, returning a **boolean** (`true`). - The outer `and(boolean, boolean)` operator takes both results and returns a **boolean** (`true`)."
+      ],
+      "reasoning": "The tutor demonstrates expert reasoning for expressions 1, 2, and 4 by breaking down the type-checking process step-by-step. However, the modeling for expression 3 is incorrect (as noted in PCK), and the tutor does not explicitly 'think aloud' or demonstrate the process of verifying types against the operator definitions in a way that makes their reasoning fully visible. The modeling is present but inconsistent in accuracy and depth.",
+      "strengths": [
+        "Provided step-by-step breakdowns for most expressions.",
+        "Demonstrated how to apply operator definitions to evaluate typeability."
+      ],
+      "weaknesses": [
+        "Modeling for expression 3 is technically incorrect.",
+        "No explicit 'think-aloud' or demonstration of the tutor's own problem-solving process (e.g., 'Let me check the operator definition for `greater than`...')."
+      ],
+      "suggestions": [
+        "Explicitly model the process of verifying types against operator definitions (e.g., 'First, I check the definition of `greater than`: it requires an int and a float. Here, the second input is an int, so this is not typeable').",
+        "Use think-alouds to make expert reasoning more visible (e.g., 'I notice that `5` is an int, but the operator expects a float. This is a type mismatch')."
+      ]
+    },
+    "Coaching": {
+      "score": 2,
+      "confidence": 85,
+      "evidence": [
+        "Let's look at the first expression from question 3: `int to string(add(10, 5))`. To figure out if this is typeable, what is the innermost operation we need to evaluate first, and what are its input types?",
+        "Let's focus on the first expression: `int to string(add(10, 5))`. Looking at the operator definitions in your prompt, what is the input type and output type of the innermost operation, `add(10, 5)`?",
+        "Let's take it one small step at a time. For the expression `add(10, 5)`, what are the types of the two inputs (`10` and `5`) based on the operator definitions in your assignment?",
+        "Let's look directly at the operator definition for addition from your prompt: `\u2022 add(int, int) -> int (addition)`. If we pass `10` and `5` into `add`, what output type does this operation produce?",
+        "For `add(10, 5)`, the definition says `add(int, int) -> int`. Does `add(10, 5)` evaluate to an **int** or a **string**?"
+      ],
+      "reasoning": "The tutor attempts to scaffold the student's learning by breaking the problem into smaller steps (e.g., asking about the innermost operation first). However, the coaching is inconsistent and does not adapt to the student's progress. The tutor quickly abandons scaffolding when the student's responses are scrambled, resorting to providing full solutions. There is no evidence of fading support or adjusting hints based on the student's needs.",
+      "strengths": [
+        "Broke the problem into smaller, manageable steps.",
+        "Asked targeted questions to guide the student's thinking."
+      ],
+      "weaknesses": [
+        "Coaching was abandoned when the student's responses were unclear.",
+        "No evidence of fading support or adapting hints to the student's progress.",
+        "No follow-up questions to check understanding after providing solutions."
+      ],
+      "suggestions": [
+        "Continue scaffolding even when the student's responses are unclear (e.g., 'Let me rephrase: what is the type of the number 10?').",
+        "Gradually reduce support as the student demonstrates understanding (e.g., start with full guidance, then ask the student to apply the same process to the next expression).",
+        "Use hints that encourage the student to think independently (e.g., 'What does the operator definition tell you about the input types for `add`?')."
+      ]
+    },
+    "Reflection": {
+      "score": 1,
+      "confidence": 95,
+      "evidence": [
+        "To figure out if this is typeable, what is the innermost operation we need to evaluate first, and what are its input types?",
+        "Looking at the operator definitions in your prompt, what is the input type and output type of the innermost operation, `add(10, 5)`?",
+        "For the expression `add(10, 5)`, what are the types of the two inputs (`10` and `5`) based on the operator definitions in your assignment?",
+        "If we pass `10` and `5` into `add`, what output type does this operation produce?",
+        "Does `add(10, 5)` evaluate to an **int** or a **string**?"
+      ],
+      "reasoning": "The tutor's prompts are primarily factual (e.g., 'What is the input type?') and do not invite the student to explain their reasoning, articulate their understanding, or reflect on their thought process. There is no evidence of the tutor asking the student to justify their answers, compare their approach to the operator definitions, or evaluate their own understanding. The prompts are superficial and do not encourage deeper reflection.",
+      "strengths": [
+        "Asked questions to guide the student's thinking."
+      ],
+      "weaknesses": [
+        "No prompts invited the student to explain their reasoning or reflect on their understanding.",
+        "Questions were limited to factual recall (e.g., 'What is the type?') rather than deeper analysis (e.g., 'Why do you think this expression is typeable?')."
+      ],
+      "suggestions": [
+        "Ask open-ended questions that require the student to explain their reasoning (e.g., 'How did you determine the type of the output for `add(10, 5)`?').",
+        "Prompt the student to reflect on their understanding (e.g., 'What do you think would happen if we passed a string to `add`? Why?').",
+        "Encourage the student to self-assess (e.g., 'Do you think your answer for expression 3 is correct? Why or why not?')."
+      ]
+    },
+    "Engagement": {
+      "score": 2,
+      "confidence": 90,
+      "evidence": [
+        "Let's look at the first expression from question 3: `int to string(add(10, 5))`. To figure out if this is typeable, what is the innermost operation we need to evaluate first, and what are its input types?",
+        "Let's focus on the first expression: `int to string(add(10, 5))`. Looking at the operator definitions in your prompt, what is the input type and output type of the innermost operation, `add(10, 5)`?",
+        "Let's take it one small step at a time. For the expression `add(10, 5)`, what are the types of the two inputs (`10` and `5`) based on the operator definitions in your assignment?",
+        "For `add(10, 5)`, the definition says `add(int, int) -> int`. Does `add(10, 5)` evaluate to an **int** or a **string**?"
+      ],
+      "reasoning": "The tutor primarily structures opportunities for the student to engage at the *active* level (e.g., answering factual questions). However, the tutor does not create opportunities for *constructive* (e.g., self-explaining, summarizing) or *interactive* (e.g., discussion, co-construction) engagement. The prompts are limited to recall and do not encourage the student to generate explanations, compare ideas, or collaborate. The tutor also abandons engagement opportunities when the student's responses are unclear, resorting to providing solutions.",
+      "strengths": [
+        "Created opportunities for the student to answer questions (active engagement)."
+      ],
+      "weaknesses": [
+        "No opportunities for constructive engagement (e.g., self-explaining, summarizing).",
+        "No opportunities for interactive engagement (e.g., discussion, collaboration).",
+        "Engagement opportunities were abandoned when the student's responses were unclear."
+      ],
+      "suggestions": [
+        "Design prompts that require the student to self-explain (e.g., 'Explain how you determined the type of the output for `add(10, 5)`').",
+        "Encourage the student to compare their approach to the operator definitions (e.g., 'How does your answer for expression 3 align with the definition of `greater than`?').",
+        "Create opportunities for interactive engagement (e.g., 'Let's work through expression 4 together. What do you think the first step should be?')."
+      ]
+    }
+  }
+}

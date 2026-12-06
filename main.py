@@ -56,29 +56,10 @@ def run_all_judges(episode_context: dict) -> dict:
 
 
 def aggregate(results: dict) -> dict:
-    """Naive mean aggregation per factor. Replace with your chosen consensus
-    strategy (weighted, median, confidence-weighted, outlier detection) later."""
-    factor_scores = {}
-    for factor in FACTORS:
-        scores = []
-        for judge_name, judge_output in results.items():
-            if isinstance(judge_output, dict) and factor in judge_output:
-                score = judge_output[factor].get("score")
-                if isinstance(score, (int, float)):
-                    scores.append(score)
-        if scores:
-            factor_scores[factor] = {
-                "mean": round(statistics.mean(scores), 2),
-                "individual_scores": scores,
-                "agreement_stdev": round(statistics.pstdev(scores), 2) if len(scores) > 1 else 0.0,
-            }
-    total = sum(v["mean"] for v in factor_scores.values())
-    exploratory_composite = round((total / 30) * 100, 1) if factor_scores else 0.0
-
-    return {
-        "factor_scores": factor_scores,
-        "exploratory_composite": exploratory_composite,
-    }
+    """M1 fix: delegates to utils.aggregation (v2). Missing evaluations are
+    null, never 0; see utils/aggregation.py."""
+    from utils.aggregation import aggregate as _aggregate_v2
+    return _aggregate_v2(results)
 
 
 def print_score_table(results: dict, summary: dict) -> None:
@@ -96,7 +77,8 @@ def print_score_table(results: dict, summary: dict) -> None:
             score = judge_output.get(factor, {}).get("score") if isinstance(judge_output, dict) else None
             row += f"{score if score is not None else EM_DASH:<{col_width}}"
         factor_summary = summary["factor_scores"].get(factor, {})
-        row += f"{factor_summary.get('mean', EM_DASH):<8}{factor_summary.get('agreement_stdev', EM_DASH):<8}"
+        mean_v = factor_summary.get('mean'); sd_v = factor_summary.get('agreement_stdev')
+        row += f"{EM_DASH if mean_v is None else mean_v:<8}{EM_DASH if sd_v is None else sd_v:<8}"
         print(row)
 
     print("-" * len(header))

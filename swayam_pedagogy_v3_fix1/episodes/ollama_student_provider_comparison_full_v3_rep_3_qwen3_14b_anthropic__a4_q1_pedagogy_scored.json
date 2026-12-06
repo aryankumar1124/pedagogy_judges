@@ -1,0 +1,650 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen3_14b_anthropic",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen3:14b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_qwen3_14b_anthropic__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          3,
+          5
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 92.3
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "I need to pause here and redirect you. Your latest response has introduced a **new error** by changing which case you're analyzing.",
+          "Let me clarify: **You were analyzing case (b), not case (d).**",
+          "Look back at the assignment prompt: - **(b)** is: `update(x, z)` with pass-by-reference - **(d)** is: `update(y, x)` with pass-by-reference",
+          "Going back to my earlier question about **Line 5** of case (b): At the moment line 5 executes, what is the **current value of `z`**? (Hint: Look at what happened to `z` in line 3.) Once you identify that value, then ask yourself: **if `b` is an alias for `z`, what value should `b` equal when you calculate the right-hand side of `z = x + a - b`?**",
+          "Let me make sure your reasoning about **case (c)** is equally strong, since pass-by-value-result is trickier. **For case (c): `update(y, z)` with pass-by-value-result:** Recall that pass-by-value-result works in two phases: 1. **On entry:** Copy the argument values into the parameters (like pass-by-value) 2. **On exit:** Copy the final parameter values back to the arguments (like pass-by-reference)",
+          "Here's my question: After the function completes, which variables get updated with the final values of `a` and `b`? Can you trace through case (c) and **explicitly state at the end which variables are copied back and in what order?**",
+          "However, let me ask you to **verify your work for case (a)** by tracing through it more carefully. **For case (a): `update(x, y)` with pass-by-value:** When you call `update(x, y)` with pass-by-value, the parameters `a` and `b` receive **copies** of `x` and `y`. Inside the function, `a` and `b` get modified, but these modifications stay inside the function. **However, there's a critical detail:** Look at line 2 of the function: `y = b + x;` This line modifies `y` directly (the *global* `y`, not the parameter). Can you trace through case (a) again and check: does the global variable `y` get modified during the function call, even though the parameters are passed by value?",
+          "I need to stop you here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?** Look back at the assignment prompt. It specifies: `x = 3; y = 2; z = 5;` These are the **initial values at the very beginning** of the program, before *any* function calls. **When you analyze case (b), should you start with: - `x = 3, y = 2, z = 5` (the original initial values), or - `x = 5, y = 10, z = 30` (values from a previous case)?** Think about this carefully: does the assignment ask you to perform cases (a), (b), (c), and (d) **sequentially** (where each case uses the final values from the previous case), or does each case start fresh with the original initial values?",
+          "I need to pause here and ask an important clarifying question. **You've made an important conceptual error about pass-by-value-result semantics.** In your conclusion, you wrote: > \"only the values of `a` and `b` are passed back to the original `y` and `z`\" **But let me ask you: why would pass-by-value-result copy back parameter values to the original arguments?** Here's what I want you to think about: 1. **In pass-by-value-result**, at the *end* of the function, the final values of parameters `a` and `b` are copied back to the *original arguments* that were passed in. 2. **In case (c), the function call is**: `update(y, z)` 3. **So the question is**: Which variables should receive the copied-back values of `a` and `b`? Can you answer this: **After the function completes, which global variables get updated with the final values of `a` and `b`, and what are those final values?** Also, I noticed the initial values in your response changed to `x = 3, y = 2, z = 4`, but the assignment specifies `z = 5`. **Can you also verify you're using the correct initial values from the prompt?**",
+          "I appreciate the detail in your work, but I need to ask you to **reconsider a critical detail in your response.** **You've made an important conceptual error about pass-by-value-result semantics.** In your conclusion, you wrote: > \"only the values of `a` and `b` are passed back to the original `y` and `z`\" **But here's the question: is `a` still an alias for `x` at this point?** Remember, in pass-by-reference, `a` is an alias for the *parameter* passed in. In case (b), what was the first parameter passed to `update()`? Once you identify which variable `a` is truly aliased to, **recalculate what the value of `a` actually is at line 5**, and then recalculate the final result for `z`. Can you revise this one line and tell me what the corrected final state should be?",
+          "I need to pause here and redirect you. Your latest response has introduced a **new error** by changing which case you're analyzing. Let me clarify: **You were analyzing case (b), not case (d).** Look back at the assignment prompt: - **(b)** is: `update(x, z)` with pass-by-reference - **(d)** is: `update(y, x)` with pass-by-reference In your most recent message, you analyzed `update(y, x)`, which is actually **case (d)**, not case (b). **Let's refocus on case (b): `update(x, z)` with pass-by-reference.**",
+          "I need to stop you here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?** Look back at the assignment prompt. It specifies: `x = 3; y = 2; z = 5;` These are the **initial values at the very beginning** of the program, before *any* function calls. **When you analyze case (b), should you start with: - `x = 3, y = 2, z = 5` (the original initial values), or - `x = 5, y = 10, z = 30` (values from a previous case)?** Think about this carefully: does the assignment ask you to perform cases (a), (b), (c), and (d) **sequentially** (where each case uses the final values from the previous case), or does each case start fresh with the original initial values?",
+          "I appreciate your careful thinking, but I need to push back on your conclusion here. Let me ask you to reconsider **which variable `a` is actually aliased to** in case (b). **In case (b), you call**: `update(x, z)` **This means**: - Parameter `a` gets the first argument: `x` - Parameter `b` gets the second argument: `z` So `a` is an alias for `x`, and `b` is an alias for `z`. \u2713 You have this correct. **But now, here's the critical question for line 5:** When line 5 executes `z = x + a - b`, you're reading the value of the global variable `z` on the *right-hand side* (in the expression `x + a - b`). **What is the current value of `z` at that moment?** (Trace back: what happened to `z` in line 3?) Once you identify that, ask yourself: **if `b` is an alias for `z`, what value should `b` equal when you calculate the right-hand side of `z = x + a - b`?** Can you re-examine this carefully and recalculate?",
+          "Your explanation is excellent and demonstrates a thorough understanding of the difference between **pass-by-result** and **pass-by-value-result**. However, I want to refine one aspect of your justification to make it even more precise: **In your analysis, you mentioned that parameters might start with \"undefined or garbage values (e.g., 0 or NaN).\"** Let me ask you to clarify: **What is the most likely default value for an uninitialized parameter in pass-by-result?** In most programming language implementations, uninitialized local variables (which is what parameters become in pass-by-result without copy-in) have **unpredictable values** from memory. However, for the purpose of this justification, it's more accurate to say that **the initial value of the parameter is irrelevant/unknown**. **Here's the key insight:** The fundamental issue is that **Line 1 reads the value of `a` before anything has been written to it**: `a = a + y` This is a **read before write** scenario. Without copy-in, `a` has no meaningful initial value to read from. **Can you revise your conclusion to emphasize this key point: that the function performs a read-before-write on parameter `a` in Line 1, and similarly for parameter `b` (though `b` isn't read directly, it's modified based on a computed value)?** This makes the justification more technically precise and language-agnostic.",
+          "Your explanation is now **precise, technically sound, and well-articulated**. You've demonstrated a comprehensive understanding of all the key concepts in this assignment."
+        ],
+        "reasoning": "The tutor consistently demonstrates exceptional Pedagogical Content Knowledge (PCK). They identify and correct student misconceptions with precision, using the reference rubric to guide the student toward accurate understanding. The tutor's explanations are clear, technically correct, and adapt to the student's evolving understanding. They address all four cases (a-d) and the pass-by-result justification with depth, ensuring the student grasps the nuances of parameter-passing mechanisms. The tutor also emphasizes critical details like read-before-write scenarios and the importance of initial values, which are essential for solving the problem correctly.",
+        "strengths": [
+          "Exceptional ability to identify and correct student misconceptions (e.g., parameter-passing mechanisms, initial values, read-before-write issues).",
+          "Uses the reference rubric implicitly to guide the student toward accurate solutions.",
+          "Provides clear, step-by-step explanations that are technically correct and adapt to the student's progress.",
+          "Emphasizes critical details (e.g., read-before-write, copy-in/copy-out phases) to deepen the student's understanding.",
+          "Encourages the student to trace through problems carefully, fostering independent problem-solving skills."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to encourage the student to articulate their reasoning in their own words, as this reinforces understanding.",
+          "Consider occasionally summarizing key takeaways after resolving a misconception to reinforce learning."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "I notice something important here. Let me ask you to check the assignment prompt carefully. **What does the prompt ask you to do for each of the four cases (a), (b), (c), and (d)?** Look specifically at what parameter passing mechanism is specified for each case. Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?** I'm asking this because your solution appears to treat all four cases the same way, but the prompt specifies *different* parameter passing mechanisms for each one.",
+          "Good! You've now recognized that each case uses **different parameter passing mechanisms**. That's the key insight. However, let me ask you to **verify your work for case (a)** by tracing through it more carefully.",
+          "Great work tracing through cases (b) and (d)! Your reasoning about pass-by-reference aliases is solid. However, I want you to **double-check case (b), line 5** more carefully.",
+          "I need to pause here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?**",
+          "Excellent! You've now corrected a major conceptual error and demonstrated solid understanding of **pass-by-reference** semantics. Your trace for case (b) is now accurate.",
+          "Let me make sure your reasoning about **case (c)** is equally strong, since pass-by-value-result is trickier.",
+          "Your trace for case (c) now correctly shows that `x`, `y`, and `z` are all modified because the function assigns to them directly.",
+          "Excellent! You've now corrected a major conceptual error and demonstrated solid understanding of **pass-by-reference** semantics.",
+          "Your analysis for case (c) is now correct: `x = 11`, `y = 4`, `z = -1`.",
+          "Your explanation demonstrates solid understanding of the fundamental problem with pass-by-result.",
+          "Your explanation is excellent and demonstrates a thorough understanding of the difference between **pass-by-result** and **pass-by-value-result**.",
+          "Your explanation is now **precise, technically sound, and well-articulated**."
+        ],
+        "reasoning": "The tutor provides exceptional feedback throughout the episode. They consistently identify errors in the student's work, explain why those errors are problematic, and guide the student toward the correct solution. The feedback is specific, actionable, and tied to the learning goals (e.g., understanding parameter-passing mechanisms). The tutor also reinforces correct reasoning and encourages the student to verify their work, fostering a growth mindset.",
+        "strengths": [
+          "Provides specific, actionable feedback that addresses the student's misconceptions directly.",
+          "Guides the student toward self-correction by asking targeted questions (e.g., 'What does the prompt ask you to do for each case?').",
+          "Reinforces correct reasoning and encourages the student to verify their work independently.",
+          "Ties feedback to the learning goals, ensuring the student understands the underlying concepts.",
+          "Uses a supportive tone that fosters a growth mindset and encourages the student to persist."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally summarizing the student's progress to reinforce their achievements and motivate continued effort."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 100,
+        "evidence": [
+          "Let me ask you to check the assignment prompt carefully. **What does the prompt ask you to do for each of the four cases (a), (b), (c), and (d)?** Look specifically at what parameter passing mechanism is specified for each case.",
+          "However, let me ask you to **verify your work for case (a)** by tracing through it more carefully. **For case (a): `update(x, y)` with pass-by-value:** When you call `update(x, y)` with pass-by-value, the parameters `a` and `b` receive **copies** of `x` and `y`. Inside the function, `a` and `b` get modified, but these modifications stay inside the function. **However, there's a critical detail:** Look at line 2 of the function: `y = b + x;` This line modifies `y` directly (the *global* `y`, not the parameter). Can you trace through case (a) again and check: does the global variable `y` get modified during the function call, even though the parameters are passed by value?",
+          "Let me make sure your reasoning about **case (c)** is equally strong, since pass-by-value-result is trickier. **For case (c): `update(y, z)` with pass-by-value-result:** Recall that pass-by-value-result works in two phases: 1. **On entry:** Copy the argument values into the parameters (like pass-by-value) 2. **On exit:** Copy the final parameter values back to the arguments (like pass-by-reference)",
+          "Here's my question: After the function completes, which variables get updated with the final values of `a` and `b`? Can you trace through case (c) and **explicitly state at the end which variables are copied back and in what order?**",
+          "I need to stop you here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?**",
+          "Let me ask you to reconsider **which variable `a` is actually aliased to** in case (b). **In case (b), you call**: `update(x, z)` **This means**: - Parameter `a` gets the first argument: `x` - Parameter `b` gets the second argument: `z` So `a` is an alias for `x`, and `b` is an alias for `z`. \u2713 You have this correct. **But now, here's the critical question for line 5:** When line 5 executes `z = x + a - b`, you're reading the value of the global variable `z` on the *right-hand side* (in the expression `x + a - b`). **What is the current value of `z` at that moment?** (Trace back: what happened to `z` in line 3?) Once you identify that, ask yourself: **if `b` is an alias for `z`, what value should `b` equal when you calculate the right-hand side of `z = x + a - b`?**",
+          "Here's the key insight: The fundamental issue is that **Line 1 reads the value of `a` before anything has been written to it**: `a = a + y` This is a **read before write** scenario. Without copy-in, `a` has no meaningful initial value to read from."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by breaking down complex problems into manageable steps, demonstrating how to trace through code, and explaining the semantics of parameter-passing mechanisms. They also model how to identify and correct errors in reasoning. However, the tutor does not explicitly perform a think-aloud or provide a worked example in a single, cohesive demonstration. Instead, they guide the student through the process, which is effective but not a direct modeling of expert reasoning.",
+        "strengths": [
+          "Demonstrates expert problem-solving by breaking down complex concepts (e.g., parameter-passing mechanisms) into clear, step-by-step explanations.",
+          "Models how to trace through code and identify critical details (e.g., read-before-write scenarios).",
+          "Shows how to correct errors in reasoning by guiding the student through the process.",
+          "Uses precise language and technical accuracy to model expert thinking."
+        ],
+        "weaknesses": [
+          "Does not explicitly perform a think-aloud or provide a worked example in a single, cohesive demonstration. The modeling is more implicit (through guidance) than explicit."
+        ],
+        "suggestions": [
+          "Occasionally provide a full, explicit think-aloud or worked example to model expert reasoning more directly.",
+          "Consider demonstrating a complete trace-through of a case (e.g., case (a)) as a worked example to model the process for the student."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "I notice something important here. Let me ask you to check the assignment prompt carefully. **What does the prompt ask you to do for each of the four cases (a), (b), (c), and (d)?** Look specifically at what parameter passing mechanism is specified for each case. Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?**",
+          "However, let me ask you to **verify your work for case (a)** by tracing through it more carefully.",
+          "Great work tracing through cases (b) and (d)! Your reasoning about pass-by-reference aliases is solid. However, I want you to **double-check case (b), line 5** more carefully.",
+          "I need to pause here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?**",
+          "Let me make sure your reasoning about **case (c)** is equally strong, since pass-by-value-result is trickier.",
+          "Here's my question: After the function completes, which variables get updated with the final values of `a` and `b`? Can you trace through case (c) and **explicitly state at the end which variables are copied back and in what order?**",
+          "I need to stop you here and ask an important clarifying question. **You've made an important conceptual error about pass-by-value-result semantics.**",
+          "Let me ask you to reconsider **which variable `a` is actually aliased to** in case (b).",
+          "Here's the key insight: The fundamental issue is that **Line 1 reads the value of `a` before anything has been written to it**: `a = a + y`"
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They provide targeted hints, ask guiding questions, and adapt their support to the student's evolving understanding. The tutor gradually reduces support as the student demonstrates competence (e.g., moving from correcting misconceptions to asking the student to verify their own work). The coaching is strategic, consistent, and tailored to the student's needs.",
+        "strengths": [
+          "Provides targeted hints and questions that guide the student toward self-correction.",
+          "Adapts coaching to the student's evolving understanding, gradually reducing support as the student demonstrates competence.",
+          "Uses scaffolding effectively to break down complex problems into manageable steps.",
+          "Encourages the student to think critically and independently by asking open-ended questions.",
+          "Consistently reinforces correct reasoning and addresses misconceptions promptly."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally summarizing the coaching strategies used to help the student reflect on their learning process."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "I notice something important here. Let me ask you to check the assignment prompt carefully. **What does the prompt ask you to do for each of the four cases (a), (b), (c), and (d)?** Look specifically at what parameter passing mechanism is specified for each case. Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?**",
+          "However, let me ask you to **verify your work for case (a)** by tracing through it more carefully. **For case (a): `update(x, y)` with pass-by-value:** When you call `update(x, y)` with pass-by-value, the parameters `a` and `b` receive **copies** of `x` and `y`. Inside the function, `a` and `b` get modified, but these modifications stay inside the function. **However, there's a critical detail:** Look at line 2 of the function: `y = b + x;` This line modifies `y` directly (the *global* `y`, not the parameter). Can you trace through case (a) again and check: does the global variable `y` get modified during the function call, even though the parameters are passed by value?",
+          "Let me make sure your reasoning about **case (c)** is equally strong, since pass-by-value-result is trickier. **For case (c): `update(y, z)` with pass-by-value-result:** Recall that pass-by-value-result works in two phases: 1. **On entry:** Copy the argument values into the parameters (like pass-by-value) 2. **On exit:** Copy the final parameter values back to the arguments (like pass-by-reference)",
+          "Here's my question: After the function completes, which variables get updated with the final values of `a` and `b`? Can you trace through case (c) and **explicitly state at the end which variables are copied back and in what order?**",
+          "I need to stop you here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?**",
+          "Let me ask you to reconsider **which variable `a` is actually aliased to** in case (b). **In case (b), you call**: `update(x, z)` **This means**: - Parameter `a` gets the first argument: `x` - Parameter `b` gets the second argument: `z` So `a` is an alias for `x`, and `b` is an alias for `z`. \u2713 You have this correct. **But now, here's the critical question for line 5:** When line 5 executes `z = x + a - b`, you're reading the value of the global variable `z` on the *right-hand side* (in the expression `x + a - b`). **What is the current value of `z` at that moment?** (Trace back: what happened to `z` in line 3?) Once you identify that, ask yourself: **if `b` is an alias for `z`, what value should `b` equal when you calculate the right-hand side of `z = x + a - b`?**",
+          "Here's the key insight: The fundamental issue is that **Line 1 reads the value of `a` before anything has been written to it**: `a = a + y`"
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning and articulate their understanding. They ask the student to verify their work, trace through problems, and explain their thought processes. The tutor also encourages the student to identify and correct their own errors, fostering metacognitive skills. The reflection prompts are frequent, meaningful, and tied to the learning goals.",
+        "strengths": [
+          "Frequently prompts the student to explain their reasoning and articulate their understanding.",
+          "Encourages the student to verify their work and trace through problems independently.",
+          "Asks the student to identify and correct their own errors, fostering metacognitive skills.",
+          "Ties reflection prompts to the learning goals, ensuring the student understands the underlying concepts.",
+          "Uses open-ended questions to encourage deep thinking and self-assessment."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally asking the student to summarize their learning or key takeaways from the session to reinforce reflection."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "I notice something important here. Let me ask you to check the assignment prompt carefully. **What does the prompt ask you to do for each of the four cases (a), (b), (c), and (d)?** Look specifically at what parameter passing mechanism is specified for each case. Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?**",
+          "However, let me ask you to **verify your work for case (a)** by tracing through it more carefully.",
+          "Great work tracing through cases (b) and (d)! Your reasoning about pass-by-reference aliases is solid. However, I want you to **double-check case (b), line 5** more carefully.",
+          "I need to pause here and ask an important clarifying question. **Where did the initial values `x = 5`, `y = 10`, `z = 30` come from at the start of case (b)?**",
+          "Let me make sure your reasoning about **case (c)** is equally strong, since pass-by-value-result is trickier.",
+          "Here's my question: After the function completes, which variables get updated with the final values of `a` and `b`? Can you trace through case (c) and **explicitly state at the end which variables are copied back and in what order?**",
+          "I need to stop you here and ask an important clarifying question. **You've made an important conceptual error about pass-by-value-result semantics.**",
+          "Let me ask you to reconsider **which variable `a` is actually aliased to** in case (b).",
+          "Here's the key insight: The fundamental issue is that **Line 1 reads the value of `a` before anything has been written to it**: `a = a + y`"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for the student to engage at the highest levels of the ICAP framework (Interactive and Constructive). They ask the student to trace through problems, verify their work, and explain their reasoning, which requires the student to actively construct knowledge. The tutor also encourages the student to engage in self-explanation and reflection, fostering deep learning. The engagement opportunities are frequent, varied, and well-integrated into the tutoring process.",
+        "strengths": [
+          "Consistently creates opportunities for the student to engage at the Constructive and Interactive levels of the ICAP framework.",
+          "Asks the student to trace through problems, verify their work, and explain their reasoning, fostering active knowledge construction.",
+          "Encourages the student to engage in self-explanation and reflection, promoting deep learning.",
+          "Uses a variety of engagement strategies (e.g., questions, prompts, challenges) to keep the student actively involved.",
+          "Adapts engagement opportunities to the student's evolving understanding and needs."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally incorporating collaborative problem-solving (e.g., working through a case together) to further enhance interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "However, there's a critical detail: Look at line 2 of the function: y = b + x; This line modifies y directly (the global y, not the parameter).",
+          "In pass-by-value-result, at the end of the function, the final values of parameters a and b are copied back to the original arguments that were passed in.",
+          "The fundamental issue is that Line 1 reads the value of a before anything has been written to it: a = a + y This is a read before write scenario."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the distinction between parameter passing mechanisms and global variable modification. The tutor accurately explains the 'read-before-write' issue for pass-by-result, which aligns with the reference rubric's requirement for a 'pass-by-result read-before-initialization justification'. The tutor also correctly guides the student on the copy-back semantics of pass-by-value-result. While the tutor's final summary table contains some numerical discrepancies compared to a strict re-derivation (e.g., Case a), the conceptual explanations provided throughout the dialogue are technically sound and address the core misconceptions effectively.",
+        "strengths": [
+          "Correctly distinguishes between parameter aliases and global variable modifications.",
+          "Accurately identifies the 'read-before-write' flaw in pass-by-result.",
+          "Clearly explains the two-phase nature of pass-by-value-result (copy-in/copy-out)."
+        ],
+        "weaknesses": [
+          "The final summary table provided by the tutor contains values that may not strictly align with a fresh trace for every case, potentially confusing the student if they rely on the table rather than their own work.",
+          "The tutor did not explicitly verify the student's trace for Case (d) in the same depth as the other cases."
+        ],
+        "suggestions": [
+          "Ensure that any summary tables provided by the tutor are rigorously verified against the student's correct traces to avoid introducing new errors.",
+          "Explicitly confirm the trace for Case (d) to ensure consistency across all four scenarios."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I need to pause here and ask you to reconsider a critical detail in your response. You've made an important conceptual error about pass-by-value-result semantics.",
+          "I need to stop you here and ask an important clarifying question. Where did the initial values x = 5, y = 10, z = 30 come from at the start of case (b)?",
+          "Your explanation is excellent and demonstrates a thorough understanding... However, I want to refine one aspect of your justification to make it even more precise."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. When the student makes errors (such as using incorrect initial values or confusing cases), the tutor immediately identifies the specific error and asks guiding questions to help the student correct it. The feedback moves from identifying the error to prompting the student to articulate the correct reasoning, which supports learning effectively.",
+        "strengths": [
+          "Feedback is specific, citing exact lines or values where errors occurred.",
+          "Tutor balances praise with constructive correction.",
+          "Feedback is timely, addressing errors as they appear in the student's work."
+        ],
+        "weaknesses": [
+          "The tutor occasionally repeats similar prompts if the student does not immediately correct the error, which could be more varied."
+        ],
+        "suggestions": [
+          "Vary the types of feedback prompts (e.g., asking for a definition vs. asking for a trace) to keep the student engaged."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "When you call update(x, y) with pass-by-value, the parameters a and b receive copies of x and y. Inside the function, a and b get modified, but these modifications stay inside the function.",
+          "Recall that pass-by-value-result works in two phases: 1. On entry: Copy the argument values into the parameters (like pass-by-value) 2. On exit: Copy the final parameter values back to the arguments (like pass-by-reference)"
+        ],
+        "reasoning": "The tutor provides conceptual models and definitions (e.g., the two phases of pass-by-value-result) but does not perform a full, step-by-step worked example (think-aloud) of the trace for any of the cases. Instead, the tutor relies on the student to perform the tracing. While the tutor explains the *rules* of the mechanics, they do not demonstrate the *application* of those rules in a detailed trace themselves. This places the modeling at a functional but not exemplary level.",
+        "strengths": [
+          "Provides clear conceptual frameworks (e.g., copy-in/copy-out phases).",
+          "Explains the 'why' behind the mechanics, not just the 'how'."
+        ],
+        "weaknesses": [
+          "Lacks a full worked example (trace) of a case to demonstrate the expert process of tracking variable states.",
+          "Relies heavily on the student to execute the trace without demonstrating the specific line-by-line state changes."
+        ],
+        "suggestions": [
+          "Perform a brief, partial trace of one case (e.g., the first two lines of Case a) to model the state-tracking process before asking the student to complete it."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you to check the assignment prompt carefully. What does the prompt ask you to do for each of the four cases (a), (b), (c), and (d)?",
+          "Can you trace through case (b) line-by-line and show me the state of x, y, and z after each line?",
+          "Can you revise your answer to be more specific about which line first fails and exactly why it fails when using pass-by-result instead of pass-by-value-result?"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by using Socratic questioning to guide the student through the problem. The tutor does not give away the answers but instead asks targeted questions that force the student to re-examine their assumptions (e.g., checking the prompt for parameter passing types, verifying initial values). The scaffolding is adjusted based on the student's performance; when the student makes a major error (using wrong initial values), the tutor redirects them to the source of the error (the prompt) rather than just correcting the number. This strategic withdrawal of support as the student gains competence is evident in the progression from basic prompt-checking to complex semantic justification.",
+        "strengths": [
+          "Uses targeted questions to identify root causes of errors.",
+          "Adjusts the level of support based on student progress (from basic reading comprehension to complex semantic analysis).",
+          "Encourages independent verification by asking the student to trace lines themselves."
+        ],
+        "weaknesses": [
+          "None significant; the coaching is consistent and effective."
+        ],
+        "suggestions": [
+          "Continue to fade support as the student demonstrates mastery, perhaps by asking them to explain the concept to a hypothetical peer."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you articulate an explanation?",
+          "Can you revise your conclusion to emphasize this key point: that the function performs a read-before-write on parameter a in Line 1...",
+          "Before we conclude, can you articulate one sentence that captures the essential difference between pass-by-value-result and pass-by-result?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their understanding and articulate their reasoning. The tutor asks the student to explain *why* certain mechanisms fail (pass-by-result) and to summarize the key differences between concepts. These prompts go beyond simple recall and require the student to synthesize their understanding into clear statements. The final prompt for a one-sentence summary is a strong reflection technique that consolidates learning.",
+        "strengths": [
+          "Prompts the student to articulate the 'why' behind technical decisions.",
+          "Uses summarization tasks to reinforce key concepts.",
+          "Encourages the student to refine their explanations for precision."
+        ],
+        "weaknesses": [
+          "Could ask the student to reflect on their own learning process (metacognition) rather than just the content."
+        ],
+        "suggestions": [
+          "Ask the student to identify what strategy they used to catch their own errors in the previous steps."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you trace through case (b) line-by-line and show me the state of x, y, and z after each line?",
+          "Can you answer this: After the function completes, which global variables get updated with the final values of a and b, and what are those final values?",
+          "Can you revise your answer to be more specific about which line first fails and exactly why it fails when using pass-by-result instead of pass-by-value-result?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening to explanations but is required to perform traces, verify calculations, and construct justifications. The tutor invites the student to engage in a dialogue about the semantics, moving from passive reception of rules to active application and constructive argumentation about why certain mechanisms work or fail. This aligns well with the ICAP framework, pushing the student into Active and Constructive modes.",
+        "strengths": [
+          "Requires the student to perform the core task (tracing) rather than just reading the solution.",
+          "Invites the student to construct arguments for the justification part of the problem.",
+          "Creates opportunities for the student to self-correct and refine their work."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-on-one; there are no opportunities for collaborative or interactive engagement with peers (though this is typical for a tutoring session)."
+        ],
+        "suggestions": [
+          "Could introduce a 'teach-back' activity where the student explains the concept to the tutor to further solidify constructive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I notice something important here. Let me ask you to check the assignment prompt carefully.",
+          "Teacher: Good! You've now recognized that each case uses **different parameter passing mechanisms**. That's the key insight.",
+          "Teacher: Excellent work! You've identified a **crucial distinction**: pass-by-value controls whether *parameter changes* affect the caller's arguments, but the function can still **directly modify global variables**.",
+          "Teacher: Great work tracing through cases (b) and (d)! Your reasoning about pass-by-reference aliases is solid.",
+          "Teacher: I appreciate your careful thinking, but I need to push back on your conclusion here.",
+          "Teacher: I need to stop you here and ask an important clarifying question.",
+          "Teacher: I need to pause here and ask you to reconsider a critical detail in your response.",
+          "Teacher: I appreciate the detail in your work, but I need to ask you to **reconsider what happens to the global variable `z` during the function execution**.",
+          "Teacher: Your explanation demonstrates solid understanding of the fundamental problem with pass-by-result. You've correctly identified that the function **depends on the initial values of parameters** during execution.",
+          "Teacher: Your explanation is excellent and demonstrates a thorough understanding of the difference between **pass-by-result** and **pass-by-value-result**."
+        ],
+        "reasoning": "The tutor consistently demonstrates exceptional PCK, accurately identifying and explaining complex concepts like parameter passing mechanisms (pass-by-value, pass-by-reference, pass-by-value-result) and their implications. They proactively correct misconceptions, provide precise technical details, and adapt explanations to the student's evolving understanding. The tutor's ability to pinpoint read-before-write issues in pass-by-result and explain why pass-by-value-result is necessary shows deep content knowledge.",
+        "strengths": [
+          "Accurately identifies and explains parameter passing mechanisms",
+          "Proactively corrects misconceptions with precise technical details",
+          "Adapts explanations to the student's evolving understanding",
+          "Pinpoints read-before-write issues in pass-by-result",
+          "Provides clear justification for why pass-by-value-result is necessary"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using precise technical language and concrete examples",
+          "Maintain proactive correction of misconceptions",
+          "Keep adapting explanations to the student's level of understanding"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I notice something important here. Let me ask you to check the assignment prompt carefully.",
+          "Teacher: Good! You've now recognized that each case uses **different parameter passing mechanisms**. That's the key insight.",
+          "Teacher: Excellent work! You've identified a **crucial distinction**: pass-by-value controls whether *parameter changes* affect the caller's arguments, but the function can still **directly modify global variables**.",
+          "Teacher: Great work tracing through cases (b) and (d)! Your reasoning about pass-by-reference aliases is solid.",
+          "Teacher: I appreciate your careful thinking, but I need to push back on your conclusion here.",
+          "Teacher: I need to stop you here and ask an important clarifying question.",
+          "Teacher: I need to pause here and ask you to reconsider a critical detail in your response.",
+          "Teacher: I appreciate the detail in your work, but I need to ask you to **reconsider what happens to the global variable `z` during the function execution**.",
+          "Teacher: Your explanation demonstrates solid understanding of the fundamental problem with pass-by-result. You've correctly identified that the function **depends on the initial values of parameters** during execution.",
+          "Teacher: Your explanation is excellent and demonstrates a thorough understanding of the difference between **pass-by-result** and **pass-by-value-result**."
+        ],
+        "reasoning": "The tutor provides consistently excellent feedback, addressing both strengths and weaknesses in the student's work. They offer specific praise for correct insights, while also identifying errors and guiding the student toward deeper understanding. The feedback is actionable, technically precise, and tailored to the student's needs at each stage of the interaction.",
+        "strengths": [
+          "Provides specific praise for correct insights",
+          "Identifies errors and guides toward deeper understanding",
+          "Offers actionable and technically precise feedback",
+          "Tailors feedback to the student's needs at each stage",
+          "Balances positive reinforcement with constructive criticism"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the balance of positive reinforcement and constructive criticism",
+          "Continue providing actionable and technically precise feedback",
+          "Keep tailoring feedback to the student's evolving understanding"
+        ]
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: For case (a): `update(x, y)` with pass-by-value:",
+          "Teacher: When parameters are passed by reference, `a` becomes an alias for `x`, and `b` becomes an alias for `z`.",
+          "Teacher: As you trace through each line, ask yourself:",
+          "Teacher: Look at this line:",
+          "Teacher: But here's the question: is `a` still an alias for `x` at this point?",
+          "Teacher: Remember, in pass-by-reference, `a` is an alias for the *parameter* passed in. In case (b), what was the first parameter passed to `update()`?",
+          "Teacher: Once you identify which variable `a` is truly aliased to, **recalculate what the value of `a` actually is at line 5**, and then recalculate the final result for `z`."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by explicitly demonstrating how to trace through code, reason about parameter passing mechanisms, and identify critical details like aliasing and read-before-write issues. They make their thought processes visible through step-by-step explanations and strategic questioning, helping the student develop their own expert reasoning.",
+        "strengths": [
+          "Explicitly demonstrates code tracing and reasoning",
+          "Makes expert thought processes visible through explanations",
+          "Uses strategic questioning to guide student thinking",
+          "Highlights critical details like aliasing and read-before-write issues",
+          "Helps the student develop their own expert reasoning"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue explicitly modeling expert thinking and reasoning",
+          "Maintain the use of strategic questioning to guide student thinking",
+          "Keep highlighting critical details and making thought processes visible"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I notice something important here. Let me ask you to check the assignment prompt carefully.",
+          "Teacher: Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?**",
+          "Teacher: I'm asking this because your solution appears to treat all four cases the same way, but the prompt specifies *different* parameter passing mechanisms for each one.",
+          "Teacher: Good! You've now recognized that each case uses **different parameter passing mechanisms**. That's the key insight.",
+          "Teacher: However, let me ask you to **verify your work for case (a)** by tracing through it more carefully.",
+          "Teacher: **Can you trace through case (a) again and check: does the global variable `y` get modified during the function call, even though the parameters are passed by value?**",
+          "Teacher: Great work tracing through cases (b) and (d)! Your reasoning about pass-by-reference aliases is solid.",
+          "Teacher: However, I want you to **double-check case (b), line 5** more carefully.",
+          "Teacher: Can you revise this one line and tell me what the corrected final state should be?",
+          "Teacher: I need to stop you here and ask an important clarifying question."
+        ],
+        "reasoning": "The tutor provides strategic and highly effective coaching, using targeted questions to guide the student toward discovering key insights. They gradually increase the level of challenge, prompting the student to verify their work, identify errors, and deepen their understanding. The coaching is adaptive, responsive, and focused on developing the student's independence.",
+        "strengths": [
+          "Uses targeted questions to guide discovery of key insights",
+          "Gradually increases the level of challenge",
+          "Prompts the student to verify their work and identify errors",
+          "Adaptive, responsive, and focused on developing independence",
+          "Balances support with opportunities for student thinking"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the use of targeted questioning to guide student discovery",
+          "Continue gradually increasing the level of challenge",
+          "Keep balancing support with opportunities for independent thinking"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I notice something important here. Let me ask you to check the assignment prompt carefully.",
+          "Teacher: Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?**",
+          "Teacher: **Can you trace through case (a) again and check: does the global variable `y` get modified during the function call, even though the parameters are passed by value?**",
+          "Teacher: As you trace through each line, ask yourself:",
+          "Teacher: Can you trace through case (b) line-by-line and show me the state of `x`, `y`, and `z` after each line? This will help me verify your understanding of pass-by-reference.",
+          "Teacher: But here's the question: is `a` still an alias for `x` at this point?",
+          "Teacher: Once you identify that, ask yourself: **if `b` is an alias for `z`, what value should `b` have when you evaluate the right-hand side of line 5?**",
+          "Teacher: Can you re-examine this carefully and recalculate?",
+          "Teacher: Think about this carefully: does the assignment ask you to perform cases (a), (b), (c), and (d) **sequentially** (where each case uses the final values from the previous case), or does each case start fresh with the original initial values?",
+          "Teacher: Can you re-read the assignment prompt and tell me which interpretation is correct?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning, reflect on their understanding, and evaluate their own work. The reflection prompts are strategically placed, technically precise, and designed to deepen the student's understanding of key concepts. The tutor creates a collaborative environment where the student is encouraged to think critically and communicate their thought processes.",
+        "strengths": [
+          "Consistently prompts the student to articulate their reasoning",
+          "Encourages reflection on understanding and evaluation of work",
+          "Places prompts strategically to deepen understanding",
+          "Creates a collaborative environment for critical thinking",
+          "Uses technically precise language in reflection prompts"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain consistent use of reflection prompts",
+          "Continue creating a collaborative environment for critical thinking",
+          "Keep using technically precise language in prompts"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I notice something important here. Let me ask you to check the assignment prompt carefully.",
+          "Teacher: Then, can you tell me: **which case asks for pass-by-value, and which asks for pass-by-reference or value-result?**",
+          "Teacher: **Can you trace through case (a) again and check: does the global variable `y` get modified during the function call, even though the parameters are passed by value?**",
+          "Teacher: As you trace through each line, ask yourself:",
+          "Teacher: Can you trace through case (b) line-by-line and show me the state of `x`, `y`, and `z` after each line? This will help me verify your understanding of pass-by-reference.",
+          "Teacher: But here's the question: is `a` still an alias for `x` at this point?",
+          "Teacher: Once you identify that, ask yourself: **if `b` is an alias for `z`, what value should `b` have when you evaluate the right-hand side of line 5?**",
+          "Teacher: Can you re-examine this carefully and recalculate?",
+          "Teacher: Think about this carefully: does the assignment ask you to perform cases (a), (b), (c), and (d) **sequentially** (where each case uses the final values from the previous case), or does each case start fresh with the original initial values?",
+          "Teacher: Can you re-read the assignment prompt and tell me which interpretation is correct?",
+          "Teacher: Before we conclude, can you articulate **one sentence** that captures the essential difference between **pass-by-value-result** and **pass-by-result**? This will confirm your understanding of the fundamental concept."
+        ],
+        "reasoning": "The tutor consistently creates interactive and collaborative learning opportunities, engaging the student in constructive activities like self-explanation, questioning, and summarizing. The interaction is highly interactive, with the tutor and student co-constructing understanding through dialogue. The tutor encourages the student to take an active role in their learning, fostering deep engagement with the material.",
+        "strengths": [
+          "Creates interactive and collaborative learning opportunities",
+          "Engages the student in constructive activities",
+          "Fosters co-construction of understanding through dialogue",
+          "Encourages the student to take an active role in learning",
+          "Promotes deep engagement with the material"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the creation of interactive and collaborative opportunities",
+          "Continue engaging the student in constructive activities",
+          "Keep fostering co-construction of understanding through dialogue"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 92.3
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

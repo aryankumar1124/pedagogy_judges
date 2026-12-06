@@ -1,0 +1,617 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_0_5b_gemini",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:0.5b",
+  "tutor_provider": "gemini",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_0_5b_gemini__a7_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 2.33,
+        "individual_scores": [
+          2,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 71.1
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's look closely at how you worked backward through the assignment statements.",
+          "Notice that when computing weakest preconditions, we work **backward** from the postcondition through the statements, starting from the *last* statement (`w := w + v`) and moving up to the *first* (`u := u + 3`).",
+          "When applying the assignment rule for $x := E$, every occurrence of the variable $x$ in the current condition is replaced by the expression $E$.",
+          "Let's focus strictly on the assignment rule for a single statement: if we have the postcondition $w = 0$ and the last statement is `w := w + v`, we replace every occurrence of $w$ in the postcondition with the expression assigned to it (`w + v`).",
+          "Spot on! That first step gives us $w + v = 0$.",
+          "Brilliant! You got $w + 2*v - u = 0$.",
+          "Let's look closely at where the $(u + 3)$ was substituted.",
+          "In your expression $w + 2*v - u = 0$, which variable are we substituting? We are substituting for $u$, not $v$. Notice that the $2$ is attached to $v$, not $u$.",
+          "If you take $w + 2*v - u = 0$ and replace every $u$ with $(u + 3)$, what does the $- u$ part become?",
+          "Let's pause and look at what we have right before this final step. After processing `w := w + v` and `v := 2*v - u`, our condition is: $w + 2v - u = 0$. Now, for the final statement `u := u + 3`, we apply the exact same substitution rule: replace every occurrence of $u$ in our current condition with $(u + 3)$."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently and accurately explaining the backward substitution process for weakest preconditions. The tutor correctly identifies the assignment rule (replacing the variable with its assigned expression) and guides the student through each step methodically. The explanations align with the reference rubric's requirements for backward substitution and correct application of the assignment rule. However, the tutor does not explicitly address the initial-value restrictions (part 3a) or the change in weakest precondition for Q: w \u2265 0 (part 3b), which are required by the rubric. This omission limits the score to 'Good' rather than 'Excellent'.",
+        "strengths": [
+          "Clear and accurate explanations of the backward substitution process for weakest preconditions.",
+          "Consistent use of the assignment rule (x := E) with explicit examples.",
+          "Step-by-step guidance through the problem, ensuring the student understands each part of the process.",
+          "Correct identification and correction of the student's misconceptions (e.g., substituting for the wrong variable)."
+        ],
+        "weaknesses": [
+          "Does not address the initial-value restrictions (part 3a) or the change in weakest precondition for Q: w \u2265 0 (part 3b), which are required by the reference rubric.",
+          "No explicit discussion of the Hoare triple construction (part 1) beyond the weakest precondition derivation.",
+          "No explicit mention of the weakest precondition's final form or its implications for the Hoare triple."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the problem statement, including the initial-value restrictions and the change in weakest precondition for Q: w \u2265 0.",
+          "Summarize the final weakest precondition and its role in the Hoare triple to ensure completeness.",
+          "Provide a worked example or analogy to reinforce the concept of backward substitution for weakest preconditions."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's look closely at how you worked backward through the assignment statements.",
+          "Notice that when computing weakest preconditions, we work **backward** from the postcondition through the statements, starting from the *last* statement (`w := w + v`) and moving up to the *first* (`u := u + 3`).",
+          "Spot on! That first step gives us $w + v = 0$.",
+          "Brilliant! You got $w + 2*v - u = 0$.",
+          "Close! Let's look closely at how the substitution rule handles the variable being assigned.",
+          "Not quite! You kept the $u$ unchanged, but we need to replace *every* occurrence of $u$ with $(u + 3)$.",
+          "It looks like you've reverted to an earlier answer, but we were making great progress on the final step!",
+          "Let's pause for a moment. You are still applying the substitution for $v$, but we already completed that step successfully and found $w + 2v - u = 0$."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors and occasionally guides the student toward correction. However, the feedback is inconsistent in its depth and actionability. While the tutor often points out mistakes (e.g., 'Not quite!', 'Close!'), the feedback does not consistently explain *why* the error occurred or *how* to correct it. The tutor also does not explicitly connect the feedback to the learning goals (e.g., understanding weakest preconditions) or provide clear next steps. The feedback is functional but lacks consistency and depth.",
+        "strengths": [
+          "Provides immediate and specific feedback on the student's errors.",
+          "Uses positive reinforcement (e.g., 'Spot on!', 'Brilliant!') to encourage correct steps.",
+          "Guides the student back to the correct path when they revert to earlier mistakes."
+        ],
+        "weaknesses": [
+          "Feedback is often reactive rather than proactive (e.g., does not anticipate common mistakes).",
+          "Lacks explicit explanation of *why* the student's answer was incorrect or *how* to fix it.",
+          "Does not consistently connect feedback to the broader learning goals or next steps.",
+          "No explicit feedback on the student's understanding of the Hoare triple or initial-value restrictions."
+        ],
+        "suggestions": [
+          "Provide more explicit explanations of *why* the student's answer was incorrect and *how* to correct it.",
+          "Connect feedback to the learning goals (e.g., 'This step is critical for understanding how weakest preconditions work backward through the program.').",
+          "Offer actionable next steps (e.g., 'Try substituting again, but this time focus on replacing only the variable being assigned.').",
+          "Summarize the student's progress and remaining gaps at key points in the session."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Notice that when computing weakest preconditions, we work **backward** from the postcondition through the statements, starting from the *last* statement (`w := w + v`) and moving up to the *first* (`u := u + 3`).",
+          "When applying the assignment rule for $x := E$, every occurrence of the variable $x$ in the current condition is replaced by the expression $E$.",
+          "Let's focus strictly on the assignment rule for a single statement: if we have the postcondition $w = 0$ and the last statement is `w := w + v`, we replace every occurrence of $w$ in the postcondition with the expression assigned to it (`w + v`).",
+          "Let's look closely at where the $(u + 3)$ was substituted. In your expression $w + 2*v - u = 0$, which variable are we substituting? We are substituting for $u$, not $v$. Notice that the $2$ is attached to $v$, not $u$.",
+          "Let's pause and look at what we have right before this final step. After processing `w := w + v` and `v := 2*v - u`, our condition is: $w + 2v - u = 0$. Now, for the final statement `u := u + 3`, we apply the exact same substitution rule: replace every occurrence of $u$ in our current condition with $(u + 3)$."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the backward substitution process for weakest preconditions. The tutor explicitly explains the assignment rule and applies it step-by-step, making their reasoning visible. The tutor also corrects the student's misconceptions by modeling the correct substitution process. However, the tutor does not provide a full worked example or think-aloud for the entire problem, which would have elevated the score to 'Excellent'.",
+        "strengths": [
+          "Demonstrates the backward substitution process clearly and explicitly.",
+          "Models the assignment rule with concrete examples (e.g., `w := w + v` and `u := u + 3`).",
+          "Corrects the student's misconceptions by modeling the correct substitution process.",
+          "Uses step-by-step reasoning to guide the student through the problem."
+        ],
+        "weaknesses": [
+          "Does not provide a full worked example or think-aloud for the entire problem (e.g., no complete derivation of the weakest precondition from start to finish).",
+          "No explicit modeling of the Hoare triple construction or the initial-value restrictions.",
+          "No explicit modeling of the change in weakest precondition for Q: w \u2265 0."
+        ],
+        "suggestions": [
+          "Provide a full worked example or think-aloud for the entire problem to model the complete process.",
+          "Model the Hoare triple construction and the initial-value restrictions explicitly.",
+          "Model the change in weakest precondition for Q: w \u2265 0 to demonstrate adaptability."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's look closely at how you worked backward through the assignment statements.",
+          "Let's focus strictly on the assignment rule for a single statement: if we have the postcondition $w = 0$ and the last statement is `w := w + v`, we replace every occurrence of $w$ in the postcondition with the expression assigned to it (`w + v`).",
+          "What does the condition become after substitution?",
+          "What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "What does the expression become when you apply the assignment rule for $u := u + 3$?",
+          "If you take $w + 2*v - u = 0$ and replace just the $- u$ part with $-(u + 3)$, what does the entire equation look like before simplifying?",
+          "Let's pause and look at what we have right before this final step."
+        ],
+        "reasoning": "The tutor provides consistent and structured coaching by asking targeted questions that guide the student through the problem. The tutor adapts their questions to the student's progress, fading support as the student demonstrates understanding (e.g., moving from full explanations to targeted prompts). However, the tutor does not explicitly fade support or provide hints that gradually reduce in specificity, which would have elevated the score to 'Excellent'.",
+        "strengths": [
+          "Provides targeted questions that guide the student through the problem step-by-step.",
+          "Adapts questions to the student's current understanding (e.g., moves from full explanations to prompts).",
+          "Encourages the student to think through the problem independently (e.g., 'What does the condition become after substitution?').",
+          "Uses scaffolding to break the problem into manageable parts."
+        ],
+        "weaknesses": [
+          "Does not explicitly fade support or provide hints that gradually reduce in specificity.",
+          "No explicit evidence of the tutor withdrawing support as the student becomes more independent.",
+          "No explicit coaching for the Hoare triple construction or the initial-value restrictions."
+        ],
+        "suggestions": [
+          "Explicitly fade support by gradually reducing the specificity of hints (e.g., start with full explanations, then move to prompts, then to open-ended questions).",
+          "Provide coaching for all parts of the problem, including the Hoare triple construction and initial-value restrictions.",
+          "Encourage the student to attempt steps independently before providing hints."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Can you re-examine what happens to the variables in step 2 and step 3?",
+          "What does the condition become after substitution?",
+          "What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "What does the expression become when you apply the assignment rule for $u := u + 3$?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning, but these prompts are superficial and do not consistently invite the student to articulate their understanding or evaluate their thought processes. The prompts are primarily procedural (e.g., 'What does the condition become after substitution?') rather than metacognitive (e.g., 'Why did you choose to substitute this way?'). There is no evidence of the tutor inviting the student to explain their reasoning in depth or reflect on their learning.",
+        "strengths": [
+          "Occasionally prompts the student to re-examine their work (e.g., 'Can you re-examine what happens to the variables in step 2 and step 3?').",
+          "Asks the student to articulate the result of substitution steps."
+        ],
+        "weaknesses": [
+          "Prompts are superficial and procedural, not metacognitive.",
+          "No evidence of the tutor inviting the student to explain their reasoning or reflect on their understanding.",
+          "No prompts for the student to evaluate their own thought processes or learning."
+        ],
+        "suggestions": [
+          "Ask metacognitive questions (e.g., 'Why did you choose to substitute this way?', 'What was your reasoning for this step?').",
+          "Invite the student to explain their thought process in depth (e.g., 'Walk me through how you arrived at this answer.').",
+          "Encourage the student to reflect on their learning (e.g., 'What did you learn from this mistake?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let's look closely at how you worked backward through the assignment statements.",
+          "What does the condition become after substitution?",
+          "What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "What does the expression become when you apply the assignment rule for $u := u + 3$?",
+          "If you take $w + 2*v - u = 0$ and replace just the $- u$ part with $-(u + 3)$, what does the entire equation look like before simplifying?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively with the material. The tutor invites the student to perform substitutions, explain their reasoning, and correct their mistakes, which aligns with the 'Constructive' level of the ICAP framework. However, there is no evidence of the tutor creating interactive opportunities (e.g., discussion, collaboration, or co-construction), which would have elevated the score to 'Excellent'.",
+        "strengths": [
+          "Consistently invites the student to perform substitutions and explain their reasoning.",
+          "Encourages the student to engage actively with the problem (e.g., 'What does the condition become after substitution?').",
+          "Provides opportunities for the student to correct their mistakes and deepen their understanding."
+        ],
+        "weaknesses": [
+          "No evidence of interactive opportunities (e.g., discussion, collaboration, or co-construction).",
+          "No explicit evidence of the student engaging at the 'Interactive' level of the ICAP framework."
+        ],
+        "suggestions": [
+          "Create opportunities for interactive engagement (e.g., 'Let's work through this step together. What do you think comes next?').",
+          "Encourage the student to collaborate or co-construct solutions with the tutor.",
+          "Use open-ended questions to invite deeper discussion and interaction."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "When applying the assignment rule for $x := E$, every occurrence of the variable $x$ in the current condition is replaced by the expression $E$.",
+          "Notice that the $2$ is attached to $v$, not $u$.",
+          "In the expression $w + 2*v - u = 0$, the only occurrence of $u$ is at the very end (`- u`)."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the student's fundamental misconception regarding the order of operations and variable substitution in Hoare logic. The tutor accurately explains the backward substitution rule and specifically targets the student's error of confusing the variable $v$ with $u$ in the expression $w + 2v - u$. The technical explanations are precise and align with the reference rubric's requirement for correct backward substitution.",
+        "strengths": [
+          "Accurately identifies the specific variable substitution error.",
+          "Clearly articulates the general rule for weakest preconditions.",
+          "Correctly distinguishes between the variables in the algebraic expression."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly model the final simplified equation ($w + 2v - (u+3) = 0$) to ensure the student understood the algebraic consequence of the substitution, though they did prompt for it."
+        ],
+        "suggestions": [
+          "Provide a concrete numerical example (e.g., if u=1, v=2, w=3) to illustrate how the values change through the program and how the precondition must hold for the initial values."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Spot on! That first step gives us $w + v = 0$.",
+          "Brilliant! You got $w + 2*v - u = 0$.",
+          "Close! Let's look closely at how the substitution rule handles the variable being assigned.",
+          "Not quite! You kept the $u$ unchanged, but we need to replace *every* occurrence of $u$ with $(u + 3)$."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. They use positive reinforcement for correct steps ('Spot on', 'Brilliant') and precise corrective feedback for errors ('Not quite', 'Close'). The feedback always points to the specific part of the student's work that needs attention and provides the next logical step to take.",
+        "strengths": [
+          "Feedback is specific to the error made.",
+          "Positive reinforcement is used effectively to build confidence.",
+          "Corrective feedback is immediate and clear."
+        ],
+        "weaknesses": [
+          "The feedback loop became repetitive as the student continued to make the same error, potentially leading to frustration without a change in strategy."
+        ],
+        "suggestions": [
+          "When the student repeated the same error multiple times, the tutor could have shifted to a different type of feedback, such as asking the student to explain their thought process in words before attempting the math again."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let's apply this rule to just the last step: starting with $Q: w = 0$ and the statement `w := w + v`, what does the condition become after substitution?",
+          "Let's trace the statements from bottom to top: 1. `w := w + v` $\rightarrow$ gives $w + v = 0$ 2. `v := 2*v - u` $\rightarrow$ gives $w + (2*v - u) = 0$..."
+        ],
+        "reasoning": "The tutor models the *process* of working backward through the program by tracing the steps. However, the tutor primarily uses this modeling to set up questions for the student rather than fully demonstrating the final algebraic simplification themselves. The modeling is present but relies heavily on the student to execute the final substitution, which the student repeatedly failed to do correctly.",
+        "strengths": [
+          "Models the backward tracing strategy clearly.",
+          "Shows the intermediate results of the first two steps to establish a pattern."
+        ],
+        "weaknesses": [
+          "Did not fully model the final substitution step ($w + 2v - (u+3) = 0$) which was the point of failure.",
+          "Relied on the student to perform the algebraic simplification without demonstrating it."
+        ],
+        "suggestions": [
+          "When the student struggled with the final step, the tutor could have fully modeled the substitution and simplification for that specific step to break the cycle of error."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Can you re-examine what happens to the variables in step 2 and step 3?",
+          "What does the condition become after substitution?",
+          "What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "If you replace $u$ with $(u + 3)$ in $w + 2v - u = 0$, what does the equation look like?"
+        ],
+        "reasoning": "The tutor uses a strong coaching approach by breaking the problem into small, manageable steps and asking guiding questions. The scaffolding is consistent, moving from the general rule to specific applications. The tutor adapts the coaching by repeating the prompt with slightly different phrasing when the student fails, though the adaptation could have been more varied.",
+        "strengths": [
+          "Breaks down a complex problem into sequential, manageable steps.",
+          "Uses open-ended questions to prompt student thinking.",
+          "Maintains a supportive and encouraging tone."
+        ],
+        "weaknesses": [
+          "The coaching strategy became repetitive when the student failed to apply the final substitution, potentially leading to a plateau in learning."
+        ],
+        "suggestions": [
+          "Introduce a different coaching strategy (e.g., having the student identify the variable to substitute before doing the math) when the initial prompting fails repeatedly."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Can you re-examine what happens to the variables in step 2 and step 3?",
+          "Let's look closely at how you worked backward through the assignment statements."
+        ],
+        "reasoning": "The tutor prompts the student to re-examine their work, which is a form of reflection. However, the prompts are focused on correcting the immediate error rather than encouraging the student to articulate their understanding of the underlying concept or reflect on why they made the mistake. There is no explicit invitation for the student to explain their reasoning or summarize what they have learned.",
+        "strengths": [
+          "Encourages the student to look back at their previous steps."
+        ],
+        "weaknesses": [
+          "Lacks prompts for the student to explain their thought process.",
+          "Does not ask the student to summarize the rule or strategy they are using.",
+          "Reflection is limited to error correction rather than deeper understanding."
+        ],
+        "suggestions": [
+          "Ask the student to explain in their own words how the weakest precondition rule works.",
+          "Prompt the student to identify what went wrong in their previous attempt and how they can avoid it in the future."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "What does the condition become after substitution?",
+          "What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "What does the equation look like when you do that substitution?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation from the student by asking them to perform the substitutions. This moves the student beyond passive listening to active problem-solving. However, the engagement remains at the 'Active' level of the ICAP framework, as the student is primarily executing steps rather than constructing new knowledge or engaging in interactive discussion about the concepts.",
+        "strengths": [
+          "Requires the student to perform the core task (substitution) themselves.",
+          "Keeps the student engaged through a series of short, focused tasks."
+        ],
+        "weaknesses": [
+          "Does not invite constructive engagement (e.g., predicting the result, explaining the 'why' behind the rule).",
+          "Lacks interactive elements such as discussion or co-construction of the solution."
+        ],
+        "suggestions": [
+          "Ask the student to predict what the next step will be before revealing it.",
+          "Invite the student to explain why the backward substitution works, moving towards constructive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's look closely at how you worked backward through the assignment statements.",
+          "Teacher: Notice that when computing weakest preconditions, we work **backward** from the postcondition through the statements, starting from the *last* statement (`w := w + v`) and moving up to the *first* (`u := u + 3`).",
+          "Teacher: Let's focus strictly on the assignment rule for a single statement: if we have the postcondition $w = 0$ and the last statement is `w := w + v`, we replace every occurrence of $w$ in the postcondition with the expression assigned to it (`w + v`)."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by correctly explaining the process of computing weakest preconditions, emphasizing the backward substitution process and applying the assignment rule accurately. They guide the student through each step, ensuring the student understands how to substitute variables correctly. However, the tutor could have more explicitly connected the final precondition to the initial-value restrictions, which is a minor gap in the explanation.",
+        "strengths": [
+          "Accurate explanation of backward substitution",
+          "Clear application of the assignment rule",
+          "Step-by-step guidance through the process"
+        ],
+        "weaknesses": [
+          "Lack of explicit connection to initial-value restrictions",
+          "Did not fully resolve the final precondition in the given transcript"
+        ],
+        "suggestions": [
+          "Explicitly link the final precondition to initial-value restrictions",
+          "Ensure complete resolution of the final precondition in future interactions"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Let's look closely at how you worked backward through the assignment statements.",
+          "Teacher: Spot on! That first step gives us $w + v = 0$.",
+          "Teacher: Brilliant! You got $w + 2*v - u = 0$.",
+          "Teacher: Not quite! You kept the $u$ unchanged, but we need to replace *every* occurrence of $u$ with $(u + 3)$."
+        ],
+        "reasoning": "The tutor provides effective feedback by identifying both correct steps and errors in the student's work. They praise accurate substitutions and correct misunderstandings, such as when the student fails to replace all occurrences of a variable. The feedback is timely and specific, helping the student understand where they went wrong and how to correct their approach.",
+        "strengths": [
+          "Timely and specific feedback",
+          "Praise for correct steps",
+          "Clear identification of errors"
+        ],
+        "weaknesses": [
+          "Could provide more explicit guidance on next steps after identifying errors",
+          "Feedback is sometimes repetitive"
+        ],
+        "suggestions": [
+          "Offer more explicit next steps after identifying errors",
+          "Vary feedback language to maintain engagement"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 87,
+        "evidence": [
+          "Teacher: Notice that when computing weakest preconditions, we work **backward** from the postcondition through the statements, starting from the *last* statement (`w := w + v`) and moving up to the *first* (`u := u + 3`).",
+          "Teacher: Let's apply this rule to just the last step: starting with $Q: w = 0$ and the statement `w := w + v`, what does the condition become after substitution?",
+          "Teacher: Taking our current condition $w + 2v - u = 0$ and applying the rule for `u := u + 3`, we replace every occurrence of $u$ with $(u + 3)$. What does the equation look like when you do that substitution?"
+        ],
+        "reasoning": "The tutor effectively models expert thinking by demonstrating the backward substitution process and explicitly applying the assignment rule. They make their thought process visible by walking through each step and explaining the reasoning behind the substitutions. However, the tutor could have provided a more complete worked example, including the final precondition derivation, to fully model the process.",
+        "strengths": [
+          "Clear demonstration of backward substitution",
+          "Explicit application of the assignment rule",
+          "Visible thought process"
+        ],
+        "weaknesses": [
+          "Incomplete worked example for the final precondition",
+          "Could provide more detailed explanations in complex steps"
+        ],
+        "suggestions": [
+          "Provide a complete worked example for the final precondition",
+          "Offer more detailed explanations in complex steps"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 86,
+        "evidence": [
+          "Teacher: Can you re-examine what happens to the variables in step 2 and step 3?",
+          "Teacher: What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "Teacher: If you take $w + 2*v - u = 0$ and replace just the $- u$ part with $-(u + 3)$, what does the complete equation look like?",
+          "Teacher: Let's trace the statements from bottom to top..."
+        ],
+        "reasoning": "The tutor provides consistent and adaptive coaching by guiding the student through each step of the substitution process. They ask probing questions to encourage the student to think critically and apply the assignment rule correctly. The tutor adjusts their guidance based on the student's responses, ensuring the student understands each step before moving on. However, the tutor could have provided more explicit hints in some instances to prevent the student from reverting to incorrect steps.",
+        "strengths": [
+          "Probing questions to encourage critical thinking",
+          "Adaptive guidance based on student responses",
+          "Consistent support throughout the process"
+        ],
+        "weaknesses": [
+          "Could provide more explicit hints to prevent incorrect steps",
+          "Sometimes allows student to revert to earlier mistakes"
+        ],
+        "suggestions": [
+          "Offer more explicit hints when student struggles",
+          "Ensure student fully understands each step before moving on"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Let's look closely at how you worked backward through the assignment statements.",
+          "Teacher: Can you re-examine what happens to the variables in step 2 and step 3?",
+          "Teacher: What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their work, such as asking them to re-examine specific steps or apply rules to new situations. However, these prompts are not deeply reflective and primarily focus on procedural correctness rather than conceptual understanding. The tutor could enhance reflection by asking more open-ended questions about the student's reasoning and understanding of the underlying concepts.",
+        "strengths": [
+          "Occasional prompts for procedural reflection",
+          "Encourages re-examination of specific steps"
+        ],
+        "weaknesses": [
+          "Lack of deep, conceptual reflection prompts",
+          "Reflection opportunities are limited and procedural"
+        ],
+        "suggestions": [
+          "Incorporate more open-ended questions to deepen reflection",
+          "Ask students to explain their reasoning and understanding of concepts"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 89,
+        "evidence": [
+          "Teacher: Let's look closely at how you worked backward through the assignment statements.",
+          "Teacher: What does $w + v = 0$ become when you substitute $v$ with $(2*v - u)$?",
+          "Teacher: If you take $w + 2*v - u = 0$ and replace just the $- u$ part with $-(u + 3)$, what does the complete equation look like?",
+          "Teacher: Let's trace the statements from bottom to top..."
+        ],
+        "reasoning": "The tutor consistently engages the student in active and constructive learning by asking them to apply the assignment rule, substitute variables, and trace statements. These activities move the student beyond passive engagement, encouraging them to actively participate in the problem-solving process. However, the tutor could introduce more interactive opportunities, such as discussing alternative approaches or co-constructing solutions, to further enhance engagement.",
+        "strengths": [
+          "Consistent active learning opportunities",
+          "Encourages application of concepts",
+          "Moves student beyond passive engagement"
+        ],
+        "weaknesses": [
+          "Limited interactive opportunities",
+          "Could incorporate more collaborative problem-solving"
+        ],
+        "suggestions": [
+          "Introduce more interactive and collaborative activities",
+          "Encourage discussion of alternative approaches"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 71.1
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

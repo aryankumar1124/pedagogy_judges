@@ -1,0 +1,594 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_gemma3_27b_anthropic",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "gemma3:27b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_gemma3_27b_anthropic__a4_q1_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.33,
+        "individual_scores": [
+          5,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          2,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": [
+          5,
+          4,
+          5
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 87.8
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Before you move forward, let me ask you to double-check your work on part (a). For part (a), you concluded that x, y, and z remain unchanged after the call. But let me ask: what part of the assignment prompt tells you whether variables passed by value get updated after the function returns?",
+          "Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right. Look at the prompt again: it says 'output arguments are copied back to parameters in the left-to-right order.' The function call was update(x, y). So the parameters are a and b in that order. Now here's my question: When copying back left-to-right, which parameter (a or b) corresponds to which original variable (x or y)? And what are their final values inside the function?",
+          "Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: a = 5, b = 2, and the local y = 5. Now continue from there. Use those current values and trace through the remaining three lines of the function: b = a - z; x = b + y + a; z = x + a - b; What are the values of a, b, x, y, and z inside the function when you reach the end?",
+          "Excellent work! You've traced through part (a) methodically and arrived at x = 5, y = 0, z = 15. You're now applying the copying rule correctly.",
+          "For part (b), the call is update(x, z) with reference passing. Given what you just said about reference passing\u2014that 'the local variables are the originals'\u2014how should your approach to tracing change? Specifically, when you execute a line like a = a + y; in a reference-passing scenario, are a and the original x the same thing, or are they still separate?",
+          "Excellent! You've got the right conceptual understanding: with reference passing, a and the original x are aliases for the same memory location. Any change to a is a change to x, and vice versa. However, I want to make sure you're thinking about this carefully before you start tracing, because there's a subtle but important point: In the function body, there's also a variable y that appears in expressions like a = a + y; When you execute that line, y refers to the original global y (which is 2 initially), not a parameter. Similarly, when you see z in the expression b = a - z;, that's also the original global z. Here's my question: As you trace through part (b) with update(x, z), how many different variables do you need to track?",
+          "Perfect! You've got the right mental model. Now let's trace through part (b) with that approach. Part (b): update(x, z) with reference passing. Initial state: x = 3, y = 2, z = 5. Since a aliases x and b aliases z, I'll track x, y, z and remember the aliases as I go. Go ahead and execute each line of the function.",
+          "I need to stop you here and ask you to reconsider this line carefully. Look at what you wrote: x: x = a - z = 5 - 5 = 0, z: z = b = a - z = 5 - 5 = 0. But here's the issue: When you execute b = a - z;, you're computing a - z once, and then assigning that result to b. You can't assign different values to x and z from the same computation. Let me ask you this: What is the current value of z when you evaluate a - z?"
+        ],
+        "reasoning": "The tutor demonstrates exceptional Pedagogical Content Knowledge (PCK) by consistently transforming complex parameter-passing concepts into clear, actionable steps. The tutor does not merely correct errors but guides the student to discover and correct them independently. The tutor's explanations align with the reference rubric's emphasis on ordered LHS writes and consistent final states, as evidenced by the focus on left-to-right copying and aliasing in reference passing. The tutor also proactively addresses misconceptions (e.g., the student's initial confusion about value vs. reference passing) and adapts explanations to the student's evolving understanding.",
+        "strengths": [
+          "Consistently breaks down complex concepts (e.g., parameter passing mechanisms) into manageable, step-by-step explanations.",
+          "Uses precise language to clarify technical details (e.g., 'aliases for the same memory location').",
+          "Proactively identifies and addresses student misconceptions (e.g., the student's initial misunderstanding of value passing and copying rules).",
+          "Adapts explanations to the student's current level of understanding, as seen in the gradual scaffolding of questions.",
+          "Ensures technical correctness by referencing the problem's specific rules (e.g., left-to-right copying)."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The tutor's PCK is consistently strong and well-aligned with the reference rubric."
+        ],
+        "suggestions": [
+          "Continue to emphasize the importance of tracking variable states explicitly, as this is a common pain point for students in parameter-passing problems."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 99,
+        "evidence": [
+          "Good start! I can see you're thinking systematically through each case. Before you move forward, let me ask you to double-check your work on part (a).",
+          "Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right.",
+          "Good\u2014you're being more careful with the mapping now. But I want you to verify your trace one more time, because I notice something in your function execution.",
+          "Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: a = 5, b = 2, and the local y = 5.",
+          "Excellent work! You've traced through part (a) methodically and arrived at x = 5, y = 0, z = 15. You're now applying the copying rule correctly.",
+          "Perfect\u2014you've got the right conceptual understanding: with reference passing, a and the original x are aliases for the same memory location.",
+          "Perfect! You've got the right mental model. Now let's trace through part (b) with that approach.",
+          "Good\u2014you've corrected yourself and now have x = 5, y = 10, z = 0 after the third line.",
+          "I need to stop you here and ask you to reconsider this line carefully. Look at what you wrote: x: x = a - z = 5 - 5 = 0, z: z = b = a - z = 5 - 5 = 0. But here's the issue: When you execute b = a - z;, you're computing a - z once, and then assigning that result to b. You can't assign different values to x and z from the same computation."
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback that addresses learning goals, current performance, and next steps. The feedback is actionable, specific, and designed to guide the student toward deeper understanding. The tutor does not merely point out errors but uses questions to prompt the student to reflect on and correct their own mistakes. This approach ensures the student understands *why* their answer was incorrect and how to improve.",
+        "strengths": [
+          "Feedback is consistently specific and tied to the student's current work (e.g., 'double-check your work on part (a)').",
+          "Uses questions to guide the student toward self-correction rather than providing direct answers.",
+          "Provides clear, actionable next steps (e.g., 'verify your trace one more time').",
+          "Balances praise with constructive criticism (e.g., 'Good start!' followed by a targeted question).",
+          "Ensures the student understands the underlying concepts, not just the correct answer."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The feedback is consistently effective and well-structured."
+        ],
+        "suggestions": [
+          "Consider occasionally summarizing the student's progress to reinforce their learning (e.g., 'You've now mastered the copying rule for value passing')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right. Look at the prompt again: it says 'output arguments are copied back to parameters in the left-to-right order.' The function call was update(x, y). So the parameters are a and b in that order. Now here's my question: When copying back left-to-right, which parameter (a or b) corresponds to which original variable (x or y)? And what are their final values inside the function?",
+          "Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: a = 5, b = 2, and the local y = 5. Now continue from there. Use those current values and trace through the remaining three lines of the function: b = a - z; x = b + y + a; z = x + a - b; What are the values of a, b, x, y, and z inside the function when you reach the end?"
+        ],
+        "reasoning": "The tutor demonstrates some modeling of expert thinking, particularly in the way they break down the problem and guide the student through the tracing process. However, the tutor does not explicitly perform a think-aloud or provide a worked example of their own reasoning. Instead, the tutor relies heavily on questioning and scaffolding, which is more aligned with coaching. While the tutor's explanations are clear and correct, they do not consistently make their own expert reasoning visible in a way that the student can emulate.",
+        "strengths": [
+          "Provides clear, step-by-step guidance that implicitly models how to approach the problem.",
+          "Uses precise language to describe the tracing process, which helps the student understand the expected approach."
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking through think-alouds or worked examples. The tutor's reasoning is often implied rather than demonstrated.",
+          "Relies more on questioning and scaffolding (coaching) than on explicit modeling of the problem-solving process."
+        ],
+        "suggestions": [
+          "Incorporate explicit think-alouds or worked examples to make expert reasoning more visible. For example, the tutor could say, 'Let me show you how I would trace this line: first, I note the current values of a, b, x, y, and z, then I compute the result of the expression, and finally, I update the variables accordingly.'",
+          "Provide a brief demonstration of the tracing process for one line or case to serve as a model for the student."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 99,
+        "evidence": [
+          "Before you move forward, let me ask you to double-check your work on part (a).",
+          "Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right.",
+          "Good\u2014you're being more careful with the mapping now. But I want you to verify your trace one more time, because I notice something in your function execution.",
+          "Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: a = 5, b = 2, and the local y = 5. Now continue from there.",
+          "Excellent work! You've traced through part (a) methodically and arrived at x = 5, y = 0, z = 15. You're now applying the copying rule correctly.",
+          "Before you move on to parts (b), (c), and (d), I want you to reflect on what you just learned: Why was it so important to distinguish between the local variables inside the function (a, b, x, y, z) and the original variables in the outer scope?",
+          "For part (b), the call is update(x, z) with reference passing. Given what you just said about reference passing\u2014that 'the local variables are the originals'\u2014how should your approach to tracing change?",
+          "Here's my question: As you trace through part (b) with update(x, z), how many different variables do you need to track?",
+          "I need to stop you here and ask you to reconsider this line carefully. Look at what you wrote: x: x = a - z = 5 - 5 = 0, z: z = b = a - z = 5 - 5 = 0. But here's the issue: When you execute b = a - z;, you're computing a - z once, and then assigning that result to b. You can't assign different values to x and z from the same computation."
+        ],
+        "reasoning": "The tutor excels at coaching and scaffolding. They provide targeted, adaptive support that meets the student's needs at each step. The tutor's questions are designed to guide the student toward deeper understanding, and the support is gradually withdrawn as the student demonstrates competence. The tutor does not provide answers directly but instead asks questions that prompt the student to think critically and correct their own mistakes. This approach is highly effective and aligns with the principles of cognitive apprenticeship.",
+        "strengths": [
+          "Provides highly adaptive and targeted support that meets the student's needs.",
+          "Uses questions to scaffold the student's thinking and guide them toward self-correction.",
+          "Gradually withdraws support as the student demonstrates understanding (e.g., moving from detailed guidance to more open-ended questions).",
+          "Encourages the student to reflect on their learning process (e.g., 'Why was it so important to distinguish...').",
+          "Consistently prompts the student to verify their work and think critically."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The coaching is consistently strong and effective."
+        ],
+        "suggestions": [
+          "Consider occasionally summarizing the student's progress to reinforce their confidence and understanding."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Before you move on to parts (b), (c), and (d), I want you to reflect on what you just learned: Why was it so important to distinguish between the local variables inside the function (a, b, x, y, z) and the original variables in the outer scope? In other words, what would have gone wrong if you hadn't been careful about that separation?",
+          "For part (b), the call is update(x, z) with reference passing. Given what you just said about reference passing\u2014that 'the local variables are the originals'\u2014how should your approach to tracing change? Specifically, when you execute a line like a = a + y; in a reference-passing scenario, are a and the original x the same thing, or are they still separate?",
+          "Here's my question: As you trace through part (b) with update(x, z), how many different variables do you need to track? Should you keep separate columns/rows for the original x, y, z and the parameters a, b? Or can you simplify because some of them are aliases?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and reflect on their understanding. The tutor's questions are designed to elicit deep reflection, such as asking the student to explain why distinguishing between local and original variables is important. This approach ensures the student is not just passively receiving information but actively engaging with the material and developing a deeper understanding.",
+        "strengths": [
+          "Consistently incorporates requests for reflection and explanation into the interaction.",
+          "Asks open-ended questions that prompt the student to articulate their reasoning (e.g., 'Why was it so important...').",
+          "Encourages the student to connect their current work to broader concepts (e.g., parameter passing mechanisms).",
+          "Uses reflection prompts to deepen the student's understanding and ensure they grasp the underlying principles."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The reflection prompts are consistently strong and effective."
+        ],
+        "suggestions": [
+          "Consider occasionally asking the student to summarize their learning at the end of a session to reinforce their understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 99,
+        "evidence": [
+          "Before you move forward, let me ask you to double-check your work on part (a).",
+          "Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right. Look at the prompt again: it says 'output arguments are copied back to parameters in the left-to-right order.' The function call was update(x, y). So the parameters are a and b in that order. Now here's my question: When copying back left-to-right, which parameter (a or b) corresponds to which original variable (x or y)? And what are their final values inside the function?",
+          "Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: a = 5, b = 2, and the local y = 5. Now continue from there. Use those current values and trace through the remaining three lines of the function: b = a - z; x = b + y + a; z = x + a - b; What are the values of a, b, x, y, and z inside the function when you reach the end?",
+          "Before you move on to parts (b), (c), and (d), I want you to reflect on what you just learned: Why was it so important to distinguish between the local variables inside the function (a, b, x, y, z) and the original variables in the outer scope?",
+          "For part (b), the call is update(x, z) with reference passing. Given what you just said about reference passing\u2014that 'the local variables are the originals'\u2014how should your approach to tracing change?",
+          "Here's my question: As you trace through part (b) with update(x, z), how many different variables do you need to track? Should you keep separate columns/rows for the original x, y, z and the parameters a, b? Or can you simplify because some of them are aliases?",
+          "Go ahead and execute each line of the function. For each line, tell me: 1. What the line does 2. The updated values of x, y, and z after that line executes"
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities that move the student up the ICAP ladder. The tutor's questions and prompts require the student to engage in constructive and interactive activities, such as explaining their reasoning, verifying their work, and reflecting on their understanding. The tutor does not merely provide information but actively involves the student in the learning process, ensuring they are not passive recipients of knowledge.",
+        "strengths": [
+          "Consistently invites constructive activities (e.g., self-explaining, questioning, summarizing).",
+          "Creates interactive opportunities (e.g., discussion, co-construction of understanding).",
+          "Structures activities to require active participation from the student (e.g., tracing through code, reflecting on concepts).",
+          "Ensures the student is engaged in high-level cognitive activities (e.g., analyzing, evaluating, creating)."
+        ],
+        "weaknesses": [
+          "No significant weaknesses observed. The engagement opportunities are consistently strong and effective."
+        ],
+        "suggestions": [
+          "Consider occasionally incorporating collaborative problem-solving (e.g., working through a line of code together) to further enhance interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "what part of the assignment prompt tells you whether variables passed by value get updated after the function returns?",
+          "When copying back left-to-right, which parameter (a or b) corresponds to which original variable (x or y)?",
+          "When you execute that line, y refers to the *original* global y (which is 2 initially), not a parameter."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the specific misconceptions the student held regarding parameter passing. The tutor accurately distinguishes between pass-by-value (where copies are made and potentially copied back) and pass-by-reference (where aliases are used). The tutor correctly clarifies the scope of variables, ensuring the student understands that 'y' and 'z' inside the function refer to the global variables, not local parameters, which is a critical technical detail for this problem. The tutor's guidance aligns perfectly with the reference rubric's requirement for 'ordered LHS/copyback' and 'consistent final state'.",
+        "strengths": [
+          "Accurately identifies the distinction between local and global variable scope.",
+          "Correctly explains the mechanics of pass-by-value vs. pass-by-reference.",
+          "Precisely targets the student's confusion about the 'copy-back' rule."
+        ],
+        "weaknesses": [
+          "The tutor relies heavily on Socratic questioning rather than providing a direct worked example of the copy-back mechanism, which might have been faster for a student struggling with the basics."
+        ],
+        "suggestions": [
+          "Consider providing a small, simplified worked example of the copy-back process if the student continues to struggle with the mapping."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right.",
+          "Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: a = 5, b = 2, and the local y = 5.",
+          "I need to stop you here and ask you to reconsider this line carefully."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Instead of just saying 'wrong' or 'right', the tutor identifies exactly where the student's reasoning diverged from the correct model (e.g., confusing the copy-back order or mixing up local/global variables). The feedback is timely, occurring immediately after the student's attempt, and always includes a next step (e.g., 'Take another look and tell me what the result should be').",
+        "strengths": [
+          "Feedback is specific to the error made.",
+          "Tone is encouraging but firm on correctness.",
+          "Always provides a clear path for correction."
+        ],
+        "weaknesses": [
+          "The feedback is very focused on the immediate step, which is good, but could occasionally zoom out to summarize the overall progress on the problem."
+        ],
+        "suggestions": [
+          "Periodically summarize the student's overall progress on the multi-part problem to maintain a sense of direction."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Go ahead and execute each line of the function. For each line, tell me: 1. What the line does 2. The updated values of x, y, and z after that line executes",
+          "Start with the first line: a = a + y; What happens?"
+        ],
+        "reasoning": "The tutor does not model the problem-solving process by working through an example themselves. Instead, the tutor uses a Socratic approach, asking the student to perform the steps. While this is a valid teaching strategy (Coaching), it does not constitute 'Modeling' as defined by the rubric (demonstrating expert thinking/working examples). The tutor provides the structure for the work (what to report) but does not demonstrate the reasoning process of tracing the variables themselves.",
+        "strengths": [
+          "The tutor provides a clear structure for how the student should present their work (step-by-step tracing)."
+        ],
+        "weaknesses": [
+          "No worked examples are provided by the tutor.",
+          "The tutor does not think-aloud to demonstrate how to track the aliases."
+        ],
+        "suggestions": [
+          "If the student were stuck, the tutor could have modeled the first line of the trace to demonstrate the expected level of detail and reasoning."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Before you move forward, let me ask you to double-check your work on part (a).",
+          "Now continue from there. Use those current values and trace through the remaining three lines of the function",
+          "I need to stop you here and ask you to reconsider this line carefully."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching and scaffolding. The tutor breaks the complex problem into manageable chunks (line-by-line tracing), provides hints when the student is stuck (asking about current values), and adjusts the level of support based on the student's performance. The tutor effectively fades support as the student becomes more competent, moving from checking the concept of copy-back to checking specific line executions. The tutor also manages the student's off-topic behavior effectively by refocusing them on the task.",
+        "strengths": [
+          "Effective use of scaffolding (breaking down the problem).",
+          "Appropriate fading of support as the student gains confidence.",
+          "Strong management of student focus and engagement."
+        ],
+        "weaknesses": [
+          "None significant."
+        ],
+        "suggestions": [
+          "Continue this approach for the remaining parts of the problem."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Before you move on to parts (b), (c), and (d), I want you to reflect on what you just learned: Why was it so important to distinguish between the local variables inside the function (a, b, x, y, z) and the original variables in the outer scope?",
+          "Once you articulate that understanding, you'll be well-positioned to tackle the remaining cases"
+        ],
+        "reasoning": "The tutor explicitly prompts the student to reflect on their learning process and the underlying concepts. The question about distinguishing local vs. original variables is a high-quality reflection prompt that encourages the student to articulate their mental model. The tutor also asks the student to explain their reasoning for the next step (how the approach changes for reference passing), which promotes metacognition.",
+        "strengths": [
+          "Explicitly asks for reflection on conceptual understanding.",
+          "Connects reflection to future problem-solving steps.",
+          "Encourages the student to articulate their mental model."
+        ],
+        "weaknesses": [
+          "The reflection prompts are somewhat limited to the specific error made in part (a) and the transition to part (b)."
+        ],
+        "suggestions": [
+          "Could ask for reflection on the overall strategy for solving parameter-passing problems in general."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Go ahead and execute each line of the function. For each line, tell me: 1. What the line does 2. The updated values of x, y, and z after that line executes",
+          "What are the updated values of x, y, and z after this line executes?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening; they are required to perform the tracing, explain their reasoning for each step, and self-correct. The tutor invites the student to construct their understanding by asking them to predict the next state and justify their answers. This moves the student up the ICAP ladder from passive to active/constructive. The tutor does not create a fully interactive collaborative environment (e.g., co-constructing the solution together), but the student is highly engaged in the problem-solving process.",
+        "strengths": [
+          "Requires active participation in every step.",
+          "Encourages constructive engagement through self-explanation and justification.",
+          "Keeps the student focused on the task."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-way (tutor asks, student answers) rather than a true collaborative dialogue."
+        ],
+        "suggestions": [
+          "Could invite the student to propose the next step or strategy to increase the interactive level."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Good start! I can see you're thinking systematically through each case. Before you move forward, let me ask you to double-check your work on part (a).",
+          "Teacher: Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right.",
+          "Teacher: Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: `a = 5`, `b = 2`, and the local `y = 5`.",
+          "Teacher: Perfect\u2014you've articulated the core insight really well. You understand that the **distinction between local and original variables is fundamental** to getting these problems right, and that parameter-passing mechanisms determine *which version* you're actually modifying."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through the parameter passing problem with clear explanations and corrections. They address misconceptions about variable scope and copying mechanisms, ensuring the student understands the distinction between local and original variables. The tutor's explanations are technically accurate and align with the reference rubric, particularly in emphasizing the importance of ordered LHS writes and consistent final states.",
+        "strengths": [
+          "Accurately addresses misconceptions about variable scope and copying mechanisms.",
+          "Provides clear explanations of parameter passing concepts.",
+          "Ensures the student understands the distinction between local and original variables."
+        ],
+        "weaknesses": [
+          "Could provide more explicit examples of different parameter passing scenarios.",
+          "Does not always anticipate potential student errors before they occur."
+        ],
+        "suggestions": [
+          "Incorporate more visual aids or diagrams to illustrate variable scope and copying mechanisms.",
+          "Proactively highlight common pitfalls in parameter passing problems to prevent errors."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Teacher: Good start! I can see you're thinking systematically through each case. Before you move forward, let me ask you to double-check your work on part (a).",
+          "Teacher: Good\u2014you're thinking more carefully now. But I want to make sure you've got the copying mechanism exactly right.",
+          "Teacher: Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: `a = 5`, `b = 2`, and the local `y = 5`.",
+          "Teacher: Perfect\u2014you've articulated the core insight really well. You understand that the **distinction between local and original variables is fundamental** to getting these problems right, and that parameter-passing mechanisms determine *which version* you're actually modifying."
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback that addresses both the student's current performance and future improvement. They offer specific, actionable guidance, such as double-checking work and ensuring a precise understanding of copying mechanisms. The feedback is timely, relevant, and helps the student correct errors while building confidence.",
+        "strengths": [
+          "Provides specific, actionable feedback that addresses both strengths and weaknesses.",
+          "Consistently links feedback to learning goals and future improvement.",
+          "Uses positive reinforcement to build the student's confidence."
+        ],
+        "weaknesses": [
+          "Could occasionally summarize key points to reinforce learning.",
+          "Does not always explicitly state the next steps after feedback."
+        ],
+        "suggestions": [
+          "Summarize key takeaways after each feedback session to reinforce learning.",
+          "Explicitly state the next steps or actions the student should take after receiving feedback."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: `a = 5`, `b = 2`, and the local `y = 5`.",
+          "Teacher: Now let's continue with the second line: `y = b + x;`\n\n**Remember:** `b` is an alias for `z`, and `x` is now 5 (from the previous line).",
+          "Teacher: Good\u2014you've corrected yourself and now have **x = 5, y = 10, z = 0** after the third line."
+        ],
+        "reasoning": "The tutor effectively models expert thinking by demonstrating how to trace through the pseudocode step-by-step. They make their reasoning visible by explaining each line's execution and its impact on the variables. While they do not always perform full think-alouds, they consistently guide the student through the process, ensuring the student understands the expert approach.",
+        "strengths": [
+          "Effectively demonstrates step-by-step tracing of pseudocode.",
+          "Makes expert reasoning visible through clear explanations.",
+          "Guides the student through the process, ensuring understanding."
+        ],
+        "weaknesses": [
+          "Does not always perform full think-alouds or worked examples.",
+          "Could provide more explicit strategy demonstrations for complex steps."
+        ],
+        "suggestions": [
+          "Incorporate more explicit think-alouds to model expert problem-solving strategies.",
+          "Provide worked examples for complex steps to further clarify the process."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 97,
+        "evidence": [
+          "Teacher: Good start! I can see you're thinking systematically through each case. Before you move forward, let me ask you to double-check your work on part (a).",
+          "Teacher: Take another look at the pseudocode and think about what happens to the *original* variables when you pass by value. Then reconsider whether your final answer for (a) is correct.",
+          "Teacher: Look at the prompt again: it says \"output arguments are copied back to parameters in the left-to-right order.\"",
+          "Teacher: Excellent\u2014now you're tracking the execution carefully! You've got the first two lines right: `a = 5`, `b = 2`, and the local `y = 5`."
+        ],
+        "reasoning": "The tutor provides highly strategic and adaptive coaching, offering hints and guidance that are tailored to the student's needs. They strategically prompt the student to reconsider their work, identify errors, and deepen their understanding. The support is gradually withdrawn as the student becomes more competent, fostering independence.",
+        "strengths": [
+          "Provides tailored hints and guidance based on the student's needs.",
+          "Strategically prompts the student to identify and correct errors.",
+          "Gradually withdraws support as the student gains competence."
+        ],
+        "weaknesses": [
+          "Could occasionally provide more explicit scaffolding for complex steps.",
+          "Does not always explicitly state when support is being withdrawn."
+        ],
+        "suggestions": [
+          "Provide more explicit scaffolding for particularly complex steps.",
+          "Explicitly communicate when support is being withdrawn to foster independence."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 96,
+        "evidence": [
+          "Teacher: Before you move on to parts (b), (c), and (d), I want you to **reflect on what you just learned:**\n\n**Why was it so important to distinguish between the *local* variables inside the function (`a`, `b`, `x`, `y`, `z`) and the *original* variables in the outer scope?**",
+          "Teacher: Perfect\u2014you've articulated the core insight really well. You understand that the **distinction between local and original variables is fundamental** to getting these problems right, and that parameter-passing mechanisms determine *which version* you're actually modifying.",
+          "Teacher: For part (b), the call is `update(x, z)` with *reference* passing. When you execute a line like `a = a + y;` in a reference-passing scenario, are `a` and the original `x` the same thing, or are they still separate?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to reflect on their learning, encouraging them to articulate their reasoning and evaluate their understanding. The reflection prompts are deep and relevant, helping the student connect specific problem-solving steps to broader conceptual insights. This fosters metacognitive awareness and deeper learning.",
+        "strengths": [
+          "Consistently prompts the student to reflect on their reasoning and understanding.",
+          "Encourages deep reflection that connects specific steps to broader concepts.",
+          "Fosters metacognitive awareness and deeper learning."
+        ],
+        "weaknesses": [
+          "Could occasionally provide more structured reflection prompts.",
+          "Does not always explicitly link reflections to future problem-solving strategies."
+        ],
+        "suggestions": [
+          "Provide more structured reflection prompts to guide the student's thinking.",
+          "Explicitly link reflections to future problem-solving strategies to enhance transfer of learning."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Teacher: Good start! I can see you're thinking systematically through each case. Before you move forward, let me ask you to double-check your work on part (a).",
+          "Teacher: Take another look at the pseudocode and think about what happens to the *original* variables when you pass by value. Then reconsider whether your final answer for (a) is correct.",
+          "Teacher: Look at the prompt again: it says \"output arguments are copied back to parameters in the left-to-right order.\"",
+          "Teacher: Before you move on to parts (b), (c), and (d), I want you to **reflect on what you just learned:**\n\n**Why was it so important to distinguish between the *local* variables inside the function (`a`, `b`, `x`, `y`, `z`) and the *original* variables in the outer scope?**"
+        ],
+        "reasoning": "The tutor consistently creates interactive and constructive engagement opportunities, moving the student up the ICAP ladder. They invite active participation through systematic tracing, encourage constructive activities like self-explanation and reflection, and foster interactive discussion by asking probing questions. The student is consistently engaged in meaningful learning activities.",
+        "strengths": [
+          "Consistently invites active, constructive, and interactive engagement.",
+          "Encourages self-explanation, reflection, and discussion.",
+          "Fosters meaningful learning through probing questions and systematic tracing."
+        ],
+        "weaknesses": [
+          "Could occasionally incorporate more collaborative problem-solving activities.",
+          "Does not always explicitly summarize the student's progress."
+        ],
+        "suggestions": [
+          "Incorporate more collaborative problem-solving activities to enhance interactive engagement.",
+          "Explicitly summarize the student's progress to reinforce learning and build confidence."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 87.8
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

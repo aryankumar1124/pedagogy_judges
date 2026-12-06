@@ -24,10 +24,11 @@ load_dotenv(dotenv_path=".env")
 
 from utils.transcript_converter import load_raw_transcript, iter_episode_contexts, build_metadata_summary
 from main import run_all_judges, aggregate
+from judges.validation import VALIDATOR_VERSION
 
 RAW_DIR = "swayam_pedagogy_v3/aryan_v3_handoff/raw"
-OUT_DIR = "swayam_pedagogy_v3/pedagogy_scored_episodes"
-SUMMARY_PATH = "swayam_pedagogy_v3/pedagogy_scored_episodes_summary.json"
+OUT_DIR = "swayam_pedagogy_v3_fix1/rerun_raw"  # M1: never write into the original v3 folder
+SUMMARY_PATH = "swayam_pedagogy_v3_fix1/rerun_raw_summary.json"
 MAX_WORKERS = 8
 
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -74,6 +75,8 @@ def process_one(task):
             "tutor_provider": metadata.get("tutor_provider"),
             "pedagogy": "N/A - no tutor behavior observed",
             "judge_status": {},
+            "episode_status": "no_tutor_response",
+            "n_usable_judges": 0,
         }
         msg = f"{run_id} / {episode_id} - N/A (0 tutor turns)"
     else:
@@ -91,6 +94,8 @@ def process_one(task):
                 "outcome": episode_context.get("outcome"),
                 "correctness_result": episode_context.get("correctness_result"),
                 "judge_results": results, "aggregated": agg,
+                "episode_status": "scored" if agg["n_usable_judges"] > 0 else "missing_eval",
+                "validator_version": VALIDATOR_VERSION,
             }
             judge_status = {name: ("complete" if "error" not in r else r.get("status", "failed")) for name, r in results.items()}
             row = {
@@ -99,6 +104,10 @@ def process_one(task):
                 "tutor_provider": metadata.get("tutor_provider"),
                 "exploratory_composite": agg["exploratory_composite"],
                 "judge_status": judge_status,
+                "n_usable_judges": agg["n_usable_judges"],
+                "episode_status": "scored" if agg["n_usable_judges"] > 0 else "missing_eval",
+                "validator_version": VALIDATOR_VERSION,
+                "aggregation_version": agg["aggregation_version"],
             }
             elapsed = round(time.time() - t0, 1)
             msg = f"{run_id} / {episode_id} - composite={agg['exploratory_composite']} judges={judge_status} ({elapsed}s)"

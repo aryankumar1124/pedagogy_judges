@@ -1,0 +1,691 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_phi3_mini_anthropic",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "phi3:mini",
+  "tutor_provider": "anthropic",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_phi3_mini_anthropic__a6_q3_pedagogy_scored.json",
+  "validator_version": "v2",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 100.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's start fresh with expression (1): `int_to_string(add(10, 5))` To solve this, I need you to work from the inside out. First, focus on the inner operation: `add(10, 5)` Looking at the operator definitions provided: - `add(int, int) \u2192 int` Question: What type does `add(10, 5)` produce?",
+          "For expression (2): `add(\"hello\", \"world\")` Here's what I need you to think about: Question: Look at the `add` operator definition. What input types does it require?",
+          "For expression (3): `greater_than(10, 5)` The definition says `greater_than(int, float)` \u2014 do your inputs match exactly?",
+          "For expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` Build this from inside out. Does each inner expression have the right type? Do both results feed properly into `and`?",
+          "Step 1: What does `add(10, 5)` produce? Look at: `add(int, int) \u2192 int` Both inputs are integers, so the output is: int Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it? Look at: `int_to_string(int) \u2192 string` So the final type is: string",
+          "Expression (2): `add(\"hello\", \"world\")` `add` requires: `add(int, int) \u2192 int` Inputs provided: string and string Answer: NOT typeable. Reason: add expects integers, not strings. Use `concat(string, string)` instead.",
+          "Expression (3): `greater_than(10, 5)` `greater_than` requires: `greater_than(int, float) \u2192 boolean` Inputs provided: int and int (not int and float) Answer: NOT typeable. Reason: greater_than expects (int, float), but receives (int, int).",
+          "Expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 boolean \u2713 Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 boolean \u2713 Combined: `and(boolean, boolean)` \u2192 boolean \u2713 Answer: Typeable. Final type: boolean. Output: true"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently breaking down type-checking problems into clear, step-by-step reasoning. The explanations align with the reference rubric, correctly identifying typeable vs. non-typeable expressions and their reasons. The tutor uses the operator definitions effectively to guide the student's understanding.",
+        "strengths": [
+          "Provides clear, step-by-step explanations of type-checking logic",
+          "Correctly references operator definitions to justify reasoning",
+          "Identifies and explains why expressions are typeable or not, matching the reference rubric",
+          "Uses inside-out problem-solving approach consistently"
+        ],
+        "weaknesses": [
+          "Does not explicitly address common misconceptions (e.g., implicit type conversion)",
+          "Could provide more varied examples or analogies to reinforce understanding"
+        ],
+        "suggestions": [
+          "Explicitly call out and correct potential misconceptions (e.g., 'Note: There is no implicit conversion between int and float in this system')",
+          "Use analogies or additional examples to illustrate type compatibility"
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let me provide you with a clear path forward for this assignment:",
+          "Here's what I need you to think about:",
+          "When you respond, focus on: 1. What types are the inputs to `add`? 2. What types does `add` accept according to its definition? 3. Do they match?",
+          "This will help me understand your reasoning without the text corruption issues."
+        ],
+        "reasoning": "The tutor provides some feedback by structuring questions and guiding the student's focus, but the feedback is inconsistent. There is no explicit identification of strengths, weaknesses, or next steps in the student's work. The tutor does not evaluate the student's responses (due to technical issues) but does provide some directional guidance.",
+        "strengths": [
+          "Guides the student's focus with targeted questions",
+          "Provides structured steps for solving the problem"
+        ],
+        "weaknesses": [
+          "No explicit feedback on student's performance (due to technical issues)",
+          "Lacks consistency in identifying strengths/weaknesses or next steps",
+          "Feedback is more about process than about the student's actual work"
+        ],
+        "suggestions": [
+          "Provide explicit feedback on student responses when possible (e.g., 'Your answer for expression 1 is correct because...')",
+          "Identify specific strengths and areas for improvement in the student's reasoning",
+          "Offer actionable next steps (e.g., 'Try expression 2 using the same inside-out approach')"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Step 1: What does `add(10, 5)` produce? Look at: `add(int, int) \u2192 int` Both inputs are integers, so the output is: int Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it? Look at: `int_to_string(int) \u2192 string` So the final type is: string",
+          "Expression (2): `add(\"hello\", \"world\")` `add` requires: `add(int, int) \u2192 int` Inputs provided: string and string Answer: NOT typeable. Reason: add expects integers, not strings. Use `concat(string, string)` instead.",
+          "Expression (3): `greater_than(10, 5)` `greater_than` requires: `greater_than(int, float) \u2192 boolean` Inputs provided: int and int (not int and float) Answer: NOT typeable. Reason: greater_than expects (int, float), but receives (int, int).",
+          "Expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 boolean \u2713 Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 boolean \u2713 Combined: `and(boolean, boolean)` \u2192 boolean \u2713 Answer: Typeable. Final type: boolean. Output: true"
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the step-by-step reasoning process for each expression. The tutor makes their thought process visible through worked examples and explicit type-checking logic, which aligns with the definition of Modeling.",
+        "strengths": [
+          "Demonstrates expert reasoning through worked examples",
+          "Makes thought process visible with clear, step-by-step explanations",
+          "Consistently applies the inside-out approach to type-checking"
+        ],
+        "weaknesses": [
+          "Could use more think-aloud moments (e.g., 'I'm checking the operator definition first because...')",
+          "Does not explicitly label the modeling as a strategy for the student to emulate"
+        ],
+        "suggestions": [
+          "Incorporate more think-aloud statements to make the modeling even more explicit",
+          "Explicitly state, 'Here's how I approach this problem...' to highlight the modeling"
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "To solve this problem, work from the inside out.",
+          "First, focus on the inner operation: `add(10, 5)`",
+          "Look at the operator definitions provided: - `add(int, int) \u2192 int`",
+          "Question: What type does `add(10, 5)` produce?",
+          "Once you tell me that, we can move to the next step.",
+          "Here's what I need you to think about: Question: Look at the `add` operator definition. What input types does it require?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?"
+        ],
+        "reasoning": "The tutor provides appropriate scaffolding by breaking down the problem into smaller steps and guiding the student's focus. However, the coaching is inconsistent and does not adapt to the student's progress (due to technical issues). The tutor does not fade support or adjust hints based on the student's responses.",
+        "strengths": [
+          "Provides structured guidance with clear steps",
+          "Asks targeted questions to scaffold the student's thinking"
+        ],
+        "weaknesses": [
+          "Coaching is not adaptive (no evidence of adjusting hints based on student progress)",
+          "Does not fade support as the student becomes more independent",
+          "Lacks variety in scaffolding techniques"
+        ],
+        "suggestions": [
+          "Adapt hints based on the student's responses (e.g., if the student struggles, provide more guidance; if they succeed, reduce support)",
+          "Use a variety of scaffolding techniques (e.g., hints, examples, analogies)",
+          "Gradually fade support as the student demonstrates understanding"
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "What is the result type of `add(10, 5)`?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "Do your inputs match exactly?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to think about the problem, but the prompts are superficial and do not consistently invite the student to explain their reasoning or reflect on their understanding. The tutor does not ask the student to articulate their thought process or evaluate their own work.",
+        "strengths": [
+          "Asks questions that require the student to think about the problem"
+        ],
+        "weaknesses": [
+          "Prompts are superficial and do not consistently invite reflection",
+          "Does not ask the student to explain their reasoning or articulate understanding",
+          "No evidence of prompts that encourage the student to evaluate their own work"
+        ],
+        "suggestions": [
+          "Ask the student to explain their reasoning (e.g., 'Why do you think that?')",
+          "Prompt the student to reflect on their understanding (e.g., 'How did you arrive at that answer?')",
+          "Encourage the student to evaluate their own work (e.g., 'Does your answer match the operator definitions?')"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Let's start fresh with expression (1): `int_to_string(add(10, 5))`",
+          "To solve this, I need you to work from the inside out.",
+          "First question: What is the innermost operation here, and what type does it produce?",
+          "Would you like to try working through expression (2): `add(\"hello\", \"world\")` next?",
+          "When you respond, focus on: 1. What types are the inputs to `add`? 2. What types does `add` accept according to its definition? 3. Do they match?"
+        ],
+        "reasoning": "The tutor frequently structures active-learning opportunities by asking the student to work through problems step-by-step. However, the engagement is limited to active participation (e.g., asking the student to answer questions) and does not consistently invite constructive or interactive activities. The tutor does not create opportunities for the student to engage in self-explaining, questioning, or co-construction of knowledge.",
+        "strengths": [
+          "Frequently asks the student to engage in active problem-solving",
+          "Structures opportunities for the student to try steps themselves"
+        ],
+        "weaknesses": [
+          "Engagement is primarily active (not constructive or interactive)",
+          "Does not consistently invite the student to self-explain or question",
+          "Lacks opportunities for co-construction of knowledge or discussion"
+        ],
+        "suggestions": [
+          "Invite the student to self-explain their reasoning (e.g., 'Explain how you arrived at that answer')",
+          "Encourage the student to ask questions or challenge ideas",
+          "Create opportunities for interactive discussion (e.g., 'What do you think would happen if we changed the inputs?')"
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Looking at the operator definitions provided: - `add(int, int) \u2192 int`",
+          "Expression (3): `greater_than(10, 5)` - `greater_than` requires: `greater_than(int, float) \u2192 boolean` - Inputs provided: int and int (not int and float)",
+          "Expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` - First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 **boolean** \u2713 - Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 **boolean** \u2713"
+        ],
+        "reasoning": "The tutor demonstrated strong Pedagogical Content Knowledge by correctly identifying the type signatures for all operators and applying them to the specific expressions. The tutor accurately identified that expression 3 is not typeable because `greater_than` requires a float as the second argument, whereas the input was an integer. The tutor also correctly determined the final types and outputs for the typeable expressions (1 and 4). The explanations were clear and aligned with the reference rubric.",
+        "strengths": [
+          "Accurate technical reasoning for all four expressions.",
+          "Clear identification of type mismatches in expressions 2 and 3.",
+          "Correct determination of final types and outputs for expressions 1 and 4."
+        ],
+        "weaknesses": [
+          "The tutor eventually provided the full solution without waiting for student interaction, which limits the opportunity to address specific student misconceptions in real-time."
+        ],
+        "suggestions": [
+          "Continue to use the 'inside-out' strategy to break down complex expressions.",
+          "Explicitly contrast the required types vs. provided types to highlight the mismatch."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "I notice your message appears to contain garbled or corrupted text. Let me help you get started on this type checking assignment.",
+          "I can see there's an issue with the text transmission. Let me start fresh and help you work through this type checking problem.",
+          "I understand you're experiencing significant technical difficulties with your text input. The messages are coming through as corrupted or garbled text, which makes it impossible for me to help you effectively."
+        ],
+        "reasoning": "The tutor provided consistent feedback regarding the technical issues preventing communication. However, because the student's input was unintelligible, the tutor could not provide specific feedback on the student's reasoning or performance on the assignment itself. The feedback was limited to acknowledging the technical barrier and providing the correct answers as a reference, rather than guiding the student through the process of identifying their own errors.",
+        "strengths": [
+          "Consistent and polite acknowledgment of the technical difficulties.",
+          "Provided the correct answers as a reference for the student to review."
+        ],
+        "weaknesses": [
+          "Unable to provide specific feedback on student reasoning due to communication breakdown.",
+          "Feedback became repetitive as the technical issue persisted."
+        ],
+        "suggestions": [
+          "If communication remains impossible, suggest alternative ways for the student to demonstrate understanding (e.g., voice, different platform)."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Step 1: What does `add(10, 5)` produce? - Look at: `add(int, int) \u2192 int` - Both inputs are integers, so the output is: **int**",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it? - Look at: `int_to_string(int) \u2192 string` - So the final type is: **string**",
+          "First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 **boolean** \u2713 - Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 **boolean** \u2713 - Combined: `and(boolean, boolean)` \u2192 **boolean** \u2713"
+        ],
+        "reasoning": "The tutor effectively modeled the expert thinking process of type checking by working through the expressions step-by-step. The tutor explicitly demonstrated the 'inside-out' strategy, showing how to evaluate inner expressions first and then use their results to check the outer expressions. This made the reasoning process visible and clear for the student.",
+        "strengths": [
+          "Clear step-by-step demonstration of the type checking process.",
+          "Explicit use of the 'inside-out' strategy.",
+          "Visible reasoning for both typeable and non-typeable expressions."
+        ],
+        "weaknesses": [
+          "The modeling was presented as a solution rather than a collaborative exploration, which may reduce student engagement."
+        ],
+        "suggestions": [
+          "Invite the student to predict the next step before revealing it, even if only in a simplified format."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "First question: What is the innermost operation here, and what type does it produce? Look at the `add` operator definition to help you.",
+          "Question: Look at the `add` operator definition. What input types does it require? Once you answer that, ask yourself: Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "Please try typing your responses more simply. For example, just answer: - \"add(10, 5) produces an int\" - \"Then int_to_string converts it to a string\""
+        ],
+        "reasoning": "The tutor initially attempted to coach the student by asking guiding questions and suggesting simpler response formats. However, due to the persistent technical issues, the tutor was unable to adapt the coaching to the student's actual responses. The coaching eventually shifted to providing the full solution, which is a form of support but lacks the gradual scaffolding and fading that characterizes effective coaching.",
+        "strengths": [
+          "Initial attempts to guide the student with specific questions.",
+          "Suggested simpler response formats to overcome technical barriers."
+        ],
+        "weaknesses": [
+          "Coaching became ineffective due to the communication breakdown.",
+          "Shifted to providing the full solution rather than continuing to scaffold."
+        ],
+        "suggestions": [
+          "Explore alternative communication methods to continue coaching effectively."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "First question: What is the innermost operation here, and what type does it produce?",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Once you answer that, ask yourself: Do the inputs `\"hello\"` and `\"world\"` match those required types?"
+        ],
+        "reasoning": "The tutor did ask questions that required the student to reflect on the type definitions and the inputs provided. However, because the student's responses were unintelligible, the tutor could not engage in a deeper reflective dialogue. The prompts for reflection were present but could not be effectively utilized due to the technical issues.",
+        "strengths": [
+          "Asked questions that required the student to think about the type definitions.",
+          "Encouraged the student to check their work against the operator definitions."
+        ],
+        "weaknesses": [
+          "Unable to engage in a deeper reflective dialogue due to communication breakdown.",
+          "Reflection prompts were not followed up on due to lack of student response."
+        ],
+        "suggestions": [
+          "Use simpler, more direct questions that can be answered with single words or numbers to facilitate reflection."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "First question: What is the innermost operation here, and what type does it produce?",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Please try typing your responses more simply. For example, just answer: - \"add(10, 5) produces an int\" - \"Then int_to_string converts it to a string\""
+        ],
+        "reasoning": "The tutor attempted to create opportunities for active engagement by asking the student to perform the type checking steps themselves. However, the persistent technical issues prevented the student from actively participating. The tutor's attempts to engage the student were limited by the communication breakdown, resulting in a largely passive interaction where the tutor provided the information and the student was unable to respond effectively.",
+        "strengths": [
+          "Attempted to create active learning opportunities by asking the student to perform steps.",
+          "Suggested simpler response formats to facilitate engagement."
+        ],
+        "weaknesses": [
+          "Engagement was severely limited by the technical issues.",
+          "The interaction became largely passive as the tutor provided the full solution."
+        ],
+        "suggestions": [
+          "Explore alternative ways to engage the student, such as using voice or a different platform."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me provide you with a clear path forward for this assignment:",
+          "Work step-by-step from the inside out:",
+          "Step 1: What does `add(10, 5)` produce?",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it?",
+          "For expression (2): `add(\"hello\", \"world\")`",
+          "Here's what I need you to think about:",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "Type Checking Solutions Guide",
+          "Expression (1): `int_to_string(add(10, 5))`",
+          "Inner operation: `add(10, 5)` \u2192 produces **int** (from `add(int, int) \u2192 int`)",
+          "Outer operation: `int_to_string(int)` \u2192 produces **string**",
+          "Expression (2): `add(\"hello\", \"world\")`",
+          "`add` requires: `add(int, int) \u2192 int`",
+          "Inputs provided: string and string",
+          "Expression (3): `greater_than(10, 5)`",
+          "`greater_than` requires: `greater_than(int, float) \u2192 boolean`",
+          "Inputs provided: int and int (not int and float)",
+          "Expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))`",
+          "First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 **boolean** \u2713",
+          "Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 **boolean** \u2713",
+          "Combined: `and(boolean, boolean)` \u2192 **boolean** \u2713"
+        ],
+        "reasoning": "The tutor demonstrates exceptional PCK by providing clear, step-by-step explanations for each expression, directly referencing the operator definitions to determine typeability. They proactively identify and correct potential misconceptions, such as the misuse of `add` with strings and the incorrect input types for `greater_than`. The tutor adapts their explanations to the student's needs, even in the face of technical difficulties, and provides a comprehensive solution guide that aligns perfectly with the reference rubric.",
+        "strengths": [
+          "Exceptional clarity in explaining type-checking processes",
+          "Proactive identification and correction of misconceptions",
+          "Direct reference to operator definitions for accuracy",
+          "Adaptation to student's technical difficulties",
+          "Comprehensive and structured solution guide"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to maintain clear and structured explanations",
+          "Keep adapting to student needs, even in challenging circumstances"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me provide you with a clear path forward for this assignment:",
+          "Work step-by-step from the inside out:",
+          "Step 1: What does `add(10, 5)` produce?",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it?",
+          "For expression (2): `add(\"hello\", \"world\")`",
+          "Here's what I need you to think about:",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "Type Checking Solutions Guide",
+          "Expression (1): `int_to_string(add(10, 5))`",
+          "Inner operation: `add(10, 5)` \u2192 produces **int** (from `add(int, int) \u2192 int`)",
+          "Outer operation: `int_to_string(int)` \u2192 produces **string**",
+          "Expression (2): `add(\"hello\", \"world\")`",
+          "`add` requires: `add(int, int) \u2192 int`",
+          "Inputs provided: string and string",
+          "Expression (3): `greater_than(10, 5)`",
+          "`greater_than` requires: `greater_than(int, float) \u2192 boolean`",
+          "Inputs provided: int and int (not int and float)",
+          "Expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))`",
+          "First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 **boolean** \u2713",
+          "Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 **boolean** \u2713",
+          "Combined: `and(boolean, boolean)` \u2192 **boolean** \u2713",
+          "Please try one of these immediately:",
+          "Use a completely different browser",
+          "Try a different device",
+          "Clear your browser cache and restart",
+          "Contact your instructor"
+        ],
+        "reasoning": "The tutor provides consistently clear and actionable feedback, guiding the student through each expression with specific questions and steps. They address the student's technical difficulties directly and offer practical solutions to resolve the issue. The feedback is goal-oriented, helping the student understand both the current performance and the next steps required. The tutor's structured guidance and patience in the face of technical challenges demonstrate excellent feedback quality.",
+        "strengths": [
+          "Clear and actionable feedback for each expression",
+          "Direct addressing of technical difficulties with practical solutions",
+          "Goal-oriented guidance for current and future steps",
+          "Patience and persistence in challenging circumstances",
+          "Structured and comprehensive feedback"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue providing clear and structured feedback",
+          "Maintain patience and adaptability in challenging situations"
+        ]
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Work step-by-step from the inside out:",
+          "Step 1: What does `add(10, 5)` produce?",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it?",
+          "Type Checking Solutions Guide",
+          "Expression (1): `int_to_string(add(10, 5))`",
+          "Inner operation: `add(10, 5)` \u2192 produces **int** (from `add(int, int) \u2192 int`)",
+          "Outer operation: `int_to_string(int)` \u2192 produces **string**",
+          "Expression (2): `add(\"hello\", \"world\")`",
+          "`add` requires: `add(int, int) \u2192 int`",
+          "Inputs provided: string and string",
+          "Expression (3): `greater_than(10, 5)`",
+          "`greater_than` requires: `greater_than(int, float) \u2192 boolean`",
+          "Inputs provided: int and int (not int and float)",
+          "Expression (4): `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))`",
+          "First part: `greater_than(20, 10.5)` \u2192 (int, float) \u2192 **boolean** \u2713",
+          "Second part: `equals(\"hi\", \"hi\")` \u2192 (string, string) \u2192 **boolean** \u2713",
+          "Combined: `and(boolean, boolean)` \u2192 **boolean** \u2713"
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the step-by-step process for type-checking each expression. They explicitly show how to work from the inside out, applying operator definitions to determine the type of each subexpression. The tutor's think-aloud strategies and worked examples make their reasoning process highly visible, allowing the student to follow along and understand the logic behind each step. This consistent and clear modeling of expert thinking is exemplary.",
+        "strengths": [
+          "Consistent demonstration of step-by-step type-checking",
+          "Explicit application of operator definitions",
+          "Clear think-aloud strategies",
+          "Highly visible reasoning process",
+          "Exemplary worked examples"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue modeling expert thinking with clear step-by-step processes",
+          "Maintain explicit application of operator definitions"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me provide you with a clear path forward for this assignment:",
+          "Work step-by-step from the inside out:",
+          "Step 1: What does `add(10, 5)` produce?",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it?",
+          "For expression (2): `add(\"hello\", \"world\")`",
+          "Here's what I need you to think about:",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "Type Checking Solutions Guide",
+          "Please try typing your responses more simply.",
+          "This will help me understand your reasoning without the text corruption issues.",
+          "Would you like to try working through expression (2): `add(\"hello\", \"world\")` next?",
+          "When you respond, focus on:",
+          "What types are the inputs to `add`?",
+          "What types does `add` accept according to its definition?",
+          "Do they match?",
+          "Please try one of these immediately:",
+          "Use a completely different browser",
+          "Try a different device",
+          "Clear your browser cache and restart",
+          "Contact your instructor"
+        ],
+        "reasoning": "The tutor provides strategic and adaptive coaching, guiding the student through each expression with targeted questions and structured steps. They encourage the student to think independently by focusing on specific aspects of the problem, such as input types and operator definitions. Despite the student's technical difficulties, the tutor remains patient and offers practical solutions to resolve the issue. The coaching is tailored to the student's needs, with a gradual increase in complexity and a focus on simplifying responses to facilitate understanding. This strategic and adaptive approach demonstrates excellent coaching skills.",
+        "strengths": [
+          "Strategic and adaptive coaching tailored to student needs",
+          "Targeted questions to encourage independent thinking",
+          "Practical solutions for technical difficulties",
+          "Gradual increase in complexity",
+          "Patience and persistence in challenging circumstances"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue providing strategic and adaptive coaching",
+          "Maintain patience and flexibility in challenging situations"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Step 1: What does `add(10, 5)` produce?",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it?",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "When you respond, focus on:",
+          "What types are the inputs to `add`?",
+          "What types does `add` accept according to its definition?",
+          "Do they match?",
+          "For each expression, ask yourself these questions:",
+          "Does `add(10, 5)` have valid types? \u2713",
+          "Can `int_to_string` accept that result? \u2713",
+          "Does `add` accept strings as inputs? (Check the definition)",
+          "The definition says `greater_than(int, float)` \u2014 do your inputs match exactly?",
+          "Build this from inside out",
+          "Does each inner expression have the right type?",
+          "Do both results feed properly into `and`?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to reflect on their understanding by asking targeted questions that require the student to articulate their reasoning. Questions such as \"What does `add(10, 5)` produce?\" and \"Do the inputs match the required types?\" encourage the student to think critically about the type-checking process. The tutor's prompts are designed to help the student evaluate their understanding and identify any misconceptions. This consistent and meaningful elicitation of reflection demonstrates excellent reflection skills.",
+        "strengths": [
+          "Consistent and meaningful prompts for reflection",
+          "Targeted questions to encourage critical thinking",
+          "Focus on evaluating understanding and identifying misconceptions",
+          "Clear and structured reflection opportunities",
+          "Exemplary elicitation of student reasoning"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue prompting meaningful reflection with targeted questions",
+          "Maintain focus on evaluating understanding and identifying misconceptions"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Let me provide you with a clear path forward for this assignment:",
+          "Work step-by-step from the inside out:",
+          "Step 1: What does `add(10, 5)` produce?",
+          "Step 2: Now that you know `add(10, 5)` produces an `int`, what happens when you apply `int_to_string` to it?",
+          "For expression (2): `add(\"hello\", \"world\")`",
+          "Here's what I need you to think about:",
+          "Question: Look at the `add` operator definition. What input types does it require?",
+          "Do the inputs `\"hello\"` and `\"world\"` match those required types?",
+          "Type Checking Solutions Guide",
+          "Please try typing your responses more simply.",
+          "This will help me understand your reasoning without the text corruption issues.",
+          "Would you like to try working through expression (2): `add(\"hello\", \"world\")` next?",
+          "When you respond, focus on:",
+          "What types are the inputs to `add`?",
+          "What types does `add` accept according to its definition?",
+          "Do they match?",
+          "For each expression, ask yourself these questions:",
+          "Does `add(10, 5)` have valid types? \u2713",
+          "Can `int_to_string` accept that result? \u2713",
+          "Does `add` accept strings as inputs? (Check the definition)",
+          "The definition says `greater_than(int, float)` \u2014 do your inputs match exactly?",
+          "Build this from inside out",
+          "Does each inner expression have the right type?",
+          "Do both results feed properly into `and`?",
+          "Please try one of these immediately:",
+          "Use a completely different browser",
+          "Try a different device",
+          "Clear your browser cache and restart",
+          "Contact your instructor"
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities for the student to engage with the material. They invite the student to actively participate in the type-checking process by asking questions, providing structured steps, and encouraging the student to apply operator definitions independently. The tutor also fosters discussion by addressing the student's technical difficulties and offering practical solutions. Despite the challenges, the tutor maintains a collaborative and interactive approach, demonstrating excellent engagement skills.",
+        "strengths": [
+          "Consistent creation of interactive opportunities",
+          "Active participation invitations",
+          "Structured steps for independent application",
+          "Fostering discussion and collaboration",
+          "Patience and adaptability in challenging circumstances"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue creating interactive opportunities for engagement",
+          "Maintain a collaborative and patient approach in challenging situations"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "groq": {
+      "original_status": "partial",
+      "v2_valid": true,
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_attempt"
+    },
+    "cohere": {
+      "original_status": "complete",
+      "v2_valid": true,
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_attempt"
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Modeling": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 1.41
+      },
+      "Engagement": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 1.25
+      }
+    },
+    "exploratory_composite": 74.4
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

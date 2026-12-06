@@ -115,3 +115,13 @@ all 3 judges - the clearest remaining blind spot.
 dataset (135 parent runs / 405 episodes) - this supersedes the v1
 (conversation-level) and v2 (episode-level dry-run on pre-fix trajectories)
 results entirely. Output: `swayam_pedagogy_v3/pedagogy_scored_episodes/`.
+
+## Milestone 1 (Dec 2026) — validator v2, missing-score handling
+- `judges/validation.py`: evidence checked against complete tutor messages (v1 dropped later paragraphs);
+  word-overlap matching replaced by 4-gram quote matching (student false-match rate 45.1% → 3.1%).
+- `utils/aggregation.py` (new), `main.py`: unusable judges are missing (null), never 0; composite null unless
+  all factors have a usable score; per-factor and per-episode judge counts reported.
+- `batch_run_v3.py`: episode_status (`scored` / `missing_eval` / `no_tutor_response`); writes only to
+  `swayam_pedagogy_v3_fix1/`.
+- Judges: optional `attempt_log` retains every attempt.
+- `m1_fix/`: revalidation, rerun, summary scripts and Milestone 1 outputs. See `m1_fix/README.md`.

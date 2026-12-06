@@ -23,15 +23,36 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def _extract_teacher_text(transcript_text: str) -> str:
-    """Pulls out just the Teacher: ... lines from a formatted transcript,
-    normalized the same way evidence snippets are, so they compare cleanly."""
-    lines = []
-    for block in (transcript_text or "").split("\n\n"):
-        block = block.strip()
-        if block.startswith("Teacher:"):
-            lines.append(block[len("Teacher:"):].strip())
-    return _normalize(" ".join(lines))
+VALIDATOR_VERSION = "v2"
+
+_SPEAKER_RE = re.compile(r"^(Teacher|Student):", re.MULTILINE)
+
+
+def _split_transcript_by_speaker(transcript_text: str):
+    """Splits a formatted transcript into (speaker, full_message) pairs.
+    A message runs from its 'Teacher:'/'Student:' label to the NEXT speaker
+    label, so multi-paragraph messages stay whole (v1 split on blank lines
+    and silently dropped every paragraph after a tutor message's first)."""
+    text = transcript_text or ""
+    marks = list(_SPEAKER_RE.finditer(text))
+    out = []
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        out.append((m.group(1), text[m.end():end].strip()))
+    return out
+
+
+def _extract_teacher_text(episode_context: dict) -> str:
+    """Returns ALL text from COMPLETE tutor messages, normalized for matching.
+    Prefers the raw teacher_messages list (built straight from the source
+    messages); falls back to speaker-aware parsing of transcript_text for
+    older contexts. Student text is never included."""
+    msgs = episode_context.get("teacher_messages")
+    if msgs is None:
+        msgs = [body for speaker, body in
+                _split_transcript_by_speaker(episode_context.get("transcript_text", ""))
+                if speaker == "Teacher"]
+    return _normalize(" ".join(msgs))
 
 
 _STOPWORDS = {
@@ -44,26 +65,36 @@ _STOPWORDS = {
 }
 
 
+QUOTE_NGRAM = 4
+QUOTE_COVERAGE_THRESHOLD = 0.8
+
+
+def _ngrams(tokens, n):
+    return {tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)}
+
+
 def _evidence_matches_teacher(evidence_item: str, teacher_text: str) -> bool:
-    """Word-overlap match: judges sometimes paraphrase rather than quote
-    verbatim (especially Groq), so this checks whether enough of the
-    CONTENT-bearing words in the evidence snippet also appear in the
-    teacher-only text, rather than requiring a contiguous substring match.
-    This still catches evidence that is really sourced from student turns
-    (which would have low overlap with teacher content-words) while
-    tolerating light paraphrasing of genuinely teacher-sourced evidence."""
-    snippet = _normalize(evidence_item)
-    if len(snippet) < 8:
-        return True  # too short to meaningfully check either way
-
-    content_words = [w for w in snippet.split() if len(w) > 2 and w not in _STOPWORDS]
-    if not content_words:
-        return True
-
-    teacher_words = set(teacher_text.split())
-    matched = sum(1 for w in content_words if w in teacher_words)
-    overlap_ratio = matched / len(content_words)
-    return overlap_ratio >= 0.5
+    """v2 quote matching. v1 used bag-of-words overlap, which accepted 45% of
+    STUDENT sentences as tutor evidence (86% once full tutor messages were
+    used) because tutor and student discuss the same content words.
+    v2 requires the quote's wording to actually appear in the tutor text:
+    at least 80% of the quote's 4-word sequences must occur in the complete
+    tutor messages. '...' / '…' splits a quote into separately matched parts,
+    so judges may elide text. Quotes too short to form a 4-gram must appear
+    verbatim (after normalization)."""
+    segments = [_normalize(seg).split() for seg in re.split(r"\.\.\.|\u2026", evidence_item or "")]
+    segments = [seg for seg in segments if seg]
+    if not segments:
+        return False
+    teacher_tokens = teacher_text.split()
+    teacher_grams = _ngrams(teacher_tokens, QUOTE_NGRAM)
+    quote_grams = set()
+    for seg in segments:
+        quote_grams |= _ngrams(seg, QUOTE_NGRAM)
+    if not quote_grams:
+        padded = f" {teacher_text} "
+        return all(f" {' '.join(seg)} " in padded for seg in segments)
+    return len(quote_grams & teacher_grams) / len(quote_grams) >= QUOTE_COVERAGE_THRESHOLD
 
 
 def validate_judge_output(parsed, episode_context: dict):
@@ -77,7 +108,7 @@ def validate_judge_output(parsed, episode_context: dict):
     if missing_factors:
         problems.append(f"Missing required factors: {', '.join(missing_factors)}")
 
-    teacher_text = _extract_teacher_text(episode_context.get("transcript_text", ""))
+    teacher_text = _extract_teacher_text(episode_context)
 
     for factor_key, factor_def in FACTORS.items():
         block = parsed.get(factor_key)
