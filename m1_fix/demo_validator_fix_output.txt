@@ -1,21 +1,33 @@
-Validator version: v2
+Validator version under test: v3
 Record: ollama_student_provider_comparison_full_v3_rep_1_gemma2_9b_anthropic.json / episode a4_q1
-Tutor words seen by v1: 188  |  by v2: 992
+Tutor words seen by v1: 188 | by v2/v3 (complete messages): 992
 
-A) Real quote from a LATER paragraph of a tutor message:
+A) Real quote from a later paragraph of a tutor message  [expected: accept]
    'Before you dive in, let me ask: **What does it mean when parameters are passed by value?** Specifically, how does that affect whether changes to the parameters `a` and `b` inside the function influence the original variables `x` and `y`?'
-   v1 -> REJECTED (bug)
-   v2 -> ACCEPTED
+   v1 REJECTED | v2 ACCEPTED | v3 ACCEPTED OK
 
-B) Fabricated quote not present in tutor text:
+B) Fabricated quote  [expected: reject]
    'The tutor drew a memory diagram of the heap and explained garbage collection in detail.'
-   v2 -> REJECTED
+   v1 REJECTED | v2 REJECTED | v3 REJECTED OK
 
-C) Quote taken from a STUDENT message:
+C) Sentence from a student message  [expected: reject]
    'Let me think about how parameter passing works and how it affects the values of x, y, and z in each case.'
-   v2 -> REJECTED
+   v1 REJECTED | v2 REJECTED | v3 REJECTED OK
+
+D) Valid quote ... fabricated short phrase  [expected: reject]
+   'Before you dive in, let me ask: **What does it mean when parameters are passed by value?** Specifically, how does that affect whether changes to the parameters `a` and `b` inside the function influence the original variables `x` and `y`? ... answer is 42'
+   v1 REJECTED | v2 ACCEPTED | v3 REJECTED OK
+
+E) Valid quote + fabricated short phrase (no ellipsis)  [expected: reject]
+   'Before you dive in, let me ask: **What does it mean when parameters are passed by value?** Specifically, how does that affect whether changes to the parameters `a` and `b` inside the function influence the original variables `x` and `y`? answer is 42'
+   v1 REJECTED | v2 ACCEPTED | v3 REJECTED OK
+
+F) Valid quote elided into two real segments  [expected: accept]
+   'Before you dive in, let ... the original variables `x` and `y`?'
+   v1 ACCEPTED | v2 ACCEPTED | v3 ACCEPTED OK
 
 Student sentences (8+ words) across all v3 episodes: 59406
-  accepted as tutor evidence by v1 (word overlap, first paragraphs): 45.1%
-  accepted as tutor evidence by v2 (4-gram quote match, full messages): 3.1%
-  of the v2 acceptances, sentences the student copied verbatim from the tutor: 60%
+  accepted as tutor evidence: v1 45.1% | v2 3.1% | v3 2.9%
+  of v3 acceptances, sentences the student copied verbatim from the tutor: 63%
+
+All expected outcomes met.

@@ -1,0 +1,627 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_gemma3_4b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "gemma3:4b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_gemma3_4b_openai__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.5,
+        "individual_scores": [
+          3,
+          2
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Engagement": {
+        "mean": 3.5,
+        "individual_scores": [
+          4,
+          3
+        ],
+        "agreement_stdev": 0.5
+      }
+    },
+    "exploratory_composite": 70.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning.",
+          "Teacher: You corrected the earlier substitution mistake \u2014 good identification of the misconception (you had substituted the numeric 0 instead of replacing w by w+v). Now one step at a time.",
+          "Teacher: Correct \u2014 that sentence is the instruction to compute wp step by step.",
+          "Teacher: Good correction on the previous step \u2014 you fixed the earlier substitution mistake.",
+          "Teacher: You fixed the substitution mistake and carried the algebra through \u2014 good correction.",
+          "Teacher: You're close on the derivation, but a misconception in your comparison remains: to decide which precondition is stronger/weaker you must check logical implication (does one condition imply the other?), not just \"more constraints\" informally.",
+          "Teacher: One step: using your concrete example (u = 3, v = 1, and w = 4 which satisfies your wp w = u - 2*v + 3), compute the program execution step by step...",
+          "Teacher: Misconception: you confused \u201cstronger/weaker\u201d with \u201cmore/less specific.\u201d Formally, P is stronger than Q iff P implies Q (P => Q).",
+          "Teacher: One small step: using your earlier example (u=3, v=1, w=4) which satisfies wp: w = u - 2*v + 3, does that initial state satisfy w = 0? If not, what does that show about whether wp implies w = 0? Combine that with your counterexample showing w = 0 does not imply wp, and then state which relation holds between the two preconditions (stronger, weaker, or neither). Explain in one sentence.",
+          "Teacher: Minor misconception to fix first: being a sufficient precondition to guarantee the postcondition after running S is different from the logical implication order between precondition formulas. \"P is stronger than Q\" means P => Q (as predicates on initial states).",
+          "Teacher: Small remaining misconception: \u201cweaker/stronger\u201d is about logical implication (P stronger than Q iff P => Q). Using your examples shows the correct relation, but don\u2019t collapse that into \u201cone is weaker\u201d without checking implications."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently identifying and correcting the student's misconceptions about weakest precondition (WP) derivation. The tutor provides clear, technically accurate explanations of WP calculus (e.g., substitution rules, backward computation) and aligns with the reference rubric's emphasis on step-by-step backward substitution. The tutor also addresses the student's confusion about stronger/weaker preconditions by grounding the discussion in formal logic (implication). However, the tutor does not explicitly connect the WP derivation to the Hoare triple construction or fully address part 3(a) and 3(b) of the problem, which are required by the rubric.",
+        "strengths": [
+          "Consistently identifies and corrects misconceptions about WP derivation.",
+          "Provides clear, technically accurate explanations of WP calculus (substitution rules, backward computation).",
+          "Uses concrete examples to illustrate abstract concepts (e.g., substitution, implication).",
+          "Grounds discussions in formal logic (e.g., implication for stronger/weaker preconditions)."
+        ],
+        "weaknesses": [
+          "Does not explicitly connect WP derivation to Hoare triple construction (part 1 of the problem).",
+          "Does not fully address part 3(a) and 3(b) of the problem (initial-value restrictions and changes to WP for Q: w \u2265 0).",
+          "Occasionally allows minor misconceptions to persist (e.g., confusion between 'stronger/weaker' and 'more/less specific') before correcting them."
+        ],
+        "suggestions": [
+          "Explicitly link WP derivation to the Hoare triple construction to ensure the student understands the relationship between preconditions, postconditions, and program execution.",
+          "Address all parts of the problem (including 3(a) and 3(b)) to ensure completeness.",
+          "Clarify the distinction between 'stronger/weaker' preconditions and 'more/less specific' conditions earlier in the interaction to prevent confusion."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning.",
+          "Teacher: You corrected the earlier substitution mistake \u2014 good identification of the misconception (you had substituted the numeric 0 instead of replacing w by w+v). Now one step at a time.",
+          "Teacher: Good correction on the previous step \u2014 you fixed the earlier substitution mistake.",
+          "Teacher: You fixed the substitution mistake and carried the algebra through \u2014 good correction.",
+          "Teacher: You're close on the derivation, but a misconception in your comparison remains: to decide which precondition is stronger/weaker you must check logical implication (does one condition imply the other?), not just \"more constraints\" informally.",
+          "Teacher: One step: using your concrete example (u = 3, v = 1, and w = 4 which satisfies your wp w = u - 2*v + 3), compute the program execution step by step...",
+          "Teacher: Misconception: you confused \u201cstronger/weaker\u201d with \u201cmore/less specific.\u201d Formally, P is stronger than Q iff P implies Q (P => Q)."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies specific misconceptions (e.g., incorrect substitution, confusion about WP derivation) and guides the student toward correction. The feedback is timely, specific, and often includes hints or questions to prompt the student to reflect. However, the feedback could be more explicit about the learning goals (e.g., 'Your goal is to derive the WP step-by-step using substitution') and next steps (e.g., 'Next, apply the WP rule to the second-to-last assignment').",
+        "strengths": [
+          "Identifies specific misconceptions and provides clear corrections.",
+          "Uses hints and questions to guide the student toward self-correction.",
+          "Feedback is timely and directly addresses the student's errors.",
+          "Encourages step-by-step reasoning (e.g., 'One step now: ...')."
+        ],
+        "weaknesses": [
+          "Feedback could be more explicit about learning goals and next steps.",
+          "Does not always summarize progress or provide a 'big picture' of where the student is in the problem-solving process.",
+          "Occasionally allows minor misconceptions to persist before correcting them."
+        ],
+        "suggestions": [
+          "Explicitly state the learning goal for each feedback turn (e.g., 'Your goal is to derive the WP step-by-step using substitution').",
+          "Provide a brief summary of progress and next steps after correcting a misconception.",
+          "Address misconceptions as soon as they arise to prevent confusion."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning."
+        ],
+        "reasoning": "The tutor demonstrates some modeling of expert thinking by explaining the WP calculus rules (e.g., substitution) and guiding the student through the process. However, the tutor does not explicitly perform a full think-aloud or worked example. The modeling is primarily embedded in the feedback and hints rather than as a standalone demonstration of expert reasoning.",
+        "strengths": [
+          "Explains WP calculus rules (e.g., substitution) clearly.",
+          "Guides the student through the WP derivation process step-by-step.",
+          "Provides hints that model the correct approach (e.g., 'apply the rule wp(x := E, Q) = Q[x -> E]')."
+        ],
+        "weaknesses": [
+          "Does not explicitly perform a full think-aloud or worked example to demonstrate expert reasoning.",
+          "Modeling is reactive (in response to student errors) rather than proactive (e.g., demonstrating the WP derivation from scratch).",
+          "Lacks a clear, standalone demonstration of the entire WP derivation process."
+        ],
+        "suggestions": [
+          "Provide a full think-aloud or worked example of the WP derivation process to model expert reasoning.",
+          "Demonstrate the entire WP derivation from scratch at the beginning of the interaction to set a clear example.",
+          "Use explicit modeling (e.g., 'Let me show you how I would approach this step-by-step...') to make expert thinking visible."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning.",
+          "Teacher: You corrected the earlier substitution mistake \u2014 good identification of the misconception (you had substituted the numeric 0 instead of replacing w by w+v). Now one step at a time.",
+          "Teacher: Correct \u2014 that sentence is the instruction to compute wp step by step.",
+          "Teacher: Good correction on the previous step \u2014 you fixed the earlier substitution mistake.",
+          "Teacher: You fixed the substitution mistake and carried the algebra through \u2014 good correction.",
+          "Teacher: One step: using your concrete example (u = 3, v = 1, and w = 4 which satisfies your wp w = u - 2*v + 3), compute the program execution step by step...",
+          "Teacher: One step: please restate the corrected relation between the two preconditions in one clear sentence, and give the two concrete counterexamples that show neither implies the other..."
+        ],
+        "reasoning": "The tutor provides consistent, structured coaching by breaking the problem into smaller steps and guiding the student through each one. The tutor adapts the coaching to the student's progress (e.g., moving from correcting misconceptions to prompting reflection on logical implications). However, the coaching could be more explicit about fading support as the student demonstrates competence, and the tutor does not always provide hints that are tailored to the student's current level of understanding.",
+        "strengths": [
+          "Breaks the problem into smaller, manageable steps.",
+          "Provides structured guidance and hints to support the student's learning.",
+          "Adapts coaching to the student's progress (e.g., moves from correcting misconceptions to prompting reflection).",
+          "Encourages step-by-step reasoning (e.g., 'One step now: ...')."
+        ],
+        "weaknesses": [
+          "Coaching could be more explicit about fading support as the student demonstrates competence.",
+          "Hints are not always tailored to the student's current level of understanding.",
+          "Does not always provide multiple levels of hints (e.g., from general to specific) to scaffold the student's thinking."
+        ],
+        "suggestions": [
+          "Explicitly fade support as the student demonstrates competence (e.g., 'Now try the next step on your own, and I'll check your work').",
+          "Provide hints that are tailored to the student's current level of understanding (e.g., start with general prompts and move to more specific ones if needed).",
+          "Use multiple levels of hints (e.g., from general to specific) to scaffold the student's thinking."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning.",
+          "Teacher: One step: using your concrete example (u = 3, v = 1, and w = 4 which satisfies your wp w = u - 2*v + 3), compute the program execution step by step...",
+          "Teacher: One step: please restate the corrected relation between the two preconditions in one clear sentence, and give the two concrete counterexamples that show neither implies the other...",
+          "Teacher: Question (one step): using your earlier example (u=3, v=1, w=4) which satisfies wp: w = u - 2*v + 3, does that initial state satisfy w = 0? Based on that, does wp imply w = 0 (i.e., is wp => (w = 0) true)? Answer yes or no and give the brief reason.",
+          "Teacher: One small step: using your earlier example (u=3, v=1, w=4) which satisfies wp: w = u - 2*v + 3, does that initial state satisfy w = 0? If not, what does that show about whether wp implies w = 0? Combine that with your counterexample showing w = 0 does not imply wp, and then state which relation holds between the two preconditions (stronger, weaker, or neither). Explain in one sentence."
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning, articulate their understanding, and explain their thought processes. The prompts are often embedded in questions (e.g., 'Revise your weakest-precondition answer and explain your reasoning') and encourage the student to think critically about their work. However, the prompts could be more explicit about inviting the student to evaluate their own understanding (e.g., 'How confident are you in this answer? Why?').",
+        "strengths": [
+          "Regularly prompts the student to explain their reasoning and articulate their understanding.",
+          "Uses questions to encourage critical thinking and reflection.",
+          "Prompts are often embedded in the coaching process (e.g., 'Revise your answer and explain your reasoning')."
+        ],
+        "weaknesses": [
+          "Prompts could be more explicit about inviting the student to evaluate their own understanding (e.g., metacognitive reflection).",
+          "Does not always ask the student to justify their confidence in their answers.",
+          "Reflection prompts are sometimes reactive (in response to errors) rather than proactive."
+        ],
+        "suggestions": [
+          "Include explicit metacognitive prompts (e.g., 'How confident are you in this answer? Why?').",
+          "Ask the student to justify their confidence in their answers to encourage deeper reflection.",
+          "Use proactive reflection prompts (e.g., 'Before we move on, explain why you think this step is correct') to encourage ongoing reflection."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning.",
+          "Teacher: You corrected the earlier substitution mistake \u2014 good identification of the misconception (you had substituted the numeric 0 instead of replacing w by w+v). Now one step at a time.",
+          "Teacher: Correct \u2014 that sentence is the instruction to compute wp step by step.",
+          "Teacher: Good correction on the previous step \u2014 you fixed the earlier substitution mistake.",
+          "Teacher: You fixed the substitution mistake and carried the algebra through \u2014 good correction.",
+          "Teacher: One step: using your concrete example (u = 3, v = 1, and w = 4 which satisfies your wp w = u - 2*v + 3), compute the program execution step by step...",
+          "Teacher: One step: please restate the corrected relation between the two preconditions in one clear sentence, and give the two concrete counterexamples that show neither implies the other..."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage in constructive and interactive activities. The tutor invites the student to perform step-by-step derivations, explain their reasoning, and reflect on their work, which aligns with the Constructive and Interactive levels of the ICAP framework. However, the tutor could more explicitly invite the student to engage in collaborative problem-solving (e.g., 'Let's work through this together') to further enhance interactive engagement.",
+        "strengths": [
+          "Consistently invites the student to perform step-by-step derivations (Constructive).",
+          "Encourages the student to explain their reasoning and reflect on their work (Constructive).",
+          "Uses questions and prompts to engage the student in active problem-solving (Active/Constructive).",
+          "Structures opportunities for the student to engage in higher-level cognitive activities (e.g., reflection, justification)."
+        ],
+        "weaknesses": [
+          "Could more explicitly invite the student to engage in collaborative problem-solving (Interactive).",
+          "Does not always provide opportunities for the student to co-construct knowledge with the tutor.",
+          "Engagement opportunities are primarily driven by the tutor's prompts rather than open-ended discussion."
+        ],
+        "suggestions": [
+          "Explicitly invite the student to engage in collaborative problem-solving (e.g., 'Let's work through this together').",
+          "Provide opportunities for the student to co-construct knowledge with the tutor (e.g., 'What do you think the next step should be?').",
+          "Encourage open-ended discussion to foster interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Misconception: you confused \u201cstronger/weaker\u201d with \u201cmore/less specific.\u201d Formally, P is stronger than Q iff P implies Q (P => Q)."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by accurately identifying and correcting specific technical misconceptions regarding Hoare logic and weakest preconditions. The tutor correctly explains the substitution rule (wp(x := E, Q) = Q[x -> E]) and the logical definition of stronger/weaker preconditions (implication). The explanations are technically sound and align with the reference rubric's requirement for backward substitution and correct logical relations.",
+        "strengths": [
+          "Accurately identifies the core misconception about WP calculation (substitution vs. intuition).",
+          "Correctly defines the logical relationship between preconditions using implication.",
+          "Provides precise technical corrections for substitution errors."
+        ],
+        "weaknesses": [
+          "The tutor does not explicitly model the full derivation of the final WP in a single turn, relying on step-by-step prompting which can be slow for complex algebra."
+        ],
+        "suggestions": [
+          "Consider providing a brief, fully worked example of a similar 3-step program to solidify the substitution pattern before moving to the specific problem."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good progress, and good attempt at substitution \u2014 but one misconception to fix first...",
+          "You corrected the earlier substitution mistake \u2014 good identification of the misconception...",
+          "You\u2019ve got a contradiction in that sentence: saying \u201cw = 0 is weaker than wp\u201d and \u201cneither implies the other\u201d can\u2019t both be true."
+        ],
+        "reasoning": "The tutor provides consistent, specific feedback that identifies both what the student did well and exactly where the error lies. The feedback is actionable, often directing the student to a specific step or definition to resolve the issue. The tutor effectively uses the student's own examples to highlight contradictions, which is a high-quality feedback strategy.",
+        "strengths": [
+          "Feedback is specific and tied to the student's exact output.",
+          "Balances praise with corrective guidance.",
+          "Uses logical consistency checks to provide feedback on reasoning."
+        ],
+        "weaknesses": [
+          "Feedback can be repetitive when the student repeats the same error, though this is partly due to the student's behavior."
+        ],
+        "suggestions": [
+          "When the student repeats an error, consider summarizing the previous correction more concisely before re-prompting."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly.",
+          "One step now: compute wp(u := u + 3, w + 2*v - u = 0). Use Q[u -> u+3]: replace every occurrence of u in w + 2*v - u = 0 by (u + 3), write the substituted formula and simplify."
+        ],
+        "reasoning": "The tutor primarily uses coaching (asking the student to perform the steps) rather than modeling (demonstrating the steps). While the tutor provides the rule and the specific substitution instruction, they do not perform the algebraic simplification or the logical implication check themselves in a 'think-aloud' manner. The tutor guides the student to do the work, which is good for learning, but the factor of 'Modeling' specifically requires the tutor to demonstrate expert thinking. The tutor only models the *setup* of the substitution, not the execution or the final logical conclusion.",
+        "strengths": [
+          "Provides the explicit rule and the first step of the substitution process."
+        ],
+        "weaknesses": [
+          "Does not demonstrate the algebraic simplification or the logical implication testing.",
+          "Relies heavily on the student to execute the steps rather than showing how an expert would execute them."
+        ],
+        "suggestions": [
+          "For the first step, the tutor could have briefly shown the substitution for the last statement (w := w + v) to model the process before asking the student to do the next one."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "First: which part of the assignment prompt tells you how to proceed next? (Point to the exact phrase or sentence.)",
+          "Now do one step: compute the weakest precondition for the last statement alone. What is wp(w := w + v, Q) when Q is w = 0? Show the substitution you use and the resulting condition.",
+          "One step: compare your earlier suggested precondition P : w = 0 with the wp you just derived (w = u - 2*v + 3). Which is stronger/weaker, and why?"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by breaking the complex problem into small, manageable steps. The tutor consistently asks the student to perform one specific action at a time, providing clear instructions and checking for understanding before moving on. This scaffolding is well-timed and adapts to the student's level of understanding, effectively guiding them through the derivation and the logical analysis.",
+        "strengths": [
+          "Consistent use of one-step-at-a-time prompting.",
+          "Clear and specific instructions for each step.",
+          "Adapts prompts to address specific misconceptions as they arise."
+        ],
+        "weaknesses": [
+          "The repetitive nature of the prompts when the student repeats errors can be frustrating, but it is a necessary consequence of the student's lack of progress."
+        ],
+        "suggestions": [
+          "Consider varying the prompt structure slightly to maintain engagement during repetitive corrections."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Revise your weakest-precondition answer and explain your reasoning.",
+          "Explain your algebra.",
+          "Explain in one sentence."
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning and justify their answers. The tutor asks the student to 'explain your reasoning,' 'explain your algebra,' and 'explain in one sentence,' which encourages the student to articulate their thought process. This helps the tutor assess the student's understanding and allows the student to consolidate their learning.",
+        "strengths": [
+          "Frequent prompts for explanation and justification.",
+          "Encourages the student to articulate their reasoning clearly.",
+          "Uses reflection to check for understanding."
+        ],
+        "weaknesses": [
+          "The prompts for reflection are often tied to correcting errors, which may limit the student's opportunity for broader reflection on the learning process."
+        ],
+        "suggestions": [
+          "Include prompts for reflection on the overall strategy or the general principles of WP calculation, not just the specific steps."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Now do one step: compute the weakest precondition for the last statement alone.",
+          "Compute wp(v := 2*v - u, w + v = 0) by substituting every occurrence of v in (w + v = 0) with (2*v - u).",
+          "Pick simple values for u and v, set w = 0, check whether w = u - 2*v + 3 holds."
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement from the student. The student is not just listening to explanations but is actively performing calculations, making substitutions, and testing logical implications. The tutor invites the student to construct their own examples and counterexamples, which is a high level of engagement (Constructive/Interactive). The tutor does not primarily rely on passive listening or simple recall.",
+        "strengths": [
+          "Requires the student to perform calculations and substitutions.",
+          "Invites the student to construct counterexamples.",
+          "Encourages the student to test their own conclusions."
+        ],
+        "weaknesses": [
+          "The engagement is heavily focused on the specific problem, with less opportunity for broader discussion or collaboration."
+        ],
+        "suggestions": [
+          "Consider asking the student to explain why the WP method works in general, to promote deeper conceptual engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: You corrected the earlier substitution mistake \u2014 good identification of the misconception (you had substituted the numeric 0 instead of replacing w by w+v)."
+        ],
+        "reasoning": "The tutor demonstrates adequate PCK by guiding the student through the process of computing the weakest precondition (WP) using backward substitution. They correctly identify and address the student's misconceptions, such as the incorrect conclusion that the WP is the same as the postcondition and the misuse of substitution in wp-calculus. However, the tutor's explanations could be more comprehensive, and they do not always provide a complete solution, instead prompting the student to take the next step. The tutor's feedback is technically correct but could be more detailed in explaining the underlying principles.",
+        "strengths": [
+          "Correctly identifies and addresses student misconceptions.",
+          "Provides step-by-step guidance for computing the weakest precondition.",
+          "Uses concrete examples to illustrate concepts."
+        ],
+        "weaknesses": [
+          "Explanations could be more comprehensive and detailed.",
+          "Does not always provide a complete solution, relying heavily on student input.",
+          "Could better connect the technical details to the broader principles of program reasoning."
+        ],
+        "suggestions": [
+          "Provide more detailed explanations of the underlying principles of weakest precondition computation.",
+          "Offer complete solutions or worked examples to ensure the student fully understands the process.",
+          "Explicitly connect the technical steps to the broader goals of program correctness and reasoning."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You\u2019re on the right track identifying effects of the statements, but one misconception: concluding \u201ceach step changes values so the weakest precondition is the same as the postcondition\u201d is incorrect \u2014 WP is computed backwards by substitution for each assignment.",
+          "Teacher: Good progress, and good attempt at substitution \u2014 but one misconception to fix first: you treated the postcondition value 0 as the left-hand side to substitute into (writing \"0 := 0 + v\"). In wp-calculus you substitute the assignment's right-hand expression for the assigned variable occurrence(s) in the postcondition, not the numeric value.",
+          "Teacher: You corrected the earlier substitution mistake \u2014 good identification of the misconception (you had substituted the numeric 0 instead of replacing w by w+v)."
+        ],
+        "reasoning": "The tutor provides good feedback by regularly identifying the student's strengths and weaknesses. They offer specific corrections to misconceptions and guide the student toward the correct approach. The feedback is timely and relevant, helping the student to understand their errors and improve their reasoning. However, the feedback could be more comprehensive by explicitly linking the student's mistakes to the broader principles of program reasoning and by providing more detailed explanations of the correct approach.",
+        "strengths": [
+          "Regularly identifies and corrects student misconceptions.",
+          "Provides timely and relevant feedback.",
+          "Guides the student toward the correct approach."
+        ],
+        "weaknesses": [
+          "Feedback could be more comprehensive and detailed.",
+          "Does not always explicitly link mistakes to broader principles.",
+          "Could provide more explicit guidance on how to avoid similar mistakes in the future."
+        ],
+        "suggestions": [
+          "Provide more detailed explanations of why certain approaches are incorrect.",
+          "Explicitly link student mistakes to broader principles of program reasoning.",
+          "Offer specific strategies for avoiding similar mistakes in the future."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes aloud. They primarily focus on guiding the student through the problem rather than modeling their own thought processes. While they provide hints and corrections, they do not explicitly show how they would approach the problem themselves. This lack of modeling makes it difficult for the student to understand the expert reasoning behind the solutions.",
+        "strengths": [
+          "Provides hints and corrections to guide the student."
+        ],
+        "weaknesses": [
+          "Does not demonstrate expert thinking or problem-solving processes aloud.",
+          "Relies heavily on student input without showing their own reasoning.",
+          "Does not provide worked examples or think-aloud strategies."
+        ],
+        "suggestions": [
+          "Demonstrate expert thinking by providing worked examples or think-aloud strategies.",
+          "Explicitly show how to approach the problem step-by-step, including the reasoning behind each step.",
+          "Use modeling to help the student understand the expert problem-solving process."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Now do one step: compute the weakest precondition for the last statement alone. What is wp(w := w + v, Q) when Q is w = 0? Show the substitution you use and the resulting condition.",
+          "Teacher: Hint/question (one step): apply the rule wp(x := E, Q) = Q[x -> E] to this case. Replace every occurrence of w in the postcondition w = 0 by (w + v). Write out that substituted formula explicitly. Then answer: does that formula simplify to v = 0, or to something else? Revise your weakest-precondition answer and explain your reasoning.",
+          "Teacher: One step now: using wp(x := E, Q) = Q[x -> E], compute wp(v := 2*v - u, w + v = 0). Replace every occurrence of v in (w + v = 0) with (2*v - u), show that substituted formula, simplify it, and state the resulting constraint on u, v, w. (Write the substitution explicitly and explain the simplification.)"
+        ],
+        "reasoning": "The tutor provides effective coaching by offering specific guidance and hints to help the student progress. They break the problem into manageable steps and prompt the student to apply specific rules or techniques. The coaching is adaptive, as the tutor adjusts their guidance based on the student's responses. However, the tutor could provide more explicit scaffolding for complex steps and ensure that the student fully understands each concept before moving on.",
+        "strengths": [
+          "Provides specific guidance and hints to help the student progress.",
+          "Breaks the problem into manageable steps.",
+          "Adapts guidance based on student responses."
+        ],
+        "weaknesses": [
+          "Could provide more explicit scaffolding for complex steps.",
+          "Does not always ensure the student fully understands each concept before moving on.",
+          "Could offer more opportunities for the student to practice and apply concepts independently."
+        ],
+        "suggestions": [
+          "Provide more explicit scaffolding for complex steps, especially when introducing new concepts.",
+          "Ensure the student fully understands each concept before moving on by asking probing questions or requesting explanations.",
+          "Offer more opportunities for the student to practice and apply concepts independently, with feedback."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: First: which part of the assignment prompt tells you how to proceed next? (Point to the exact phrase or sentence.)",
+          "Teacher: One step: compare your earlier suggested precondition P : w = 0 with the wp you just derived (w = u - 2*v + 3). Which is stronger/weaker, and why? Revise the Hoare triple {P} S {Q} to use the correct precondition and explain, in a sentence, why that precondition is the weakest one that guarantees Q.",
+          "Teacher: One step: using the implication definition, give a concrete counterexample showing that w = 0 (the original P) does NOT imply wp (w = u - 2*v + 3). Pick simple values for u and v, set w = 0, check whether w = u - 2*v + 3 holds. Then state whether w = 0 implies wp, and based on both directions (including your earlier example), say which relation holds between the two preconditions (stronger, weaker, or neither)."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and reasoning. They ask questions that require the student to articulate their thought processes and evaluate their own work. However, these prompts are not consistent throughout the interaction, and the tutor could do more to encourage deeper reflection. The reflection opportunities are often focused on specific steps rather than the broader principles or connections between concepts.",
+        "strengths": [
+          "Occasionally prompts the student to reflect on their understanding and reasoning.",
+          "Asks questions that require the student to articulate their thought processes.",
+          "Encourages evaluation of the student's own work."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistent throughout the interaction.",
+          "Could encourage deeper reflection on broader principles and connections between concepts.",
+          "Reflection opportunities are often focused on specific steps rather than the bigger picture."
+        ],
+        "suggestions": [
+          "Incorporate more consistent and meaningful reflection prompts throughout the interaction.",
+          "Encourage the student to reflect on broader principles and connections between concepts.",
+          "Provide opportunities for the student to reflect on their overall understanding and progress, not just specific steps."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Now do one step: compute the weakest precondition for the last statement alone. What is wp(w := w + v, Q) when Q is w = 0? Show the substitution you use and the resulting condition.",
+          "Teacher: One step: compare your earlier suggested precondition P : w = 0 with the wp you just derived (w = u - 2*v + 3). Which is stronger/weaker, and why? Revise the Hoare triple {P} S {Q} to use the correct precondition and explain, in a sentence, why that precondition is the weakest one that guarantees Q.",
+          "Teacher: One step: using the implication definition, give a concrete counterexample showing that w = 0 (the original P) does NOT imply wp (w = u - 2*v + 3). Pick simple values for u and v, set w = 0, check whether w = u - 2*v + 3 holds. Then state whether w = 0 implies wp, and based on both directions (including your earlier example), say which relation holds between the two preconditions (stronger, weaker, or neither)."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active learning by asking the student to perform specific tasks and apply concepts. The interaction is largely active, with the student engaged in problem-solving and reasoning. However, the tutor could incorporate more constructive activities, such as self-explanation, questioning, and summarizing, to deepen the student's engagement. There are limited opportunities for interactive engagement, such as discussion or collaboration, which could enhance the learning experience.",
+        "strengths": [
+          "Frequently structures opportunities for active learning.",
+          "Engages the student in problem-solving and reasoning.",
+          "Provides clear tasks and prompts for the student to apply concepts."
+        ],
+        "weaknesses": [
+          "Could incorporate more constructive activities to deepen engagement.",
+          "Limited opportunities for interactive engagement, such as discussion or collaboration.",
+          "Could encourage more self-explanation, questioning, and summarizing by the student."
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities, such as self-explanation, questioning, and summarizing.",
+          "Create opportunities for interactive engagement, such as discussion or collaboration.",
+          "Encourage the student to take a more active role in explaining their reasoning and connecting concepts."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_gemma3_4b_openai__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_gemma3_4b_openai__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_gemma3_4b_openai__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 5,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 72.2
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

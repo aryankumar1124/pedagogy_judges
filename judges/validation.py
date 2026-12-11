@@ -23,7 +23,7 @@ def _normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-VALIDATOR_VERSION = "v2"
+VALIDATOR_VERSION = "v3"
 
 _SPEAKER_RE = re.compile(r"^(Teacher|Student):", re.MULTILINE)
 
@@ -67,34 +67,55 @@ _STOPWORDS = {
 
 QUOTE_NGRAM = 4
 QUOTE_COVERAGE_THRESHOLD = 0.8
+QUOTE_MAX_UNMATCHED_RUN = 1
 
 
 def _ngrams(tokens, n):
     return {tuple(tokens[i:i + n]) for i in range(len(tokens) - n + 1)}
 
 
+def _split_quote_segments(evidence_item: str):
+    """Splits a quote on '...' / '…' into normalized token lists (empty parts dropped)."""
+    parts = [_normalize(seg).split() for seg in re.split(r"\.\.\.|\u2026", evidence_item or "")]
+    return [p for p in parts if p]
+
+
+def _segment_matches(seg, teacher_text: str, teacher_grams) -> bool:
+    """One quote segment. Segments shorter than 4 words must appear verbatim.
+    Longer segments need >= 80% of their 4-word sequences in the tutor text AND
+    no run of 2+ consecutive words that no matching 4-word sequence covers, so a
+    fabricated phrase appended to a real quote is rejected."""
+    if len(seg) < QUOTE_NGRAM:
+        return f" {' '.join(seg)} " in f" {teacher_text} "
+    grams = [tuple(seg[i:i + QUOTE_NGRAM]) for i in range(len(seg) - QUOTE_NGRAM + 1)]
+    hits = [g in teacher_grams for g in grams]
+    if sum(hits) / len(hits) < QUOTE_COVERAGE_THRESHOLD:
+        return False
+    covered = [False] * len(seg)
+    for i, h in enumerate(hits):
+        if h:
+            for k in range(i, i + QUOTE_NGRAM):
+                covered[k] = True
+    run = longest = 0
+    for c in covered:
+        run = 0 if c else run + 1
+        longest = max(longest, run)
+    return longest <= QUOTE_MAX_UNMATCHED_RUN
+
+
 def _evidence_matches_teacher(evidence_item: str, teacher_text: str) -> bool:
-    """v2 quote matching. v1 used bag-of-words overlap, which accepted 45% of
-    STUDENT sentences as tutor evidence (86% once full tutor messages were
-    used) because tutor and student discuss the same content words.
-    v2 requires the quote's wording to actually appear in the tutor text:
-    at least 80% of the quote's 4-word sequences must occur in the complete
-    tutor messages. '...' / '…' splits a quote into separately matched parts,
-    so judges may elide text. Quotes too short to form a 4-gram must appear
-    verbatim (after normalization)."""
-    segments = [_normalize(seg).split() for seg in re.split(r"\.\.\.|\u2026", evidence_item or "")]
-    segments = [seg for seg in segments if seg]
+    """Quote matching (validator v3).
+    v1: bag-of-words overlap on first paragraphs only (accepted 45% of student sentences).
+    v2: 4-gram coverage on complete tutor messages, but ellipsis segments were pooled,
+        so a short fabricated segment ('real quote ... answer is 42') was never checked.
+    v3: EVERY ellipsis-separated segment must match independently (short segments
+        verbatim), and no segment may contain 2+ consecutive words absent from the
+        tutor text. Known limit: a single substituted word can still pass."""
+    segments = _split_quote_segments(evidence_item)
     if not segments:
         return False
-    teacher_tokens = teacher_text.split()
-    teacher_grams = _ngrams(teacher_tokens, QUOTE_NGRAM)
-    quote_grams = set()
-    for seg in segments:
-        quote_grams |= _ngrams(seg, QUOTE_NGRAM)
-    if not quote_grams:
-        padded = f" {teacher_text} "
-        return all(f" {' '.join(seg)} " in padded for seg in segments)
-    return len(quote_grams & teacher_grams) / len(quote_grams) >= QUOTE_COVERAGE_THRESHOLD
+    teacher_grams = _ngrams(teacher_text.split(), QUOTE_NGRAM)
+    return all(_segment_matches(seg, teacher_text, teacher_grams) for seg in segments)
 
 
 def validate_judge_output(parsed, episode_context: dict):

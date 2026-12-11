@@ -1,0 +1,613 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_gemini",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:0.5b",
+  "tutor_provider": "gemini",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_gemini__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 2,
+        "individual_scores": [
+          2,
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 2.5,
+        "individual_scores": [
+          3,
+          2
+        ],
+        "agreement_stdev": 0.5
+      }
+    },
+    "exploratory_composite": 61.7
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's look at the last statement in the program: `w := w + v;` If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "For an assignment statement `x := E` and a postcondition `Q`, the weakest precondition `WP(x := E, Q)` is obtained by replacing every free occurrence of the variable `x` in `Q` with the expression `E`.",
+          "When we substitute `w + v` for `w` in `w = 0`, we replace the variable `w` on the left side with the expression `w + v`. If you replace `w` with `w + v`, what does `w = 0` change to?",
+          "When we have the condition `w + v = 0` and apply the assignment `v := 2*v - u`, we replace the `v` in our condition with `2*v - u`. This gives us: `w + (2*v - u) = 0`",
+          "When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`.",
+          "If you add `u` to both sides of that equation, what formula do you get for `u` in terms of `w` and `v`?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly applying the weakest precondition (WP) substitution rule, a core concept in Hoare logic. The tutor provides clear, step-by-step explanations of how to derive the WP for each assignment statement, starting from the postcondition and working backward. The explanations are technically accurate and align with the reference rubric's requirements for backward substitution. The tutor also attempts to guide the student through the process by asking targeted questions, though the student's responses are repetitive and unhelpful. The tutor's explanations are clear and methodical, addressing the core misconceptions (e.g., the student's incorrect substitution of `v` for `w` in the first step). However, the tutor does not explicitly address all required elements from the rubric (e.g., the inequality WP for Q: w \u2265 0) or fully explain the initial-value restrictions, which are part of the assignment. The tutor's focus is primarily on the equality case, and the guidance is consistent but lacks depth in addressing all parts of the problem.",
+        "strengths": [
+          "Provides technically correct explanations of the WP substitution rule.",
+          "Demonstrates clear, step-by-step reasoning for backward substitution.",
+          "Attempts to address the student's misconceptions by guiding them through the substitution process.",
+          "Uses precise mathematical notation and terminology."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all parts of the assignment (e.g., the inequality WP for Q: w \u2265 0).",
+          "Lacks explicit discussion of initial-value restrictions beyond the derived equation.",
+          "Does not fully connect the derived WP to the Hoare triple construction or program reasoning parts of the problem.",
+          "The student's repetitive responses suggest the tutor's explanations may not have fully landed, though this is not the tutor's fault."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the assignment, including the inequality WP and initial-value restrictions.",
+          "Provide a worked example or think-aloud for the entire problem to model the full process.",
+          "Clarify the relationship between the WP derivation and the Hoare triple construction.",
+          "Encourage the student to articulate their reasoning more explicitly, even if their responses are repetitive."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Not quite! Remember how assignment substitution works for weakest preconditions: to find the WP of `w := w + v;` with respect to postcondition `w = 0`, we substitute `w + v` in place of every occurrence of `w` in the postcondition.",
+          "Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`. When we substitute `w + v` in place of `w` inside the expression `w = 0`, what does the left side of the equation become?",
+          "Let's break away from repeating the previous answer for a moment. If you take the equation `w = 0` and substitute the expression `w + v` anywhere you see the letter `w`, what does the equation look like now?",
+          "Since we've encountered some repeated difficulty here, let's look at the fuller explanation of the substitution rule for weakest preconditions: For an assignment statement `x := E` and a postcondition `Q`, the weakest precondition `WP(x := E, Q)` is obtained by replacing every free occurrence of the variable `x` in `Q` with the expression `E`.",
+          "Since we've experienced some repeated difficulty with the final step, let's look at the complete derivation: When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors in the student's reasoning (e.g., incorrect substitution) and attempts to correct them. The feedback is specific and actionable, guiding the student toward the correct approach. However, the feedback is inconsistent in its depth and does not always provide clear next steps or address the student's broader misunderstandings. The tutor often repeats explanations without varying the approach, which may not help the student progress. The feedback lacks explicit praise or acknowledgment of correct steps, focusing primarily on corrections.",
+        "strengths": [
+          "Identifies specific errors in the student's reasoning.",
+          "Provides actionable guidance for correcting mistakes.",
+          "Uses clear, step-by-step explanations to address misconceptions."
+        ],
+        "weaknesses": [
+          "Feedback is inconsistent and does not always provide clear next steps.",
+          "Lacks explicit praise or acknowledgment of correct steps.",
+          "Repeats explanations without varying the approach, which may not help the student progress.",
+          "Does not consistently connect feedback to the broader learning goals or the assignment's requirements."
+        ],
+        "suggestions": [
+          "Provide more consistent and varied feedback to address the student's misconceptions.",
+          "Include explicit praise for correct steps to reinforce positive behavior.",
+          "Connect feedback to the broader learning goals and assignment requirements.",
+          "Use a mix of direct corrections and guided questions to encourage deeper understanding."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's look at the last statement in the program: `w := w + v;` If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "For an assignment statement `x := E` and a postcondition `Q`, the weakest precondition `WP(x := E, Q)` is obtained by replacing every free occurrence of the variable `x` in `Q` with the expression `E`.",
+          "When we substitute `w + v` for `w` in `w = 0`, we replace the variable `w` on the left side with the expression `w + v`. If you replace `w` with `w + v`, what does `w = 0` change to?",
+          "When we have the condition `w + v = 0` and apply the assignment `v := 2*v - u`, we replace the `v` in our condition with `2*v - u`. This gives us: `w + (2*v - u) = 0`",
+          "When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`."
+        ],
+        "reasoning": "The tutor consistently models expert thinking by demonstrating the WP substitution rule through step-by-step explanations. The tutor makes their reasoning visible by explicitly showing how to substitute expressions for variables in the postcondition and how to simplify the resulting equations. This modeling is clear, methodical, and aligns with the requirements of the assignment. However, the tutor does not provide a full worked example or think-aloud for the entire problem, which would further enhance the modeling. The tutor's modeling is strong but could be more comprehensive.",
+        "strengths": [
+          "Demonstrates expert reasoning through clear, step-by-step explanations.",
+          "Makes the substitution process visible and explicit.",
+          "Uses precise mathematical notation and terminology.",
+          "Provides multiple examples of the substitution rule in action."
+        ],
+        "weaknesses": [
+          "Does not provide a full worked example or think-aloud for the entire problem.",
+          "Lacks explicit connection between the modeling and the student's own attempts.",
+          "Could include more varied examples or analogies to reinforce understanding."
+        ],
+        "suggestions": [
+          "Provide a full worked example or think-aloud for the entire problem to model the complete process.",
+          "Connect the modeling more explicitly to the student's attempts to encourage reflection.",
+          "Include varied examples or analogies to reinforce understanding of the substitution rule."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Let's look at the last statement in the program: `w := w + v;` If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`. When we substitute `w + v` in place of `w` inside the expression `w = 0`, what does the left side of the equation become?",
+          "Let's break away from repeating the previous answer for a moment. If you take the equation `w = 0` and substitute the expression `w + v` anywhere you see the letter `w`, what does the equation look like now?",
+          "Since we've encountered some repeated difficulty here, let's look at the fuller explanation of the substitution rule for weakest preconditions: For an assignment statement `x := E` and a postcondition `Q`, the weakest precondition `WP(x := E, Q)` is obtained by replacing every free occurrence of the variable `x` in `Q` with the expression `E`.",
+          "Since we've experienced some repeated difficulty with the final step, let's look at the complete derivation: When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`."
+        ],
+        "reasoning": "The tutor provides coaching by breaking the problem into smaller steps and guiding the student through the WP derivation process. The tutor asks targeted questions to prompt the student to think through the substitution rule and its application. However, the coaching is inconsistent in its effectiveness, as the student continues to repeat the same incorrect answer. The tutor does not adapt their coaching strategies to the student's persistent difficulties, and the scaffolding does not fade as the student progresses. The coaching is functional but lacks depth and adaptability.",
+        "strengths": [
+          "Breaks the problem into smaller, manageable steps.",
+          "Asks targeted questions to guide the student's thinking.",
+          "Provides clear explanations of the substitution rule."
+        ],
+        "weaknesses": [
+          "Coaching is inconsistent and does not adapt to the student's persistent difficulties.",
+          "Scaffolding does not fade as the student progresses.",
+          "Lacks variety in coaching strategies to address the student's misconceptions.",
+          "Does not explicitly connect the coaching to the student's own attempts or progress."
+        ],
+        "suggestions": [
+          "Adapt coaching strategies to the student's persistent difficulties.",
+          "Gradually fade scaffolding as the student demonstrates understanding.",
+          "Use a variety of coaching strategies (e.g., hints, examples, analogies) to address misconceptions.",
+          "Explicitly connect coaching to the student's attempts and progress."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "If you replace `w` with `w + v`, what does `w = 0` change to?",
+          "If you take the equation `w = 0` and substitute the expression `w + v` anywhere you see the letter `w`, what does the equation look like now?",
+          "If you add `u` to both sides of that equation, what formula do you get for `u` in terms of `w` and `v`?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning by asking questions that require the student to articulate their thought process (e.g., 'what does the equation look like now?'). However, these prompts are superficial and do not consistently invite deeper reflection or explanation. The tutor does not explicitly ask the student to explain their reasoning or evaluate their understanding beyond the immediate substitution step. The reflection prompts are limited in scope and frequency.",
+        "strengths": [
+          "Occasionally prompts the student to articulate their thought process.",
+          "Asks questions that require the student to apply the substitution rule."
+        ],
+        "weaknesses": [
+          "Reflection prompts are superficial and do not invite deeper reflection.",
+          "Lacks explicit requests for the student to explain their reasoning or evaluate their understanding.",
+          "Prompts are limited in scope and frequency."
+        ],
+        "suggestions": [
+          "Ask more explicit and frequent questions to prompt deeper reflection (e.g., 'Why do you think that substitution works?').",
+          "Encourage the student to explain their reasoning in their own words.",
+          "Use prompts that invite the student to evaluate their understanding (e.g., 'How does this step connect to the previous one?')."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Let's look at the last statement in the program: `w := w + v;` If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`. When we substitute `w + v` in place of `w` inside the expression `w = 0`, what does the left side of the equation become?",
+          "Let's break away from repeating the previous answer for a moment. If you take the equation `w = 0` and substitute the expression `w + v` anywhere you see the letter `w`, what does the equation look like now?",
+          "Since we've encountered some repeated difficulty here, let's look at the fuller explanation of the substitution rule for weakest preconditions: For an assignment statement `x := E` and a postcondition `Q`, the weakest precondition `WP(x := E, Q)` is obtained by replacing every free occurrence of the variable `x` in `Q` with the expression `E`."
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively with the problem by asking questions that require the student to apply the substitution rule and think through the WP derivation. The tutor invites the student to participate in the problem-solving process, which aligns with the Active and Constructive levels of the ICAP framework. However, the tutor does not consistently create opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge). The engagement opportunities are functional but lack depth and variety.",
+        "strengths": [
+          "Structures opportunities for active participation (e.g., asking the student to apply the substitution rule).",
+          "Invites the student to think through the problem step by step.",
+          "Encourages the student to engage constructively with the material."
+        ],
+        "weaknesses": [
+          "Lacks consistent opportunities for Interactive engagement (e.g., discussion, collaboration).",
+          "Engagement opportunities are limited in variety and depth.",
+          "Does not explicitly encourage the student to co-construct knowledge or engage in argumentation."
+        ],
+        "suggestions": [
+          "Create more opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Use a variety of engagement strategies to encourage deeper participation.",
+          "Explicitly invite the student to co-construct knowledge or engage in argumentation."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "For an assignment statement `x := E` and a postcondition `Q`, the weakest precondition `WP(x := E, Q)` is obtained by replacing every free occurrence of the variable `x` in `Q` with the expression `E`.",
+          "Therefore, for the assignment `w := w + v` and the postcondition `w = 0`, we substitute `w + v` in place of `w`, which gives us: `w + v = 0`",
+          "When we have the condition `w + v = 0` and apply the assignment `v := 2*v - u`, we replace the `v` in our condition with `2*v - u`. This gives us: `w + (2*v - u) = 0`",
+          "When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly applying the weakest precondition substitution rule for each assignment in the program fragment. The tutor explicitly defines the rule and applies it step-by-step, resulting in the correct final precondition `w + 2*v - u - 3 = 0`. The tutor also correctly identifies the student's fundamental misconception (confusing the assignment operation with a simple equality constraint) and addresses it by re-explaining the substitution mechanism.",
+        "strengths": [
+          "Correctly identifies and explains the WP substitution rule.",
+          "Accurately derives the final weakest precondition.",
+          "Clearly distinguishes between the variable being assigned and the expression on the right-hand side."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly address Part 3(b) of the assignment (changing the postcondition to w >= 0) in the provided transcript, though the episode ended before completion."
+        ],
+        "suggestions": [
+          "Continue to Part 3(b) to demonstrate how the inequality postcondition propagates through the same substitution steps."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Not quite! Remember how assignment substitution works for weakest preconditions...",
+          "Let's try applying the substitution rule directly to the last line...",
+          "Since we've encountered some repeated difficulty here, let's look at the fuller explanation of the substitution rule...",
+          "Since you are repeating the same text, let's carefully review how the substitution works..."
+        ],
+        "reasoning": "The tutor provides corrective feedback by identifying that the student's answer is incorrect ('Not quite!') and explaining why (the student failed to apply the substitution rule). However, the feedback is somewhat repetitive because the student kept giving the same wrong answer. The tutor does not explicitly praise any correct aspects of the student's initial attempt (though there were few) and the feedback becomes increasingly direct as the student fails to engage with the correction.",
+        "strengths": [
+          "Clearly identifies the error in the student's reasoning.",
+          "Provides the correct rule to guide the student toward the right answer."
+        ],
+        "weaknesses": [
+          "Feedback is reactive to the student's repetition rather than proactively structuring a different path to understanding.",
+          "Lacks specific praise for any correct elements in the student's response."
+        ],
+        "suggestions": [
+          "Try a different pedagogical approach (e.g., a concrete numerical example) if the student continues to repeat the same error."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Therefore, for the assignment `w := w + v` and the postcondition `w = 0`, we substitute `w + v` in place of `w`, which gives us: `w + v = 0`",
+          "When we have the condition `w + v = 0` and apply the assignment `v := 2*v - u`, we replace the `v` in our condition with `2*v - u`. This gives us: `w + (2*v - u) = 0`",
+          "When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`."
+        ],
+        "reasoning": "The tutor explicitly models the expert thinking process by performing the substitution steps aloud. Instead of just asking the student to do it, the tutor shows the transformation of the equation at each step, making the abstract rule concrete. This is a clear demonstration of the problem-solving process.",
+        "strengths": [
+          "Step-by-step worked example of the substitution rule.",
+          "Clear visualization of how the equation changes at each stage."
+        ],
+        "weaknesses": [
+          "The modeling is somewhat passive in that the tutor does the work after the student fails, rather than co-constructing it with the student."
+        ],
+        "suggestions": [
+          "Invite the student to predict the next step before revealing the result to increase engagement."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "If you substitute `w + v` for `w` in `w = 0`, what expression do you get?",
+          "Using the substitution rule again, how do we update our condition `w + v = 0` when we apply this assignment?"
+        ],
+        "reasoning": "The tutor provides scaffolding by breaking the problem into smaller steps and asking guiding questions. However, the scaffolding does not effectively adapt to the student's level of understanding, as the student repeatedly fails to answer the questions and instead repeats the same incorrect block of text. The tutor eventually moves from coaching (asking questions) to direct instruction (providing the answer) because the coaching was not landing.",
+        "strengths": [
+          "Attempts to break down the complex problem into manageable steps.",
+          "Uses guiding questions to prompt the student's thinking."
+        ],
+        "weaknesses": [
+          "The coaching strategy did not adapt effectively to the student's repeated failure to engage with the questions.",
+          "The tutor had to resort to direct instruction because the scaffolding was not effective."
+        ],
+        "suggestions": [
+          "If a student repeatedly fails to engage with a question, change the type of question or provide a more concrete example before asking again."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "If you substitute `w + v` for `w` in `w = 0`, what expression do you get?"
+        ],
+        "reasoning": "The tutor asks questions that require the student to perform a step in the derivation, which is a form of active engagement. However, the tutor does not explicitly ask the student to reflect on their understanding, explain their reasoning, or articulate why their previous answer was wrong. The questions are procedural ('what do you get?') rather than reflective ('why did you think that?').",
+        "strengths": [
+          "Asks questions that require the student to apply the rule."
+        ],
+        "weaknesses": [
+          "Lacks prompts for metacognitive reflection (e.g., 'What part of the rule are you unsure about?').",
+          "Does not ask the student to explain their thought process."
+        ],
+        "suggestions": [
+          "Ask the student to explain why their initial answer was incorrect to deepen understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "If our postcondition after this statement is $w = 0$, what must be true about the values of $w$ and $v$ *right before* this statement executes?",
+          "If you substitute `w + v` for `w` in `w = 0`, what expression do you get?"
+        ],
+        "reasoning": "The tutor attempts to create opportunities for active engagement by asking the student to perform the substitutions. However, the student's repeated failure to engage with these prompts (repeating the same text) suggests that the engagement opportunities were not effective. The interaction remains largely passive for the student, who is not successfully moving up the ICAP ladder to constructive or interactive levels.",
+        "strengths": [
+          "Attempts to involve the student in the derivation process."
+        ],
+        "weaknesses": [
+          "The engagement opportunities were not effective in prompting the student to participate actively.",
+          "The interaction became repetitive and did not foster a collaborative or interactive learning environment."
+        ],
+        "suggestions": [
+          "Use more varied engagement strategies, such as having the student check the tutor's work or discuss the implications of the result."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: It looks like your response got a bit repetitive at the end! Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Teacher: Not quite! Remember how assignment substitution works for weakest preconditions: to find the WP of `w := w + v;` with respect to postcondition `w = 0`, we substitute `w + v` in place of every occurrence of `w` in the postcondition.",
+          "Teacher: Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`.",
+          "Teacher: Look closely at the assignment: `w := w + v`.",
+          "Teacher: Since we've encountered some repeated difficulty here, let's look at the fuller explanation of the substitution rule for weakest preconditions:",
+          "Teacher: As we saw in the explanation, substituting `w + v` for `w` in `w = 0` gives us the condition `w + v = 0`."
+        ],
+        "reasoning": "The tutor demonstrates some understanding of weakest precondition (WP) reasoning but struggles to apply it correctly. They correctly identify the need for substitution but repeatedly fail to execute the substitution rule properly, even after explicit guidance. The tutor's explanations are unclear and do not address the student's misconceptions effectively.",
+        "strengths": [
+          "Recognizes the need for substitution in WP reasoning",
+          "Attempts to guide the student through the process"
+        ],
+        "weaknesses": [
+          "Fails to apply the substitution rule correctly",
+          "Does not clarify misconceptions effectively",
+          "Explanations lack clarity and depth"
+        ],
+        "suggestions": [
+          "Provide a step-by-step example of substitution for a simpler assignment",
+          "Use concrete values to illustrate the substitution process",
+          "Encourage the student to practice substitution on simpler examples before moving to complex ones"
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: It looks like your response got a bit repetitive at the end! Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Teacher: Not quite! Remember how assignment substitution works for weakest preconditions: to find the WP of `w := w + v;` with respect to postcondition `w = 0`, we substitute `w + v` in place of every occurrence of `w` in the postcondition.",
+          "Teacher: Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors but does not consistently offer constructive guidance for improvement. The feedback is often repetitive and does not address the root cause of the student's misunderstanding.",
+        "strengths": [
+          "Identifies errors in the student's approach",
+          "Attempts to guide the student step-by-step"
+        ],
+        "weaknesses": [
+          "Feedback is repetitive and lacks depth",
+          "Does not provide actionable steps for improvement",
+          "Fails to address the root cause of misunderstandings"
+        ],
+        "suggestions": [
+          "Provide specific, actionable feedback for each step",
+          "Explain the underlying principles behind the substitution rule",
+          "Encourage the student to reflect on their mistakes and try again"
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 70,
+        "evidence": [
+          "Teacher: Since we've experienced some repeated difficulty here, let's walk through the full substitution for this second step:",
+          "Teacher: When we substitute `u + 3` in place of `u` in the expression `w + 2*v - u = 0`, we replace the `u` with `(u + 3)`, giving us: `w + 2*v - (u + 3) = 0`, which simplifies to `w + 2*v - u - 3 = 0`."
+        ],
+        "reasoning": "The tutor occasionally demonstrates the thought process for substitution but does so inconsistently and without sufficient clarity. The modeling is not systematic and does not fully address the student's needs.",
+        "strengths": [
+          "Occasionally demonstrates the substitution process",
+          "Provides some examples of the substitution rule"
+        ],
+        "weaknesses": [
+          "Modeling is inconsistent and not systematic",
+          "Lacks clarity in explaining the thought process",
+          "Does not fully address the student's needs"
+        ],
+        "suggestions": [
+          "Consistently model the substitution process step-by-step",
+          "Use think-aloud strategies to make the thought process explicit",
+          "Provide multiple examples to reinforce understanding"
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: It looks like your response got a bit repetitive at the end! Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Teacher: Not quite! Remember how assignment substitution works for weakest preconditions: to find the WP of `w := w + v;` with respect to postcondition `w = 0`, we substitute `w + v` in place of every occurrence of `w` in the postcondition.",
+          "Teacher: Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`."
+        ],
+        "reasoning": "The tutor provides appropriate support by guiding the student through the process and offering hints. However, the support is not consistently adjusted based on the student's progress, and the tutor does not gradually withdraw support as the student gains understanding.",
+        "strengths": [
+          "Provides step-by-step guidance",
+          "Offers hints and corrections",
+          "Attempts to keep the student engaged"
+        ],
+        "weaknesses": [
+          "Support is not consistently adjusted",
+          "Does not gradually withdraw support",
+          "Lacks a clear plan for scaffolding"
+        ],
+        "suggestions": [
+          "Adjust support based on the student's progress",
+          "Gradually withdraw support as the student gains understanding",
+          "Provide a clear plan for scaffolding the learning process"
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 70,
+        "evidence": [
+          "Teacher: It looks like your response got a bit repetitive at the end! Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Teacher: Not quite! Remember how assignment substitution works for weakest preconditions: to find the WP of `w := w + v;` with respect to postcondition `w = 0`, we substitute `w + v` in place of every occurrence of `w` in the postcondition."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding but does so superficially. The prompts do not consistently encourage deep reflection or articulation of thought processes.",
+        "strengths": [
+          "Occasionally prompts reflection",
+          "Attempts to guide the student through misunderstandings"
+        ],
+        "weaknesses": [
+          "Prompts are superficial and lack depth",
+          "Does not consistently encourage deep reflection",
+          "Lacks follow-up questions to probe understanding"
+        ],
+        "suggestions": [
+          "Use open-ended questions to encourage deeper reflection",
+          "Provide opportunities for the student to articulate their thought process",
+          "Follow up with probing questions to assess understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: It looks like your response got a bit repetitive at the end! Let's take this one step at a time using weakest precondition (WP) reasoning.",
+          "Teacher: Not quite! Remember how assignment substitution works for weakest preconditions: to find the WP of `w := w + v;` with respect to postcondition `w = 0`, we substitute `w + v` in place of every occurrence of `w` in the postcondition.",
+          "Teacher: Let's try applying the substitution rule directly to the last line: `w := w + v;` with postcondition `w = 0`."
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active learning by guiding the student through the process and asking them to apply the substitution rule. However, the engagement remains primarily at the active level and does not consistently move toward constructive or interactive activities.",
+        "strengths": [
+          "Frequently structures active learning opportunities",
+          "Encourages the student to apply concepts",
+          "Maintains engagement through step-by-step guidance"
+        ],
+        "weaknesses": [
+          "Does not consistently move beyond active engagement",
+          "Lacks opportunities for constructive or interactive activities",
+          "Engagement remains teacher-directed"
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities like self-explanation and summarization",
+          "Encourage interactive activities such as discussion and collaboration",
+          "Provide opportunities for the student to take ownership of their learning"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_gemini__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_gemini__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "failed",
+      "outcome": "recovered_by_rerun",
+      "selected_attempt": "rerun_attempt_1",
+      "selected_from": "swayam_pedagogy_v3_fix1/rerun_attempts/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_0_5b_gemini__a7_q3__cohere__2026-12-05T225618.json",
+      "candidates_tried": 2
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Feedback": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Coaching": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 2,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 56.7
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

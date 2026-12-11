@@ -1,0 +1,639 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_llama3_1_8b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "llama3.1:8b",
+  "tutor_provider": "anthropic",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_llama3_1_8b_anthropic__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 3.5,
+        "individual_scores": [
+          3,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          2,
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3.5,
+        "individual_scores": [
+          3,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 66.7
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "Good start\u2014you've identified the key operations. Now, to construct a valid Hoare triple, we need to work **backwards** from the postcondition.",
+          "Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Excellent reasoning! You've got the right idea. Let me confirm your logic: If `w := w + v` results in `w = 0`, then yes, before that assignment, `w` must equal `0 - v`, or equivalently **`w = -v`**.",
+          "I see you're working on the backwards substitution, but let me ask you to reconsider your reasoning. **Let's be very careful about what we're substituting.**",
+          "You're trying to find what `v_old` (the value of v *before* the assignment) must be. Let me ask you to verify your setup: **The assignment is `v := 2*v - u`.** This means the *new* value of v equals `2*(old v) - u`. We established that we need the new v to equal `-v_old` (where `v_old` is the value before this assignment). So the equation should be: `2*v_old - u = -v_old`",
+          "Excellent! Your algebra is correct now. You've found that **`v_old = u/3`** is what v must satisfy before the second assignment.",
+          "Now you're ready for the **final step backward**. **Before the first assignment `u := u + 3` executes, what must be true about u?**",
+          "I see you're on the right track, but I want to help you be even more precise. **Let me rephrase what we need:** After the assignment `u := u + 3`, we need the result to satisfy the condition from the *next* statement. What was that condition?",
+          "I see some confusion here. Let me clarify by asking you to **reconsider what variable represents what**. When we work backwards through the assignments, we're tracking what the *initial* values must be. Let me use clearer notation: - Let `u\u2080, v\u2080, w\u2080` be the **initial values** before any assignment",
+          "You're getting closer to the right thinking, but I want to help you be even more precise. Let me ask you to **check your constraint from the backwards analysis**.",
+          "I appreciate the detailed work you've shown, but I need to pause here and ask you to **reconsider your final step**.",
+          "I appreciate your detailed work, but I need to ask you to **reconsider a critical error** in your reasoning.",
+          "I notice you're repeating the same answer without addressing my previous feedback. Let me redirect you more directly.",
+          "I need to help you see a critical error in your reasoning. Your algebraic work through Steps 1-12 is **excellent** and correct. But then in Step 13, you make an unjustified leap."
+        ],
+        "reasoning": "The tutor demonstrates a strong grasp of the backward substitution method for Hoare triples and weakest preconditions, guiding the student through the process with clear, step-by-step reasoning. However, the tutor does not explicitly connect the derived constraints to the final precondition P in a way that aligns with the reference rubric's requirements (e.g., explicit final equality WP, backward substitution after w assignment, etc.). The tutor's explanations are technically correct but lack depth in addressing all required elements of the problem (e.g., initial-value restrictions, WP derivation for inequality). The tutor also fails to explicitly correct the student's persistent error in Step 13, which suggests a gap in ensuring the student fully understands the constraints.",
+        "strengths": [
+          "Provides clear, structured guidance through backward substitution.",
+          "Uses precise notation (e.g., `u\u2080`, `v\u2080`, `w\u2080`) to clarify variable states.",
+          "Correctly identifies and corrects algebraic errors in the student's reasoning.",
+          "Encourages the student to verify their work step by step."
+        ],
+        "weaknesses": [
+          "Does not explicitly address all required elements of the reference rubric (e.g., explicit final equality WP, backward substitution after w assignment, initial-value restrictions).",
+          "Fails to fully resolve the student's persistent error in Step 13, despite multiple attempts.",
+          "Lacks explicit modeling of the complete WP derivation process (e.g., no full worked example or think-aloud for the entire problem).",
+          "Does not proactively identify and correct all misconceptions (e.g., the student's incorrect conclusion that `u\u2080 = 3`)."
+        ],
+        "suggestions": [
+          "Explicitly connect the derived constraints to the reference rubric's requirements (e.g., show how `w\u2080 + v\u2081 = 0` leads to the final precondition).",
+          "Provide a full worked example or think-aloud for the entire WP derivation to model the process.",
+          "Directly address the student's error in Step 13 by showing how the constraints `v\u2080 = u\u2080/3 + 1` and `w\u2080 = -u\u2080/3 - 1` do not uniquely determine `u\u2080 = 3` and require further substitution.",
+          "Use the reference rubric to ensure all required elements (e.g., backward substitution after w assignment, initial-value restrictions) are explicitly covered."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Excellent reasoning! You've got the right idea.",
+          "I see you're working on the backwards substitution, but let me ask you to reconsider your reasoning.",
+          "I see you're on the right track, but I want to help you be even more precise.",
+          "I see some confusion here. Let me clarify by asking you to **reconsider what variable represents what**.",
+          "You're getting closer to the right thinking, but I want to help you be even more precise.",
+          "I appreciate the detailed work you've shown, but I need to pause here and ask you to **reconsider your final step**.",
+          "I appreciate your detailed work, but I need to ask you to **reconsider a critical error** in your reasoning.",
+          "I notice you're repeating the same answer without addressing my previous feedback. Let me redirect you more directly.",
+          "I need to help you see a critical error in your reasoning."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors and guides the student toward correction, but the feedback is often reactive rather than proactive. The tutor does not consistently provide actionable next steps or explicitly tie feedback to the learning goals (e.g., constructing a valid Hoare triple, deriving the weakest precondition). The feedback is clear but lacks depth in explaining *why* the student's reasoning is incorrect or how to improve.",
+        "strengths": [
+          "Identifies specific errors in the student's reasoning (e.g., algebraic mistakes, misinterpretations of variable states).",
+          "Provides guiding questions to help the student self-correct.",
+          "Uses positive reinforcement (e.g., 'Excellent reasoning!') to encourage the student."
+        ],
+        "weaknesses": [
+          "Feedback is often reactive and does not consistently provide actionable next steps.",
+          "Lacks explicit connection to learning goals (e.g., no clear explanation of how the feedback ties to constructing a Hoare triple or deriving WP).",
+          "Does not consistently explain *why* the student's reasoning is incorrect or how to improve.",
+          "Fails to address the student's persistent error in Step 13 despite multiple attempts."
+        ],
+        "suggestions": [
+          "Provide explicit, actionable next steps in feedback (e.g., 'Now, substitute this value into the next equation to find...').",
+          "Tie feedback to the learning goals (e.g., 'This step is critical for deriving the weakest precondition because...').",
+          "Explain *why* the student's reasoning is incorrect and how to correct it (e.g., 'Your equation is missing the substitution for `u\u2081` because...').",
+          "Use the reference rubric to ensure feedback addresses all required elements (e.g., backward substitution, initial-value restrictions)."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Good start\u2014you've identified the key operations. Now, to construct a valid Hoare triple, we need to work **backwards** from the postcondition.",
+          "Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Let me confirm your logic: If `w := w + v` results in `w = 0`, then yes, before that assignment, `w` must equal `0 - v`, or equivalently **`w = -v`**.",
+          "Let me ask you to verify your setup: **The assignment is `v := 2*v - u`.** This means the *new* value of v equals `2*(old v) - u`. We established that we need the new v to equal `-v_old` (where `v_old` is the value before this assignment). So the equation should be: `2*v_old - u = -v_old`",
+          "Let me use clearer notation: - Let `u\u2080, v\u2080, w\u2080` be the **initial values** before any assignment - After `u := u + 3`, u becomes `u\u2080 + 3` - After `v := 2*v - u`, v becomes `2*v\u2080 - (u\u2080 + 3)` - After `w := w + v`, w becomes `w\u2080 + [2*v\u2080 - (u\u2080 + 3)]`"
+        ],
+        "reasoning": "The tutor occasionally demonstrates expert reasoning (e.g., backward substitution, notation clarification) but does not consistently model the full problem-solving process. The tutor provides partial worked examples (e.g., equations, notation) but does not perform a complete think-aloud or worked example for the entire problem. The modeling is present but lacks depth and consistency.",
+        "strengths": [
+          "Provides partial worked examples (e.g., equations, notation) to guide the student.",
+          "Uses clear, structured reasoning to explain backward substitution.",
+          "Demonstrates correct algebraic manipulation in feedback."
+        ],
+        "weaknesses": [
+          "Does not provide a full think-aloud or worked example for the entire problem.",
+          "Modeling is reactive (e.g., correcting the student's errors) rather than proactive (e.g., demonstrating the full process upfront).",
+          "Lacks explicit demonstration of the complete WP derivation process."
+        ],
+        "suggestions": [
+          "Provide a full think-aloud or worked example for the entire problem (e.g., 'Let me show you how I would approach this step by step...').",
+          "Model the complete WP derivation process explicitly, including all backward substitutions.",
+          "Use proactive modeling (e.g., demonstrate the process before the student attempts it) to set expectations."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good start\u2014you've identified the key operations. Now, to construct a valid Hoare triple, we need to work **backwards** from the postcondition.",
+          "Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Here's my question: Can you write out the equation you're trying to solve?",
+          "Can you solve this equation for `v_old`? (Notice this is slightly different from what you wrote above.)",
+          "Now you're ready for the **final step backward**. **Before the first assignment `u := u + 3` executes, what must be true about u?**",
+          "Can you write out this equation and solve it step by step?",
+          "Can you substitute `u_1 = u_0 + 3` into the constraint `v_0 = u_1/3` to express `v_0` in terms of just `u_0`?",
+          "Can you work through this and revise your answer for the precondition P?",
+          "Can you simplify this expression step by step? Show your algebra: - Distribute the 2 - Find a common denominator - Combine like terms",
+          "Can you work through this final step?"
+        ],
+        "reasoning": "The tutor consistently provides structured guidance, hints, and scaffolding to support the student's learning. The tutor adapts their coaching to the student's progress (e.g., providing more detailed hints when the student struggles) and encourages the student to work through problems step by step. However, the coaching does not explicitly fade as the student's competence grows, and the tutor does not always adjust the level of support based on the student's demonstrated understanding.",
+        "strengths": [
+          "Provides structured, step-by-step guidance to support the student.",
+          "Adapts coaching to the student's progress (e.g., provides more detailed hints when the student struggles).",
+          "Encourages the student to work through problems independently (e.g., 'Can you write out this equation and solve it step by step?').",
+          "Uses guiding questions to scaffold the student's reasoning."
+        ],
+        "weaknesses": [
+          "Coaching does not explicitly fade as the student's competence grows.",
+          "Lacks explicit adjustment of support based on the student's demonstrated understanding.",
+          "Does not always provide the minimal necessary support (e.g., sometimes provides too much guidance, limiting the student's independence)."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates competence (e.g., provide fewer hints for subsequent steps).",
+          "Adjust the level of support based on the student's demonstrated understanding (e.g., provide more guidance for difficult steps, less for easier ones).",
+          "Encourage the student to attempt problems independently before providing hints."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "What must be true about w *right before* the last statement executes?",
+          "Can you write out the equation you're trying to solve?",
+          "Can you solve this equation for `v_old`?",
+          "Can you write out this equation and solve it step by step?",
+          "Can you substitute `u_1 = u_0 + 3` into the constraint `v_0 = u_1/3` to express `v_0` in terms of just `u_0`?",
+          "Can you work through this and revise your answer for the precondition P?",
+          "Can you simplify this expression step by step? Show your algebra: - Distribute the 2 - Find a common denominator - Combine like terms",
+          "Can you work through this final step?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning or reflect on their understanding (e.g., 'Can you write out the equation you're trying to solve?'). However, the prompts are often superficial (e.g., focused on algebraic steps rather than deeper conceptual understanding) and do not consistently invite the student to articulate their thought processes or evaluate their understanding. The tutor does not explicitly ask the student to reflect on their learning or the broader implications of their reasoning.",
+        "strengths": [
+          "Occasionally prompts the student to explain their reasoning (e.g., 'Can you write out the equation you're trying to solve?').",
+          "Encourages the student to work through problems step by step, which implicitly invites reflection."
+        ],
+        "weaknesses": [
+          "Prompts are often superficial (e.g., focused on algebraic steps rather than deeper conceptual understanding).",
+          "Does not consistently invite the student to articulate their thought processes or evaluate their understanding.",
+          "Lacks explicit prompts for reflection on learning or broader implications of reasoning."
+        ],
+        "suggestions": [
+          "Ask the student to explain *why* they chose a particular approach or equation (e.g., 'Why did you set up the equation this way?').",
+          "Prompt the student to reflect on their learning (e.g., 'What did you learn from this step?').",
+          "Encourage the student to evaluate their understanding (e.g., 'How confident are you in this answer, and why?').",
+          "Use open-ended questions to invite deeper reflection (e.g., 'What does this constraint tell us about the relationship between the variables?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good start\u2014you've identified the key operations. Now, to construct a valid Hoare triple, we need to work **backwards** from the postcondition.",
+          "Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Here's my question: Can you write out the equation you're trying to solve?",
+          "Can you solve this equation for `v_old`?",
+          "Now you're ready for the **final step backward**. **Before the first assignment `u := u + 3` executes, what must be true about u?**",
+          "Can you write out this equation and solve it step by step?",
+          "Can you substitute `u_1 = u_0 + 3` into the constraint `v_0 = u_1/3` to express `v_0` in terms of just `u_0`?",
+          "Can you work through this and revise your answer for the precondition P?",
+          "Can you simplify this expression step by step? Show your algebra: - Distribute the 2 - Find a common denominator - Combine like terms",
+          "Can you work through this final step?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively with the material. The tutor frequently asks the student to perform steps themselves (e.g., 'Can you write out this equation and solve it step by step?'), which invites active and constructive engagement. However, the tutor does not consistently create interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge). The engagement is primarily constructive rather than interactive.",
+        "strengths": [
+          "Frequently invites the student to perform steps themselves, promoting active and constructive engagement.",
+          "Uses guiding questions to encourage the student to think through problems independently.",
+          "Structures opportunities for the student to work through problems step by step."
+        ],
+        "weaknesses": [
+          "Does not consistently create interactive opportunities (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Engagement is primarily constructive rather than interactive."
+        ],
+        "suggestions": [
+          "Encourage the student to discuss their reasoning with the tutor (e.g., 'Let's talk through this together...').",
+          "Create opportunities for collaboration (e.g., 'Let's work on this step together...').",
+          "Invite the student to co-construct knowledge (e.g., 'What do you think the next step should be?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me use clearer notation: - Let `u\u2080, v\u2080, w\u2080` be the **initial values** before any assignment - After `u := u + 3`, u becomes `u\u2080 + 3` - After `v := 2*v - u`, v becomes `2*v\u2080 - (u\u2080 + 3)` - After `w := w + v`, w becomes `w\u2080 + [2*v\u2080 - (u\u2080 + 3)]`",
+          "Let me check with a concrete example. Suppose `u\u2080 = 6`. Then: - `v\u2080 = 6/3 + 1 = 3` - `w\u2080 = -6/3 - 1 = -3` Does this satisfy our requirements? Let's trace through the program: - After `u := u + 3`: `u = 9` - After `v := 2*v - u`: `v = 2(3) - 9 = -3` - After `w := w + v`: `w = -3 + (-3) = -6` \u274c (We need w = 0, not w = -6)"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by introducing clear notation (u\u2080, v\u2080, w\u2080) to resolve the student's confusion about variable states. The tutor correctly identifies the student's misconception that the derived constraints imply a fixed value for u\u2080, and uses a concrete counter-example (u\u2080=6) to demonstrate why the student's conclusion is invalid. This aligns with the rubric's requirement for 'consistent supported relations' and helps the student see the missing constraint.",
+        "strengths": [
+          "Effective use of notation to clarify variable states.",
+          "Use of a concrete counter-example to disprove a misconception.",
+          "Correct identification of the missing constraint (final w=0)."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly state the final correct precondition P in a single, consolidated statement, leaving the student to perform the final substitution."
+        ],
+        "suggestions": [
+          "Provide a summary of the final precondition P once the student completes the last step to ensure closure."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "I see you're working through the algebra, but let me pause and ask you to **check your reasoning** more carefully.",
+          "I appreciate the detailed work you've shown, but I need to pause here and ask you to **reconsider your final step**.",
+          "I need to help you see a critical error in your reasoning. Your algebraic work through Steps 1-12 is **excellent** and correct. But then in Step 13, you make an unjustified leap."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. They distinguish between correct algebraic steps and logical leaps, praising the former while correcting the latter. The feedback is not just 'wrong' but explains *why* it is wrong (e.g., 'unjustified leap', 'missing constraint') and guides the student on how to fix it.",
+        "strengths": [
+          "Specific praise for correct parts of the work.",
+          "Clear identification of the logical error.",
+          "Actionable guidance for the next step."
+        ],
+        "weaknesses": [
+          "The feedback sometimes repeats the same correction multiple times without the student fully grasping it, though the tutor does adjust the approach (e.g., using the counter-example)."
+        ],
+        "suggestions": [
+          "Continue to break down the final step into smaller, verifiable sub-steps if the student continues to struggle."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me use clearer notation: - Let `u\u2080, v\u2080, w\u2080` be the **initial values** before any assignment - After `u := u + 3`, u becomes `u\u2080 + 3` - After `v := 2*v - u`, v becomes `2*v\u2080 - (u\u2080 + 3)` - After `w := w + v`, w becomes `w\u2080 + [2*v\u2080 - (u\u2080 + 3)]`",
+          "Let me check with a concrete example. Suppose `u\u2080 = 6`. Then: - `v\u2080 = 6/3 + 1 = 3` - `w\u2080 = -6/3 - 1 = -3` Does this satisfy our requirements? Let's trace through the program: - After `u := u + 3`: `u = 9` - After `v := 2*v - u`: `v = 2(3) - 9 = -3` - After `w := w + v`: `w = -3 + (-3) = -6` \u274c (We need w = 0, not w = -6)"
+        ],
+        "reasoning": "The tutor models expert thinking by explicitly showing how to track variable states through assignments using subscript notation. They also model the process of verification by tracing a specific example through the program to check if the constraints hold. This makes the abstract reasoning concrete and visible.",
+        "strengths": [
+          "Explicit demonstration of state tracking notation.",
+          "Worked example of verification/counter-example."
+        ],
+        "weaknesses": [
+          "The tutor does not model the final algebraic simplification of the precondition P, leaving that to the student."
+        ],
+        "suggestions": [
+          "Model the final substitution step if the student remains stuck."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Now, here's your next step: **Work backwards one more statement.**",
+          "Can you simplify this expression step by step? Show your algebra: - Distribute the 2 - Find a common denominator - Combine like terms"
+        ],
+        "reasoning": "The tutor uses a strong scaffolding approach, breaking the problem into manageable steps (working backwards one statement at a time). They provide hints and guiding questions that prompt the student to do the work, rather than giving the answer. The scaffolding is adjusted as the student progresses, moving from conceptual questions to specific algebraic instructions.",
+        "strengths": [
+          "Step-by-step scaffolding.",
+          "Use of guiding questions to promote active learning.",
+          "Adjustment of support based on student performance."
+        ],
+        "weaknesses": [
+          "The scaffolding could be more explicit in the final step, where the student repeatedly fails to see the missing constraint."
+        ],
+        "suggestions": [
+          "Provide a more explicit hint about the final constraint (w_final = 0) if the student continues to miss it."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me ask you to **check your reasoning** more carefully.",
+          "Let me ask you to **reconsider your final step**.",
+          "Let me ask you to **reconsider a critical error** in your reasoning."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their own reasoning and check their work. They ask the student to verify their setup, reconsider their conclusions, and identify where their logic breaks down. This encourages metacognition and self-correction.",
+        "strengths": [
+          "Frequent prompts for self-checking.",
+          "Encouragement to reconsider and revise reasoning."
+        ],
+        "weaknesses": [
+          "The prompts are sometimes generic ('check your reasoning') rather than specific to the logical gap."
+        ],
+        "suggestions": [
+          "Make reflection prompts more specific to the identified error (e.g., 'Does this constraint hold for all values of u\u2080?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Can you write out the equation you're trying to solve?",
+          "Can you solve this equation for `v\u2080`?",
+          "Can you work through this and revise your answer for the precondition P?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active and constructive engagement. The student is not just listening but is constantly asked to perform calculations, write equations, and derive constraints. The tutor also invites the student to trace through the program and verify their results, which is a constructive activity. The interaction is collaborative, with the tutor and student working together to solve the problem.",
+        "strengths": [
+          "Frequent opportunities for active problem-solving.",
+          "Invitations to verify and trace through the program.",
+          "Collaborative problem-solving approach."
+        ],
+        "weaknesses": [
+          "The student's repeated incorrect answers suggest that the engagement, while active, was not always effective in leading to correct understanding."
+        ],
+        "suggestions": [
+          "Continue to use active engagement strategies, but ensure that the student is successfully applying them to reach the correct conclusion."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Good start\u2014you've identified the key operations. Now, to construct a valid Hoare triple, we need to work **backwards** from the postcondition.",
+          "Teacher: Excellent reasoning! You've got the right idea. Let me confirm your logic:",
+          "Teacher: I see you're working on the backwards substitution, but let me ask you to reconsider your reasoning.",
+          "Teacher: I can see you're working through the algebra, but let me pause and ask you to **check your reasoning** more carefully."
+        ],
+        "reasoning": "The tutor demonstrates adequate PCK by guiding the student through backward substitution and identifying key constraints. However, the tutor occasionally allows errors to persist, such as when the student incorrectly sets up equations, and does not fully resolve the precondition derivation. The tutor's explanations are clear but not always comprehensive, missing opportunities to proactively correct misconceptions.",
+        "strengths": [
+          "Guides backward reasoning effectively",
+          "Identifies key constraints step-by-step",
+          "Provides clear corrections for algebraic errors"
+        ],
+        "weaknesses": [
+          "Does not fully resolve the precondition derivation",
+          "Allows some student errors to persist without correction",
+          "Does not proactively identify all misconceptions"
+        ],
+        "suggestions": [
+          "More rigorously check student work for technical correctness",
+          "Provide a complete derivation of the precondition",
+          "Use multiple representations (e.g., concrete examples) to reinforce concepts"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: I see you're working on the backwards substitution, but let me ask you to reconsider your reasoning.",
+          "Teacher: I can see you're working through the algebra, but let me pause and ask you to **check your reasoning** more carefully.",
+          "Teacher: You're getting closer to the right thinking, but I want to help you be even more precise.",
+          "Teacher: I need to help you see a critical error in your reasoning."
+        ],
+        "reasoning": "The tutor provides good feedback, regularly identifying both strengths and areas needing improvement. Feedback is specific and actionable, often including guiding questions to prompt student reflection. However, the tutor could more consistently connect feedback to the overall learning goals and provide more explicit next steps.",
+        "strengths": [
+          "Regularly identifies errors and prompts correction",
+          "Uses specific examples to illustrate points",
+          "Provides actionable guidance for improvement"
+        ],
+        "weaknesses": [
+          "Does not always explicitly state learning goals in feedback",
+          "Could provide more consistent next steps",
+          "Sometimes allows errors to persist across multiple turns"
+        ],
+        "suggestions": [
+          "Explicitly connect feedback to learning goals",
+          "Provide clearer next steps after identifying errors",
+          "Ensure errors are fully resolved before moving on"
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking aloud or model problem-solving processes explicitly. While the tutor guides the student through steps, the tutor does not perform think-alouds or worked examples themselves. The focus is on coaching the student rather than modeling the process.",
+        "strengths": [
+          "Guides student through steps implicitly"
+        ],
+        "weaknesses": [
+          "Does not explicitly model expert thinking",
+          "No think-alouds or worked examples",
+          "Focuses on coaching rather than demonstrating"
+        ],
+        "suggestions": [
+          "Explicitly model the backward substitution process",
+          "Perform think-alouds to show expert reasoning",
+          "Provide worked examples of similar problems"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Teacher: Now, here's your next step: **Work backwards one more statement.**",
+          "Teacher: **Let's be very careful about what we're substituting.**",
+          "Teacher: **Can you write out the equation you're trying to solve?**"
+        ],
+        "reasoning": "The tutor provides good coaching, regularly offering guidance and hints while allowing the student to take the lead. The tutor adapts support to the student's needs, prompting deeper thinking and providing scaffolding when necessary. However, the tutor could more strategically fade support as the student gains competence.",
+        "strengths": [
+          "Provides regular guidance and hints",
+          "Adapts support to student needs",
+          "Prompts deeper thinking effectively"
+        ],
+        "weaknesses": [
+          "Does not always strategically fade support",
+          "Sometimes allows student to persist in errors",
+          "Could provide more explicit scaffolding at key points"
+        ],
+        "suggestions": [
+          "More strategically fade support as student gains competence",
+          "Ensure errors are fully resolved before moving on",
+          "Provide explicit scaffolding for complex steps"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: I see you're working on the backwards substitution, but let me ask you to reconsider your reasoning.",
+          "Teacher: **Let me ask you to verify your setup:**",
+          "Teacher: **Here's my question: Can you write out the equation you're trying to solve?**",
+          "Teacher: **Now, let me ask you to bring these together:**"
+        ],
+        "reasoning": "The tutor regularly prompts reflection by asking the student to explain their reasoning and verify their work. Questions are meaningful and encourage the student to articulate their thought processes. However, the tutor could more consistently ask for reflection on the overall problem-solving strategy and learning process.",
+        "strengths": [
+          "Regularly prompts reflection on reasoning",
+          "Asks meaningful questions to verify understanding",
+          "Encourages student to articulate thought processes"
+        ],
+        "weaknesses": [
+          "Does not always prompt reflection on overall strategy",
+          "Could ask for more meta-cognitive reflection",
+          "Sometimes focuses narrowly on specific steps rather than the whole process"
+        ],
+        "suggestions": [
+          "Prompt reflection on overall problem-solving strategy",
+          "Encourage meta-cognitive reflection on learning process",
+          "Ask for reflection on connections between steps"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Here's a guiding question: **What must be true about w *right before* the last statement executes?**",
+          "Teacher: **Can you write out the equation you're trying to solve?**",
+          "Teacher: **Now, let me ask you to bring these together:**",
+          "Teacher: Can you work through this final step?"
+        ],
+        "reasoning": "The tutor frequently structures opportunities for active engagement by asking the student to try steps themselves and construct their own understanding. The tutor also invites constructive activities like self-explaining and summarizing. However, the tutor does not consistently create interactive opportunities such as discussion or collaboration.",
+        "strengths": [
+          "Frequently invites active participation",
+          "Encourages student to construct understanding",
+          "Prompts self-explanation and summarizing"
+        ],
+        "weaknesses": [
+          "Does not consistently create interactive opportunities",
+          "Limited collaboration or discussion",
+          "Focuses more on individual problem-solving than interaction"
+        ],
+        "suggestions": [
+          "Incorporate more interactive activities like discussion",
+          "Encourage collaboration on problem-solving",
+          "Create opportunities for peer explanation and argumentation"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_llama3_1_8b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_llama3_1_8b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_llama3_1_8b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 4,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 71.1
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

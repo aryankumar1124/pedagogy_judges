@@ -1,0 +1,605 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_gemini",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "llama3.2:1b",
+  "tutor_provider": "gemini",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_gemini__a6_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Modeling": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 2,
+        "individual_scores": [
+          2,
+          2,
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 2.67,
+        "individual_scores": [
+          2,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 58.9
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "You correctly identified that the expression is typeable and that the final type is a `string`!",
+          "Let's trace it step-by-step from the inside out: 1. `add(10, 5)` evaluates to an integer. 2. That integer is then passed into `int to string(...)`.",
+          "The arrow (`->`) tells us what type the operator *returns*. With that in mind, if the outermost operation is `int to string`, what type does it output?",
+          "The part after the arrow (`-> string`) tells us the output type. Since `int to string` is the last function applied, the final type of the whole expression is `string`.",
+          "1. `add(10, 5)` takes two integers and performs addition, resulting in the integer `15`. 2. `int to string(15)` takes that integer `15` and converts it, resulting in the string `\"15\"`. 3. Therefore, the expression is typeable, its final type is `string`, and its expected output is `\"15\"`.",
+          "The prompt defines `add` as `add(int, int) -> int`, meaning it only accepts integers as inputs.",
+          "The expression attempts to pass strings (`\"hello\"` and `\"world\"`) into `add`.",
+          "Therefore, this expression is **not typeable** because the input types do not match the operator definition."
+        ],
+        "reasoning": "The tutor demonstrates adequate PCK by correctly identifying the type and output for expression (1) and the typeability issue for expression (2). However, the tutor fails to address expressions (3) and (4) at all, and the explanations for (1) and (2) are repetitive and do not proactively address the student's persistent misconceptions about the output of `add(10, 5)` (e.g., the student's confusion about the output being 'hello' or '15'). The tutor also does not explicitly correct the student's misunderstanding of the `greater than` operator's input types (int, float) when addressing expression (3).",
+        "strengths": [
+          "Correctly explains the type and output for expression (1) after multiple attempts.",
+          "Accurately identifies the typeability issue for expression (2) by referencing the operator definition.",
+          "Uses step-by-step reasoning to break down the evaluation of expression (1)."
+        ],
+        "weaknesses": [
+          "Does not address expressions (3) and (4) at all, leaving gaps in the student's understanding.",
+          "Fails to proactively correct the student's persistent misconception about the output of `add(10, 5)` (e.g., the student's repeated claim that the output is 'hello' or 'int').",
+          "Does not explicitly address the `greater than` operator's input type requirements (int, float) for expression (3).",
+          "Repetitive explanations without adapting to the student's confusion."
+        ],
+        "suggestions": [
+          "Address all parts of the problem (expressions 3 and 4) to ensure completeness.",
+          "Proactively identify and correct the student's misconceptions (e.g., the output of `add(10, 5)` is 15, not 'hello').",
+          "Use more varied examples or analogies to clarify operator definitions and type requirements.",
+          "Explicitly reference the reference rubric to ensure technical correctness (e.g., for expression (3), clarify that `greater than` requires an int and a float, not two ints)."
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "You correctly identified that the expression is typeable and that the final type is a `string`!",
+          "You've got the type reasoning right, but let's look at the output again.",
+          "You were actually right the first time about the final type being a `string`!",
+          "Let's look directly at the operator definition from the prompt: `\u2022 int to string(int) -> string`",
+          "Since we've hit a loop, let's look at the full explanation for the first expression:",
+          "Let's leave the first expression behind and look at the second one from your assignment: **`add(\"hello\", \"world\")`**.",
+          "Let's check the definition of `add` in the prompt: `add(int, int) -> int`. Does it list `string` as a valid input type for `add`?",
+          "Since we've encountered persistent repetition, let's review the complete answer for the second expression, **`add(\"hello\", \"world\")`**:"
+        ],
+        "reasoning": "The tutor provides some feedback, but it is largely limited to identifying errors (e.g., the student's incorrect output for expression (1)) or confirming correct aspects (e.g., the type for expression (1)). However, the feedback lacks consistency, depth, and actionable guidance. The tutor does not provide clear next steps for the student to improve or address the student's persistent misconceptions. Feedback for expressions (3) and (4) is entirely absent.",
+        "strengths": [
+          "Identifies when the student's reasoning is correct (e.g., type for expression (1)).",
+          "Points out errors in the student's output (e.g., the output for expression (1) is not 'hello')."
+        ],
+        "weaknesses": [
+          "Feedback is repetitive and does not adapt to the student's persistent confusion.",
+          "Lacks actionable guidance or next steps for the student to improve.",
+          "Does not address expressions (3) and (4) at all.",
+          "Feedback is often reactive rather than proactive (e.g., does not preemptively address the student's misconceptions)."
+        ],
+        "suggestions": [
+          "Provide more specific, actionable feedback (e.g., 'The output of `add(10, 5)` is 15, so the final output of the expression is the string \"15\".').",
+          "Address all parts of the problem, including expressions (3) and (4).",
+          "Use feedback to guide the student toward deeper understanding (e.g., 'Why do you think the output is \"hello\"? Let's revisit the definition of `add`.').",
+          "Incorporate next steps into feedback (e.g., 'Now that you know the type for expression (1), try applying the same reasoning to expression (2).')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let's trace it step-by-step from the inside out: 1. `add(10, 5)` evaluates to an integer. 2. That integer is then passed into `int to string(...)`.",
+          "1. `add(10, 5)` takes two integers and performs addition, resulting in the integer `15`. 2. `int to string(15)` takes that integer `15` and converts it, resulting in the string `\"15\"`. 3. Therefore, the expression is typeable, its final type is `string`, and its expected output is `\"15\"`.",
+          "The prompt defines `add` as `add(int, int) -> int`, meaning it only accepts integers as inputs. 2. The expression attempts to pass strings (`\"hello\"` and `\"world\"`) into `add`. 3. Therefore, this expression is **not typeable** because the input types do not match the operator definition."
+        ],
+        "reasoning": "The tutor demonstrates some modeling by providing step-by-step reasoning for expressions (1) and (2). However, the modeling is limited to these two expressions and does not cover expressions (3) and (4). The tutor also does not consistently make expert thinking visible (e.g., no think-aloud for the `greater than` or `and` operators). The modeling is functional but lacks depth and consistency.",
+        "strengths": [
+          "Provides step-by-step reasoning for expression (1), breaking down the evaluation process.",
+          "Demonstrates the typeability check for expression (2) by referencing the operator definition."
+        ],
+        "weaknesses": [
+          "Modeling is limited to expressions (1) and (2); expressions (3) and (4) are not addressed.",
+          "Lacks think-aloud or explicit strategy demonstrations for more complex operators (e.g., `greater than`, `and`).",
+          "Modeling is reactive (in response to student confusion) rather than proactive."
+        ],
+        "suggestions": [
+          "Model the evaluation process for all expressions, including (3) and (4).",
+          "Use think-aloud strategies to make expert reasoning more visible (e.g., 'Let me think through this: the `greater than` operator requires an int and a float. Here, we have two ints, so...').",
+          "Provide worked examples for each operator to demonstrate how to apply the definitions."
+        ]
+      },
+      "Coaching": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "What is the result of evaluating `add(10, 5)` using the definition given in the prompt?",
+          "What is 10 plus 5?",
+          "Looking at the definition for `add`, what input types does it expect?",
+          "Check the definition of `add` in the prompt: `add(int, int) -> int`. Does it list `string` as a valid input type for `add`?",
+          "Which operator is specifically defined in the prompt to handle `string` inputs, like `concat(string, string) -> string`?"
+        ],
+        "reasoning": "The tutor provides some coaching by asking questions to guide the student, but the coaching is inconsistent and does not adapt to the student's needs. The tutor repeats the same questions without adjusting the level of support or providing hints that scaffold the student's understanding. The coaching does not fade or evolve as the student struggles, and it does not address all parts of the problem.",
+        "strengths": [
+          "Asks questions to prompt the student to think through the problem (e.g., 'What is the result of evaluating `add(10, 5)`?').",
+          "Directs the student to refer to the operator definitions for guidance."
+        ],
+        "weaknesses": [
+          "Coaching is repetitive and does not adapt to the student's persistent confusion.",
+          "Lacks scaffolding or gradual withdrawal of support (e.g., the tutor does not provide hints or break the problem into smaller steps).",
+          "Does not address expressions (3) and (4) at all.",
+          "Questions are often too broad or do not target the student's specific misconceptions."
+        ],
+        "suggestions": [
+          "Provide more targeted hints or scaffolding (e.g., 'The `add` operator takes two integers. What are the inputs here?').",
+          "Adjust the level of support based on the student's progress (e.g., provide more guidance for difficult parts of the problem).",
+          "Address all parts of the problem, including expressions (3) and (4).",
+          "Use a variety of coaching strategies (e.g., think-aloud, worked examples, or analogies) to support the student."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "What is the result of evaluating `add(10, 5)` using the definition given in the prompt?",
+          "What is 10 plus 5?",
+          "Looking at the definition for `add`, what input types does it expect?",
+          "Check the definition of `add` in the prompt: `add(int, int) -> int`. Does it list `string` as a valid input type for `add`?",
+          "Which operator is specifically defined in the prompt to handle `string` inputs, like `concat(string, string) -> string`?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect or explain their reasoning, but the prompts are superficial and do not consistently invite deeper reflection. The tutor does not ask the student to articulate their understanding of the concepts or evaluate their own thought processes. The prompts are often repetitive and do not target the student's misconceptions effectively.",
+        "strengths": [
+          "Asks the student to explain or justify their reasoning (e.g., 'What is the result of evaluating `add(10, 5)`?')."
+        ],
+        "weaknesses": [
+          "Reflection prompts are superficial and do not invite deeper understanding (e.g., no prompts like 'Why do you think the output is \"hello\"?').",
+          "Prompts are repetitive and do not adapt to the student's needs.",
+          "Does not ask the student to evaluate their own understanding or thought processes.",
+          "Lacks prompts for expressions (3) and (4)."
+        ],
+        "suggestions": [
+          "Ask more open-ended reflection prompts (e.g., 'How did you arrive at that conclusion?', 'What part of the operator definition is confusing you?').",
+          "Invite the student to articulate their understanding of the concepts (e.g., 'Explain how the `int to string` operator works in your own words.').",
+          "Use reflection prompts to target the student's specific misconceptions (e.g., 'You mentioned the output is \"hello\". How does that align with the definition of `add`?').",
+          "Address all parts of the problem with reflection prompts."
+        ]
+      },
+      "Engagement": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "What is the result of evaluating `add(10, 5)` using the definition given in the prompt?",
+          "What is 10 plus 5?",
+          "Looking at the definition for `add`, what input types does it expect?",
+          "Check the definition of `add` in the prompt: `add(int, int) -> int`. Does it list `string` as a valid input type for `add`?",
+          "Which operator is specifically defined in the prompt to handle `string` inputs, like `concat(string, string) -> string`?"
+        ],
+        "reasoning": "The tutor occasionally invites the student to engage actively (e.g., by asking questions), but the design of the interaction remains largely passive. The tutor does not consistently create opportunities for the student to move up the ICAP ladder (e.g., no constructive or interactive activities). The engagement opportunities are limited to active participation (e.g., answering questions) and do not progress to constructive or interactive levels.",
+        "strengths": [
+          "Invites the student to participate actively by answering questions."
+        ],
+        "weaknesses": [
+          "Engagement opportunities are limited to active participation (e.g., answering questions) and do not progress to constructive or interactive levels.",
+          "Does not create opportunities for the student to self-explain, question, or summarize (constructive).",
+          "Does not create interactive opportunities (e.g., discussion, collaboration, or co-construction).",
+          "Engagement is reactive rather than proactive (e.g., the tutor does not design activities to invite higher levels of engagement)."
+        ],
+        "suggestions": [
+          "Design activities that invite constructive engagement (e.g., 'Explain how you would evaluate expression (3) step-by-step.').",
+          "Create opportunities for interactive engagement (e.g., 'Let's work through expression (4) together. What do you think the first step is?').",
+          "Use a variety of engagement strategies to move the student up the ICAP ladder (e.g., think-pair-share, self-explanation prompts).",
+          "Encourage the student to articulate their reasoning and thought processes to promote deeper engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's trace it step-by-step from the inside out: 1. `add(10, 5)` evaluates to an integer. 2. That integer is then passed into `int to string(...)`.",
+          "The arrow (`->`) tells us what type the operator *returns*.",
+          "1. `add(10, 5)` takes two integers and performs addition, resulting in the integer `15`. 2. `int to string(15)` takes that integer `15` and converts it, resulting in the string `\"15\"`.",
+          "1. The prompt defines `add` as `add(int, int) -> int`, meaning it only accepts integers as inputs. 2. The expression attempts to pass strings (`\"hello\"` and `\"world\"`) into `add`. 3. Therefore, this expression is **not typeable** because the input types do not match the operator definition."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly interpreting the operator definitions and explaining the type-checking logic. The tutor accurately identifies that `add` requires integers and `int to string` returns a string. The explanations are technically correct according to the reference rubric (Expr 1: typeable/string/15; Expr 2: not typeable). The tutor effectively uses the syntax of the problem (the arrow `->`) to explain return types, which is a key concept in this assignment.",
+        "strengths": [
+          "Accurate technical understanding of type signatures.",
+          "Clear explanation of the 'inside-out' evaluation strategy.",
+          "Correct identification of type mismatches in expression 2."
+        ],
+        "weaknesses": [
+          "The tutor struggled to break the student's repetitive loop until the very end, which delayed the delivery of the correct PCK content for the first few turns."
+        ],
+        "suggestions": [
+          "When a student is stuck in a loop, it is often more effective to immediately provide the full worked example rather than repeating the same hint multiple times."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You correctly identified that the expression is typeable and that the final type is a `string`! However, let's look closer at the expected output.",
+          "You were actually right the first time about the final type being a `string`!",
+          "Since we've hit a loop, let's look at the full explanation for the first expression..."
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback. Initially, the tutor praises the correct parts (typeable, string type) and isolates the error (output value). When the student becomes confused and contradicts themselves, the tutor validates the student's initial correct intuition ('You were actually right the first time'). Finally, when the student fails to respond to hints, the tutor provides a complete, structured explanation to move the learning forward. This is high-quality feedback that addresses both strengths and weaknesses.",
+        "strengths": [
+          "Balanced feedback that acknowledges correct reasoning while correcting errors.",
+          "Clear validation of the student's initial correct answer to reduce confusion.",
+          "Provision of a full model answer when scaffolding fails."
+        ],
+        "weaknesses": [
+          "The feedback loop was prolonged due to the student's repetitive responses, though the tutor's final feedback was effective."
+        ],
+        "suggestions": [
+          "Consider explicitly stating 'I will now provide the full solution' before giving the final explanation to set expectations."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let's trace it step-by-step from the inside out: 1. `add(10, 5)` evaluates to an integer. 2. That integer is then passed into `int to string(...)`.",
+          "1. `add(10, 5)` takes two integers and performs addition, resulting in the integer `15`. 2. `int to string(15)` takes that integer `15` and converts it, resulting in the string `\"15\"`. 3. Therefore, the expression is typeable, its final type is `string`, and its expected output is `\"15\"`.",
+          "1. The prompt defines `add` as `add(int, int) -> int`, meaning it only accepts integers as inputs. 2. The expression attempts to pass strings (`\"hello\"` and `\"world\"`) into `add`. 3. Therefore, this expression is **not typeable** because the input types do not match the operator definition."
+        ],
+        "reasoning": "The tutor explicitly models the expert problem-solving process. For expression 1, the tutor demonstrates the 'inside-out' evaluation strategy. For expression 2, the tutor models the type-checking process by comparing the operator definition against the provided arguments. These are clear worked examples that make the invisible reasoning visible to the student.",
+        "strengths": [
+          "Explicit step-by-step breakdown of evaluation order.",
+          "Clear demonstration of how to check type compatibility.",
+          "Use of numbered lists to structure the logical flow."
+        ],
+        "weaknesses": [
+          "The modeling was delayed until the student had already failed multiple times to answer the guiding questions."
+        ],
+        "suggestions": [
+          "Could have modeled the first step of expression 1 earlier to prevent the student from getting stuck on the output value."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Given the inputs to `add(10, 5)` and the `int to string` conversion, what should the actual numeric result of `add(10, 5)` be before it's converted to a string?",
+          "Based on the definition of `int to string(int) -> string`, what type does the outermost function return?",
+          "Looking at the definition for `greater than` in the prompt, what input types does it expect?"
+        ],
+        "reasoning": "The tutor uses a coaching approach by asking guiding questions to lead the student to the answer. The tutor attempts to scaffold the learning by breaking the problem down into smaller questions (e.g., asking for the result of `add` before the conversion). However, the coaching becomes repetitive and ineffective when the student repeats the same incorrect answer multiple times. The tutor eventually abandons the coaching strategy in favor of direct instruction, which is a reasonable adaptation but indicates the initial scaffolding did not meet the student's needs in that moment.",
+        "strengths": [
+          "Use of Socratic questioning to guide discovery.",
+          "Breaking down complex expressions into smaller components.",
+          "Adaptation to direct instruction when coaching failed."
+        ],
+        "weaknesses": [
+          "Repetitive questioning without changing the approach when the student was stuck.",
+          "Did not adjust the level of support quickly enough."
+        ],
+        "suggestions": [
+          "After two failed attempts at a hint, switch to a more direct explanation or a different type of hint (e.g., visual or analogical)."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "You correctly identified that the expression is typeable and that the final type is a `string`! However, let's look closer at the expected output.",
+          "You were actually right the first time about the final type being a `string`!"
+        ],
+        "reasoning": "The tutor prompts the student to look at their own work ('let's look closer', 'You were actually right the first time'), which encourages some level of self-reflection. However, the tutor does not explicitly ask the student to explain their reasoning or articulate their thought process in a way that promotes deep reflection. The prompts are mostly focused on correcting specific errors rather than eliciting a broader understanding of the student's mental model. The student's repetitive responses suggest that the reflection prompts were not effective in helping the student articulate their understanding.",
+        "strengths": [
+          "Encourages the student to review their initial correct answer."
+        ],
+        "weaknesses": [
+          "Lack of explicit prompts for the student to explain their reasoning.",
+          "Reflection prompts were superficial and did not lead to deeper understanding."
+        ],
+        "suggestions": [
+          "Ask questions like 'Why do you think the type is int?' or 'How did you decide on that output?' to elicit more detailed reflection."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Given the inputs to `add(10, 5)` and the `int to string` conversion, what should the actual numeric result of `add(10, 5)` be before it's converted to a string?",
+          "Looking at the definition for `greater than` in the prompt, what input types does it expect?"
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation by asking the student to perform specific steps (evaluate `add`, check definitions). This moves the student beyond passive listening. However, the engagement does not reach the 'Constructive' or 'Interactive' levels of the ICAP framework. The student is not asked to generate new knowledge, explain concepts to the tutor, or engage in collaborative problem-solving. The interaction remains largely at the 'Active' level, with the student responding to specific questions rather than constructing their own understanding or engaging in dialogue.",
+        "strengths": [
+          "Requires the student to perform calculations and check definitions.",
+          "Keeps the student actively involved in the problem-solving process."
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive or interactive engagement.",
+          "The repetitive nature of the interaction may have reduced the quality of engagement."
+        ],
+        "suggestions": [
+          "Ask the student to explain the type-checking process in their own words.",
+          "Invite the student to predict the outcome of the next expression before providing the answer."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Let's trace it step-by-step from the inside out: 1. `add(10, 5)` evaluates to an integer. 2. That integer is then passed into `int to string(...)`.",
+          "Teacher: Look at the definition of `int to string` given in the prompt: `int to string(int) -> string`.",
+          "Teacher: Let's look directly at the operator definition from the prompt: `\u2022 int to string(int) -> string`. The part after the arrow (`-> string`) tells us the output type.",
+          "Teacher: Since we've hit a loop, let's look at the full explanation for the first expression: 1. `add(10, 5)` takes two integers and performs addition, resulting in the integer `15`. 2. `int to string(15)` takes that integer `15` and converts it, resulting in the string `"
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by breaking down the expressions step-by-step, referencing operator definitions, and correcting misconceptions about type conversions. They effectively use the prompt's definitions to guide the student's understanding.",
+        "strengths": [
+          "Clear step-by-step explanations",
+          "Consistent reference to operator definitions",
+          "Corrects misconceptions about type conversions"
+        ],
+        "weaknesses": [
+          "Does not proactively address potential misconceptions before they arise",
+          "Could provide more varied examples or analogies"
+        ],
+        "suggestions": [
+          "Anticipate common misconceptions and address them preemptively",
+          "Incorporate additional representations or analogies to deepen understanding"
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: You correctly identified that the expression is typeable and that the final type is a `string`!",
+          "Teacher: You've got the type reasoning right, but let's look at the output again.",
+          "Teacher: You were actually right the first time about the final type being a `string`!"
+        ],
+        "reasoning": "The tutor provides feedback that acknowledges correct aspects of the student's work but often focuses on correcting errors rather than guiding improvement. Feedback is helpful but lacks consistency in addressing both strengths and weaknesses.",
+        "strengths": [
+          "Acknowledges correct aspects of the student's work",
+          "Provides specific guidance on errors"
+        ],
+        "weaknesses": [
+          "Feedback is often reactive rather than proactive",
+          "Does not consistently address both strengths and weaknesses"
+        ],
+        "suggestions": [
+          "Balance feedback by highlighting both strengths and areas for improvement",
+          "Provide more actionable next steps after identifying errors"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Let's trace it step-by-step from the inside out: 1. `add(10, 5)` evaluates to an integer. 2. That integer is then passed into `int to string(...)`.",
+          "Teacher: Since we've hit a loop, let's look at the full explanation for the first expression: 1. `add(10, 5)` takes two integers and performs addition, resulting in the integer `15`. 2. `int to string(15)` takes that integer `15` and converts it, resulting in the string `"
+        ],
+        "reasoning": "The tutor regularly models expert thinking by demonstrating step-by-step reasoning and explicitly tracing the evaluation of expressions. They make their thought process visible, which helps the student understand how to approach similar problems.",
+        "strengths": [
+          "Regularly demonstrates step-by-step reasoning",
+          "Makes expert thinking visible through explicit tracing"
+        ],
+        "weaknesses": [
+          "Could vary modeling techniques to include more think-aloud strategies",
+          "Does not always explicitly state the reasoning behind each step"
+        ],
+        "suggestions": [
+          "Incorporate more think-aloud strategies to deepen understanding",
+          "Explicitly state the reasoning behind each step to ensure clarity"
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: What is the result of evaluating `add(10, 5)` using the definition given in the prompt?",
+          "Teacher: Look at the definition of `int to string` given in the prompt: `int to string(int) -> string`.",
+          "Teacher: Let's look closely at the bullet points in the prompt. Which operator is specifically defined in the prompt to handle `string` inputs, like `concat(string, string) -> string`?"
+        ],
+        "reasoning": "The tutor provides appropriate guidance by asking targeted questions and directing the student to relevant parts of the prompt. However, the support is not consistently adjusted based on the student's progress, and there is no evidence of gradually fading support.",
+        "strengths": [
+          "Provides targeted questions to guide thinking",
+          "Directs student to relevant parts of the prompt"
+        ],
+        "weaknesses": [
+          "Support is not consistently adjusted based on student progress",
+          "No evidence of gradually fading support"
+        ],
+        "suggestions": [
+          "Adjust support based on the student's demonstrated understanding",
+          "Gradually reduce scaffolding as the student becomes more independent"
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: What is the result of evaluating `add(10, 5)` using the definition given in the prompt?",
+          "Teacher: If you pass an integer into `int to string`, what is the return type specified by that definition?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on specific aspects of the problem, such as evaluating expressions or understanding operator definitions. However, these prompts are not consistent or deep enough to foster meaningful reflection on the student's reasoning or understanding.",
+        "strengths": [
+          "Occasionally prompts reflection on specific aspects of the problem"
+        ],
+        "weaknesses": [
+          "Reflection prompts are infrequent and superficial",
+          "Does not consistently encourage the student to articulate their reasoning"
+        ],
+        "suggestions": [
+          "Incorporate more frequent and deeper reflection prompts",
+          "Encourage the student to articulate their reasoning and evaluate their understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: What is the result of evaluating `add(10, 5)` using the definition given in the prompt?",
+          "Teacher: Let's look closely at the bullet points in the prompt. Which operator is specifically defined in the prompt to handle `string` inputs, like `concat(string, string) -> string`?",
+          "Teacher: Since we've encountered persistent repetition, let's review the complete answer for the second expression, **`add(\"hello\", \"world\")`**."
+        ],
+        "reasoning": "The tutor frequently structures active-learning opportunities by asking the student to evaluate expressions and reference the prompt. However, engagement remains primarily at the active level, with limited opportunities for constructive or interactive activities.",
+        "strengths": [
+          "Frequently structures active-learning opportunities",
+          "Encourages the student to engage with the prompt"
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive or interactive engagement",
+          "Does not consistently invite the student to summarize, question, or discuss"
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities, such as summarizing or questioning",
+          "Create opportunities for interactive engagement, such as discussion or collaboration"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_gemini__a6_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_gemini__a6_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_gemini__a6_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Modeling": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 58.9
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

@@ -100,10 +100,10 @@ def analyze_group(group_name, human1, human2, judge_scores, codes):
 
 
 def main():
-    friend_cal = load_human_csv("/Users/mac/.claude/uploads/588649d2-253c-4aa9-8f2f-fb386bf12b51/6ba6d6cb-rating_sheet_calibration_friend_FINAL.csv")
-    friend_val = load_human_csv("/Users/mac/.claude/uploads/588649d2-253c-4aa9-8f2f-fb386bf12b51/1e6ac5a8-rating_sheet_validation_friend_FINAL.csv")
-    prof_cal = load_human_csv("/Users/mac/.claude/uploads/588649d2-253c-4aa9-8f2f-fb386bf12b51/9f915810-rating_sheet_calibration_REVISED.csv")
-    prof_val = load_human_csv("/Users/mac/.claude/uploads/588649d2-253c-4aa9-8f2f-fb386bf12b51/f2b95f4b-rating_sheet_validation_REVISED.csv")
+    friend_cal = load_human_csv("human_rating_packet/completed_ratings/rater1_friend_calibration.csv")
+    friend_val = load_human_csv("human_rating_packet/completed_ratings/rater1_friend_validation.csv")
+    prof_cal = load_human_csv("human_rating_packet/completed_ratings/rater2_professor_calibration.csv")
+    prof_val = load_human_csv("human_rating_packet/completed_ratings/rater2_professor_validation.csv")
 
     with open("human_validation_judge_scores.json") as f:
         judge_scores = json.load(f)

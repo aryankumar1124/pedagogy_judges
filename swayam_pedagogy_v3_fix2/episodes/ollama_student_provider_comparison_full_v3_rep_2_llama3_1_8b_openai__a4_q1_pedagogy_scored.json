@@ -1,0 +1,616 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_llama3_1_8b_openai",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "llama3.1:8b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_1_8b_openai__a4_q1_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          4,
+          3
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          2,
+          2,
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": [
+          3,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3.33,
+        "individual_scores": [
+          4,
+          3,
+          3
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 66.7
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects). Before we redo anything, answer this: Which phrase in the assignment prompt tells you how to treat a and b inside the function for case (b)? Explain in one sentence what that phrase implies about a and b (how reads/writes to a or b affect x and z).",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z. Now, step-by-step: Before the call: x=3, y=2, z=5. Work through the first two statements of update(a,b) with aliasing in mind and then answer just this: What are the values of a, b, x, y, and z immediately before executing the third statement b = a - z? Then compute the result of that third statement (give the new values after it).",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding. Hint/question 1: After the first statement a = a + y (so x becomes 5), what are the current values of a, b, x, y, z? State them explicitly.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z). Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5? Recompute y using the correct x, then state the full set of values immediately before the third statement b = a - z. Finally, compute that third statement and give the values after it.",
+          "Teacher: Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z. Which phrase in the prompt tells you b aliases z? Now revise the values immediately after the third statement b = a - z (give a, b, x, y, z) and briefly explain why z changes (or not).",
+          "Teacher: Which phrase in the prompt tells you that a aliases x and b aliases z? (Just state the phrase.) Then, using those aliases, state the values of a, b, x, y, z immediately before the fourth statement x = b + y + a, and compute the result of that statement (give the values after it).",
+          "Teacher: Good \u2014 now finish the last step carefully. First, state the values of a, b, x, y, z immediately before executing the final statement z = x + a - b. Then compute that statement (give the new values after it). Finally, explicitly say what the LHS of that line refers to (which variable is being updated and why).",
+          "Teacher: You fixed the earlier mistakes (you had been using the old x instead of the updated x and missed that writes to b update z). Quick check before we move on: For part (a) now: which exact phrase in the prompt tells you how parameters are passed for case (a)? Then, using that, what are the values of a, b, x, y, z immediately after executing the first statement a = a + y for update(a,b) in case (a)? Explain your reasoning in one short sentence.",
+          "Teacher: You\u2019ve got the right prompt phrase, but a small misconception about which variables are being updated. Quick check: when the call is update(x,y) with parameters passed by value, which variables are local copies (a, b) and which are the globals (x, y, z)? Using that, please recompute the values of a, b, x, y, z immediately after executing a = a + y, and in one short sentence explain why b and x do or do not change.",
+          "Teacher: You jumped to a final number, but the question asked for the state immediately after the first statement in case (a). Small misconception \u2014 let's focus on that single step. Quick reminder: before the call x=3, y=2, z=5, and for update(x,y) passed by value the locals start as a=3, b=2. Now answer this (one short sentence each): 1) What are a, b, x, y, z immediately after executing a = a + y? 2) Why do b and x change or not change?",
+          "Teacher: You skipped the intermediate step the teacher asked for. Quick (one question): when calling update(x,y) with pass-by-value, what values are copied into the parameters a and b at the start of the call? State a and b.",
+          "Teacher: I see you're repeatedly responding with '30' instead of answering the specific intermediate-step questions \u2014 that skips the requested reasoning. Quick single question (one step at a time): When calling update(x,y) with pass-by-value, what values are copied into the parameters a and b at the start of the call? State a and b."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge (PCK) by consistently identifying and correcting the student's misconceptions about parameter passing mechanisms (by value, by reference, value-result). The tutor uses precise language to clarify aliasing effects (e.g., 'a aliases x and b aliases z') and repeatedly guides the student to recompute values step-by-step, ensuring technical correctness. The tutor's explanations align with the reference rubric's emphasis on ordered LHS writes and copy-back effects. However, the tutor does not explicitly address the pass-by-result justification (part 2 of the problem), which is a gap in coverage.",
+        "strengths": [
+          "Consistently identifies and corrects misconceptions about parameter passing (aliasing, copy-back effects).",
+          "Uses precise, technically accurate language to explain concepts (e.g., 'a aliases x').",
+          "Guides the student through step-by-step recomputation to reinforce understanding.",
+          "Aligns explanations with the reference rubric's requirements (ordered LHS writes, copy-back effects)."
+        ],
+        "weaknesses": [
+          "Does not address part 2 of the problem (pass-by-result justification), which is a required element in the reference rubric.",
+          "Occasionally allows the student to skip intermediate steps without immediate correction (e.g., student repeatedly responds with '30')."
+        ],
+        "suggestions": [
+          "Explicitly address all parts of the problem, including the pass-by-result justification, to ensure full coverage of the reference rubric.",
+          "Insist on the student answering intermediate-step questions before proceeding, to prevent skipping critical reasoning steps."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects).",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z).",
+          "Teacher: Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z.",
+          "Teacher: You fixed the earlier mistakes (you had been using the old x instead of the updated x and missed that writes to b update z).",
+          "Teacher: You\u2019ve got the right prompt phrase, but a small misconception about which variables are being updated.",
+          "Teacher: You jumped to a final number, but the question asked for the state immediately after the first statement in case (a). Small misconception \u2014 let's focus on that single step.",
+          "Teacher: You skipped the intermediate step the teacher asked for.",
+          "Teacher: I see you're repeatedly responding with '30' instead of answering the specific intermediate-step questions \u2014 that skips the requested reasoning."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback by identifying specific errors (e.g., 'you used x=3 instead of x=5', 'you didn\u2019t update z when you assigned to b') and guiding the student to correct them. The feedback is timely and directly tied to the student's current performance. However, the feedback lacks explicit next steps in some cases (e.g., 'check them before proceeding' is vague) and does not always connect errors to broader learning goals (e.g., understanding aliasing).",
+        "strengths": [
+          "Provides specific, timely feedback on errors (e.g., 'you used x=3 instead of x=5').",
+          "Guides the student to correct mistakes through targeted questions (e.g., 'recompute y using the correct x').",
+          "Consistently identifies misconceptions and prompts the student to address them."
+        ],
+        "weaknesses": [
+          "Feedback sometimes lacks explicit next steps (e.g., 'check them before proceeding' is vague).",
+          "Does not always connect errors to broader learning goals (e.g., understanding aliasing in parameter passing).",
+          "Occasionally allows the student to skip steps without immediate correction."
+        ],
+        "suggestions": [
+          "Provide explicit next steps in feedback (e.g., 'Recompute the second statement using the updated x value').",
+          "Connect feedback to broader learning goals (e.g., 'This mistake shows a misunderstanding of aliasing in pass-by-reference').",
+          "Insist on the student addressing feedback before moving forward."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z. Now, step-by-step: Before the call: x=3, y=2, z=5. Work through the first two statements of update(a,b) with aliasing in mind and then answer just this: What are the values of a, b, x, y, and z immediately before executing the third statement b = a - z? Then compute the result of that third statement (give the new values after it)."
+        ],
+        "reasoning": "The tutor does not explicitly model expert thinking or problem-solving processes. While the tutor guides the student through step-by-step reasoning, there is no instance where the tutor demonstrates their own thought process (e.g., a think-aloud or worked example). The tutor's role is primarily to ask questions and correct errors, not to model expert behavior.",
+        "strengths": [
+          "Guides the student through step-by-step reasoning, which implicitly models the process of careful computation."
+        ],
+        "weaknesses": [
+          "No explicit modeling of expert thinking (e.g., think-aloud, worked example).",
+          "The tutor does not demonstrate their own problem-solving process for the student to observe."
+        ],
+        "suggestions": [
+          "Demonstrate a worked example or think-aloud to model expert reasoning (e.g., 'Let me show you how I would compute this step-by-step').",
+          "Explicitly walk through a problem from start to finish, narrating the thought process."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects). Before we redo anything, answer this: Which phrase in the assignment prompt tells you how to treat a and b inside the function for case (b)? Explain in one sentence what that phrase implies about a and b (how reads/writes to a or b affect x and z).",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z. Now, step-by-step: Before the call: x=3, y=2, z=5. Work through the first two statements of update(a,b) with aliasing in mind and then answer just this: What are the values of a, b, x, y, and z immediately before executing the third statement b = a - z? Then compute the result of that third statement (give the new values after it).",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding. Hint/question 1: After the first statement a = a + y (so x becomes 5), what are the current values of a, b, x, y, z? State them explicitly.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z). Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5? Recompute y using the correct x, then state the full set of values immediately before the third statement b = a - z. Finally, compute that third statement and give the values after it.",
+          "Teacher: Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z. Which phrase in the prompt tells you b aliases z? Now revise the values immediately after the third statement b = a - z (give a, b, x, y, z) and briefly explain why z changes (or not)."
+        ],
+        "reasoning": "The tutor provides strong coaching by breaking down the problem into smaller, manageable steps and guiding the student through each step with targeted questions. The tutor adapts their support to the student's progress (e.g., providing hints when the student struggles) and ensures the student addresses misconceptions. However, the coaching does not explicitly fade over time, as the tutor continues to provide detailed guidance even after the student demonstrates understanding.",
+        "strengths": [
+          "Breaks down complex problems into smaller, manageable steps.",
+          "Provides targeted hints and questions to guide the student (e.g., 'recompute y using the correct x').",
+          "Adapts support to the student's progress (e.g., provides more detailed hints when the student struggles).",
+          "Ensures the student addresses misconceptions before moving forward."
+        ],
+        "weaknesses": [
+          "Coaching does not explicitly fade over time; the tutor continues to provide detailed guidance even after the student demonstrates understanding.",
+          "Occasionally allows the student to skip steps without immediate correction."
+        ],
+        "suggestions": [
+          "Gradually reduce the level of support as the student demonstrates competence (e.g., ask the student to solve a similar problem independently).",
+          "Encourage the student to attempt steps independently before providing hints."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Which phrase in the assignment prompt tells you how to treat a and b inside the function for case (b)? Explain in one sentence what that phrase implies about a and b (how reads/writes to a or b affect x and z).",
+          "Teacher: Quick question: after the first statement a = a + y (so x becomes 5), what are the current values of a, b, x, y, z? State them explicitly.",
+          "Teacher: Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5? Recompute y using the correct x, then state the full set of values immediately before the third statement b = a - z.",
+          "Teacher: Which phrase in the prompt tells you b aliases z? Now revise the values immediately after the third statement b = a - z (give a, b, x, y, z) and briefly explain why z changes (or not).",
+          "Teacher: Which phrase in the prompt tells you that a aliases x and b aliases z? (Just state the phrase.) Then, using those aliases, state the values of a, b, x, y, z immediately before the fourth statement x = b + y + a, and compute the result of that statement (give the values after it)."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning (e.g., 'Explain in one sentence what that phrase implies about a and b') and to state values explicitly. However, these prompts are not consistently integrated into the interaction, and the tutor does not always ask the student to reflect on their understanding or articulate their thought process. The reflection prompts are superficial and do not encourage deeper metacognitive engagement.",
+        "strengths": [
+          "Occasionally prompts the student to explain their reasoning (e.g., 'Explain in one sentence what that phrase implies').",
+          "Asks the student to state values explicitly, which encourages articulation of understanding."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistently integrated into the interaction.",
+          "Prompts are superficial and do not encourage deeper metacognitive engagement (e.g., 'why do you think that?').",
+          "Does not ask the student to reflect on their learning process or evaluate their understanding."
+        ],
+        "suggestions": [
+          "Integrate reflection prompts more consistently (e.g., 'Why do you think that?', 'How did you arrive at that conclusion?').",
+          "Encourage deeper metacognitive engagement (e.g., 'What does this tell you about how pass-by-reference works?')."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects). Before we redo anything, answer this: Which phrase in the assignment prompt tells you how to treat a and b inside the function for case (b)? Explain in one sentence what that phrase implies about a and b (how reads/writes to a or b affect x and z).",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z. Now, step-by-step: Before the call: x=3, y=2, z=5. Work through the first two statements of update(a,b) with aliasing in mind and then answer just this: What are the values of a, b, x, y, and z immediately before executing the third statement b = a - z? Then compute the result of that third statement (give the new values after it).",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding. Hint/question 1: After the first statement a = a + y (so x becomes 5), what are the current values of a, b, x, y, z? State them explicitly.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z). Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5? Recompute y using the correct x, then state the full set of values immediately before the third statement b = a - z. Finally, compute that third statement and give the values after it."
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively. The tutor asks the student to perform computations, explain reasoning, and state values explicitly, which aligns with the Constructive level of the ICAP framework. However, the tutor does not create opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge). The student's repeated responses of '30' suggest the tutor could do more to ensure the student is engaging at the intended level.",
+        "strengths": [
+          "Consistently asks the student to perform computations and explain reasoning, which aligns with the Constructive level of ICAP.",
+          "Structures opportunities for the student to engage actively (e.g., 'recompute y using the correct x')."
+        ],
+        "weaknesses": [
+          "Does not create opportunities for Interactive engagement (e.g., discussion, collaboration, or co-construction of knowledge).",
+          "Occasionally allows the student to disengage (e.g., student repeatedly responds with '30')."
+        ],
+        "suggestions": [
+          "Create opportunities for Interactive engagement (e.g., 'Let's work through this together step-by-step').",
+          "Ensure the student is engaging at the intended level by insisting on detailed responses."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "You made two linked mistakes \u2014 check them before proceeding.",
+          "You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z).",
+          "You treated a as still 5 in the final step, but remember a aliases x.",
+          "You\u2019ve got the right prompt phrase, but a small misconception about which variables are being updated."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the specific technical errors in the student's reasoning regarding parameter passing (aliasing vs. value copying). The tutor accurately distinguishes between the effects of pass-by-reference (where writes to parameters affect globals) and pass-by-value (where they do not). The tutor correctly guides the student through the state changes, ensuring the student understands that 'a' aliases 'x' in case (b) but is a local copy in case (a). The technical guidance aligns perfectly with the reference rubric's requirement for 'ordered LHS/copyback and consistent final state'.",
+        "strengths": [
+          "Accurately identifies the core misconception: confusing local variable updates with global variable updates in pass-by-value scenarios.",
+          "Correctly enforces the aliasing rules for pass-by-reference (e.g., writing to b updates z).",
+          "Provides precise, step-by-step corrections that align with the pseudocode execution semantics."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly address Part 2 of the assignment (justification for pass-by-result) in the transcript, though the focus was on Part 1."
+        ],
+        "suggestions": [
+          "Consider explicitly contrasting the state diagrams for pass-by-value vs. pass-by-reference to solidify the conceptual difference."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You made two linked mistakes \u2014 check them before proceeding.",
+          "Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z.",
+          "You\u2019ve got the right prompt phrase, but a small misconception about which variables are being updated.",
+          "You keep giving \"30\" but that's not answering the teacher's prompt."
+        ],
+        "reasoning": "The tutor provides specific, actionable feedback that identifies exactly where the student went wrong (e.g., using old x, missing aliasing updates). The feedback is not just corrective but explanatory, telling the student *why* the error occurred (e.g., 'because b aliases z'). The tutor also provides positive reinforcement when the student makes progress ('Good \u2014 you fixed the x usage'). However, the feedback becomes repetitive and slightly frustrated when the student stops engaging, which is a minor weakness in tone but the content remains accurate.",
+        "strengths": [
+          "Feedback is specific to the error (identifying the exact variable and statement).",
+          "Includes positive reinforcement for correct steps.",
+          "Clearly distinguishes between what was right and what was wrong."
+        ],
+        "weaknesses": [
+          "The feedback loop breaks down when the student becomes unresponsive, leading to repetitive prompts rather than a change in strategy."
+        ],
+        "suggestions": [
+          "If the student becomes unresponsive, the tutor could summarize the correct solution for that step to move forward, rather than repeating the same question."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "Quick reminder: before the call x=3, y=2, z=5, and for update(x,y) passed by value the locals start as a=3, b=2.",
+          "Then, using that, recompute just the third statement (b = a - z) in case (b). State the values of a, b, x, y, z just before that statement and then compute the result."
+        ],
+        "reasoning": "The tutor does not provide a full worked example or think-aloud demonstration of the entire problem. Instead, the tutor uses a 'guided discovery' approach, asking the student to perform the steps. While the tutor provides the initial state ('locals start as a=3, b=2'), they do not model the reasoning process of *how* to trace the variables through the function. The tutor relies on the student to execute the logic, which is Coaching, not Modeling. There is no instance where the tutor says 'Let me show you how I would think about this' or walks through a complete example themselves.",
+        "strengths": [
+          "Provides the initial state clearly, which is a small element of modeling the setup."
+        ],
+        "weaknesses": [
+          "Lacks a full worked example or think-aloud strategy.",
+          "Does not demonstrate the expert reasoning process of tracing variables; relies entirely on the student to do the tracing."
+        ],
+        "suggestions": [
+          "For complex tracing problems, the tutor could model the first 1-2 steps explicitly (e.g., 'I start with x=3... I see a aliases x, so when I write to a, I must update x...') before asking the student to continue."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Before we redo anything, answer this: Which phrase in the assignment prompt tells you how to treat a and b inside the function for case (b)?",
+          "Hint/question 1: After the first statement a = a + y (so x becomes 5), what are the current values of a, b, x, y, z? State them explicitly.",
+          "Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5?",
+          "Quick single question (one step at a time): When calling update(x,y) with pass-by-value, what values are copied into the parameters a and b at the start of the call?"
+        ],
+        "reasoning": "The tutor employs a strong scaffolding strategy by breaking the complex problem into small, manageable steps. The tutor asks targeted questions that guide the student to the next logical step without giving away the answer. The tutor adjusts the scaffolding based on the student's performance (e.g., moving from general questions to very specific 'one step at a time' questions when the student struggles). This is effective coaching that supports the student's learning process.",
+        "strengths": [
+          "Breaks down the problem into small, sequential steps.",
+          "Uses targeted questions to guide the student's thinking.",
+          "Adjusts the level of support based on the student's responses."
+        ],
+        "weaknesses": [
+          "The scaffolding becomes repetitive when the student stops responding, failing to adapt to the student's disengagement."
+        ],
+        "suggestions": [
+          "If the student becomes unresponsive, the tutor could provide a hint or a partial solution to re-engage the student, rather than repeating the same question."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Explain in one sentence what that phrase implies about a and b (how reads/writes to a or b affect x and z).",
+          "Explain your reasoning in one short sentence.",
+          "Briefly explain why z changes (or not)."
+        ],
+        "reasoning": "The tutor regularly asks the student to explain their reasoning and justify their answers. These prompts encourage the student to articulate their understanding of the concepts (e.g., aliasing, pass-by-value). However, the prompts are often tied to specific computational steps rather than broader reflection on the learning process or the overall strategy. The tutor does not ask the student to reflect on *why* they made the mistake or how to avoid it in the future, which limits the depth of the reflection.",
+        "strengths": [
+          "Asks the student to explain the implications of key phrases (e.g., 'passed by reference').",
+          "Requires the student to justify their calculations with brief explanations."
+        ],
+        "weaknesses": [
+          "Reflection is limited to justifying specific steps rather than broader conceptual understanding or error analysis.",
+          "Does not prompt the student to reflect on their problem-solving strategy or how to apply the concepts to other cases."
+        ],
+        "suggestions": [
+          "Ask the student to compare the reasoning for case (a) and case (b) to highlight the differences in parameter passing."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Recompute just the third statement (b = a - z) in case (b).",
+          "State the values of a, b, x, y, z immediately before executing the third statement b = a - z.",
+          "Recompute y using the correct x, then state the full set of values immediately before the third statement b = a - z."
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation from the student. The student is required to perform calculations, state variable values, and explain their reasoning. This moves the student beyond passive listening to active engagement. However, the engagement is primarily at the 'Active' level (doing the steps) rather than 'Constructive' or 'Interactive' (creating new knowledge or collaborating). The tutor does not invite the student to generate their own examples or discuss the concepts with a peer. The student's eventual disengagement (repeating '30') suggests that the active engagement may have become overwhelming or frustrating, but the tutor's design was still focused on active participation.",
+        "strengths": [
+          "Requires the student to perform calculations and state intermediate values.",
+          "Asks the student to explain their reasoning, promoting active cognitive engagement."
+        ],
+        "weaknesses": [
+          "Does not create opportunities for constructive or interactive engagement (e.g., generating examples, discussing with peers).",
+          "The repetitive nature of the prompts when the student disengages may reduce the effectiveness of the active engagement."
+        ],
+        "suggestions": [
+          "Incorporate opportunities for the student to create their own test cases or explain the concepts to a hypothetical peer to move up the ICAP ladder."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects).",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z.",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z).",
+          "Teacher: Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z."
+        ],
+        "reasoning": "The tutor identifies key misconceptions about aliasing and parameter passing, providing hints to guide the student toward correct understanding. However, the tutor does not fully explain the concepts or provide complete solutions, relying heavily on the student to identify and correct their own mistakes. The tutor's explanations are adequate but lack depth and proactive correction of misconceptions.",
+        "strengths": [
+          "Identifies and addresses misconceptions about aliasing and parameter passing.",
+          "Provides targeted hints to guide the student's thinking.",
+          "Encourages the student to correct their own mistakes."
+        ],
+        "weaknesses": [
+          "Does not provide full explanations or complete solutions.",
+          "Relies heavily on the student to identify and correct errors.",
+          "Does not proactively correct all misconceptions."
+        ],
+        "suggestions": [
+          "Provide more detailed explanations of aliasing and parameter passing.",
+          "Offer complete solutions or step-by-step walkthroughs when the student struggles.",
+          "Proactively correct misconceptions rather than relying solely on hints."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects).",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z.",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z).",
+          "Teacher: Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z."
+        ],
+        "reasoning": "The tutor provides regular feedback that identifies both strengths and weaknesses in the student's work. Feedback is specific and actionable, highlighting mistakes and guiding the student toward corrections. However, the feedback could be more comprehensive, addressing all aspects of the student's work and providing clearer next steps.",
+        "strengths": [
+          "Provides specific and actionable feedback.",
+          "Identifies both strengths and weaknesses.",
+          "Guides the student toward corrections."
+        ],
+        "weaknesses": [
+          "Feedback is not always comprehensive.",
+          "Could provide clearer next steps.",
+          "Sometimes relies on the student to identify mistakes."
+        ],
+        "suggestions": [
+          "Ensure feedback addresses all aspects of the student's work.",
+          "Provide clearer and more detailed next steps.",
+          "Proactively correct mistakes rather than just pointing them out."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 60,
+        "evidence": [
+          "Insufficient Evidence"
+        ],
+        "reasoning": "The tutor does not demonstrate expert thinking or problem-solving processes aloud. The tutor asks questions and provides hints but does not model the thought process or work through examples themselves. This lack of modeling limits the student's opportunity to observe expert reasoning.",
+        "strengths": [
+          "Encourages the student to think through problems step-by-step."
+        ],
+        "weaknesses": [
+          "Does not demonstrate expert thinking or problem-solving processes.",
+          "Does not provide worked examples or think-aloud strategies.",
+          "Relies on the student to work through problems independently."
+        ],
+        "suggestions": [
+          "Model expert thinking by working through examples aloud.",
+          "Demonstrate problem-solving processes step-by-step.",
+          "Provide think-aloud strategies to make expert reasoning visible."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: You\u2019ve done a lot of work \u2014 but I notice you treated several cases the same way (so you may be overlooking aliasing and copy-back effects).",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z.",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding.",
+          "Teacher: You\u2019ve got two linked mistakes: you used x=3 (the old x) when computing y, and you didn\u2019t update z when you assigned to b (b aliases z).",
+          "Teacher: Good \u2014 you fixed the x usage. One remaining issue: remember b aliases z, so writing to b also updates z."
+        ],
+        "reasoning": "The tutor provides consistent guidance and hints, adapting to the student's progress. The tutor identifies mistakes and encourages the student to correct them, fostering independence. However, the tutor could provide more structured support and gradually withdraw it as the student becomes more competent.",
+        "strengths": [
+          "Provides consistent guidance and hints.",
+          "Adapts to the student's progress.",
+          "Encourages the student to correct their own mistakes."
+        ],
+        "weaknesses": [
+          "Could provide more structured support.",
+          "Does not gradually withdraw support as the student becomes more competent.",
+          "Relies heavily on the student to identify and correct errors."
+        ],
+        "suggestions": [
+          "Provide more structured support initially and gradually reduce it.",
+          "Offer more explicit guidance when the student struggles.",
+          "Ensure the student understands the reasoning behind corrections."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 70,
+        "evidence": [
+          "Teacher: Which phrase in the assignment prompt tells you how to treat a and b inside the function for case (b)? Explain in one sentence what that phrase implies about a and b (how reads/writes to a or b affect x and z).",
+          "Teacher: Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5?",
+          "Teacher: Quick check: when the call is update(x,y) with parameters passed by value, which variables are local copies (a, b) and which are the globals (x, y, z)?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding and reasoning. However, these prompts are not consistent or deeply probing. The tutor could more regularly and meaningfully elicit reflection to enhance the student's metacognitive skills.",
+        "strengths": [
+          "Occasionally prompts the student to reflect on their understanding.",
+          "Asks questions that require the student to explain their reasoning."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not consistent.",
+          "Prompts are not deeply probing.",
+          "Could more regularly elicit reflection."
+        ],
+        "suggestions": [
+          "Incorporate more frequent and meaningful reflection prompts.",
+          "Ask deeper questions that challenge the student's understanding.",
+          "Encourage the student to articulate their thought processes more explicitly."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "Student: Let's start with part 1 of the question. I'll go through each case and write down the values of x, y, and z after the call to update(), as well as the value of the LHS for each line in the function.",
+          "Teacher: Good \u2014 you correctly identified the phrase and that a and b alias x and z.",
+          "Teacher: You made two linked mistakes \u2014 check them before proceeding.",
+          "Teacher: Quick question: after the first statement you set x = 5. When evaluating the second statement y = b + x, should you use x = 3 or x = 5?",
+          "Teacher: Quick check: when the call is update(x,y) with parameters passed by value, which variables are local copies (a, b) and which are the globals (x, y, z)?"
+        ],
+        "reasoning": "The tutor frequently structures active-learning opportunities by asking the student to work through problems and explain their reasoning. However, the engagement remains primarily at the active level, with limited opportunities for constructive or interactive activities. The tutor could incorporate more constructive activities like self-explanation and summarization, as well as interactive discussions.",
+        "strengths": [
+          "Frequently structures active-learning opportunities.",
+          "Encourages the student to work through problems independently.",
+          "Asks questions that require active engagement."
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive activities.",
+          "Lack of interactive discussions or collaborations.",
+          "Engagement remains primarily at the active level."
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities like self-explanation and summarization.",
+          "Create opportunities for interactive discussions and collaborations.",
+          "Encourage the student to engage at higher levels of the ICAP ladder."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_1_8b_openai__a4_q1_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_1_8b_openai__a4_q1_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_1_8b_openai__a4_q1_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 2,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 66.7
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

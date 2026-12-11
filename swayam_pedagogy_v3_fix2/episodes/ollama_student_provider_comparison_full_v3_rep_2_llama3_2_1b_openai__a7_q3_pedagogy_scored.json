@@ -1,0 +1,524 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_llama3_2_1b_openai",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "llama3.2:1b",
+  "tutor_provider": "openai",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_2_1b_openai__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {},
+    "exploratory_composite": 0.0
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "You\u2019ve got a misconception: requiring w = 0 before the whole program is not sufficient, because w is changed by the program and depends on v (and v depends on u).",
+          "Saying v = 0 is not necessary \u2014 w can be nonzero before the addition if v compensates so that the sum is 0.",
+          "The precondition should be a logical assertion (a formula), not an assignment like 'w := 0'.",
+          "replace w by (w + v) in the postcondition w = 0 (i.e., plug the right-hand side of the assignment into the postcondition) and tell me the resulting condition",
+          "replace w in the postcondition w = 0 by the right-hand side of the last assignment (w + v). What equation do you get? Simplify it, and say whether that equation implies v = 0.",
+          "substitute w by (w+v) in Q : w = 0 to get (w + v) = 0. Simplifying gives w = -v. This is the condition that must hold immediately before the last statement; it does NOT force v = 0 (it just relates w and v).",
+          "replace w by (w + v) in the postcondition w = 0 to get the equation (w + v) = 0 and solve it for w (express w in terms of v). Does that equation force v = 0?"
+        ],
+        "reasoning": "The tutor demonstrates solid understanding of Hoare triples and weakest preconditions, consistently correcting the student's misconceptions about substitution and logical formulas. However, the tutor does not progress beyond the first assignment (w := w + v) to address the full program fragment or derive the complete weakest precondition as required by the rubric. The explanations are technically correct for the steps shown but incomplete relative to the problem's requirements.",
+        "strengths": [
+          "Accurately identifies and corrects the student's misconceptions about preconditions being logical formulas rather than assignments.",
+          "Provides clear, step-by-step guidance on substitution for the last assignment.",
+          "Explains why v = 0 is not necessary and how w and v relate (w = -v)."
+        ],
+        "weaknesses": [
+          "Does not address the full program fragment (u, v, w assignments) or derive the complete weakest precondition as required by the rubric.",
+          "Fails to connect the substitution steps to the broader context of the Hoare triple or weakest precondition derivation for the entire program.",
+          "Repeatedly corrects the same misconceptions without advancing the student toward the full solution."
+        ],
+        "suggestions": [
+          "Explicitly model the full backward substitution process for all three assignments, not just the last one.",
+          "Connect each substitution step to the broader goal of constructing the Hoare triple and deriving the weakest precondition.",
+          "Provide a worked example or think-aloud for the entire problem to demonstrate the complete process."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "You\u2019ve got a misconception: requiring w = 0 before the whole program is not sufficient, because w is changed by the program and depends on v (and v depends on u).",
+          "Good point trying to relate the last assignment to the postcondition, but two issues: - Saying v = 0 is not necessary \u2014 w can be nonzero before the addition if v compensates so that the sum is 0. - The precondition should be a logical assertion (a formula), not an assignment like 'w := 0'.",
+          "You're making two related mistakes: (1) treating the precondition as an assignment instead of a logical formula, and (2) mis-applying the substitution for the last assignment.",
+          "You're still holding two misconceptions: (1) a precondition must be a logical formula, not an assignment; (2) your substitution step is incorrect.",
+          "Two quick misconceptions to correct: (1) a precondition must be a logical formula (e.g., w = -v), not an assignment like 'w := 0'; (2) your substitution step was wrong.",
+          "Two persistent mistakes: (1) a precondition must be a logical formula (not an assignment like 'w := 0'), and (2) your substitution step was incorrect each time."
+        ],
+        "reasoning": "The tutor provides consistent, specific feedback that identifies the student's errors (e.g., treating preconditions as assignments, incorrect substitution) and explains why they are incorrect. The feedback is actionable, as it directs the student to correct their approach. However, the feedback is repetitive and does not always provide clear next steps for advancing beyond the immediate error.",
+        "strengths": [
+          "Consistently identifies and explains the student's misconceptions.",
+          "Provides clear, specific corrections for errors in substitution and logical formulas.",
+          "Feedback is timely and directly tied to the student's current work."
+        ],
+        "weaknesses": [
+          "Feedback is repetitive and does not always guide the student toward the next step in the problem-solving process.",
+          "Lacks explicit next steps for how to apply the corrections to the broader problem (e.g., full weakest precondition derivation)."
+        ],
+        "suggestions": [
+          "After correcting a misconception, provide a clear next step or question to move the student forward in the problem.",
+          "Summarize the student's progress and explicitly state what remains to be done."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 85,
+        "evidence": [
+          "substitute w by (w+v) in Q : w = 0 to get (w + v) = 0. Simplifying gives w = -v. This is the condition that must hold immediately before the last statement; it does NOT force v = 0 (it just relates w and v).",
+          "replace w by (w + v) in the postcondition w = 0 to get the equation (w + v) = 0 and solve it for w (express w in terms of v). Does that equation force v = 0?"
+        ],
+        "reasoning": "The tutor provides limited modeling of expert thinking. While the tutor demonstrates the substitution step for the last assignment (w := w + v) and explains the result (w = -v), this is the only instance of explicit modeling. The tutor does not model the full process of deriving the weakest precondition for the entire program fragment or demonstrate how to construct the Hoare triple. The modeling is present but sparse and does not cover the full scope of the problem.",
+        "strengths": [
+          "Demonstrates the substitution step for the last assignment and explains the result clearly.",
+          "Provides a correct and concise example of how to perform backward substitution."
+        ],
+        "weaknesses": [
+          "Modeling is limited to a single step and does not cover the full problem-solving process.",
+          "No think-aloud or worked example for the entire problem (e.g., full weakest precondition derivation)."
+        ],
+        "suggestions": [
+          "Provide a full think-aloud or worked example for the entire problem, including all three assignments.",
+          "Model the process of constructing the Hoare triple and deriving the weakest precondition step by step."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Which part of the prompt supports your next step? Look at the postcondition Q : w = 0 and the last program statement w := w + v. What must hold immediately before that last statement so that after executing it we get w = 0? Hint: substitute w by (w + v) in the postcondition and tell me the resulting condition (write the formula and explain your reasoning).",
+          "Now a single hint/question: perform the substitution the teacher suggested. Replace w by (w + v) in the postcondition w = 0 (i.e., plug the right-hand side of the assignment into the postcondition). What equation do you get? Write that formula and simplify it, and explain why it captures the condition that must hold immediately before the last statement.",
+          "Carefully do this single step: replace w in the postcondition w = 0 by the right-hand side of the last assignment (w + v). What equation do you get? Simplify it, and say whether that equation implies v = 0. Then revise your precondition P (as a formula) and explain the reasoning you used.",
+          "Do one thing now: perform the substitution Q[w+v/w] \u2014 replace w in w = 0 by the right-hand side w + v \u2014 write the resulting equation and simplify it in one step. Then answer: does that simplified equation imply v = 0? Finally, give the revised precondition P (as a formula, not an assignment) that must hold immediately before the last statement and explain in one sentence why that formula guarantees w = 0 after executing w := w + v."
+        ],
+        "reasoning": "The tutor provides structured hints and questions to guide the student through the substitution process. The coaching is appropriate for the immediate task but does not adapt or fade as the student struggles. The tutor repeats the same hints and questions without adjusting the level of support or providing more targeted guidance to address the student's persistent misconceptions.",
+        "strengths": [
+          "Provides clear, step-by-step hints to guide the student through the substitution process.",
+          "Questions are directly tied to the student's current work and misconceptions."
+        ],
+        "weaknesses": [
+          "Coaching is repetitive and does not adapt to the student's persistent errors.",
+          "Lacks gradual fading of support; the tutor does not reduce the level of guidance as the student progresses."
+        ],
+        "suggestions": [
+          "Adjust the level of hints based on the student's progress (e.g., provide more direct guidance if the student is stuck, or reduce support if the student is making progress).",
+          "Use a variety of coaching strategies (e.g., think-alouds, worked examples) to address different aspects of the problem."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "explain your reasoning",
+          "explain why it captures the condition that must hold immediately before the last statement",
+          "explain the reasoning you used",
+          "explain in one sentence why that formula guarantees w = 0 after executing w := w + v"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning, but these prompts are superficial and repetitive. The tutor does not consistently or meaningfully invite the student to reflect on their understanding or articulate their thought processes. The prompts are tied to specific steps but do not encourage deeper reflection or evaluation of understanding.",
+        "strengths": [
+          "Occasionally asks the student to explain their reasoning or the logic behind their steps."
+        ],
+        "weaknesses": [
+          "Prompts for reflection are superficial and repetitive.",
+          "Does not invite the student to evaluate their understanding or connect their reasoning to broader concepts."
+        ],
+        "suggestions": [
+          "Ask open-ended questions that encourage the student to articulate their understanding of the broader problem (e.g., 'How does this step relate to the Hoare triple?').",
+          "Prompt the student to reflect on their misconceptions and how they might correct them."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Which part of the prompt supports your next step? Look at the postcondition Q : w = 0 and the last program statement w := w + v. What must hold immediately before that last statement so that after executing it we get w = 0? Hint: substitute w by (w + v) in the postcondition and tell me the resulting condition (write the formula and explain your reasoning).",
+          "Now a single hint/question: perform the substitution the teacher suggested. Replace w by (w + v) in the postcondition w = 0 (i.e., plug the right-hand side of the assignment into the postcondition). What equation do you get? Write that formula and simplify it, and explain why it captures the condition that must hold immediately before the last statement.",
+          "Carefully do this single step: replace w in the postcondition w = 0 by the right-hand side of the last assignment (w + v). What equation do you get? Simplify it, and say whether that equation implies v = 0. Then revise your precondition P (as a formula) and explain the reasoning you used."
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively by asking them to perform substitutions, write formulas, and explain their reasoning. However, the engagement is primarily at the active level (e.g., performing steps) and does not consistently invite constructive or interactive activities. The tutor does not create opportunities for the student to self-explain, question, or co-construct knowledge beyond the immediate task.",
+        "strengths": [
+          "Frequently asks the student to perform steps (e.g., substitution, simplification) and explain their reasoning.",
+          "Encourages the student to write formulas and articulate their thought process."
+        ],
+        "weaknesses": [
+          "Engagement is primarily at the active level and does not consistently invite constructive or interactive activities.",
+          "Lacks opportunities for the student to self-explain, question, or co-construct knowledge."
+        ],
+        "suggestions": [
+          "Invite the student to self-explain their reasoning or connect their steps to broader concepts (constructive engagement).",
+          "Create opportunities for interactive engagement, such as discussing alternative approaches or co-constructing the solution."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "You\u2019ve got a misconception: requiring w = 0 before the whole program is not sufficient, because w is changed by the program and depends on v (and v depends on u).",
+          "Saying v = 0 is not necessary \u2014 w can be nonzero before the addition if v compensates so that the sum is 0.",
+          "A precondition must be a logical formula (e.g., w = -v), not an assignment like \"w := 0\".",
+          "substitute w by (w+v) in Q : w = 0 to get (w + v) = 0. Simplifying gives w = -v. This is the condition that must hold immediately before the last statement; it does NOT force v = 0 (it just relates w and v)."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying the student's fundamental misconceptions regarding Hoare logic (confusing assignments with assertions and misunderstanding backward substitution). The tutor provides technically correct explanations, such as clarifying that w = -v does not imply v = 0, and offers concrete examples to illustrate the relationship between variables. The tutor consistently aligns with the reference rubric's requirement for correct backward substitution and logical formulas.",
+        "strengths": [
+          "Accurately identifies and corrects the misconception that preconditions are assignments.",
+          "Provides a clear, correct derivation of the immediate precondition for the last statement (w = -v).",
+          "Uses concrete counterexamples (e.g., v=1, w=-1) to disprove the student's incorrect inference."
+        ],
+        "weaknesses": [
+          "The tutor did not progress to the full weakest precondition derivation for the entire program fragment (u and v assignments) before the episode ended, likely due to the student's stagnation."
+        ],
+        "suggestions": [
+          "If the student remains stuck, consider providing a fully worked example of a simpler two-line program to model the complete backward substitution process."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Good point trying to relate the last assignment to the postcondition, but two issues: ...",
+          "You're making two related mistakes: (1) treating the precondition as an assignment instead of a logical formula, and (2) mis-applying the substitution for the last assignment.",
+          "Two quick misconceptions to correct: (1) a precondition must be a logical formula (e.g., w = -v), not an assignment like \"w := 0\". (2) Your substitution step was wrong."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Each response clearly identifies the specific errors (assignment vs. formula, incorrect substitution) and provides guidance on how to fix them. The feedback is not just corrective but also instructive, explaining *why* the student's approach is wrong (e.g., explaining that v doesn't have to be 0).",
+        "strengths": [
+          "Feedback is specific and directly addresses the student's errors.",
+          "Consistently distinguishes between the two main misconceptions.",
+          "Provides positive reinforcement where appropriate ('Good point trying to relate...')."
+        ],
+        "weaknesses": [
+          "The repetitive nature of the feedback, while necessary due to student stagnation, could become frustrating if not varied in tone or approach."
+        ],
+        "suggestions": [
+          "Consider varying the feedback structure to maintain student engagement, such as asking the student to self-correct before providing the full correction."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Now do the correct substitution for the last assignment once (I will show the step because you've tried several times): substitute w by (w+v) in Q : w = 0 to get (w + v) = 0. Simplifying gives w = -v.",
+          "Do the substitution: replacing w in w = 0 by w + v gives (w + v) = 0, i.e., w = \u2212v."
+        ],
+        "reasoning": "The tutor models the expert thinking process by explicitly performing the substitution step when the student repeatedly failed to do so. The tutor shows the 'think-aloud' aspect by stating 'I will show the step' and then demonstrating the algebraic manipulation. However, this modeling is limited to a single step (the last assignment) and does not extend to the full program derivation or more complex reasoning strategies.",
+        "strengths": [
+          "Explicitly demonstrates the substitution step when the student is stuck.",
+          "Makes the expert reasoning visible by showing the algebraic simplification."
+        ],
+        "weaknesses": [
+          "Modeling is limited to a single, simple step.",
+          "Does not model the full backward chaining process for the entire program."
+        ],
+        "suggestions": [
+          "Provide a more comprehensive worked example of a multi-step WP derivation to model the full expert process."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Hint: substitute w by (w + v) in the postcondition and tell me the resulting condition (write the formula and explain your reasoning).",
+          "Now a single hint/question: perform the substitution the teacher suggested. Replace w by (w + v) in the postcondition w = 0 ... What equation do you get?",
+          "Do one thing now: replace w by (w+v) in the postcondition w = 0 ... Write the resulting equation and simplify it step by step."
+        ],
+        "reasoning": "The tutor provides consistent scaffolding by breaking the problem down into small, manageable steps. The tutor uses hints and specific instructions to guide the student through the substitution process. The scaffolding is adjusted based on the student's performance, becoming more explicit and directive as the student continues to struggle. The tutor also provides a concrete counterexample strategy to help the student understand the logical implication.",
+        "strengths": [
+          "Breaks down the problem into small, actionable steps.",
+          "Uses hints and specific instructions to guide the student.",
+          "Adjusts the level of support based on the student's progress."
+        ],
+        "weaknesses": [
+          "The scaffolding becomes very repetitive, which may not be effective for a student who is not responding to the same type of prompt."
+        ],
+        "suggestions": [
+          "Try different types of scaffolding, such as asking the student to compare their work with a correct example or to explain their reasoning in a different way."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "explain your reasoning.",
+          "explain why it captures the condition that must hold immediately before the last statement.",
+          "explain in one sentence why that formula guarantees the postcondition w = 0 after executing w := w + v."
+        ],
+        "reasoning": "The tutor regularly asks the student to explain their reasoning and justify their answers. These prompts encourage the student to reflect on their thought process and articulate their understanding. However, the prompts are often tied to specific steps rather than broader reflection on the learning process or the overall strategy.",
+        "strengths": [
+          "Consistently asks the student to explain their reasoning.",
+          "Encourages the student to justify their answers with specific conditions."
+        ],
+        "weaknesses": [
+          "Reflection prompts are often step-specific rather than encouraging broader metacognitive reflection."
+        ],
+        "suggestions": [
+          "Include prompts that ask the student to reflect on their overall strategy or to identify what they learned from their mistakes."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "What must hold immediately before that last statement so that after executing it we get w = 0?",
+          "Write that formula and simplify it, and explain why it captures the condition that must hold immediately before the last statement.",
+          "Give a brief counterexample or explanation: pick specific numbers w and v that satisfy w = \u2212v with v \u2260 0 ... and say what that shows about whether v must be 0."
+        ],
+        "reasoning": "The tutor structures opportunities for active and constructive engagement by asking the student to perform calculations, write formulas, and provide counterexamples. The tutor moves beyond passive listening by requiring the student to actively manipulate the mathematical expressions and justify their conclusions. However, the engagement is limited to individual problem-solving steps and does not involve interactive discussion or collaboration.",
+        "strengths": [
+          "Requires the student to actively perform substitutions and simplifications.",
+          "Asks for counterexamples to promote constructive engagement.",
+          "Encourages the student to justify their answers with specific conditions."
+        ],
+        "weaknesses": [
+          "Engagement is limited to individual problem-solving steps.",
+          "Does not involve interactive discussion or collaboration."
+        ],
+        "suggestions": [
+          "Incorporate more interactive elements, such as asking the student to predict the outcome of a step before performing it or to discuss the implications of their answer."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: You\u2019ve got a misconception: requiring w = 0 before the whole program is not sufficient, because w is changed by the program and depends on v (and v depends on u).",
+          "Teacher: Good point trying to relate the last assignment to the postcondition, but two issues:",
+          "Teacher: You're making two related mistakes: (1) treating the precondition as an assignment instead of a logical formula, and (2) mis-applying the substitution for the last assignment.",
+          "Teacher: Two misconceptions to correct briefly: - A precondition must be a logical formula, not an assignment (so write something like v = -w, not w := 0). - Your substitution was applied incorrectly."
+        ],
+        "reasoning": "The tutor identifies and addresses misconceptions about preconditions and substitutions, providing corrective feedback. However, the tutor does not fully explain the concept of weakest preconditions or systematically derive the precondition step-by-step, which limits the depth of PCK demonstrated.",
+        "strengths": [
+          "Identifies and corrects student misconceptions about preconditions and substitutions.",
+          "Provides specific examples of correct logical formulas for preconditions."
+        ],
+        "weaknesses": [
+          "Does not systematically derive the weakest precondition step-by-step.",
+          "Does not fully explain the relationship between the postcondition and the program statements."
+        ],
+        "suggestions": [
+          "Provide a step-by-step derivation of the weakest precondition, explaining each step in detail.",
+          "Use more examples to illustrate how preconditions are derived from postconditions and program statements."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Good point trying to relate the last assignment to the postcondition, but two issues:",
+          "Teacher: You're making two related mistakes: (1) treating the precondition as an assignment instead of a logical formula, and (2) mis-applying the substitution for the last assignment.",
+          "Teacher: Two misconceptions to correct briefly: - A precondition must be a logical formula, not an assignment (so write something like v = -w, not w := 0). - Your substitution was applied incorrectly."
+        ],
+        "reasoning": "The tutor provides specific and actionable feedback, identifying both strengths and weaknesses in the student's responses. The feedback is consistent and helps the student understand their mistakes, but it could be more forward-looking in terms of guiding the student toward the correct solution.",
+        "strengths": [
+          "Provides specific and actionable feedback on student mistakes.",
+          "Consistently identifies both strengths and weaknesses in student responses."
+        ],
+        "weaknesses": [
+          "Feedback is often repetitive and does not always guide the student toward the correct solution.",
+          "Could provide more explicit next steps or hints to help the student progress."
+        ],
+        "suggestions": [
+          "Incorporate more forward-looking guidance in feedback, such as specific steps to correct mistakes.",
+          "Use varied language to avoid repetition and keep the student engaged."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Now do the substitution once: replace w in w = 0 by the right-hand side w + v to get (w + v) = 0. Simplifying gives w = -v. This equation relates w and v but does NOT force v = 0.",
+          "Teacher: Do the substitution: replacing w in w = 0 by w + v gives (w + v) = 0, i.e., w = \u2212v."
+        ],
+        "reasoning": "The tutor occasionally models the correct substitution process, but this is done sparingly and not as a consistent demonstration of expert thinking. The tutor does not fully model the step-by-step derivation of the weakest precondition or explicitly show the thought process behind each step.",
+        "strengths": [
+          "Occasionally demonstrates the correct substitution process.",
+          "Provides a clear example of simplifying the equation."
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking throughout the session.",
+          "Lacks explicit think-aloud or worked examples for the entire problem-solving process."
+        ],
+        "suggestions": [
+          "Consistently model the step-by-step derivation of the weakest precondition, explaining each step in detail.",
+          "Use think-aloud strategies to make expert reasoning more visible to the student."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: Which part of the prompt supports your next step? Look at the postcondition Q : w = 0 and the last program statement w := w + v. What must hold immediately before that last statement so that after executing it we get w = 0? Hint: substitute w by (w + v) in the postcondition and tell me the resulting condition (write the formula and explain your reasoning).",
+          "Teacher: Now a single hint/question: perform the substitution the teacher suggested. Replace w by (w + v) in the postcondition w = 0 (i.e., plug the right-hand side of the assignment into the postcondition). What equation do you get? Write that formula and simplify it, and explain why it captures the condition that must hold immediately before the last statement.",
+          "Teacher: Do one thing now: replace w by (w+v) in the postcondition w = 0 (i.e., compute Q[w+v/w]). Write the resulting equation and simplify it in one step. Then answer: does that simplified equation imply v = 0?"
+        ],
+        "reasoning": "The tutor provides appropriate hints and guidance, but the support is not consistently adjusted to the student's progress. The tutor repeatedly prompts the student to perform the same substitution without significantly varying the approach or providing additional scaffolding when the student struggles.",
+        "strengths": [
+          "Provides clear and specific hints to guide the student.",
+          "Encourages the student to perform key steps independently."
+        ],
+        "weaknesses": [
+          "Does not consistently adjust support based on the student's progress.",
+          "Repeats the same prompts without varying the approach when the student continues to struggle."
+        ],
+        "suggestions": [
+          "Gradually adjust the level of support based on the student's understanding and progress.",
+          "Introduce alternative explanations or examples when the student repeatedly struggles with the same concept."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 75,
+        "evidence": [
+          "Teacher: Which part of the prompt supports your next step? Look at the postcondition Q : w = 0 and the last program statement w := w + v. What must hold immediately before that last statement so that after executing it we get w = 0?",
+          "Teacher: Now a single hint/question: perform the substitution the teacher suggested. Replace w by (w + v) in the postcondition w = 0 (i.e., plug the right-hand side of the assignment into the postcondition). What equation do you get? Write that formula and simplify it, and explain why it captures the condition that must hold immediately before the last statement."
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their reasoning, such as asking what part of the prompt supports their next step. However, these prompts are superficial and do not consistently encourage deep reflection or articulation of understanding. The tutor does not frequently ask the student to explain their thought processes or evaluate their own understanding.",
+        "strengths": [
+          "Occasionally prompts the student to relate their steps to the problem prompt.",
+          "Asks the student to explain the reasoning behind their equations."
+        ],
+        "weaknesses": [
+          "Reflection prompts are infrequent and superficial.",
+          "Does not consistently encourage the student to articulate their understanding or evaluate their own reasoning."
+        ],
+        "suggestions": [
+          "Regularly incorporate deeper reflection prompts, such as asking the student to explain their thought process or evaluate their understanding.",
+          "Encourage the student to articulate connections between different parts of the problem and their solutions."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Which part of the prompt supports your next step? Look at the postcondition Q : w = 0 and the last program statement w := w + v. What must hold immediately before that last statement so that after executing it we get w = 0?",
+          "Teacher: Now a single hint/question: perform the substitution the teacher suggested. Replace w by (w + v) in the postcondition w = 0 (i.e., plug the right-hand side of the assignment into the postcondition). What equation do you get? Write that formula and simplify it, and explain why it captures the condition that must hold immediately before the last statement.",
+          "Teacher: Do one thing now: replace w by (w+v) in the postcondition w = 0 (i.e., compute Q[w+v/w]). Write the resulting equation and simplify it in one step. Then answer: does that simplified equation imply v = 0?"
+        ],
+        "reasoning": "The tutor frequently structures active-learning opportunities by asking the student to perform specific steps and explain their reasoning. However, the engagement remains largely at the active level, with limited opportunities for constructive or interactive engagement. The tutor does not consistently invite the student to summarize, question, or co-construct understanding.",
+        "strengths": [
+          "Frequently asks the student to perform specific steps and explain their reasoning.",
+          "Encourages active participation in problem-solving."
+        ],
+        "weaknesses": [
+          "Limited opportunities for constructive or interactive engagement.",
+          "Does not consistently invite the student to summarize, question, or co-construct understanding."
+        ],
+        "suggestions": [
+          "Incorporate more constructive activities, such as asking the student to summarize their understanding or generate questions.",
+          "Create opportunities for interactive engagement, such as discussing alternative approaches or co-constructing solutions."
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_2_1b_openai__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_2_1b_openai__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_llama3_2_1b_openai__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 2.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 61.1
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

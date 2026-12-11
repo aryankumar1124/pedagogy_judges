@@ -1,0 +1,647 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_7b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:7b",
+  "tutor_provider": "anthropic",
+  "repetition": 1,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_7b_anthropic__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": [
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 96.7
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "Let me ask you to verify one step: When you compute WP(u := u + 3, v = u), you wrote the result as {u - 3 = u}. Can you explain why you subtracted 3 from u? What rule are you using for computing the weakest precondition of an assignment statement?",
+          "I need to help you clarify the substitution rule for weakest preconditions. Let me ask a more direct question: For an assignment x := e, the weakest precondition rule is: WP(x := e, Q) = Q with all occurrences of x replaced by e",
+          "Using the substitution rule, what should the weakest precondition be before the third statement? In other words, replace w in the postcondition w = 0 with the expression w + v: WP(w := w + v, w = 0) = ?",
+          "Now let's continue backwards through statement 2. Your next step: Apply the same substitution rule to statement 2: v := 2*v - u. You need to replace every occurrence of v in the condition w + v = 0 with the expression 2*v - u. What do you get?",
+          "Now let's complete the weakest precondition derivation with the final step. Apply the substitution rule to statement 1: u := u + 3. Replace every occurrence of u in the condition w + 2*v - u = 0 with the expression u + 3: WP(u := u + 3, w + 2*v - u = 0) = ?",
+          "I notice something in your reasoning for part (b) that I'd like you to reconsider. Let me ask you this: In step 3, you computed: WP(u := u + 3, v \u2265 u) = u + 3 \u2265 u. and concluded this is always true, so it doesn't add constraints. However, let me ask: What should the weakest precondition actually be before applying the first statement?",
+          "Reconsider: When you apply the substitution rule to u := u + 3 with postcondition v \u2265 u, you should get a precondition that involves the original variables before the assignment. What is that precondition in its simplest form?",
+          "Here's the key insight: The expression v \u2265 u + 3 is already in its simplest form as a precondition. It tells us what must be true about v and u before the first statement executes.",
+          "Let me reframe the question: You correctly computed: WP(u := u + 3, v \u2265 u) = v \u2265 u + 3. But then you simplified this to 3 \u2265 0, which is not the correct simplification.",
+          "Looking at v \u2265 u + 3, what does this tell you about the initial relationship between v and u? Don't try to simplify it further\u2014just read what the inequality says about the initial constraint.",
+          "You now have two constraints: 1. u = w + 2*v - 3 (the equality constraint) 2. v \u2265 u + 3 (the new inequality constraint). Question: How does the weakest precondition for w \u2265 0 differ from the weakest precondition for w = 0?",
+          "But where did the first constraint come from? Looking back at your derivation for part (b), you only worked backwards through the three statements using the postcondition w \u2265 0. You applied the substitution rule and arrived at v \u2265 u + 3. Question: Should the equality constraint u = w + 2*v - 3 appear in your answer to part (b)? Or is that constraint specific only to part (a), which had the postcondition w = 0?",
+          "What is the weakest precondition for part (b) based solely on working backwards from w \u2265 0 through all three statements?",
+          "You are correct that the equality constraint u = w + 2*v - 3 is specific to part (a) with the postcondition w = 0. For part (b) with the postcondition w \u2265 0, we only need to consider the constraints derived from the inequality postcondition.",
+          "The weakest precondition for part (b) is: v \u2265 u + 3. This is the only constraint derived from the postcondition w \u2265 0 and the sequence of statements.",
+          "The weakest precondition for part (b) is solely based on the inequality v \u2265 u + 3, which provides the necessary flexibility to satisfy the postcondition w \u2265 0.",
+          "The weakest precondition for part (b) is v \u2265 u + 3. This is the only constraint that must hold on the initial values of u, v, and w for the program to satisfy the new postcondition w \u2265 0.",
+          "The key question: Is there any constraint on the initial value of w imposed by the weakest precondition v \u2265 u + 3? Think carefully: the weakest precondition tells us what must be true about the initial state before the program runs. Does the constraint v \u2265 u + 3 say anything about w?",
+          "Read the constraint carefully: v \u2265 u + 3. Does this tell us anything about the initial value of w? Yes or no, and why?",
+          "Part (a): All three variables are constrained by the equality. Part (b): Only u and v are constrained; w is completely unconstrained by the weakest precondition."
+        ],
+        "reasoning": "The tutor demonstrates exceptional Pedagogical Content Knowledge (PCK) throughout the episode. They consistently provide clear, accurate, and technically correct explanations of weakest precondition derivation, directly addressing the student's misconceptions (e.g., the incorrect simplification of WP(u := u + 3, v = u) to {u - 3 = u}). The tutor uses the substitution rule correctly and repeatedly, aligning perfectly with the reference rubric's requirements. They also proactively identify and correct the student's errors, such as the misapplication of the substitution rule for inequalities. The tutor's explanations are adapted to the student's level, using step-by-step guidance and direct questions to scaffold understanding. The tutor's technical correctness is evident in their alignment with the reference rubric, which requires explicit final WPs, independent backward steps, and initial restrictions.",
+        "strengths": [
+          "Provides technically accurate and detailed explanations of weakest precondition derivation, aligning with the reference rubric.",
+          "Proactively identifies and corrects student misconceptions (e.g., the substitution rule for assignments and inequalities).",
+          "Uses clear, step-by-step reasoning to guide the student through complex concepts.",
+          "Adapts explanations to the student's current understanding, providing targeted feedback and questions.",
+          "Demonstrates deep subject-matter knowledge and the ability to transform it into accessible forms for the student."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally summarizing key takeaways to reinforce learning, though the current approach is already highly effective."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "I can see you've put significant effort into this problem. Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "I see you're working through the logic, but I need to help you clarify the substitution rule for weakest preconditions.",
+          "I need to help you clarify the substitution rule for weakest preconditions. Let me ask a more direct question: For an assignment x := e, the weakest precondition rule is: WP(x := e, Q) = Q with all occurrences of x replaced by e",
+          "Good! You've correctly applied the substitution rule.",
+          "Excellent! You've got it.",
+          "Perfect! You're applying the substitution rule correctly now.",
+          "Excellent work! You've now derived the weakest precondition correctly: P: w + 2*v - u - 3 = 0",
+          "Great work! You've correctly identified the constraint for part (a).",
+          "I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "However, let me ask: What should the weakest precondition actually be before applying the first statement?",
+          "Here's the key insight: The expression v \u2265 u + 3 is already in its simplest form as a precondition.",
+          "Let me ask you directly: Looking at v \u2265 u + 3, what does this tell you about the initial relationship between v and u?",
+          "You are correct that the equality constraint u = w + 2*v - 3 is specific to part (a) with the postcondition w = 0.",
+          "This clarifies that the weakest precondition for part (b) is solely based on the inequality v \u2265 u + 3.",
+          "Excellent work! Your reflection demonstrates a strong understanding of how weakest preconditions evolve with changes to postconditions.",
+          "However, I want to gently correct one detail in your reflection for part (b):",
+          "Let me ask you directly: Looking at the weakest precondition you derived for part (b), which is v \u2265 u + 3, does this constraint mention w at all?",
+          "Read the constraint carefully: v \u2265 u + 3. Does this tell us anything about the initial value of w? Yes or no, and why?",
+          "Part (a): All three variables are constrained by the equality. Part (b): Only u and v are constrained; w is completely unconstrained by the weakest precondition."
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback throughout the episode. They regularly identify the student's current performance (e.g., 'I see you're working through the logic, but I need to help you clarify...'), highlight strengths (e.g., 'Good! You've correctly applied the substitution rule.'), and provide clear next steps (e.g., 'Let me ask a more direct question...'). The feedback is actionable, specific, and directly tied to the learning goals of the problem. The tutor also uses feedback to guide the student toward deeper understanding, such as correcting misconceptions about the substitution rule and the nature of weakest preconditions for inequalities. The feedback is consistent, timely, and always aligned with the student's current work.",
+        "strengths": [
+          "Provides specific, actionable feedback that addresses the student's current performance and next steps.",
+          "Regularly identifies strengths in the student's work (e.g., correct application of the substitution rule).",
+          "Uses feedback to guide the student toward deeper understanding and correction of misconceptions.",
+          "Feedback is consistent, timely, and directly tied to the learning goals of the problem.",
+          "Balances praise with constructive criticism, ensuring the student understands both what they did well and where they need to improve."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally summarizing the student's progress and areas for improvement at key points in the session to reinforce learning."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "For an assignment x := e, the weakest precondition rule is: WP(x := e, Q) = Q with all occurrences of x replaced by e",
+          "Using the substitution rule, what should the weakest precondition be before the third statement? In other words, replace w in the postcondition w = 0 with the expression w + v: WP(w := w + v, w = 0) = ?",
+          "Now let's continue backwards through statement 2. Your next step: Apply the same substitution rule to statement 2: v := 2*v - u. You need to replace every occurrence of v in the condition w + v = 0 with the expression 2*v - u. What do you get?",
+          "Now let's complete the weakest precondition derivation with the final step. Apply the substitution rule to statement 1: u := u + 3. Replace every occurrence of u in the condition w + 2*v - u = 0 with the expression u + 3: WP(u := u + 3, w + 2*v - u = 0) = ?",
+          "Here's the key insight: The expression v \u2265 u + 3 is already in its simplest form as a precondition. It tells us what must be true about v and u before the first statement executes."
+        ],
+        "reasoning": "The tutor demonstrates strong modeling of expert thinking, particularly in their clear articulation of the substitution rule for weakest preconditions. They explicitly state the rule ('For an assignment x := e, the weakest precondition rule is: WP(x := e, Q) = Q with all occurrences of x replaced by e') and guide the student through its application step-by-step. The tutor also models the process of working backwards through the program statements, which is a key strategy in weakest precondition derivation. However, the tutor does not always perform a full think-aloud or worked example independently; instead, they often guide the student to perform the steps themselves. While this is effective, it could be enhanced by occasionally demonstrating the entire process from start to finish without student input.",
+        "strengths": [
+          "Explicitly states and models the substitution rule for weakest preconditions.",
+          "Guides the student through the process of working backwards through program statements, modeling expert reasoning.",
+          "Provides clear, step-by-step demonstrations of how to apply the substitution rule.",
+          "Uses modeling to correct student misconceptions and reinforce correct understanding."
+        ],
+        "weaknesses": [
+          "Does not always perform a full think-aloud or worked example independently; often relies on guiding the student to perform the steps themselves."
+        ],
+        "suggestions": [
+          "Occasionally perform a full think-aloud or worked example independently to model the entire process of weakest precondition derivation from start to finish."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "Let me ask you to verify one step: When you compute WP(u := u + 3, v = u), you wrote the result as {u - 3 = u}. Can you explain why you subtracted 3 from u? What rule are you using for computing the weakest precondition of an assignment statement?",
+          "I need to help you clarify the substitution rule for weakest preconditions. Let me ask a more direct question: For an assignment x := e, the weakest precondition rule is: WP(x := e, Q) = Q with all occurrences of x replaced by e",
+          "Using the substitution rule, what should the weakest precondition be before the third statement? In other words, replace w in the postcondition w = 0 with the expression w + v: WP(w := w + v, w = 0) = ?",
+          "Now let's continue backwards through statement 2. Your next step: Apply the same substitution rule to statement 2: v := 2*v - u. You need to replace every occurrence of v in the condition w + v = 0 with the expression 2*v - u. What do you get?",
+          "Now let's complete the weakest precondition derivation with the final step. Apply the substitution rule to statement 1: u := u + 3. Replace every occurrence of u in the condition w + 2*v - u = 0 with the expression u + 3: WP(u := u + 3, w + 2*v - u = 0) = ?",
+          "I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "However, let me ask: What should the weakest precondition actually be before applying the first statement?",
+          "Reconsider: When you apply the substitution rule to u := u + 3 with postcondition v \u2265 u, you should get a precondition that involves the original variables before the assignment. What is that precondition in its simplest form?",
+          "Here's the key insight: The expression v \u2265 u + 3 is already in its simplest form as a precondition. It tells us what must be true about v and u before the first statement executes.",
+          "Let me ask you directly: Looking at v \u2265 u + 3, what does this tell you about the initial relationship between v and u?",
+          "You now have two constraints: 1. u = w + 2*v - 3 (the equality constraint) 2. v \u2265 u + 3 (the new inequality constraint). Question: How does the weakest precondition for w \u2265 0 differ from the weakest precondition for w = 0?",
+          "But where did the first constraint come from? Looking back at your derivation for part (b), you only worked backwards through the three statements using the postcondition w \u2265 0. You applied the substitution rule and arrived at v \u2265 u + 3. Question: Should the equality constraint u = w + 2*v - 3 appear in your answer to part (b)? Or is that constraint specific only to part (a), which had the postcondition w = 0?",
+          "What is the weakest precondition for part (b) based solely on working backwards from w \u2265 0 through all three statements?"
+        ],
+        "reasoning": "The tutor excels in coaching and scaffolding. They consistently provide structured guidance, breaking down complex problems into manageable steps and asking targeted questions to guide the student's thinking. The tutor adapts their support to the student's progress, gradually withdrawing hints as the student demonstrates understanding (e.g., moving from direct questions to more open-ended prompts). The tutor's coaching is highly strategic, as they identify the student's misconceptions and provide just enough support to help the student correct them independently. The tutor also ensures that the student is actively engaged in the problem-solving process, rather than passively receiving information.",
+        "strengths": [
+          "Provides structured, step-by-step guidance to break down complex problems.",
+          "Asks targeted questions to scaffold the student's thinking and promote independence.",
+          "Adapts support to the student's progress, gradually withdrawing hints as understanding improves.",
+          "Identifies and addresses student misconceptions with strategic coaching.",
+          "Ensures the student is actively engaged in the problem-solving process."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally summarizing the coaching strategies used to help the student reflect on their own learning process."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Can you explain why you subtracted 3 from u? What rule are you using for computing the weakest precondition of an assignment statement?",
+          "What do you get?",
+          "What is the weakest precondition before the first statement?",
+          "What does this tell you about the initial relationship between v and u?",
+          "How does the weakest precondition for w \u2265 0 differ from the weakest precondition for w = 0?",
+          "Should the equality constraint u = w + 2*v - 3 appear in your answer to part (b)? Or is that constraint specific only to part (a), which had the postcondition w = 0?",
+          "What is the weakest precondition for part (b) based solely on working backwards from w \u2265 0 through all three statements?",
+          "Let me ask you directly: Looking at v \u2265 u + 3, what does this tell you about the initial relationship between v and u? Don't try to simplify it further\u2014just read what the inequality says about the initial constraint.",
+          "How would you explain the relationship between them?",
+          "What does this tell us about: 1. How the weakest precondition changes when the postcondition becomes weaker (from equality to inequality)? 2. Which variables' initial values are actually constrained by each postcondition?",
+          "Take a moment to articulate your understanding of this comparison."
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and reflect on their understanding. They ask open-ended questions that require the student to explain their thought processes, such as 'Can you explain why you subtracted 3 from u?' and 'What does this tell you about the initial relationship between v and u?' The tutor also encourages the student to reflect on broader concepts, such as the relationship between weakest preconditions for different postconditions. These prompts are frequent, well-timed, and designed to deepen the student's understanding. The tutor's reflection prompts are not superficial; they require the student to engage in constructive and interactive thinking, aligning with the ICAP framework.",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning and articulate their understanding.",
+          "Asks open-ended, reflective questions that require the student to engage in deep thinking.",
+          "Encourages the student to reflect on broader concepts and relationships between ideas.",
+          "Prompts are frequent, well-timed, and designed to deepen understanding.",
+          "Reflection prompts align with the ICAP framework, encouraging constructive and interactive engagement."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally asking the student to reflect on their own learning process or strategies, in addition to the content itself."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "Let me ask you to verify one step: When you compute WP(u := u + 3, v = u), you wrote the result as {u - 3 = u}. Can you explain why you subtracted 3 from u? What rule are you using for computing the weakest precondition of an assignment statement?",
+          "Using the substitution rule, what should the weakest precondition be before the third statement? In other words, replace w in the postcondition w = 0 with the expression w + v: WP(w := w + v, w = 0) = ?",
+          "Now let's continue backwards through statement 2. Your next step: Apply the same substitution rule to statement 2: v := 2*v - u. You need to replace every occurrence of v in the condition w + v = 0 with the expression 2*v - u. What do you get?",
+          "Now let's complete the weakest precondition derivation with the final step. Apply the substitution rule to statement 1: u := u + 3. Replace every occurrence of u in the condition w + 2*v - u = 0 with the expression u + 3: WP(u := u + 3, w + 2*v - u = 0) = ?",
+          "I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "However, let me ask: What should the weakest precondition actually be before applying the first statement?",
+          "Reconsider: When you apply the substitution rule to u := u + 3 with postcondition v \u2265 u, you should get a precondition that involves the original variables before the assignment. What is that precondition in its simplest form?",
+          "Here's the key insight: The expression v \u2265 u + 3 is already in its simplest form as a precondition. It tells us what must be true about v and u before the first statement executes.",
+          "Let me ask you directly: Looking at v \u2265 u + 3, what does this tell you about the initial relationship between v and u?",
+          "You now have two constraints: 1. u = w + 2*v - 3 (the equality constraint) 2. v \u2265 u + 3 (the new inequality constraint). Question: How does the weakest precondition for w \u2265 0 differ from the weakest precondition for w = 0?",
+          "But where did the first constraint come from? Looking back at your derivation for part (b), you only worked backwards through the three statements using the postcondition w \u2265 0. You applied the substitution rule and arrived at v \u2265 u + 3. Question: Should the equality constraint u = w + 2*v - 3 appear in your answer to part (b)? Or is that constraint specific only to part (a), which had the postcondition w = 0?",
+          "What is the weakest precondition for part (b) based solely on working backwards from w \u2265 0 through all three statements?"
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities for the student, aligning with the highest level of the ICAP framework. They structure the session to require the student to engage in constructive and interactive activities, such as explaining their reasoning, applying the substitution rule, and reflecting on the relationship between weakest preconditions. The tutor's questions and prompts are designed to elicit active participation, self-explanation, and co-construction of knowledge. The student is rarely passive; instead, they are consistently asked to perform steps, explain their thinking, and engage in dialogue. The tutor's approach ensures that the student is actively constructing their understanding, rather than passively receiving information.",
+        "strengths": [
+          "Consistently creates interactive opportunities for the student, aligning with the highest level of the ICAP framework.",
+          "Structures the session to require the student to engage in constructive and interactive activities.",
+          "Designs questions and prompts to elicit active participation, self-explanation, and co-construction of knowledge.",
+          "Ensures the student is actively constructing their understanding, rather than passively receiving information.",
+          "Encourages the student to engage in dialogue and collaborative problem-solving."
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Consider occasionally incorporating peer discussion or collaborative problem-solving to further enhance interactive engagement."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "For an assignment `x := e`, the weakest precondition rule is: > WP(x := e, Q) = Q with all occurrences of `x` replaced by `e`",
+          "The expression `v \u2265 u + 3` is already in its simplest form as a *precondition*. It tells us what must be true about `v` and `u` **before** the first statement executes.",
+          "Does this tell us anything about the initial value of \\( w \\)? Yes or no, and why?"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by explicitly stating the formal substitution rule for weakest preconditions, which directly addresses the student's initial confusion about how to handle the assignment `u := u + 3`. The tutor correctly identifies the student's misconception in Part (b) where the student incorrectly simplified the inequality or conflated the postcondition with the precondition. The tutor guides the student to the correct technical conclusion that `w` is unconstrained in the final WP for Part (b), aligning with the reference rubric's requirement for correct backward substitution and final relations.",
+        "strengths": [
+          "Explicitly defines the formal rule for WP substitution.",
+          "Correctly identifies and corrects the student's error in simplifying the inequality in Part (b).",
+          "Accurately distinguishes between the postcondition and the derived precondition regarding variable constraints."
+        ],
+        "weaknesses": [
+          "The tutor relies heavily on the student to perform the algebraic steps, which is appropriate for coaching but means the tutor's own demonstration of the full derivation is limited to the rule statement."
+        ],
+        "suggestions": [
+          "Could have provided a brief worked example of the substitution rule with a simpler expression before applying it to the complex program fragment to further solidify the concept."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Good! You've correctly applied the substitution rule.",
+          "I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "Your reflection is thoughtful, but I need to guide you to reconsider one important aspect."
+        ],
+        "reasoning": "The tutor provides consistent, specific feedback that identifies both strengths and weaknesses. When the student applies the rule correctly, the tutor affirms it ('Good!'). When the student makes an error in Part (b), the tutor specifically points out the issue ('I notice something...') and guides the student to identify the source of the error rather than just giving the answer. The feedback is actionable, prompting the student to re-examine specific steps.",
+        "strengths": [
+          "Feedback is specific to the student's work (e.g., referencing the exact step in Part (b)).",
+          "Balances positive reinforcement with corrective guidance.",
+          "Encourages self-correction by asking the student to reconsider rather than just stating the error."
+        ],
+        "weaknesses": [
+          "The feedback loop in the final turns becomes slightly repetitive as the tutor asks the same clarifying question about `w` multiple times before the student fully grasps it."
+        ],
+        "suggestions": [
+          "Could have used a visual aid or a different phrasing for the final clarification about `w` to break the cycle of repetition."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "For an assignment `x := e`, the weakest precondition rule is: > WP(x := e, Q) = Q with all occurrences of `x` replaced by `e`",
+          "Given this rule, let's work through your case carefully: - Your postcondition at this step is: `v = u` - Your statement is: `u := u + 3`"
+        ],
+        "reasoning": "The tutor models the *rule* for weakest preconditions clearly, which is a form of expert thinking. However, the tutor does not perform a full worked example of the derivation themselves. Instead, the tutor sets up the problem for the student to solve ('What do you get?'). While this is effective coaching, it limits the 'Modeling' score because the tutor is not demonstrating the full problem-solving process aloud, but rather providing the tool (the rule) and the setup. The tutor does model the *application* of the rule in the prompt ('Replace every occurrence of `u`...'), which is a partial model.",
+        "strengths": [
+          "Clearly models the formal rule for WP substitution.",
+          "Sets up the specific application of the rule to the student's current step, showing how to map the abstract rule to the concrete problem."
+        ],
+        "weaknesses": [
+          "Does not provide a complete worked example of the backward substitution process from start to finish.",
+          "Relies on the student to execute the algebraic steps, which is good for learning but limits the extent of the tutor's own modeling of the process."
+        ],
+        "suggestions": [
+          "Could have briefly demonstrated one step of the substitution (e.g., for `w := w + v`) to show the mechanical process before asking the student to do the next one."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Can you explain *why* you subtracted 3 from u? What rule are you using for computing the weakest precondition of an assignment statement?",
+          "Now, apply the substitution rule: Replace every occurrence of `u` in the postcondition `v = u` with the expression `u + 3`. What do you get?",
+          "Hint: Think carefully about how inequality signs are handled in the substitution rule\u2014they follow the same substitution principle as equalities."
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by using a scaffolded approach. The tutor starts by asking the student to explain their reasoning, then provides the specific rule when the student is stuck, and then guides the student through applying the rule step-by-step. The tutor uses hints effectively ('Hint: Think carefully...') and gradually withdraws support as the student becomes more competent, allowing the student to complete the later steps independently. The tutor also adapts the coaching to the student's errors, providing targeted questions to help the student self-correct.",
+        "strengths": [
+          "Uses a clear scaffold: Ask -> Provide Rule -> Guide Application -> Independent Practice.",
+          "Provides effective hints that guide without giving away the answer.",
+          "Adapts the level of support based on the student's performance (e.g., more direct guidance when the student is stuck, less when they are on track)."
+        ],
+        "weaknesses": [
+          "The coaching in the final turns becomes slightly repetitive, asking the same question about `w` multiple times."
+        ],
+        "suggestions": [
+          "Could have varied the coaching strategy in the final turns to help the student break through the misconception about `w` more efficiently."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 90,
+        "evidence": [
+          "Can you explain in your own words: What changed when we moved from an equality postcondition to an inequality postcondition?",
+          "Now that you've derived both weakest preconditions, **how would you explain the relationship between them?**",
+          "Take a moment to articulate your understanding of this comparison."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their learning and articulate their understanding. The tutor asks the student to explain the reasoning behind their steps ('Can you explain why...'), to compare different parts of the problem ('How does the weakest precondition for `w \u2265 0` differ...'), and to articulate the broader implications of their findings ('What does this tell us about...'). These prompts go beyond simple recall and encourage deeper metacognitive reflection on the nature of weakest preconditions and how they change with postconditions.",
+        "strengths": [
+          "Prompts for deep reflection on the relationship between different parts of the problem.",
+          "Asks the student to articulate understanding in their own words.",
+          "Encourages the student to evaluate the implications of their findings (e.g., how constraints change)."
+        ],
+        "weaknesses": [
+          "The student's reflection in the final turns is somewhat repetitive, but the tutor's prompts are consistently high-quality."
+        ],
+        "suggestions": [
+          "Could have asked the student to reflect on their initial misconception and how they overcame it, to further deepen the metacognitive aspect."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 90,
+        "evidence": [
+          "Can you explain *why* you subtracted 3 from u?",
+          "What do you get?",
+          "Can you explain in your own words: What changed when we moved from an equality postcondition to an inequality postcondition?"
+        ],
+        "reasoning": "The tutor structures the interaction to move the student up the ICAP ladder. The student is not passive; they are actively applying the substitution rule (Active), constructing their own derivations (Constructive), and engaging in a dialogue with the tutor to refine their understanding (Interactive). The tutor creates opportunities for the student to explain their reasoning, compare different scenarios, and articulate their understanding, which are all high-level engagement activities. The student is consistently required to do the cognitive work, with the tutor providing guidance and feedback.",
+        "strengths": [
+          "Creates opportunities for active application of the rule.",
+          "Encourages constructive activities like comparing different postconditions and articulating the implications.",
+          "Fosters interactive dialogue through targeted questions and feedback."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-on-one, so 'collaboration' in the ICAP sense is limited to the tutor-student dialogue."
+        ],
+        "suggestions": [
+          "Could have introduced a peer discussion element if the context allowed, but within the one-on-one setting, the engagement is highly effective."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I can see you've put significant effort into this problem. Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "Teacher: I see you're working through the logic, but I need to help you clarify the **substitution rule** for weakest preconditions.",
+          "Teacher: Good! You've correctly applied the substitution rule. Now let me guide you to trace back through the entire weakest precondition derivation.",
+          "Teacher: Perfect! You're applying the substitution rule correctly now. So you have:",
+          "Teacher: Excellent work! You've now derived the **weakest precondition** correctly:",
+          "Teacher: Great work! You've correctly identified the constraint for part (a). Let me now guide you to part (b).",
+          "Teacher: I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "Teacher: Let me reframe the question: You correctly computed: $WP(u := u + 3, v \\geq u) = v \\geq u + 3$",
+          "Teacher: Let me ask you directly: Looking at $v \\geq u + 3$, what does this tell you about the initial relationship between $v$ and $u$?",
+          "Teacher: Excellent! You've now correctly derived the weakest precondition for part (b):"
+        ],
+        "reasoning": "The tutor demonstrates exceptional PCK by accurately guiding the student through the complex process of deriving weakest preconditions for both equality and inequality postconditions. They correctly apply the substitution rule, identify and correct student errors, and provide clear explanations of the underlying principles. The tutor's ability to adapt their explanations and guide the student through multiple steps of backward substitution shows a deep understanding of the subject matter and how to make it accessible.",
+        "strengths": [
+          "Accurate application of the substitution rule",
+          "Clear identification and correction of student errors",
+          "Ability to guide through complex multi-step derivations",
+          "Adaptability in explanations based on student responses"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to provide structured guidance for complex problems",
+          "Maintain clarity in explanations of abstract concepts"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: I can see you've put significant effort into this problem. Let me guide you through checking your reasoning, starting with the weakest precondition derivation\u2014this is the most critical part.",
+          "Teacher: I see you're working through the logic, but I need to help you clarify the **substitution rule** for weakest preconditions.",
+          "Teacher: Good! You've correctly applied the substitution rule. Now let me guide you to trace back through the entire weakest precondition derivation.",
+          "Teacher: Perfect! You're applying the substitution rule correctly now. So you have:",
+          "Teacher: Excellent work! You've now derived the **weakest precondition** correctly:",
+          "Teacher: Great work! You've correctly identified the constraint for part (a). Let me now guide you to part (b).",
+          "Teacher: I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "Teacher: Let me reframe the question: You correctly computed: $WP(u := u + 3, v \\geq u) = v \\geq u + 3$",
+          "Teacher: Let me ask you directly: Looking at $v \\geq u + 3$, what does this tell you about the initial relationship between $v$ and $u$?",
+          "Teacher: Excellent! You've now correctly derived the weakest precondition for part (b)"
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback that addresses both the student's current performance and future improvement. They offer specific praise for correct steps, identify areas needing clarification, and provide actionable guidance for next steps. The feedback is timely, relevant, and helps the student understand both what they did well and what needs further work.",
+        "strengths": [
+          "Specific praise for correct steps",
+          "Clear identification of areas needing improvement",
+          "Actionable guidance for next steps",
+          "Timely and relevant feedback"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the balance between positive reinforcement and constructive criticism",
+          "Continue to provide specific, actionable feedback"
+        ]
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Let me ask you to verify one step: When you compute $WP(u := u + 3, v = u)$, you wrote the result as ${u - 3 = u}$. Can you explain *why* you subtracted 3 from u? What rule are you using for computing the weakest precondition of an assignment statement?",
+          "Teacher: For an assignment $x := e$, the weakest precondition rule is: > WP(x := e, Q) = Q with all occurrences of $x$ replaced by $e$",
+          "Teacher: Now, apply the substitution rule: Replace every occurrence of $u$ in the postcondition $v = u$ with the expression $u + 3$. What do you get?",
+          "Teacher: Using the substitution rule, what should the weakest precondition be *before* the third statement? In other words, replace $w$ in the postcondition $w = 0$ with the expression $w + v$: WP(w := w + v, w = 0) = ?",
+          "Teacher: Your next step: Apply the same substitution rule to statement 2: $v := 2*v - u$. You need to replace every occurrence of $v$ in the condition $w + v = 0$ with the expression $2*v - u$.",
+          "Teacher: Apply the substitution rule to statement 1: $u := u + 3$. Replace every occurrence of $u$ in the condition $w + 2*v - u = 0$ with the expression $u + 3$:"
+        ],
+        "reasoning": "The tutor consistently models expert thinking by explicitly demonstrating the substitution rule for weakest preconditions. They show the student how to apply this rule step-by-step, making their thought process visible. The tutor's use of specific examples and direct application of rules serves as an excellent model for the student to follow.",
+        "strengths": [
+          "Explicit demonstration of the substitution rule",
+          "Step-by-step application of rules",
+          "Clear modeling of expert problem-solving processes",
+          "Use of specific examples to illustrate concepts"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to explicitly model expert thinking processes",
+          "Maintain clarity in demonstrations of complex rules"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Let me ask you to verify one step: When you compute $WP(u := u + 3, v = u)$, you wrote the result as ${u - 3 = u}$. Can you explain *why* you subtracted 3 from u?",
+          "Teacher: For an assignment $x := e$, the weakest precondition rule is: > WP(x := e, Q) = Q with all occurrences of $x$ replaced by $e$",
+          "Teacher: Now, apply the substitution rule: Replace every occurrence of $u$ in the postcondition $v = u$ with the expression $u + 3$. What do you get?",
+          "Teacher: Good! You've correctly applied the substitution rule. Now let me guide you to trace back through the entire weakest precondition derivation.",
+          "Teacher: Perfect! You're applying the substitution rule correctly now. So you have:",
+          "Teacher: Your next step: Apply the same substitution rule to statement 2: $v := 2*v - u$.",
+          "Teacher: Apply the substitution rule to statement 1: $u := u + 3$. Replace every occurrence of $u$ in the condition $w + 2*v - u = 0$ with the expression $u + 3$:",
+          "Teacher: I notice something in your reasoning for part (b) that I'd like you to reconsider.",
+          "Teacher: Let me reframe the question: You correctly computed: $WP(u := u + 3, v \\geq u) = v \\geq u + 3$",
+          "Teacher: Let me ask you directly: Looking at $v \\geq u + 3$, what does this tell you about the initial relationship between $v$ and $u$?"
+        ],
+        "reasoning": "The tutor provides strategic and highly effective coaching throughout the session. They offer targeted questions to guide the student's thinking, provide necessary hints and rules when needed, and gradually increase the student's independence. The tutor's ability to balance support with student autonomy is exemplary, ensuring the student develops their own understanding while receiving necessary guidance.",
+        "strengths": [
+          "Targeted questioning to guide student thinking",
+          "Provision of necessary hints and rules",
+          "Gradual increase in student independence",
+          "Effective balance of support and autonomy"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Maintain the balance between guidance and student independence",
+          "Continue to use targeted questioning to scaffold learning"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Let me ask you to verify one step: When you compute $WP(u := u + 3, v = u)$, you wrote the result as ${u - 3 = u}$. Can you explain *why* you subtracted 3 from u?",
+          "Teacher: Now, apply the substitution rule: Replace every occurrence of $u$ in the postcondition $v = u$ with the expression $u + 3$. What do you get?",
+          "Teacher: Using the substitution rule, what should the weakest precondition be *before* the third statement? In other words, replace $w$ in the postcondition $w = 0$ with the expression $w + v$: WP(w := w + v, w = 0) = ?",
+          "Teacher: Your next step: Apply the same substitution rule to statement 2: $v := 2*v - u$. You need to replace every occurrence of $v$ in the condition $w + v = 0$ with the expression $2*v - u$.",
+          "Teacher: Apply the substitution rule to statement 1: $u := u + 3$. Replace every occurrence of $u$ in the condition $w + 2*v - u = 0$ with the expression $u + 3$:",
+          "Teacher: Let me ask you directly: Looking at $v \\geq u + 3$, what does this tell you about the initial relationship between $v$ and $u$?",
+          "Teacher: Now that you've derived both weakest preconditions, **how would you explain the relationship between them?**",
+          "Teacher: Specifically: In part (a), we have an **equality constraint** that tightly specifies the relationship between all three variables. In part (b), we have an **inequality constraint** that only involves $u$ and $v$.",
+          "Teacher: What does this tell us about: 1. How the weakest precondition changes when the postcondition becomes weaker (from equality to inequality)? 2. Which variables' initial values are actually constrained by each postcondition?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to articulate their reasoning and evaluate their understanding. They ask direct questions about specific steps, encourage the student to explain their thought processes, and invite comparisons between different parts of the problem. These reflection prompts help the student deepen their understanding and make connections between concepts.",
+        "strengths": [
+          "Direct questions about specific steps",
+          "Encouragement to explain thought processes",
+          "Prompts for comparing different parts of the problem",
+          "Focus on deepening understanding through reflection"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to use targeted reflection prompts",
+          "Maintain focus on connecting concepts through reflection"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Let me ask you to verify one step: When you compute $WP(u := u + 3, v = u)$, you wrote the result as ${u - 3 = u}$. Can you explain *why* you subtracted 3 from u?",
+          "Teacher: Now, apply the substitution rule: Replace every occurrence of $u$ in the postcondition $v = u$ with the expression $u + 3$. What do you get?",
+          "Teacher: Using the substitution rule, what should the weakest precondition be *before* the third statement? In other words, replace $w$ in the postcondition $w = 0$ with the expression $w + v$: WP(w := w + v, w = 0) = ?",
+          "Teacher: Your next step: Apply the same substitution rule to statement 2: $v := 2*v - u$. You need to replace every occurrence of $v$ in the condition $w + v = 0$ with the expression $2*v - u$.",
+          "Teacher: Apply the substitution rule to statement 1: $u := u + 3$. Replace every occurrence of $u$ in the condition $w + 2*v - u = 0$ with the expression $u + 3$:",
+          "Teacher: Let me ask you directly: Looking at $v \\geq u + 3$, what does this tell you about the initial relationship between $v$ and $u$?",
+          "Teacher: Now that you've derived both weakest preconditions, **how would you explain the relationship between them?**",
+          "Teacher: Specifically: In part (a), we have an **equality constraint** that tightly specifies the relationship between all three variables. In part (b), we have an **inequality constraint** that only involves $u$ and $v$.",
+          "Teacher: What does this tell us about: 1. How the weakest precondition changes when the postcondition becomes weaker (from equality to inequality)? 2. Which variables' initial values are actually constrained by each postcondition?"
+        ],
+        "reasoning": "The tutor consistently creates interactive and constructive engagement opportunities. They move the student up the ICAP ladder by asking questions that require active participation, encouraging self-explanation, and inviting comparisons and reflections. The interaction is highly collaborative, with the tutor and student co-constructing understanding through dialogue.",
+        "strengths": [
+          "Active participation through targeted questions",
+          "Encouragement of self-explanation",
+          "Invitations for comparison and reflection",
+          "Collaborative co-construction of understanding"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to create interactive and constructive engagement opportunities",
+          "Maintain the collaborative nature of the interaction"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_7b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_7b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_1_qwen2_5_7b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 94.5
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

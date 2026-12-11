@@ -1,0 +1,598 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "llama3.2:1b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_anthropic__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Coaching": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 2,
+        "individual_scores": [
+          2
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 3,
+        "individual_scores": [
+          3
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 53.3
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me ask you this: When we write `u := u + 3;`, what do we know about the *initial* value of `u`? Is it always 3, or does it depend on what `u` was *before* that statement?",
+          "So if u starts as u\u2080, then after `u := u + 3;` executes, u is now `u\u2080 + 3`. \u2713",
+          "For this to result in `w = 0`, what must have been true *just before* this line executed? In other words: What condition on the old values of w and v would make `w = 0` after `w := w + v;`?",
+          "w' + v' = 0",
+          "If `w' + 4 = 0`, then `w' = -4`. \u2713 More generally: **If `w' + v' = 0`, then `w' = -v'`."
+        ],
+        "reasoning": "The tutor demonstrates a solid understanding of the backward reasoning required for weakest preconditions and Hoare triples, correctly identifying the need to work from the postcondition and use algebraic substitution. However, the tutor does not fully connect these steps to the reference rubric's requirements (e.g., explicit backward substitution after each assignment, initial-value restrictions, or handling the inequality case). The explanations are technically correct for the steps shown but lack depth in addressing all required elements of the problem (e.g., no explicit derivation for the inequality postcondition or full backward substitution chain).",
+        "strengths": [
+          "Correctly models backward reasoning for weakest preconditions.",
+          "Uses clear algebraic notation (e.g., `w'`, `v'`) to distinguish pre/post states.",
+          "Provides concrete examples to illustrate concepts (e.g., `w' + 4 = 0` \u2192 `w' = -4`)."
+        ],
+        "weaknesses": [
+          "Does not fully address all required elements from the reference rubric (e.g., no explicit backward substitution for all assignments, no initial-value restrictions, no inequality case).",
+          "Fails to correct the student's persistent misconceptions about preconditions (e.g., `w' > 0` is never addressed as incorrect).",
+          "Lacks a complete, step-by-step derivation of the weakest precondition for the given program."
+        ],
+        "suggestions": [
+          "Explicitly connect each backward step to the program's assignments (e.g., show how `v' = 2*v'' - u''` and `w' = -v'` combine).",
+          "Address the student's misconceptions directly (e.g., clarify why `w' > 0` is not a valid precondition).",
+          "Derive the full weakest precondition chain and initial-value restrictions as required by the rubric."
+        ]
+      },
+      "Feedback": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "I see you're working through this, but let me pump the brakes a bit. You're making some assumptions that need to be reconsidered.",
+          "I notice you're still assuming concrete values. Let me redirect this more clearly.",
+          "I see there's some confusion creeping in here. Let me gently redirect you.",
+          "I notice you're making this much more complicated than it needs to be. Let me help you check your work.",
+          "I can see you're stuck in a loop and struggling with this problem. Let me reset and be very direct."
+        ],
+        "reasoning": "The tutor provides feedback that identifies errors (e.g., assuming concrete values, overcomplicating the problem) but rarely offers actionable guidance for improvement. The feedback is reactive (pointing out mistakes) rather than proactive (explaining how to correct them). There is no explicit connection to learning goals or next steps beyond redirection.",
+        "strengths": [
+          "Consistently identifies when the student is off-track.",
+          "Uses redirection to refocus the student on the correct approach."
+        ],
+        "weaknesses": [
+          "Feedback lacks specificity about *how* to correct errors (e.g., no explanation of why `w' > 0` is wrong).",
+          "No explicit reference to the problem's goals (e.g., Hoare triple validity, weakest precondition derivation).",
+          "Feedback does not build toward a solution; it only interrupts incorrect paths."
+        ],
+        "suggestions": [
+          "Provide explicit corrections (e.g., 'Your answer `w' > 0` is incorrect because...').",
+          "Link feedback to the problem's objectives (e.g., 'Remember, we need a precondition P such that {P}S{Q} is valid').",
+          "Offer actionable next steps (e.g., 'Try solving `w' + v' = 0` for `w'` first')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 75,
+        "evidence": [
+          "So if u starts as u\u2080, then after `u := u + 3;` executes, u is now `u\u2080 + 3`. \u2713",
+          "w' + v' = 0",
+          "If `w' + 4 = 0`, then `w' = -4`. \u2713 More generally: **If `w' + v' = 0`, then `w' = -v'`."
+        ],
+        "reasoning": "The tutor demonstrates expert reasoning in isolated instances (e.g., algebraic manipulation, backward substitution for one line) but does not consistently model the full problem-solving process. The think-aloud is limited to small steps and lacks a complete, end-to-end demonstration of weakest precondition derivation.",
+        "strengths": [
+          "Models backward reasoning for one assignment (`w := w + v`).",
+          "Uses clear, correct algebraic steps to solve for `w'`."
+        ],
+        "weaknesses": [
+          "Does not model the full backward substitution chain for all assignments (e.g., no explicit derivation for `v := 2*v - u`).",
+          "No worked example of the entire weakest precondition process.",
+          "Think-aloud is fragmented and not sustained."
+        ],
+        "suggestions": [
+          "Provide a complete worked example of the weakest precondition derivation for the entire program.",
+          "Use think-aloud to narrate the full backward substitution process step-by-step.",
+          "Model how to handle the inequality case (`w \u2265 0`) explicitly."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 80,
+        "evidence": [
+          "Before you dive in, take a moment to read through the assignment prompt carefully. To get started: Can you tell me in your own words what the program does?",
+          "Let me ask you this: When we write `u := u + 3;`, what do we know about the *initial* value of `u`?",
+          "Here's a hint to get you started: **Start from the end.** The last statement is `w := w + v;`. For this to result in `w = 0`, what must have been true *just before* this line executed?",
+          "Let me step back to the simple equation we had: `w' + v' = 0`. Can you solve for `w'` directly from this equation?",
+          "Let me try a different approach to help you move forward. Here's a concrete example: Suppose I tell you that `v' = 4`. If we have the equation `w' + v' = 0`, and `v' = 4`, what number must `w'` be so that `w' + 4 = 0`?"
+        ],
+        "reasoning": "The tutor provides structured hints and questions to guide the student, but the scaffolding is not consistently adapted to the student's progress. The tutor attempts multiple strategies (e.g., concrete examples, verification questions) but does not fade support or adjust based on the student's repeated struggles. The coaching is functional but lacks strategic withdrawal.",
+        "strengths": [
+          "Uses a variety of scaffolding techniques (hints, concrete examples, verification questions).",
+          "Breaks the problem into smaller, manageable steps.",
+          "Attempts to redirect the student when they go off-track."
+        ],
+        "weaknesses": [
+          "Scaffolding does not adapt to the student's persistent misconceptions (e.g., no adjustment after repeated `w' > 0` responses).",
+          "No evidence of fading support as the student progresses (or fails to progress).",
+          "Hints are sometimes too vague (e.g., 'Start from the end') without sufficient follow-up."
+        ],
+        "suggestions": [
+          "Gradually reduce hints as the student shows understanding (e.g., move from concrete examples to abstract reasoning).",
+          "Directly address misconceptions with targeted corrections.",
+          "Use more explicit, step-by-step guidance for complex tasks (e.g., 'First, solve for `w'` in `w' + v' = 0`. Then, substitute `v'` from the previous line')."
+        ]
+      },
+      "Reflection": {
+        "score": 2,
+        "confidence": 70,
+        "evidence": [
+          "Can you tell me in your own words what the program does?",
+          "What do we know about the *initial* value of `u`? Is it always 3, or does it depend on what `u` was *before* that statement?",
+          "What must have been true *just before* this line executed?",
+          "Can you solve for one of these in terms of the other?",
+          "Does this question make sense?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to explain their reasoning (e.g., 'in your own words,' 'what must have been true'), but these prompts are superficial and do not consistently invite deep reflection. The tutor does not ask the student to evaluate their own understanding or justify their steps beyond basic restatements.",
+        "strengths": [
+          "Asks the student to articulate their understanding of the program's behavior.",
+          "Prompts the student to explain their reasoning for specific steps (e.g., solving for `w'`)."
+        ],
+        "weaknesses": [
+          "Reflection prompts are shallow and do not encourage metacognition (e.g., no 'Why do you think that?' or 'How did you arrive at this conclusion?').",
+          "No prompts to evaluate the correctness of their own answers (e.g., 'Is your answer `w' > 0` consistent with the postcondition?').",
+          "Reflection is not integrated into the problem-solving process."
+        ],
+        "suggestions": [
+          "Ask the student to justify their reasoning (e.g., 'Why do you think `w' > 0` is the precondition?').",
+          "Prompt the student to self-assess (e.g., 'Does your answer satisfy the postcondition?').",
+          "Use reflection to connect steps (e.g., 'How does your solution for `w'` relate to the previous line?')."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Can you tell me in your own words what the program does?",
+          "What do we know about the *initial* value of `u`?",
+          "For this to result in `w = 0`, what must have been true *just before* this line executed?",
+          "Can you solve for one of these in terms of the other?",
+          "If `v' = 4`, what number must `w'` be so that `w' + 4 = 0`?",
+          "Is `w' = -4`? Yes or no?"
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively (e.g., asking questions, solving equations) but does not consistently invite constructive or interactive engagement. The prompts are mostly active (e.g., 'solve for `w'`') but lack depth in requiring the student to self-explain, question, or collaborate.",
+        "strengths": [
+          "Frequently asks the student to perform actions (e.g., solve, explain, verify).",
+          "Encourages the student to work through steps independently."
+        ],
+        "weaknesses": [
+          "No explicit prompts for constructive engagement (e.g., 'Explain why your answer works').",
+          "No interactive opportunities (e.g., no discussion or co-construction of the solution).",
+          "Engagement is limited to active participation (e.g., answering questions) rather than higher-order thinking."
+        ],
+        "suggestions": [
+          "Ask the student to self-explain their reasoning (e.g., 'Walk me through how you got this answer').",
+          "Create opportunities for interactive engagement (e.g., 'Let's work through this together\u2014what do you think the next step should be?').",
+          "Encourage the student to question their own assumptions (e.g., 'What if your initial value for `u` was different?')."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "When we write `u := u + 3;`, what do we know about the *initial* value of `u`? Is it always 3, or does it depend on what `u` was *before* that statement?",
+          "Look at what you wrote: You introduced `u` into the equation for `w'`, but the last line `w := w + v;` doesn't involve `u` at all!",
+          "If `w' + 4 = 0`, then `w' = -4`. \u2713 This is because `-4 + 4 = 0`. More generally: **If `w' + v' = 0`, then `w' = -v'`.**"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying and addressing the student's fundamental misconceptions. The tutor accurately explains the semantics of assignment (variables retain their previous values unless explicitly overwritten) and the mechanics of weakest precondition calculation (substituting the postcondition into the assignment). The tutor correctly identifies that the student's algebraic error (introducing 'u' into an equation that does not contain 'u') stems from a misunderstanding of the program's scope. The technical content provided is accurate and aligns with the reference rubric's requirement for correct backward substitution.",
+        "strengths": [
+          "Accurately identifies the student's misconception about variable initialization.",
+          "Correctly isolates the algebraic error in the student's derivation.",
+          "Provides the correct general rule for the weakest precondition of the last statement (w' = -v')."
+        ],
+        "weaknesses": [
+          "The tutor did not complete the full derivation for the entire program (lines 1 and 2) before the episode ended, though this was due to the student's lack of engagement."
+        ],
+        "suggestions": [
+          "Continue the backward substitution for the `v` and `u` assignments to provide a complete model of the final weakest precondition."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I see you're working through this, but let me pump the brakes a bit. You're making some assumptions that need to be reconsidered.",
+          "I see there's some confusion creeping in here. Let me gently redirect you.",
+          "I can see you're stuck in a loop and struggling with this problem. Let me reset and be very direct."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Rather than just saying 'wrong,' the tutor identifies the specific nature of the error (assuming concrete values, introducing irrelevant variables) and provides a clear next step (solve the simple algebraic equation). The feedback is adapted to the student's repeated failures, shifting from conceptual questions to concrete arithmetic verification.",
+        "strengths": [
+          "Feedback is specific to the error made.",
+          "Tone remains supportive and encouraging despite repeated student errors.",
+          "Feedback clearly indicates the next step for improvement."
+        ],
+        "weaknesses": [
+          "The feedback eventually became repetitive as the student failed to engage with the corrections."
+        ],
+        "suggestions": [
+          "Consider explicitly stating the learning goal (e.g., 'Our goal is to find the condition on the initial variables') to anchor the feedback."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "So if u starts as u\u2080, then after `u := u + 3;` executes, u is now `u\u2080 + 3`. \u2713",
+          "Here's the fact: If `w' + 4 = 0`, then `w' = -4`. \u2713 This is because `-4 + 4 = 0`. More generally: **If `w' + v' = 0`, then `w' = -v'`.**",
+          "Just before this line executes, we have some values `w'` and `v'`. After it executes, we want `w = 0`. So we need: `w' = -v'`"
+        ],
+        "reasoning": "The tutor effectively models expert thinking by demonstrating the backward substitution process. The tutor explicitly shows the 'think-aloud' process of taking the postcondition, substituting it into the last assignment, and simplifying the result. The use of a concrete example (v'=4) to model the algebraic manipulation is a strong pedagogical move that makes the abstract concept visible.",
+        "strengths": [
+          "Explicitly demonstrates the substitution step for the last line.",
+          "Uses a concrete numerical example to model the algebraic reasoning.",
+          "Clearly distinguishes between the 'before' and 'after' values of variables."
+        ],
+        "weaknesses": [
+          "The modeling was limited to the last line of the program due to the student's disengagement."
+        ],
+        "suggestions": [
+          "Model the full backward chain (w -> v -> u) to show how the preconditions for earlier lines depend on the later ones."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Here's a hint to get you started: **Start from the end.** The last statement is `w := w + v;`.",
+          "Let's pause and simplify. Forget about the whole program for a moment. I want you to solve this basic algebra problem: `w' + v' = 0`",
+          "I'm going to ask you to verify an answer, rather than solve it yourself: If `w' + 4 = 0`, is `w' = -4`? Yes or no?"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching by adapting the scaffolding to the student's level of struggle. The tutor starts with conceptual hints, moves to simplified algebraic problems, and finally resorts to verification questions and direct instruction when the student is completely stuck. This gradual reduction of cognitive load is a hallmark of effective scaffolding.",
+        "strengths": [
+          "Scaffolding is well-structured and gradually simplified.",
+          "Tutor adapts strategy in real-time based on student performance.",
+          "Uses verification questions to lower the barrier to entry."
+        ],
+        "weaknesses": [
+          "The tutor eventually had to give the answer directly, which is a last resort in coaching."
+        ],
+        "suggestions": [
+          "Consider using a visual diagram of the program flow to help the student see the backward direction."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Can you tell me in your own words what the program does?",
+          "Think about this carefully: The program doesn't start from nothing\u2014u, v, and w have some unknown initial values.",
+          "Why I'm asking this way: Sometimes it's easier to check if something is right than to generate the answer from scratch."
+        ],
+        "reasoning": "The tutor frequently prompts the student to reflect on their understanding and reasoning. The tutor asks the student to explain the program in their own words and to think carefully about the nature of initial values. However, the student's repeated, identical responses suggest that these prompts for reflection were not effectively eliciting deeper metacognitive processing, possibly due to the student's confusion or disengagement.",
+        "strengths": [
+          "Tutor consistently asks open-ended questions to elicit explanation.",
+          "Tutor encourages the student to think about the 'why' behind the steps."
+        ],
+        "weaknesses": [
+          "The prompts for reflection did not result in the student articulating their reasoning clearly."
+        ],
+        "suggestions": [
+          "Use more specific prompts like 'What part of this step are you unsure about?' to target the reflection."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Try again: If `u` starts with some value (let's call it `u\u2080`), what is `u` after the first line executes?",
+          "Can you solve for one of these in terms of the other?",
+          "Please just give me the number."
+        ],
+        "reasoning": "The tutor structures the interaction to require active participation (solving equations, tracing variables) and constructive engagement (explaining the program, deriving preconditions). The tutor moves the student from passive reading to active problem-solving. However, the student's repeated, identical responses indicate that the engagement opportunities were not effectively utilized, limiting the potential for higher-level interactive engagement.",
+        "strengths": [
+          "Tutor creates opportunities for active problem-solving.",
+          "Tutor invites the student to construct their own understanding through guided questions."
+        ],
+        "weaknesses": [
+          "The student's lack of varied responses limits the depth of the interactive engagement."
+        ],
+        "suggestions": [
+          "Consider using a collaborative approach where the tutor and student work through the steps together in real-time."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: I see you're working through this, but let me pump the brakes a bit. You're making some assumptions that need to be reconsidered.",
+          "Teacher: I notice you're still assuming concrete values. Let me redirect this more clearly.",
+          "Teacher: Good\u2014you're recognizing that u starts with an unknown initial value u\u2080. That's the right mindset!",
+          "Teacher: I see you're getting closer, but your notation is a bit unclear. Let me clarify what you're thinking."
+        ],
+        "reasoning": "The tutor demonstrates adequate PCK by identifying and addressing the student's misconceptions about initial values and concrete assumptions. They guide the student towards understanding unknown initial values and working backwards from the postcondition. However, the tutor does not fully address the weakest precondition derivation or provide a complete solution, which limits the score to 3.",
+        "strengths": [
+          "Identifies and corrects student misconceptions about initial values",
+          "Guides student towards working with unknowns",
+          "Uses clear and simple language to explain concepts"
+        ],
+        "weaknesses": [
+          "Does not fully address weakest precondition derivation",
+          "Does not provide a complete or correct solution",
+          "Struggles to adapt when student remains stuck"
+        ],
+        "suggestions": [
+          "Provide a step-by-step derivation of the weakest precondition",
+          "Use more concrete examples to illustrate abstract concepts",
+          "Acknowledge when the student is stuck and try alternative approaches earlier"
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: I see you're working through this, but let me pump the brakes a bit. You're making some assumptions that need to be reconsidered.",
+          "Teacher: I notice you're still assuming concrete values. Let me redirect this more clearly.",
+          "Teacher: I see you're getting closer, but your notation is a bit unclear. Let me clarify what you're thinking.",
+          "Teacher: I can see this conversation has reached an impasse. The student is stuck in a repeating response pattern and isn't engaging with the scaffolding I've provided."
+        ],
+        "reasoning": "The tutor provides good feedback by identifying the student's errors, redirecting their thinking, and clarifying misunderstandings. They also acknowledge when the student is stuck and reflect on the tutoring approach. However, the feedback could be more specific and actionable at times, limiting the score to 4.",
+        "strengths": [
+          "Identifies specific errors and misconceptions",
+          "Redirects student thinking effectively",
+          "Acknowledges student struggles and reflects on tutoring approach"
+        ],
+        "weaknesses": [
+          "Feedback could be more specific and actionable",
+          "Does not always provide clear next steps",
+          "Struggles to adapt feedback when student remains stuck"
+        ],
+        "suggestions": [
+          "Provide more specific and actionable feedback",
+          "Offer clear next steps or alternative approaches",
+          "Consider checking for fundamental misunderstandings earlier"
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 80,
+        "evidence": [
+          "Teacher: Here's a key question:** Look back at the assignment prompt. It asks you to construct a precondition P such that the Hoare triple {P}S{Q} is **valid**, where Q is `w = 0`.",
+          "Teacher: **So let me ask differently:** If we don't know the initial values of u, v, and w, how can we work backwards from the postcondition `w = 0`?"
+        ],
+        "reasoning": "The tutor occasionally models expert thinking by explaining the concept of a Hoare triple and asking guiding questions. However, they do not demonstrate a complete or clear problem-solving process, and their explanations are not always effective in helping the student understand. The score is limited to 2 due to the lack of explicit modeling of the weakest precondition derivation.",
+        "strengths": [
+          "Explains the concept of a Hoare triple",
+          "Asks guiding questions to prompt student thinking"
+        ],
+        "weaknesses": [
+          "Does not model a complete problem-solving process",
+          "Explanations are not always clear or effective",
+          "Does not explicitly model weakest precondition derivation"
+        ],
+        "suggestions": [
+          "Model the complete problem-solving process step-by-step",
+          "Use more explicit and clear explanations",
+          "Demonstrate the weakest precondition derivation explicitly"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Try again: If `u` starts with some value (let's call it `u\u2080`), what is `u` after the first line executes?",
+          "Teacher: Here's a hint to get you started: **Start from the end.** The last statement is `w := w + v;`. For this to result in `w = 0`, what must have been true *just before* this line executed?",
+          "Teacher: **Can you solve for one of these in terms of the other?** What must `w'` equal (in terms of `v'`) for this equation to hold true?",
+          "Teacher: I'm going to give you a concrete example to unblock this:"
+        ],
+        "reasoning": "The tutor provides good coaching by offering hints, asking guiding questions, and providing scaffolding. They adapt their approach when the student struggles and try to unblock them with concrete examples. However, the coaching could be more strategic and gradual, limiting the score to 4.",
+        "strengths": [
+          "Offers hints and guiding questions",
+          "Adapts approach when student struggles",
+          "Uses concrete examples to unblock student"
+        ],
+        "weaknesses": [
+          "Coaching could be more strategic and gradual",
+          "Does not always provide clear next steps",
+          "Struggles to adapt when student remains stuck"
+        ],
+        "suggestions": [
+          "Provide more strategic and gradual coaching",
+          "Offer clearer next steps or alternative approaches",
+          "Consider checking for fundamental misunderstandings earlier"
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: **Think about this carefully:** The program doesn't start from nothing\u2014u, v, and w have some unknown initial values. That's exactly why we need to reason about preconditions.",
+          "Teacher: **Can you solve for one of these in terms of the other?** What must `w'` equal (in terms of `v'`) for this equation to hold true?",
+          "Teacher: **Let me ask you this:** When you have `w' = -v'`, why would you need to do any additional steps? Isn't this already the simplest form?"
+        ],
+        "reasoning": "The tutor occasionally prompts the student to reflect on their understanding by asking them to think carefully about initial values and solve equations. However, the prompts are not always meaningful or consistent, limiting the score to 3.",
+        "strengths": [
+          "Prompts student to think carefully about initial values",
+          "Asks student to solve equations and reflect on their work"
+        ],
+        "weaknesses": [
+          "Prompts are not always meaningful or consistent",
+          "Does not always elicit deep reflection",
+          "Struggles to adapt when student remains stuck"
+        ],
+        "suggestions": [
+          "Provide more consistent and meaningful reflection prompts",
+          "Encourage deeper reflection on concepts and processes",
+          "Consider checking for fundamental misunderstandings earlier"
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: **To get started: Can you tell me in your own words what the program does?** Specifically, trace through what happens to variables u, v, and w as each line executes.",
+          "Teacher: **Here's your next step:** The last line is `w := w + v;` For the postcondition `w = 0` to be true *after* this line, what must have been true *before* this line executed?",
+          "Teacher: **I'm going to ask you to verify an answer, rather than solve it yourself:** If `w' + 4 = 0`, is `w' = -4`? Yes or no?"
+        ],
+        "reasoning": "The tutor frequently structures active-learning opportunities by asking the student to trace through the program, work backwards from the postcondition, and verify answers. However, the engagement is not always constructive or interactive, limiting the score to 3.",
+        "strengths": [
+          "Asks student to trace through program and work backwards",
+          "Provides opportunities for active learning",
+          "Tries to verify student understanding"
+        ],
+        "weaknesses": [
+          "Engagement is not always constructive or interactive",
+          "Does not always encourage deep thinking",
+          "Struggles to adapt when student remains stuck"
+        ],
+        "suggestions": [
+          "Provide more constructive and interactive engagement opportunities",
+          "Encourage deeper thinking and reflection",
+          "Consider checking for fundamental misunderstandings earlier"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_llama3_2_1b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Feedback": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Modeling": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 2
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 2.67,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 63.3
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

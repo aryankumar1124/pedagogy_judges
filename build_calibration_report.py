@@ -19,8 +19,8 @@ def load_human_csv(path):
 
 
 def main():
-    friend_val = load_human_csv("/Users/mac/.claude/uploads/588649d2-253c-4aa9-8f2f-fb386bf12b51/1e6ac5a8-rating_sheet_validation_friend_FINAL.csv")
-    prof_val = load_human_csv("/Users/mac/.claude/uploads/588649d2-253c-4aa9-8f2f-fb386bf12b51/f2b95f4b-rating_sheet_validation_REVISED.csv")
+    friend_val = load_human_csv("human_rating_packet/completed_ratings/rater1_friend_validation.csv")
+    prof_val = load_human_csv("human_rating_packet/completed_ratings/rater2_professor_validation.csv")
 
     with open("human_validation_judge_scores.json") as f:
         judge_scores = json.load(f)

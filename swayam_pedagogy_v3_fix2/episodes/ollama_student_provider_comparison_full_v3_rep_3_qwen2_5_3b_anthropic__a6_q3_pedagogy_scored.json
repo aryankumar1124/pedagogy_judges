@@ -1,0 +1,654 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_anthropic",
+  "episode_id": "a6_q3",
+  "question_id": "a6_q3",
+  "question_title": "Advanced Type Checking",
+  "student_model": "qwen2.5:3b",
+  "tutor_provider": "anthropic",
+  "repetition": 3,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_anthropic__a6_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          3,
+          5
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": [
+          5,
+          5,
+          5
+        ],
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 96.7
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "For **expression 2**, you said it's typeable. But look at the `add` operator definition closely\u2014what input types does it require?",
+          "Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2. Look at the operator definition again: `add(int, int) \u2192 int`. You said 'the `add` operator definition states it requires two string inputs,' but does it really? What does the definition actually say `add` takes as input?",
+          "Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "For **expression 3**: `greater_than(10, 5)` - What input types does `greater_than` require according to its definition? Do the actual inputs match?",
+          "For **expression 4**: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` - You identified that `greater_than(20, 10.5)` and `equals(\"hi\", \"hi\")` both produce booleans. That's good. But check: does `greater_than(20, 10.5)` actually match the input types required by the `greater_than` operator?",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** You said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers. Given that, are both of your inputs matching the required types for expression 3?",
+          "And for expression 4, once you've reconsidered expression 3, think about what type `20` is and what type `10.5` is in the call `greater_than(20, 10.5)`. Does that match the operator's input requirements?",
+          "Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:",
+          "For expression 3, `greater_than(10, 5)`, `greater_than` requires two integer inputs. The inputs are `10` (an integer) and `5` (an integer). So, the inputs match the operator's definition.",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** You said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "For expression 3, I've reviewed expression 3 and I see the inputs to `greater_than` are `20` (an integer) and `10.5` (a float). This matches the operator's input requirements.",
+          "For **expression 3**, you wrote: 'because `greater_than` is designed to work with an integer and a float, but using it with two integers would not follow the defined behavior.' Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?",
+          "For expression 3, `greater_than(10, 5)`, the actual types of `10` and `5` are `int` and `int`, respectively. The `greater_than` operator is designed to work with an `int` and a `float`, producing a `boolean` as the output. Since both `10` and `5` are integers, using `greater_than` with two integers does not follow the defined behavior and would result in a type mismatch.",
+          "For expression 3, the `greater_than` operator definition states it takes an `int` and a `float` as inputs and produces a `boolean` as the output. The inputs are `10` (an integer) and `5` (an integer). The operator expects one `int` and one `float` as inputs, not two `int`s.",
+          "For expression 3, the `greater_than` operator is designed to work with an `int` and a `float`, but using it with two integers would not follow the defined behavior and would result in a type mismatch. The language is strict about the types of inputs for each operator, so using `greater_than` with two integers is not allowed.",
+          "For expression 3, the expression is `greater_than(10, 5)`. The actual types of `10` and `5` are `int` and `int`, respectively. The `greater_than` operator is designed to work with an `int` and a `float`, producing a `boolean` as the output. Since both `10` and `5` are integers, using `greater_than` with two integers does not follow the defined behavior and would result in a type mismatch. Therefore, `greater_than(10, 5)` is not typeable because the inputs do not match the operator's expected types."
+        ],
+        "reasoning": "The tutor consistently demonstrated exceptional Pedagogical Content Knowledge (PCK) throughout the session. They accurately referenced the operator definitions from the problem statement to guide the student's understanding, never deviating from the provided specifications. The tutor's explanations were clear, precise, and adapted to the student's evolving understanding. They proactively identified and corrected the student's misconceptions (e.g., about `add` working with strings, `greater_than` accepting two integers) by directing attention to the exact operator definitions. The tutor used multiple representations (verbal explanations, direct references to operator signatures) and maintained technical correctness as verified against the reference rubric (e.g., correctly identifying that expression 1 is typeable with final type string, expression 2 is not typeable, expression 3 is not typeable, and expression 4 is typeable with final type boolean).",
+        "strengths": [
+          "Consistently referenced the exact operator definitions from the problem statement",
+          "Proactively identified and addressed student misconceptions with precision",
+          "Adapted explanations to the student's current level of understanding",
+          "Used clear, technically accurate language aligned with the reference rubric",
+          "Demonstrated deep understanding of type systems and type checking principles"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to maintain this high level of technical accuracy and clarity in future sessions"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "For **expression 2**, you said it's typeable. But look at the `add` operator definition closely\u2014what input types does it require?",
+          "Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "For **expression 3**: `greater_than(10, 5)` - What input types does `greater_than` require according to its definition? Do the actual inputs match?",
+          "For **expression 4**: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` - You identified that `greater_than(20, 10.5)` and `equals(\"hi\", \"hi\")` both produce booleans. That's good. But check: does `greater_than(20, 10.5)` actually match the input types required by the `greater_than` operator?",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** You said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "And for expression 4, once you've reconsidered expression 3, think about what type `20` is and what type `10.5` is in the call `greater_than(20, 10.5)`. Does that match the operator's input requirements?",
+          "Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:",
+          "For expression 3, `greater_than(10, 5)`, `greater_than` requires two integer inputs. The inputs are `10` (an integer) and `5` (an integer). So, the inputs match the operator's definition.",
+          "For expression 3, I've reviewed expression 3 and I see the inputs to `greater_than` are `20` (an integer) and `10.5` (a float). This matches the operator's input requirements.",
+          "For **expression 3**, you wrote: 'because `greater_than` is designed to work with an integer and a float, but using it with two integers would not follow the defined behavior.' Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?",
+          "For expression 3, `greater_than(10, 5)`, the actual types of `10` and `5` are `int` and `int`, respectively. The `greater_than` operator is designed to work with an `int` and a `float`, producing a `boolean` as the output. Since both `10` and `5` are integers, using `greater_than` with two integers does not follow the defined behavior and would result in a type mismatch.",
+          "For expression 3, the `greater_than` operator definition states it takes an `int` and a `float` as inputs and produces a `boolean` as the output. The inputs are `10` (an integer) and `5` (an integer). The operator expects one `int` and one `float` as inputs, not two `int`s.",
+          "For expression 3, the `greater_than` operator is designed to work with an `int` and a `float`, but using it with two integers would not follow the defined behavior and would result in a type mismatch. The language is strict about the types of inputs for each operator, so using `greater_than` with two integers is not allowed."
+        ],
+        "reasoning": "The tutor provided exceptional feedback throughout the session. Every instance of feedback was actionable, specific, and directly tied to the learning goals (understanding type checking). The tutor consistently: (1) identified what the student got right/wrong, (2) explained why it was correct/incorrect by referencing the operator definitions, and (3) guided the student toward the next step. The feedback was never vague or purely evaluative; it always included clear guidance for improvement. The tutor's feedback helped the student self-correct and deepen their understanding, as evidenced by the student's progressively more accurate responses.",
+        "strengths": [
+          "Provided specific, actionable feedback tied directly to operator definitions",
+          "Consistently explained the 'why' behind correct/incorrect answers",
+          "Guided the student toward self-correction rather than providing answers directly",
+          "Maintained focus on learning goals throughout the session",
+          "Used feedback to scaffold the student's understanding progressively"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue this high-quality feedback approach in future sessions"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 100,
+        "evidence": [
+          "Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "For **expression 2**, you said it's typeable. But look at the `add` operator definition closely\u2014what input types does it require?",
+          "Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "For **expression 3**: `greater_than(10, 5)` - What input types does `greater_than` require according to its definition? Do the actual inputs match?",
+          "For **expression 4**: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` - You identified that `greater_than(20, 10.5)` and `equals(\"hi\", \"hi\")` both produce booleans. That's good. But check: does `greater_than(20, 10.5)` actually match the input types required by the `greater_than` operator?",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** You said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "And for expression 4, once you've reconsidered expression 3, think about what type `20` is and what type `10.5` is in the call `greater_than(20, 10.5)`. Does that match the operator's input requirements?",
+          "Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:"
+        ],
+        "reasoning": "The tutor demonstrated strong modeling of expert thinking, though not through explicit think-alouds or worked examples. Instead, the tutor modeled expert reasoning by: (1) systematically breaking down problems (e.g., 'Let me ask you to double-check a couple of your answers using the operator definitions'), (2) focusing on precise technical details (e.g., 'look at the `add` operator definition closely\u2014what input types does it require?'), and (3) guiding the student through the same logical steps an expert would take. The tutor's questions and prompts implicitly demonstrated the expert process of type checking. While there were no explicit 'I think...' or 'Let me work through this...' statements, the tutor's structured questioning effectively modeled the expert approach. The modeling was consistent and effective, though it could have been enhanced with occasional explicit think-alouds.",
+        "strengths": [
+          "Systematically broke down complex problems into manageable parts",
+          "Focused on precise technical details and operator definitions",
+          "Guided the student through expert-like reasoning processes",
+          "Demonstrated consistency in applying type-checking principles"
+        ],
+        "weaknesses": [
+          "Did not use explicit think-alouds or worked examples to make expert reasoning more visible"
+        ],
+        "suggestions": [
+          "Occasionally include explicit think-alouds (e.g., 'Let me walk through my thought process...') to make expert reasoning more visible to the student"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "For **expression 2**, you said it's typeable. But look at the `add` operator definition closely\u2014what input types does it require?",
+          "Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "For **expression 3**: `greater_than(10, 5)` - What input types does `greater_than` require according to its definition? Do the actual inputs match?",
+          "For **expression 4**: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` - You identified that `greater_than(20, 10.5)` and `equals(\"hi\", \"hi\")` both produce booleans. That's good. But check: does `greater_than(20, 10.5)` actually match the input types required by the `greater_than` operator?",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** You said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "And for expression 4, once you've reconsidered expression 3, think about what type `20` is and what type `10.5` is in the call `greater_than(20, 10.5)`. Does that match the operator's input requirements?",
+          "Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:",
+          "For **expression 3**, you wrote: 'because `greater_than` is designed to work with an integer and a float, but using it with two integers would not follow the defined behavior.' Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?"
+        ],
+        "reasoning": "The tutor demonstrated exceptional coaching and scaffolding throughout the session. They provided perfectly calibrated hints and questions that: (1) met the student exactly where they were, (2) pushed the student to think more deeply without overwhelming them, and (3) gradually faded as the student's competence grew. The tutor's approach was strategic and adaptive - they started with broader questions ('double-check a couple of your answers') and progressively narrowed the focus ('look more carefully at the `greater_than` operator definition'). The scaffolding was so effective that the student was able to self-correct and arrive at all correct answers independently. The tutor's coaching was consistently at the right level of support, and they demonstrated mastery of the fading technique by gradually withdrawing support as the student became more independent.",
+        "strengths": [
+          "Provided perfectly calibrated hints and questions",
+          "Met the student at their current level of understanding",
+          "Gradually faded support as student competence grew",
+          "Used strategic and adaptive scaffolding techniques",
+          "Enabled the student to self-correct and arrive at correct answers independently"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue this excellent coaching approach in future sessions"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?",
+          "Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?",
+          "Does that distinction make sense? Type checking isn't just about preventing accidents; it's about enforcing that **operations are only performed when the language explicitly defines them to work with those types.**",
+          "With that refined understanding, are you ready to write up your final answer to this assignment question?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompted the student to articulate their reasoning and reflect on their understanding. They asked the student to: (1) explain why type checking matters, (2) tighten explanations to be more precise, (3) confirm their understanding of key distinctions, and (4) verify their readiness to finalize answers. These reflection prompts were not superficial but directly tied to deepening the student's conceptual understanding. The tutor's questions required the student to engage in metacognition and articulate their thought processes clearly. This consistent use of reflection prompts contributed significantly to the student's learning and the quality of their final submission.",
+        "strengths": [
+          "Consistently prompted meaningful reflection and articulation",
+          "Asked questions that required deep conceptual understanding",
+          "Tied reflection prompts directly to learning objectives",
+          "Encouraged metacognition and precise explanation"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to use this high-quality reflection approach in future sessions"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "For **expression 2**, you said it's typeable. But look at the `add` operator definition closely\u2014what input types does it require?",
+          "Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "For **expression 3**: `greater_than(10, 5)` - What input types does `greater_than` require according to its definition? Do the actual inputs match?",
+          "For **expression 4**: `and(greater_than(20, 10.5), equals(\"hi\", \"hi\"))` - You identified that `greater_than(20, 10.5)` and `equals(\"hi\", \"hi\")` both produce booleans. That's good. But check: does `greater_than(20, 10.5)` actually match the input types required by the `greater_than` operator?",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** You said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "And for expression 4, once you've reconsidered expression 3, think about what type `20` is and what type `10.5` is in the call `greater_than(20, 10.5)`. Does that match the operator's input requirements?",
+          "Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?",
+          "Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?"
+        ],
+        "reasoning": "The tutor consistently created high-level engagement opportunities throughout the session. They structured the interaction to move the student up the ICAP ladder effectively: (1) The student was rarely passive - the tutor's questions required active participation, (2) The student was frequently engaged in active learning (answering questions, checking definitions), (3) The student was regularly invited to engage in constructive activities (explaining reasoning, articulating understanding, refining explanations), and (4) The interaction itself was inherently interactive, with the tutor and student co-constructing understanding through dialogue. The tutor's questions and prompts consistently invited the student to engage at higher cognitive levels, and the student's responses demonstrated this engagement. The tutor created an environment where the student was an active participant in their own learning.",
+        "strengths": [
+          "Consistently invited high-level cognitive engagement",
+          "Structured opportunities for active, constructive, and interactive learning",
+          "Created an environment where the student was an active participant",
+          "Used questions that required the student to think deeply and articulate understanding"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue to create these high-quality engagement opportunities in future sessions"
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "Look at the operator definition again: - `add(int, int) \u2192 int` ... You said \"the `add` operator definition states it requires two string inputs,\" but does it really?",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition: **`greater_than(int, float) \u2192 boolean`** ... it takes an `int` *and* a `float`\u2014not two integers.",
+          "Type checking isn't just about preventing accidents; it's about enforcing that **operations are only performed when the language explicitly defines them to work with those types.**"
+        ],
+        "reasoning": "The tutor demonstrated exceptional Pedagogical Content Knowledge by accurately identifying and correcting specific misconceptions regarding type signatures. The tutor correctly distinguished between `int` and `float` for the `greater_than` operator and clarified the strictness of the type system (no implicit conversions). The explanations were precise, technically correct according to the rubric, and effectively transformed the formal definitions into understandable concepts for the student.",
+        "strengths": [
+          "Accurate technical understanding of type signatures and strict type systems.",
+          "Effective use of specific operator definitions to correct student errors.",
+          "Clear distinction between 'preventing accidents' and 'enforcing defined behavior'."
+        ],
+        "weaknesses": [
+          "None observed in the core instructional content."
+        ],
+        "suggestions": [
+          "Maintain this level of precision in future sessions."
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition...",
+          "Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:"
+        ],
+        "reasoning": "The tutor provided high-quality feedback that was specific, actionable, and balanced. The tutor acknowledged correct reasoning immediately ('reasoning is solid now') while firmly but constructively challenging incorrect assumptions ('push back on expression 2'). The feedback consistently guided the student toward the next step of improvement by asking them to re-examine specific definitions.",
+        "strengths": [
+          "Specific and actionable feedback tied directly to the operator definitions.",
+          "Balanced praise with constructive correction.",
+          "Clear identification of exactly which parts of the student's reasoning were correct and which were flawed."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "Continue using this 'praise + specific correction' structure."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Let me summarize your revised answers to make sure everything is clear: 1. **`int_to_string(add(10, 5))`** \u2192 Typeable, final type is `string` ... 2. **`add(\"hello\", \"world\")`** \u2192 Not typeable (add requires two ints, not strings)...",
+          "Here's what I'd recommend including in your submission: **Final Answer:** 1. **`int_to_string(add(10, 5))`** \u2192 **Typeable, final type: `string`** - `add(10, 5)` produces `int` (15) - `int_to_string(15)` converts the int to a string"
+        ],
+        "reasoning": "The tutor did not model the problem-solving process in real-time (e.g., thinking aloud through a new, unseen expression). Instead, the tutor primarily used coaching questions. However, the tutor did provide a clear, structured summary of the correct reasoning at the end, which serves as a worked example of the final state. This is a form of modeling the 'expert output' but lacks the 'expert process' demonstration during the active problem-solving phase.",
+        "strengths": [
+          "Provided a clear, structured final summary that models the correct format and reasoning.",
+          "Used the summary to reinforce the correct type-tracing process."
+        ],
+        "weaknesses": [
+          "Lack of real-time think-aloud or step-by-step demonstration of the type-checking algorithm on a new example.",
+          "Relied heavily on student discovery rather than demonstrating the expert strategy explicitly."
+        ],
+        "suggestions": [
+          "Consider thinking aloud through one expression to demonstrate the systematic checking process before asking the student to try others."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "Take another look at these two, and then tell me: should you revise either of these answers?",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?"
+        ],
+        "reasoning": "The tutor employed excellent coaching techniques. The tutor used Socratic questioning to guide the student to self-correct rather than giving away the answers. The scaffolding was well-structured, moving from broad checks ('double-check') to specific prompts ('what does the definition say?') and finally to precision refinement ('tighten that explanation'). The support faded appropriately as the student demonstrated competence.",
+        "strengths": [
+          "Effective use of Socratic questioning to promote self-correction.",
+          "Structured progression from general review to specific detail.",
+          "Appropriate fading of support as the student's understanding improved."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "Continue using targeted questions to guide student discovery."
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "**Before you finalize:** Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?",
+          "With that refined understanding, are you ready to write up your final answer to this assignment question?",
+          "Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?"
+        ],
+        "reasoning": "The tutor consistently prompted the student to reflect on their understanding and articulate their reasoning. The tutor asked the student to explain the 'why' behind type checking, not just the 'what'. The tutor also prompted the student to refine their articulation for precision, encouraging metacognitive awareness of their own explanation quality.",
+        "strengths": [
+          "Prompted for conceptual understanding ('why type checking matters').",
+          "Encouraged refinement of articulation for precision.",
+          "Invited the student to evaluate their own readiness to finalize."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "Continue asking 'why' questions to deepen conceptual understanding."
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "Take another look at these two, and then tell me: should you revise either of these answers?",
+          "Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "Can you articulate *why* type checking matters here?"
+        ],
+        "reasoning": "The tutor structured the interaction to maximize student engagement at the Constructive and Interactive levels of the ICAP framework. The student was not passive; they were actively required to analyze, compare, and articulate their reasoning. The tutor created opportunities for the student to construct their own understanding by revising answers and explaining the rationale, rather than just receiving information.",
+        "strengths": [
+          "High level of active and constructive engagement required from the student.",
+          "Interactive dialogue where the student's responses directly shaped the next tutoring move.",
+          "Opportunities for self-explanation and argumentation."
+        ],
+        "weaknesses": [
+          "None observed."
+        ],
+        "suggestions": [
+          "Maintain this high level of interactive engagement."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "Teacher: Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Teacher: Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Teacher: I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition:",
+          "Teacher: Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:",
+          "Teacher: I appreciate your thinking here, but let me gently push back on one point in your reasoning about expression 2.",
+          "Teacher: Perfect! Your explanation for expression 3 is now precise and complete. You've clearly identified:",
+          "Teacher: Excellent work! You've successfully worked through all four expressions and arrived at the correct answers with sound reasoning."
+        ],
+        "reasoning": "The tutor consistently demonstrates exceptional PCK, transforming complex type-checking concepts into clear, understandable explanations. They proactively identify and correct student misconceptions (e.g., expression 2's initial string assumption, expression 3's int/float mismatch). The tutor uses precise operator definitions to guide reasoning and adapts explanations to the student's evolving understanding. Their final summary and push for precise articulation in expression 3 show a deep commitment to conceptual clarity.",
+        "strengths": [
+          "Proactively identifies and corrects misconceptions",
+          "Uses operator definitions as the basis for all explanations",
+          "Adapts explanations to student's evolving understanding",
+          "Pushes for precise articulation of reasoning",
+          "Provides clear, step-by-step guidance through complex problems"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using operator definitions as the foundation for all explanations",
+          "Maintain the practice of pushing students to articulate their reasoning precisely",
+          "Keep adapting explanations to the student's current level of understanding"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "Teacher: Good! You've corrected expression 1\u2014that reasoning is solid now. But let me push back on expression 2.",
+          "Teacher: Excellent! Now you're reading the operator definitions correctly. You've identified that `add` requires `int` inputs, and since `\"hello\"` and `\"world\"` are strings, the types don't match.",
+          "Teacher: I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition:",
+          "Teacher: Perfect! You've now correctly identified all four expressions. Let me summarize your revised answers to make sure everything is clear:",
+          "Teacher: I appreciate your thinking here, but let me gently push back on one point in your reasoning about expression 2.",
+          "Teacher: Perfect! Your explanation for expression 3 is now precise and complete. You've clearly identified:",
+          "Teacher: Excellent work! You've successfully worked through all four expressions and arrived at the correct answers with sound reasoning."
+        ],
+        "reasoning": "The tutor's feedback is consistently clear, specific, and actionable. They provide positive reinforcement for correct steps (\"Good start!\", \"Good!\") while also identifying areas needing revision (\"But let me push back\"). The feedback is always tied to the operator definitions and the student's current performance. The final summary and encouragement demonstrate a strong ability to help the student understand their progress and next steps.",
+        "strengths": [
+          "Provides specific praise for correct steps",
+          "Identifies areas needing revision with clear guidance",
+          "Ties feedback to operator definitions and performance",
+          "Summarizes progress and encourages continued improvement",
+          "Maintains a supportive and constructive tone throughout"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue providing specific, actionable feedback",
+          "Maintain the balance between praise and constructive criticism",
+          "Keep using operator definitions as the basis for feedback"
+        ]
+      },
+      "Modeling": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Look at the operator definition again:\n- `add(int, int) \u2192 int`\nYou said \"the `add` operator definition states it requires two string inputs,\" but does it really? What does the definition actually say `add` takes as input?",
+          "Teacher: I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition:\n**`greater_than(int, float) \u2192 boolean`**\nYou said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "Teacher: Perfect! Your explanation for expression 3 is now precise and complete. You've clearly identified:\n- What the actual input types are (`int` and `int`)\n- What the operator expects (`int` and `float`)\n- Why they don't match"
+        ],
+        "reasoning": "The tutor consistently models expert thinking by explicitly referencing operator definitions and making their reasoning process visible. They demonstrate how to analyze definitions, compare them to actual inputs, and identify type mismatches. The think-aloud about expression 3's input requirements is particularly strong, showing how to break down a problem into its component parts and compare them systematically.",
+        "strengths": [
+          "Explicitly references operator definitions in explanations",
+          "Makes expert reasoning visible through think-alouds",
+          "Breaks down problems into systematic component analysis",
+          "Demonstrates how to identify and explain type mismatches",
+          "Consistently models precise and accurate technical reasoning"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue explicitly referencing operator definitions",
+          "Maintain the practice of breaking down problems systematically",
+          "Keep making expert reasoning visible through think-alouds"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "Teacher: For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "Teacher: Take another look at these two, and then tell me: should you revise either of these answers?",
+          "Teacher: Look at the operator definition again:\n- `add(int, int) \u2192 int`\nYou said \"the `add` operator definition states it requires two string inputs,\" but does it really? What does the definition actually say `add` takes as input?",
+          "Teacher: Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "Teacher: For **expression 3**: `greater_than(10, 5)`\n- What input types does `greater_than` require according to its definition?\n- Do the actual inputs match?",
+          "Teacher: Take another look and see if you need to revise either of these.",
+          "Teacher: Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?"
+        ],
+        "reasoning": "The tutor provides strategic, just-in-time coaching that scaffolds the student's learning without giving away answers. They use targeted questions to guide the student toward discovering their own errors and corrections. The coaching is consistently based on the operator definitions and adapted to the student's current level of understanding. The gradual release of responsibility is evident as the student becomes more independent in their reasoning.",
+        "strengths": [
+          "Uses targeted questions to guide discovery",
+          "Bases coaching on operator definitions",
+          "Adapts support to student's current understanding",
+          "Gradually releases responsibility to the student",
+          "Encourages independent problem-solving"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue using targeted questions to guide discovery",
+          "Maintain the focus on operator definitions in coaching",
+          "Keep adapting support to the student's evolving understanding"
+        ]
+      },
+      "Reflection": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "Teacher: For **expression 2**, you said it's typeable. But look at the `add` operator definition closely\u2014what input types does it require?",
+          "Teacher: Look at the operator definition again:\n- `add(int, int) \u2192 int`\nYou said \"the `add` operator definition states it requires two string inputs,\" but does it really? What does the definition actually say `add` takes as input?",
+          "Teacher: I need to stop you on expression 3. Let me ask you to look more carefully at the `greater_than` operator definition:\n**`greater_than(int, float) \u2192 boolean`**\nYou said the inputs `10` and `5` are both integers. But look at what the operator actually expects: it takes an `int` *and* a `float`\u2014not two integers.",
+          "Teacher: Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?",
+          "Teacher: Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?",
+          "Teacher: Before you finalize: Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?"
+        ],
+        "reasoning": "The tutor consistently and meaningfully prompts the student to reflect on their reasoning and understanding. They ask targeted questions that require the student to explain their thought process, compare it to operator definitions, and consider the implications of type mismatches. The prompts for expression 3 and the final question about type checking's importance demonstrate a deep commitment to fostering metacognitive awareness and conceptual understanding.",
+        "strengths": [
+          "Asks targeted questions to elicit reflection",
+          "Prompts comparison of student reasoning to operator definitions",
+          "Encourages consideration of conceptual implications",
+          "Fosters metacognitive awareness",
+          "Consistently ties reflection to technical correctness"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue asking targeted questions to elicit reflection",
+          "Maintain the focus on comparing student reasoning to definitions",
+          "Keep encouraging consideration of conceptual implications"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: Good start! You're working through each expression systematically. Let me ask you to double-check a couple of your answers using the operator definitions provided.",
+          "Teacher: For **expression 1**, you concluded it's not typeable. Let me ask: what does the assignment prompt say `int_to_string` expects as input? And what type does `add(10, 5)` actually produce?",
+          "Teacher: Take another look at these two, and then tell me: should you revise either of these answers?",
+          "Teacher: Look at the operator definition again:\n- `add(int, int) \u2192 int`\nYou said \"the `add` operator definition states it requires two string inputs,\" but does it really? What does the definition actually say `add` takes as input?",
+          "Teacher: Now that you've corrected expressions 1 and 2, let me ask you to **review expressions 3 and 4** with the same careful attention to the operator definitions.",
+          "Teacher: For **expression 3**: `greater_than(10, 5)`\n- What input types does `greater_than` require according to its definition?\n- Do the actual inputs match?",
+          "Teacher: Take another look and see if you need to revise either of these.",
+          "Teacher: Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?",
+          "Teacher: Can you tighten that explanation slightly? Specifically: what are the actual types of `10` and `5` in the expression, and which one doesn't match what `greater_than` expects?",
+          "Teacher: Before you finalize: Can you articulate *why* type checking matters here? In other words, what would go wrong if a language allowed expression 2 or 3 to run despite the type mismatch?"
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities that move the student up the ICAP ladder. They engage the student in active learning by asking them to apply operator definitions (Active), construct their own corrections (Constructive), and discuss the implications of type mismatches (Interactive). The final questions about type checking's importance and the push for precise explanations demonstrate a commitment to fostering high-level cognitive engagement.",
+        "strengths": [
+          "Creates opportunities for active application of concepts",
+          "Encourages constructive revision and problem-solving",
+          "Fosters interactive discussion of conceptual implications",
+          "Promotes high-level cognitive engagement",
+          "Consistently moves student up the ICAP ladder"
+        ],
+        "weaknesses": [],
+        "suggestions": [
+          "Continue creating opportunities for active application",
+          "Maintain the focus on constructive revision and problem-solving",
+          "Keep fostering interactive discussions of implications"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_anthropic__a6_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_anthropic__a6_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_3_qwen2_5_3b_anthropic__a6_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Modeling": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Reflection": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 5,
+        "individual_scores": {
+          "mistral": 5,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      }
+    },
+    "exploratory_composite": 96.7
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

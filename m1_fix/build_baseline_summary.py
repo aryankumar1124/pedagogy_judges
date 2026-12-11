@@ -1,7 +1,7 @@
 """
 M1: before/after aggregates with explicit denominators.
   before = original v3 summary (validator v1, failed evaluations scored 0)
-  after  = swayam_pedagogy_v3_fix1 (validator v2, missing = null, excluded)
+  after  = swayam_pedagogy_v3_fix2 (validator v3, missing = null, excluded)
 Writes m1_fix/baseline_summary.csv and m1_fix/episode_status.csv.
 Run from repo root:  python3 m1_fix/build_baseline_summary.py
 """
@@ -11,7 +11,7 @@ from collections import defaultdict, Counter
 FACTORS = ["PCK", "Feedback", "Modeling", "Coaching", "Reflection", "Engagement"]
 before = {(r["run_id"], r["episode_id"]): r for r in json.load(open("swayam_pedagogy_v3/pedagogy_scored_episodes_summary.json"))}
 after = {}
-for f in glob.glob("swayam_pedagogy_v3_fix1/episodes/*.json"):
+for f in glob.glob("swayam_pedagogy_v3_fix2/episodes/*.json"):
     r = json.load(open(f)); after[(r["run_id"], r["episode_id"])] = r
 assert set(before) == set(after), "episode sets differ between before and after"
 

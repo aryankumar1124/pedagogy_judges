@@ -1,5 +1,7 @@
 # Milestone 1 — Part 2 handover (judge pipeline repairs)
 
+> **Superseded by `m1_fix/M1_Part2_Report_Aryan.docx` (6 Dec 2026)**, which adds coverage, quality checks, defect IDs, missingness breakdown and the schedule review.
+
 **From:** Aryan Kumar · **To:** Dr Saha · **Version:** M1-Part2 v1 · **Date:** 5 December 2026
 Sent early, as the plan allows, separately from Swayam's provenance/inventory package.
 

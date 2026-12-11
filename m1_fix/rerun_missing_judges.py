@@ -53,9 +53,13 @@ def main():
             stamp = datetime.datetime.now().isoformat(timespec="seconds")
             log_file = os.path.join(LOG_DIR, f"{key[0]}__{key[1]}__{j}__{stamp.replace(':','')}.json")
             json.dump({"run_id": key[0], "episode_id": key[1], "judge": j, "timestamp": stamp,
-                       "validator_version": VALIDATOR_VERSION, "attempts": attempts, "returned": result},
+                       "validator_version": VALIDATOR_VERSION,
+                       "selection_rule": "first attempt if valid, else earliest valid repair; scores never consulted",
+                       "selected_attempt": sel, "attempts": attempts, "returned": result},
                       open(log_file, "w"), indent=2)
             sel = next((a["attempt"] for a in attempts if a["valid"]), None)
+            for a in attempts:
+                a["selected"] = (a["attempt"] == sel)
             if sel is not None and "error" not in result:
                 rec["judge_results_selected"][j] = result
                 rec["selection"][j].update({"outcome": "recovered_by_rerun", "v2_valid": True,

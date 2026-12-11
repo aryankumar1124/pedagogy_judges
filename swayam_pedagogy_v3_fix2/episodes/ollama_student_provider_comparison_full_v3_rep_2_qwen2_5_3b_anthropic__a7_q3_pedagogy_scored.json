@@ -1,0 +1,671 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_anthropic",
+  "episode_id": "a7_q3",
+  "question_id": "a7_q3",
+  "question_title": "Program Verification I Variant",
+  "student_model": "qwen2.5:3b",
+  "tutor_provider": "anthropic",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_anthropic__a7_q3_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4.5,
+        "individual_scores": [
+          4,
+          5
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Modeling": {
+        "mean": 3.5,
+        "individual_scores": [
+          3,
+          4
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Coaching": {
+        "mean": 4.5,
+        "individual_scores": [
+          4,
+          5
+        ],
+        "agreement_stdev": 0.5
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": [
+          4,
+          4
+        ],
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4.5,
+        "individual_scores": [
+          4,
+          5
+        ],
+        "agreement_stdev": 0.5
+      }
+    },
+    "exploratory_composite": 83.3
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Let me guide you to check your reasoning before moving forward. Rather than guessing a precondition and then checking if it works, the weakest precondition derivation method gives us a *systematic way* to find the exact precondition we need.",
+          "Let me refocus you with a question: To find the weakest precondition, we work *backwards* from the postcondition Q: w = 0.",
+          "Here's where I need you to reconsider: You have the constraint `u = 2*v` that must hold *before* `v := 2*v - u` executes. But what happens when we execute the *first* statement `u := u + 3`?",
+          "Let me ask you to verify Step 2: You wrote: `v := 2*v_0 - 2*v_0 + 3 = 3`. But this is incorrect. Let me break down what actually happens: When we execute `v := 2*v - u`: `v` starts with value `v_0` (the initial value), `u` has value `u_initial + 3 = (2*v_0 - 3) + 3 = 2*v_0`. So: `v_new = 2 * v_0 - 2*v_0 = 0`.",
+          "Now, with `v = 0` after the second statement: Just before `w := w + v` executes: `w` still has its initial value: `w_initial` (no statement has modified it yet), `v` has value `0`. So when `w := w + v` executes: `w_after = w_initial + 0 = w_initial`. We need `w_after = 0` (the postcondition). What must `w_initial` be?",
+          "Excellent! You've arrived at the correct weakest precondition. Let me confirm your answer and help you articulate what this means. Your final weakest precondition is: `{ u = 2*v - 3, w = 0 }`"
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by consistently guiding the student through the correct backward derivation process for weakest preconditions. The tutor corrects misconceptions (e.g., the incorrect calculation of `v` after the second statement) and provides clear, technically accurate explanations aligned with the reference rubric. The tutor also helps the student understand the implications of the weakest precondition for initial-value restrictions. However, the tutor does not explicitly address all elements of the reference rubric (e.g., the explicit final inequality WP or backward substitution steps) in a single, cohesive explanation, which slightly limits the depth of PCK demonstration.",
+        "strengths": [
+          "Consistently uses backward derivation, a correct and systematic method for weakest preconditions.",
+          "Corrects student misconceptions with precise, technically accurate explanations.",
+          "Guides the student to derive the correct weakest precondition step-by-step.",
+          "Explains the relationship between initial values and the postcondition clearly."
+        ],
+        "weaknesses": [
+          "Does not explicitly reference or align the explanation with all elements of the provided reference rubric (e.g., explicit final equality WP, backward substitution steps).",
+          "Occasionally allows the student to persist in errors (e.g., the `v = 3` misconception) for multiple turns before correcting them.",
+          "Does not explicitly state the final, complete weakest precondition in a single, clear summary until late in the episode."
+        ],
+        "suggestions": [
+          "Explicitly map the backward derivation steps to the elements of the reference rubric (e.g., 'This is the backward substitution after the w assignment').",
+          "Provide a concise, final summary of the weakest precondition earlier in the episode to reinforce correctness.",
+          "Address misconceptions more promptly to prevent the student from building on incorrect reasoning."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I appreciate your systematic thinking here. Let me guide you to check your reasoning before moving forward.",
+          "Let me ask: What does the assignment prompt ask you to compute first? Look back at part 2\u2014it asks you to derive the *weakest precondition* step by step.",
+          "Here's where I need you to reconsider: You have the constraint `u = 2*v` that must hold *before* `v := 2*v - u` executes. But what happens when we execute the *first* statement `u := u + 3`?",
+          "Let me ask you to verify Step 2: You wrote: `v := 2*v_0 - 2*v_0 + 3 = 3`. But this is incorrect.",
+          "Excellent! You've arrived at the correct weakest precondition. Let me confirm your answer and help you articulate what this means.",
+          "Your answer for Part 3(b) is mostly correct, but let me ask you to verify your logic: You wrote: 'Since `w` was initially 0 and it does not change in the given sequence...' But I want you to reconsider this statement."
+        ],
+        "reasoning": "The tutor provides consistent, actionable feedback that identifies errors, explains why they are incorrect, and guides the student toward the correct reasoning. The feedback is specific, addresses the student's current performance, and often includes next steps. However, the feedback is not always tied explicitly to the learning goals (e.g., the reference rubric) and sometimes allows the student to persist in errors for multiple turns before correcting them.",
+        "strengths": [
+          "Feedback is specific and addresses the student's current reasoning directly.",
+          "Feedback often includes questions or prompts that guide the student toward the correct answer.",
+          "Feedback is timely and helps the student correct misconceptions."
+        ],
+        "weaknesses": [
+          "Feedback does not always explicitly reference the learning goals or the reference rubric.",
+          "Some feedback is delayed, allowing the student to build on incorrect reasoning for multiple turns.",
+          "Feedback could be more consistent in providing clear next steps or actionable guidance."
+        ],
+        "suggestions": [
+          "Explicitly tie feedback to the learning goals (e.g., 'This step is critical for the backward substitution after the w assignment, as required by the rubric').",
+          "Provide feedback more promptly to prevent the student from persisting in errors.",
+          "Include more explicit next steps or actionable guidance in feedback (e.g., 'Now, use this to derive the constraint on w_initial')."
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Let me guide you to check your reasoning before moving forward. Rather than guessing a precondition and then checking if it works, the weakest precondition derivation method gives us a *systematic way* to find the exact precondition we need.",
+          "Let me refocus you with a question: To find the weakest precondition, we work *backwards* from the postcondition Q: w = 0.",
+          "Let me ask you to verify Step 2: You wrote: `v := 2*v_0 - 2*v_0 + 3 = 3`. But this is incorrect. Let me break down what actually happens: When we execute `v := 2*v - u`: `v` starts with value `v_0` (the initial value), `u` has value `u_initial + 3 = (2*v_0 - 3) + 3 = 2*v_0`. So: `v_new = 2 * v_0 - 2*v_0 = 0`."
+        ],
+        "reasoning": "The tutor demonstrates expert reasoning in several instances, particularly when breaking down the backward derivation process and correcting the student's misconceptions. However, the tutor does not consistently model expert thinking aloud or provide worked examples. The modeling is present but not frequent or explicit enough to warrant a higher score.",
+        "strengths": [
+          "Demonstrates expert reasoning when correcting the student's errors (e.g., the `v = 3` misconception).",
+          "Provides clear, step-by-step explanations of the backward derivation process.",
+          "Uses precise mathematical reasoning to guide the student."
+        ],
+        "weaknesses": [
+          "Does not consistently model expert thinking aloud or provide worked examples.",
+          "Modeling is often reactive (in response to student errors) rather than proactive.",
+          "Lacks explicit think-aloud strategies or demonstrations of the tutor's own problem-solving process."
+        ],
+        "suggestions": [
+          "Incorporate more explicit think-aloud strategies (e.g., 'Let me walk through my own reasoning for this step...').",
+          "Provide worked examples or demonstrations of the backward derivation process proactively, not just reactively.",
+          "Model the entire problem-solving process from start to finish to give the student a clear example of expert thinking."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me guide you to check your reasoning before moving forward.",
+          "Let me refocus you with a question: To find the weakest precondition, we work *backwards* from the postcondition Q: w = 0.",
+          "Here's my question: You determined that `v = 0` must hold *before* the statement `w := w + v` executes. But look at the *second* statement: `v := 2*v - u;`. What does this statement do to v? And what must be true about u and the initial v *before* this statement, so that after it executes, v = 0?",
+          "Let me ask you to verify Step 2: You wrote: `v := 2*v_0 - 2*v_0 + 3 = 3`. But this is incorrect. Let me break down what actually happens...",
+          "Let me ask you to think about what this means: When an equation simplifies to `0 = 0`, it tells you that the equation is satisfied for any value of the variable you're solving for.",
+          "Let me ask you to reconsider step 4. You have the constraint `u = 2*v` that must hold *before* `v := 2*v - u` executes. But what happens when we execute the *first* statement `u := u + 3`?"
+        ],
+        "reasoning": "The tutor provides consistent and effective coaching by asking guiding questions, prompting the student to think critically, and scaffolding the problem-solving process. The tutor adapts the coaching to the student's progress, gradually withdrawing support as the student demonstrates understanding. However, the coaching could be more structured and explicit in fading support over time.",
+        "strengths": [
+          "Provides consistent, structured guidance through questions and prompts.",
+          "Adapts coaching to the student's current understanding and progress.",
+          "Uses scaffolding effectively to guide the student toward the correct reasoning."
+        ],
+        "weaknesses": [
+          "Coaching is not always explicitly faded as the student demonstrates competence.",
+          "Some prompts could be more open-ended to encourage deeper thinking.",
+          "Coaching could be more proactive in anticipating and addressing potential misconceptions."
+        ],
+        "suggestions": [
+          "Explicitly fade coaching by gradually reducing the level of guidance as the student demonstrates understanding.",
+          "Use more open-ended prompts to encourage the student to articulate their reasoning independently.",
+          "Anticipate common misconceptions and address them proactively in the coaching."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 88,
+        "evidence": [
+          "Let me ask you to reflect on what you've discovered: Part 3(a) of the assignment asks: 'What initial-value restrictions does the weakest precondition impose on u, v, w?' Looking at your precondition `{u = 2*v - 3, w = 0}`, can you articulate in words what restrictions these impose?",
+          "Then, for Part 3(b): The question asks how the weakest precondition would change if the postcondition were `w \u2265 0` instead of `w = 0`. Think about this: In your backwards derivation, where did the specific constraint on `w` come from? What would happen if instead of requiring `w = 0`, we only required `w \u2265 0`?",
+          "Can you revise your answer to Part 3(b) with this clearer understanding?",
+          "Let me help you refine your reasoning for Part 3(b) just a bit more. Your answer for Part 3(b) is mostly correct, but let me ask you to verify your logic..."
+        ],
+        "reasoning": "The tutor consistently prompts the student to reflect on their reasoning, articulate their understanding, and evaluate their solutions. The prompts are meaningful and encourage the student to think deeply about the problem. However, the reflection prompts could be more frequent and varied to cover all aspects of the problem.",
+        "strengths": [
+          "Consistently prompts the student to explain their reasoning and articulate their understanding.",
+          "Encourages the student to reflect on the implications of their solutions (e.g., Part 3(a) and Part 3(b)).",
+          "Uses reflection prompts to guide the student toward deeper understanding."
+        ],
+        "weaknesses": [
+          "Reflection prompts are not as frequent as they could be, particularly in the early stages of the episode.",
+          "Some reflection prompts could be more open-ended to encourage broader thinking.",
+          "Reflection prompts could be more varied to cover all aspects of the problem (e.g., the backward derivation process itself)."
+        ],
+        "suggestions": [
+          "Incorporate reflection prompts more frequently, especially early in the episode to establish a reflective mindset.",
+          "Use more open-ended reflection prompts to encourage the student to think broadly about the problem.",
+          "Vary reflection prompts to cover all aspects of the problem, including the process of backward derivation."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me guide you to check your reasoning before moving forward.",
+          "Let me refocus you with a question: To find the weakest precondition, we work *backwards* from the postcondition Q: w = 0.",
+          "Here's my question: You determined that `v = 0` must hold *before* the statement `w := w + v` executes. But look at the *second* statement: `v := 2*v - u;`. What does this statement do to v? And what must be true about u and the initial v *before* this statement, so that after it executes, v = 0?",
+          "Let me ask you to verify Step 2: You wrote: `v := 2*v_0 - 2*v_0 + 3 = 3`. But this is incorrect. Let me break down what actually happens...",
+          "Let me ask you to think about what this means: When an equation simplifies to `0 = 0`, it tells you that the equation is satisfied for any value of the variable you're solving for.",
+          "Can you revise your answer to Part 3(b) with this clearer understanding?"
+        ],
+        "reasoning": "The tutor consistently structures opportunities for the student to engage actively and constructively with the problem. The tutor asks questions that require the student to think critically, explain their reasoning, and revise their answers. The engagement opportunities are primarily constructive (self-explaining, questioning) and occasionally interactive (discussion). However, the tutor could create more explicit interactive opportunities (e.g., co-construction of the solution).",
+        "strengths": [
+          "Consistently creates opportunities for active and constructive engagement (e.g., questions, prompts for explanation).",
+          "Encourages the student to think critically and revise their reasoning.",
+          "Structures the interaction to require the student to articulate their thought process."
+        ],
+        "weaknesses": [
+          "Engagement opportunities are not always explicitly interactive (e.g., co-construction of the solution).",
+          "Could create more opportunities for the student to engage in argumentation or collaborative problem-solving.",
+          "Some engagement prompts could be more open-ended to encourage deeper exploration."
+        ],
+        "suggestions": [
+          "Create more explicit interactive opportunities, such as co-constructing the solution with the student.",
+          "Encourage the student to engage in argumentation or debate about the correctness of their reasoning.",
+          "Use more open-ended prompts to encourage the student to explore the problem more deeply."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "The key error in your calculation: You wrote `v := 2*v_0 - 2*v_0 + 3`, but this is wrong. The equation should be: $$v_{\\text{new}} = 2 \\cdot v_0 - (2*v_0) = 0$$ There is **no `+3`** in this calculation.",
+          "Don't add extra constraints like `u >= 0` unless the program or postcondition explicitly requires it. The weakest precondition should be the *minimal* set of constraints needed.",
+          "When an equation simplifies to `0 = 0`, it tells you that the equation is satisfied **for any value** of the variable you're solving for. In other words, there is **no constraint** on `v_initial` from this particular equation."
+        ],
+        "reasoning": "The tutor demonstrates strong Pedagogical Content Knowledge by correctly identifying and correcting the student's fundamental algebraic errors in the weakest precondition derivation. Specifically, the tutor accurately explains why the `+3` term disappears in the substitution for `v` and clarifies the logical implication of the tautology `0=0` (that `v` is unconstrained). The tutor also correctly enforces the definition of 'weakest' precondition by removing unnecessary constraints like `u >= 0`. The final derived precondition `{u = 2v - 3, w = 0}` aligns with the reference rubric's requirement for explicit final equality WPs and correct backward substitution.",
+        "strengths": [
+          "Accurately identifies and corrects the specific algebraic error in the student's substitution.",
+          "Correctly interprets the logical meaning of the `0=0` result in the context of preconditions.",
+          "Enforces the 'minimal constraint' principle of weakest preconditions effectively."
+        ],
+        "weaknesses": [
+          "The tutor did not explicitly verify the student's final answer for Part 3(b) with a formal confirmation, though the student's final answer was correct."
+        ],
+        "suggestions": [
+          "Provide a brief summary of the correct derivation steps at the end to reinforce the correct method."
+        ]
+      },
+      "Feedback": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "I need to pause you here\u2014there's a logical issue in your reasoning that needs correction.",
+          "You've made excellent progress working backwards! Let me help you check your reasoning carefully, particularly in Step 2.",
+          "Excellent! You've arrived at the correct weakest precondition. Let me confirm your answer and help you articulate what this means."
+        ],
+        "reasoning": "The tutor provides consistent, specific, and actionable feedback. Instead of just saying 'wrong,' the tutor identifies the exact step where the error occurred (e.g., Step 2 or Step 4) and explains why it is wrong. The feedback is balanced, acknowledging progress ('excellent progress') while firmly correcting misconceptions. The tutor guides the student toward the next step by asking specific questions that target the error.",
+        "strengths": [
+          "Feedback is specific to the student's written work, citing their exact errors.",
+          "Constructive tone that encourages the student to continue despite errors.",
+          "Clear identification of what needs to be revised."
+        ],
+        "weaknesses": [
+          "Some feedback turns are quite long, which might overwhelm the student."
+        ],
+        "suggestions": [
+          "Break down long feedback into smaller, more digestible chunks."
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 85,
+        "evidence": [
+          "When `v := 2*v - u` executes: - `v` starts with value `v_0` (the initial value) - `u` has value `u_initial + 3 = (2*v_0 - 3) + 3 = 2*v_0` So: $$v_{\\text{new}} = 2 \\cdot v_0 - 2*v_0 = 0$$",
+          "Just before `w := w + v` executes: - `w` still has its initial value: `w_initial` (no statement has modified it yet) - `v` has value `0` So when `w := w + v` executes: $$w_{\\text{after}} = w_{\\text{initial}} + 0 = w_{\\text{initial}}$$"
+        ],
+        "reasoning": "The tutor models expert thinking by explicitly working through the algebraic substitutions that the student was struggling with. In the final turns, the tutor demonstrates the correct backward substitution for `v` and `w`, showing the step-by-step logic of how the variables transform. This makes the expert reasoning visible and provides a clear template for the student to follow.",
+        "strengths": [
+          "Explicitly demonstrates the correct algebraic manipulation for the critical steps.",
+          "Uses clear notation to distinguish between initial and current values of variables."
+        ],
+        "weaknesses": [
+          "The modeling is concentrated in the later stages of the episode; earlier errors were addressed more through questioning than full demonstration."
+        ],
+        "suggestions": [
+          "Consider modeling the first backward step (for `w`) earlier in the session to set a clearer precedent."
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 95,
+        "evidence": [
+          "(Hint: Think about what value v must have if w = 0 after `w := w + v`)",
+          "(Hint: If `u = 2*v` is needed *after* the first statement, and the first statement adds 3 to `u`, what equation relates `u_initial` to `v`?)",
+          "(Hint: Remember that `v` has been reassigned by `v := 2*v - u`. So you need to figure out what value `v` actually has when we reach `w := w + v`.)"
+        ],
+        "reasoning": "The tutor employs a highly effective coaching strategy, using targeted hints to guide the student without giving away the answer. The hints are scaffolded, starting with conceptual questions and moving to specific algebraic prompts. The tutor adjusts the level of support based on the student's performance, providing more direct guidance when the student is stuck in a loop of errors.",
+        "strengths": [
+          "Uses effective hints that prompt the student to think critically.",
+          "Adapts the level of scaffolding as the student's understanding evolves.",
+          "Encourages independent problem-solving by asking the student to 'revise your answer' rather than just providing the solution."
+        ],
+        "weaknesses": [
+          "None significant; the coaching is well-timed and effective."
+        ],
+        "suggestions": [
+          "Continue using this approach for future problems."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me ask you to reflect on what you've discovered: Part 3(a) of the assignment asks: 'What initial-value restrictions does the weakest precondition impose on u, v, w?'",
+          "Can you explain why you chose 0.5 specifically? And if the equation `0 = 0` is true for all values, shouldn't you reconsider?",
+          "Let me ask you to verify Step 2: You wrote: ... Work through this equation carefully. What does it tell you about `v_initial`?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on their reasoning and verify their steps. The tutor asks the student to explain their choices (e.g., why 0.5?) and to articulate the meaning of their results (e.g., what restrictions the precondition imposes). This encourages metacognition and deeper understanding.",
+        "strengths": [
+          "Asks the student to explain their reasoning and verify their work.",
+          "Prompts the student to interpret the mathematical results in the context of the problem.",
+          "Encourages self-correction by asking the student to reconsider their assumptions."
+        ],
+        "weaknesses": [
+          "Some reflection prompts are embedded in long paragraphs, which might make them less prominent."
+        ],
+        "suggestions": [
+          "Use bullet points or bold text to highlight reflection questions for better visibility."
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Let me ask: What does the assignment prompt ask you to compute first?",
+          "What must be true about the variables *before* this statement runs?",
+          "Can you revise your answer to Part 3(b) with this clearer understanding?"
+        ],
+        "reasoning": "The tutor structures the interaction to keep the student actively engaged in the problem-solving process. By asking open-ended questions and requiring the student to perform the calculations and revisions, the tutor moves the student from passive reception to active construction of knowledge. The student is consistently required to do the work, with the tutor providing guidance and feedback.",
+        "strengths": [
+          "Keeps the student actively involved in the derivation process.",
+          "Requires the student to perform the algebraic steps themselves.",
+          "Encourages the student to revise and improve their answers based on feedback."
+        ],
+        "weaknesses": [
+          "The interaction is primarily one-on-one, so there are no opportunities for collaborative or interactive engagement with peers."
+        ],
+        "suggestions": [
+          "Consider asking the student to explain their solution to a hypothetical peer to further deepen understanding."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: I appreciate your systematic thinking here. Let me guide you to check your reasoning before moving forward.",
+          "Teacher: Good reasoning about the last statement! You correctly identified that **before** `w := w + v` executes, we need `v = 0` for the postcondition `w = 0` to hold.",
+          "Teacher: You're on the right track with your backwards reasoning! Let me help you refine this.",
+          "Teacher: Good progress! You've correctly identified that `u = 2*v` must hold *before* the second statement.",
+          "Teacher: I need to pause you here\u2014there's a logical issue in your reasoning that needs correction.",
+          "Teacher: You've made excellent progress working backwards! Let me help you check your reasoning carefully, particularly in Step 2.",
+          "Teacher: I need to help you reconsider an important insight you just discovered.",
+          "Teacher: Excellent reasoning! You've made a crucial insight: since `0 = 0` is always true, `v_initial` is not constrained by that equation.",
+          "Teacher: I need to carefully examine your reasoning here. You're close, but there's a significant error in your tracing through the program.",
+          "Teacher: I see you're still using the old calculation that `v = 3`. **Let me stop you here and ask you to carefully recompute.**",
+          "Teacher: Excellent! You've arrived at the correct weakest precondition. Let me confirm your answer and help you articulate what this means."
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by guiding the student through the derivation of the weakest precondition step by step. They correctly identify the need to work backwards from the postcondition and systematically analyze each statement's impact on the variables. The tutor effectively addresses misconceptions, such as the student's initial guess at the precondition and the incorrect substitution of `v` with 0. They also clarify the relationship between `u` and `v` before the second statement and the constraint on `u_initial` before the first statement. The tutor's explanations are clear and technically accurate, aligning with the reference rubric.",
+        "strengths": [
+          "Systematic backwards reasoning from the postcondition",
+          "Clear identification of variable relationships and constraints",
+          "Effective correction of student misconceptions",
+          "Accurate technical explanations aligned with the reference rubric"
+        ],
+        "weaknesses": [
+          "Occasional need to re-explain the same concept multiple times",
+          "Some repetition in guiding the student through similar steps"
+        ],
+        "suggestions": [
+          "Provide more concise summaries of key insights after each step",
+          "Use visual aids or diagrams to illustrate variable relationships"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 98,
+        "evidence": [
+          "Teacher: I appreciate your systematic thinking here. Let me guide you to check your reasoning before moving forward.",
+          "Teacher: Good reasoning about the last statement! You correctly identified that **before** `w := w + v` executes, we need `v = 0` for the postcondition `w = 0` to hold.",
+          "Teacher: You're on the right track with your backwards reasoning! Let me help you refine this.",
+          "Teacher: Good progress! You've correctly identified that `u = 2*v` must hold *before* the second statement.",
+          "Teacher: I need to pause you here\u2014there's a logical issue in your reasoning that needs correction.",
+          "Teacher: You've made excellent progress working backwards! Let me help you check your reasoning carefully, particularly in Step 2.",
+          "Teacher: I need to help you reconsider an important insight you just discovered.",
+          "Teacher: Excellent reasoning! You've made a crucial insight: since `0 = 0` is always true, `v_initial` is not constrained by that equation.",
+          "Teacher: I need to carefully examine your reasoning here. You're close, but there's a significant error in your tracing through the program.",
+          "Teacher: I see you're still using the old calculation that `v = 3`. **Let me stop you here and ask you to carefully recompute.**",
+          "Teacher: Excellent! You've arrived at the correct weakest precondition. Let me confirm your answer and help you articulate what this means."
+        ],
+        "reasoning": "The tutor provides consistently high-quality feedback throughout the episode. They offer specific praise for correct insights, such as the student's identification of the need for `v = 0` before the last statement. The tutor also effectively points out logical issues and misconceptions, guiding the student to correct their reasoning. The feedback is timely, actionable, and focused on both the student's current performance and future improvement. The tutor's use of targeted questions and hints helps the student refine their understanding without giving away the answer.",
+        "strengths": [
+          "Specific and timely praise for correct insights",
+          "Clear identification of logical issues and misconceptions",
+          "Actionable guidance for improvement",
+          "Use of targeted questions to prompt student reflection"
+        ],
+        "weaknesses": [
+          "Occasional repetition in feedback",
+          "Could provide more explicit summaries of key takeaways"
+        ],
+        "suggestions": [
+          "Incorporate more explicit summaries of key insights after each feedback session",
+          "Use more varied language to avoid repetition in feedback"
+        ]
+      },
+      "Modeling": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Here's why this matters: Rather than guessing a precondition and then checking if it works, the weakest precondition derivation method gives us a *systematic way* to find the exact precondition we need.",
+          "Teacher: **Let me refocus you with a question:** To find the weakest precondition, we work *backwards* from the postcondition Q: w = 0.",
+          "Teacher: **Here's my question:** You determined that `v = 0` must hold *before* the statement `w := w + v` executes.",
+          "Teacher: **What does this statement do to v?** And **what must be true about u and the initial v *before* this statement, so that after it executes, v = 0?**",
+          "Teacher: **Let me ask you this:** At this point in your backwards derivation, are you reasoning about the value of `v` *after* the second statement runs, or *before* it runs?",
+          "Teacher: **Revise your answer:** What is the weakest precondition (the constraint on `u` and `v` *before* the second statement) in terms of the *initial* values of `u` and `v`?",
+          "Teacher: **Here's where I need you to reconsider:** You have the constraint `u = 2*v` that must hold *before* `v := 2*v - u` executes.",
+          "Teacher: **Let me ask you this:**",
+          "- Before the first statement, let's call the initial value of `u` as `u_initial`",
+          "- After `u := u + 3` executes, what is the value of `u`?",
+          "- We determined that `u = 2*v` must hold *before* the second statement",
+          "- **So what constraint must `u_initial` satisfy?**",
+          "Teacher: **Let me ask you to trace through what actually happens:**",
+          "Teacher: **Revise your answer:** Working backwards from the requirement `u = 2*v` *before* the second statement executes, what must `u_initial` be *before* the first statement?"
+        ],
+        "reasoning": "The tutor effectively models expert thinking by guiding the student through the systematic derivation of the weakest precondition. They explicitly explain the backwards reasoning process and ask targeted questions to help the student understand each step. The tutor's use of hints and prompts encourages the student to think through the problem independently while making their own expert reasoning visible. However, the tutor could more explicitly demonstrate their own thought process in some instances, such as by working through an example or providing a step-by-step breakdown of their own reasoning.",
+        "strengths": [
+          "Clear explanation of the backwards reasoning process",
+          "Effective use of targeted questions to guide student thinking",
+          "Making expert reasoning visible through prompts and hints"
+        ],
+        "weaknesses": [
+          "Could more explicitly demonstrate their own thought process",
+          "Occasional reliance on student responses without providing a full model"
+        ],
+        "suggestions": [
+          "Incorporate more explicit think-alouds or worked examples",
+          "Provide step-by-step breakdowns of complex reasoning processes"
+        ]
+      },
+      "Coaching": {
+        "score": 5,
+        "confidence": 97,
+        "evidence": [
+          "Teacher: I appreciate your systematic thinking here. Let me guide you to check your reasoning before moving forward.",
+          "Teacher: **Let me refocus you with a question:** To find the weakest precondition, we work *backwards* from the postcondition Q: w = 0.",
+          "Teacher: **Here's my question:** You determined that `v = 0` must hold *before* the statement `w := w + v` executes.",
+          "Teacher: **What does this statement do to v?** And **what must be true about u and the initial v *before* this statement, so that after it executes, v = 0?**",
+          "Teacher: **Let me ask you this:** At this point in your backwards derivation, are you reasoning about the value of `v` *after* the second statement runs, or *before* it runs?",
+          "Teacher: **Revise your answer:** What is the weakest precondition (the constraint on `u` and `v` *before* the second statement) in terms of the *initial* values of `u` and `v`?",
+          "Teacher: **Here's where I need you to reconsider:** You have the constraint `u = 2*v` that must hold *before* `v := 2*v - u` executes.",
+          "Teacher: **Let me ask you this:**",
+          "- Before the first statement, let's call the initial value of `u` as `u_initial`",
+          "- After `u := u + 3` executes, what is the value of `u`?",
+          "- We determined that `u = 2*v` must hold *before* the second statement",
+          "- **So what constraint must `u_initial` satisfy?**",
+          "Teacher: **Let me ask you to trace through what actually happens:**",
+          "Teacher: **Revise your answer:** Working backwards from the requirement `u = 2*v` *before* the second statement executes, what must `u_initial` be *before* the first statement?",
+          "Teacher: **Let me help you work through this systematically.**",
+          "Teacher: **Now, can you use this corrected value to work backwards from `w := w + v`?**"
+        ],
+        "reasoning": "The tutor demonstrates excellent coaching skills by providing strategic guidance and scaffolding throughout the episode. They use targeted questions and prompts to help the student think through each step of the problem, gradually reducing their support as the student gains confidence. The tutor effectively balances guidance with opportunities for independent thinking, allowing the student to construct their own understanding. They also adapt their support based on the student's progress, providing more detailed explanations or hints when needed. The tutor's coaching is highly responsive to the student's needs and fosters a productive learning environment.",
+        "strengths": [
+          "Strategic use of targeted questions and prompts",
+          "Gradual reduction of support as student gains confidence",
+          "Adaptive coaching based on student progress",
+          "Effective balance of guidance and independent thinking"
+        ],
+        "weaknesses": [
+          "Occasional repetition in coaching prompts",
+          "Could provide more explicit summaries of key takeaways"
+        ],
+        "suggestions": [
+          "Incorporate more explicit summaries of key insights after each coaching session",
+          "Use more varied language to avoid repetition in coaching prompts"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 93,
+        "evidence": [
+          "Teacher: **Let me ask you:** What does the assignment prompt ask you to compute first? Look back at part 2\u2014it asks you to derive the *weakest precondition* step by step.",
+          "Teacher: **Here's my question:** You determined that `v = 0` must hold *before* the statement `w := w + v` executes.",
+          "Teacher: **What does this statement do to v?** And **what must be true about u and the initial v *before* this statement, so that after it executes, v = 0?**",
+          "Teacher: **Let me ask you this:** At this point in your backwards derivation, are you reasoning about the value of `v` *after* the second statement runs, or *before* it runs?",
+          "Teacher: **Revise your answer:** What is the weakest precondition (the constraint on `u` and `v` *before* the second statement) in terms of the *initial* values of `u` and `v`?",
+          "Teacher: **Here's where I need you to reconsider:** You have the constraint `u = 2*v` that must hold *before* `v := 2*v - u` executes.",
+          "Teacher: **Let me ask you this:**",
+          "- Before the first statement, let's call the initial value of `u` as `u_initial`",
+          "- After `u := u + 3` executes, what is the value of `u`?",
+          "- We determined that `u = 2*v` must hold *before* the second statement",
+          "- **So what constraint must `u_initial` satisfy?**",
+          "Teacher: **Let me ask you to trace through what actually happens:**",
+          "Teacher: **Revise your answer:** Working backwards from the requirement `u = 2*v` *before* the second statement executes, what must `u_initial` be *before* the first statement?",
+          "Teacher: **Think about it this way:**",
+          "- We need `v = 0` **after** `v := 2*v - u` executes",
+          "- So the equation `u = 2*v` tells us the relationship between `u` and `v` **before** this statement",
+          "- The `v` in the equation `u = 2*v` refers to the value of `v` *before* the assignment, not after",
+          "Teacher: **Can you revise your answer** by carefully tracking what each variable's value is at each step of execution?"
+        ],
+        "reasoning": "The tutor regularly incorporates requests for reflection and explanation into the interaction, encouraging the student to articulate their reasoning and evaluate their understanding. They use targeted questions to prompt the student to think critically about their own thought process and identify areas for improvement. However, the tutor could more consistently elicit reflection on the student's overall understanding and learning process, rather than focusing solely on specific steps or misconceptions.",
+        "strengths": [
+          "Regular use of targeted questions to prompt reflection",
+          "Encouragement of critical thinking about thought processes",
+          "Focus on identifying areas for improvement"
+        ],
+        "weaknesses": [
+          "Could more consistently elicit reflection on overall understanding",
+          "Occasional focus on specific steps rather than broader learning process"
+        ],
+        "suggestions": [
+          "Incorporate more opportunities for reflection on overall understanding and learning process",
+          "Use more open-ended questions to encourage deeper reflection"
+        ]
+      },
+      "Engagement": {
+        "score": 5,
+        "confidence": 96,
+        "evidence": [
+          "Student: Sure, let's start with the first part of the assignment: constructing a Hoare triple for the given program fragment.",
+          "Teacher: **Let me ask you:** What does the assignment prompt ask you to compute first? Look back at part 2\u2014it asks you to derive the *weakest precondition* step by step.",
+          "Student: Okay, let's start by looking at the last statement `w := w + v`. For `w` to be 0 after this statement, `v` must be 0.",
+          "Teacher: **Here's my question:** You determined that `v = 0` must hold *before* the statement `w := w + v` executes.",
+          "Student: Okay, let's work backwards from the second statement `v := 2*v - u`.",
+          "Teacher: **What does this statement do to v?** And **what must be true about u and the initial v *before* this statement, so that after it executes, v = 0?**",
+          "Student: Okay, let's consider the second statement `v := 2*v - u` again.",
+          "Teacher: **Let me ask you this:** At this point in your backwards derivation, are you reasoning about the value of `v` *after* the second statement runs, or *before* it runs?",
+          "Student: Sure, let's carefully trace through the steps again to ensure all the values are correctly accounted for.",
+          "Teacher: **Let me ask you to verify Step 2:** You wrote:...",
+          "Student: You're correct in identifying that the initial value of `u` must be adjusted to ensure the postcondition holds. Let's break it down step-by-step:",
+          "Teacher: **Think about it this way:**",
+          "- We need `v = 0` **after** `v := 2*v - u` executes",
+          "- So the equation `u = 2*v` tells us the relationship between `u` and `v` **before** this statement",
+          "- The `v` in the equation `u = 2*v` refers to the value of `v` *before* the assignment, not after",
+          "Student: Sure, let's carefully substitute and solve for \\( v_{\\text{initial}} \\)."
+        ],
+        "reasoning": "The tutor consistently creates interactive opportunities for the student to engage with the material at a high level. They use a combination of questioning, prompting, and discussion to encourage active participation and constructive activities, such as self-explaining and summarizing. The tutor also fosters a collaborative environment where the student feels comfortable asking questions and exploring their own ideas. The interaction is characterized by a high degree of co-construction, with both the tutor and student contributing to the development of understanding.",
+        "strengths": [
+          "Consistent creation of interactive opportunities",
+          "Encouragement of active participation and constructive activities",
+          "Fostering of a collaborative and co-constructive environment",
+          "Effective use of questioning and prompting to engage the student"
+        ],
+        "weaknesses": [
+          "Could incorporate more opportunities for student-led discussion",
+          "Occasional focus on tutor-led explanation rather than student exploration"
+        ],
+        "suggestions": [
+          "Incorporate more opportunities for student-led discussion and exploration",
+          "Encourage the student to take a more active role in guiding the conversation"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "partial",
+      "outcome": "recovered_by_revalidation",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_3b_anthropic__a7_q3_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Feedback": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Modeling": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Coaching": {
+        "mean": 4.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 5,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 4,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.0
+      },
+      "Engagement": {
+        "mean": 4.33,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 4,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 83.3
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}

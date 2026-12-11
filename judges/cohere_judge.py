@@ -1,12 +1,16 @@
 import os
 import json
+import datetime
 import cohere
 
 from prompts.judge_prompt import build_system_prompt, build_user_prompt
-from judges.validation import validate_judge_output, build_repair_note
+from judges.validation import validate_judge_output, build_repair_note, VALIDATOR_VERSION
 
 MODEL = "command-a-03-2025"  # swap to whichever Cohere model you have access to
 MAX_ATTEMPTS = 3
+PROVIDER = "cohere"
+# Generation settings, passed to the API call AND written to every attempt log.
+GENERATION_CONFIG = {"response_format": {"type": "json_object"}, "temperature": 0}
 
 
 def score_episode(episode_context: dict, attempt_log: list = None) -> dict:
@@ -28,8 +32,7 @@ def score_episode(episode_context: dict, attempt_log: list = None) -> dict:
         try:
             response = client.chat(
                 model=MODEL,
-                response_format={"type": "json_object"},
-                temperature=0,
+                **GENERATION_CONFIG,
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
@@ -40,16 +43,16 @@ def score_episode(episode_context: dict, attempt_log: list = None) -> dict:
         except json.JSONDecodeError as e:
             last_problems = [f"Response was not valid JSON: {e}"]
             if attempt_log is not None:
-                attempt_log.append({"attempt": attempt, "raw_output": raw_text, "valid": False, "problems": last_problems})
+                attempt_log.append({"attempt": attempt, "type": "original" if attempt == 1 else "repair", "provider": PROVIDER, "model": MODEL, "generation_config": GENERATION_CONFIG, "validator_version": VALIDATOR_VERSION, "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "system_prompt": system_prompt, "user_prompt": user_prompt, "raw_output": raw_text, "valid": False, "problems": last_problems})
             continue
         except Exception as e:
             if attempt_log is not None:
-                attempt_log.append({"attempt": attempt, "raw_output": raw_text, "valid": False, "problems": [f"API error: {e}"]})
+                attempt_log.append({"attempt": attempt, "type": "original" if attempt == 1 else "repair", "provider": PROVIDER, "model": MODEL, "generation_config": GENERATION_CONFIG, "validator_version": VALIDATOR_VERSION, "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "system_prompt": system_prompt, "user_prompt": user_prompt, "raw_output": raw_text, "valid": False, "problems": [f"API error: {e}"]})
             return {"error": str(e), "status": "failed"}
 
         is_valid, problems = validate_judge_output(parsed, episode_context)
         if attempt_log is not None:
-            attempt_log.append({"attempt": attempt, "raw_output": raw_text, "valid": is_valid, "problems": problems})
+            attempt_log.append({"attempt": attempt, "type": "original" if attempt == 1 else "repair", "provider": PROVIDER, "model": MODEL, "generation_config": GENERATION_CONFIG, "validator_version": VALIDATOR_VERSION, "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "system_prompt": system_prompt, "user_prompt": user_prompt, "raw_output": raw_text, "valid": is_valid, "problems": problems})
         if is_valid:
             return parsed
         last_problems = problems

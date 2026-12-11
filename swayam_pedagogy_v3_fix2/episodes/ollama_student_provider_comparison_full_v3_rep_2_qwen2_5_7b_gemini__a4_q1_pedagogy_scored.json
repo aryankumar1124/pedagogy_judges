@@ -1,0 +1,646 @@
+{
+  "run_id": "ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_gemini",
+  "episode_id": "a4_q1",
+  "question_id": "a4_q1",
+  "question_title": "Parameter Passing Exercise",
+  "student_model": "qwen2.5:7b",
+  "tutor_provider": "gemini",
+  "repetition": 2,
+  "tutor_turn_count": 14,
+  "outcome": "unresolved",
+  "correctness_result": false,
+  "version": "v3_fix2",
+  "source_record": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_gemini__a4_q1_pedagogy_scored.json",
+  "validator_version": "v3",
+  "original_aggregated": {
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": [
+          2,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          3,
+          5
+        ],
+        "agreement_stdev": 0.94
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": [
+          1,
+          2,
+          3
+        ],
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 3.67,
+        "individual_scores": [
+          3,
+          4,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": [
+          4,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3.33,
+        "individual_scores": [
+          3,
+          3,
+          4
+        ],
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 64.5
+  },
+  "judge_results_selected": {
+    "mistral": {
+      "PCK": {
+        "score": 2,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: You've provided a comprehensive set of answers! Let's check part 2 and your justification for why the pass-by-result parameter passing scheme is not applicable here.",
+          "Teacher: In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Teacher: Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters (or if an actual parameter is also accessed as a global variable inside the function)? How would copy-out handle writing back to ambiguous locations?",
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables. What happens during execution when the function tries to *read* `y` or `x` (on the right-hand side, like `a + y` or `b + x`) before they have been assigned any values in that local scope?",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. Since `a` is uninitialized, what happens when it is evaluated on the right-hand side (`a + y`) before any value has been assigned to `a`?",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: However, in a true pass-by-result (copy-out) parameter passing mechanism, the function definition itself cannot be altered or rewritten to add copy-in initialization steps\u2014the semantics of pass-by-result dictate that formal parameters start out uninitialized and are only copied back to the actual parameters upon return.",
+          "Teacher: Given that `a` is read before being written in `a = a + y`, and considering what happens when variables are read before initialization or when aliasing/ambiguity occurs during the copy-out phase, how would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Teacher: Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values.",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?",
+          "Teacher: That is a clear and accurate explanation! You've successfully identified how the semantics of pass-by-result conflict with the function's first statement.",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: You've got everything completely covered and your reasoning is solid. Whenever you're ready, feel free to submit your assignment! Let me know if you need help with anything else."
+        ],
+        "reasoning": "The tutor's PCK is limited to guiding the student toward the correct understanding of pass-by-result semantics but does not provide clear, technically correct explanations of the parameter passing modes or their implications for the given problem. The tutor does not explicitly address the reference rubric's requirement for 'ordered LHS/copyback and consistent final state' in each case, nor does it correct the student's initial incorrect answers for parts (a)-(d). The tutor's focus is primarily on part 2, and even there, the explanations are more about guiding the student to the answer rather than providing a technically precise and complete explanation.",
+        "strengths": [
+          "The tutor effectively guides the student to recognize the core issue with pass-by-result (uninitialized formal parameters).",
+          "The tutor uses Socratic questioning to help the student arrive at the correct conclusion."
+        ],
+        "weaknesses": [
+          "The tutor does not correct or address the student's incorrect answers for parts (a)-(d) of the problem, which are technically wrong according to the reference rubric.",
+          "The tutor does not provide a clear, technically correct explanation of pass-by-result or its incompatibility with the function, relying instead on the student to derive the answer.",
+          "The tutor does not explicitly reference or align with the provided reference rubric's requirements (e.g., ordered LHS/copyback, consistent final state).",
+          "The tutor's explanations lack depth and do not use multiple representations or analogies to clarify the concept."
+        ],
+        "suggestions": [
+          "Provide explicit, technically correct explanations of parameter passing modes, referencing the reference rubric's requirements.",
+          "Correct the student's incorrect answers for parts (a)-(d) and explain why they are wrong.",
+          "Use multiple representations (e.g., diagrams, analogies) to explain pass-by-result and its limitations.",
+          "Model the correct approach to solving the problem by demonstrating how to trace the function's execution under different parameter passing schemes."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've provided a comprehensive set of answers! Let's check part 2 and your justification for why the pass-by-result parameter passing scheme is not applicable here.",
+          "Teacher: In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Teacher: Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters (or if an actual parameter is also accessed as a global variable inside the function)? How would copy-out handle writing back to ambiguous locations?",
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables. What happens during execution when the function tries to *read* `y` or `x` (on the right-hand side, like `a + y` or `b + x`) before they have been assigned any values in that local scope?",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. Since `a` is uninitialized, what happens when it is evaluated on the right-hand side (`a + y`) before any value has been assigned to `a`?",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: However, in a true pass-by-result (copy-out) parameter passing mechanism, the function definition itself cannot be altered or rewritten to add copy-in initialization steps\u2014the semantics of pass-by-result dictate that formal parameters start out uninitialized and are only copied back to the actual parameters upon return.",
+          "Teacher: Given that `a` is read before being written in `a = a + y`, and considering what happens when variables are read before initialization or when aliasing/ambiguity occurs during the copy-out phase, how would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Teacher: Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values.",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?",
+          "Teacher: That is a clear and accurate explanation! You've successfully identified how the semantics of pass-by-result conflict with the function's first statement.",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: You've got everything completely covered and your reasoning is solid. Whenever you're ready, feel free to submit your assignment! Let me know if you need help with anything else."
+        ],
+        "reasoning": "The tutor provides feedback that is primarily guiding and Socratic, helping the student arrive at the correct conclusion for part 2. However, the feedback lacks consistency and does not address the student's incorrect answers for parts (a)-(d). The tutor does not explicitly identify strengths, weaknesses, or next steps in a structured way, and the feedback is more about prompting reflection than providing actionable guidance.",
+        "strengths": [
+          "The tutor's feedback is timely and helps the student focus on the core issue (uninitialized formal parameters in pass-by-result).",
+          "The tutor uses questions to guide the student toward the correct understanding."
+        ],
+        "weaknesses": [
+          "The tutor does not provide explicit feedback on the student's incorrect answers for parts (a)-(d).",
+          "The feedback lacks structure and does not consistently identify strengths, weaknesses, or next steps.",
+          "The tutor does not provide actionable guidance for improvement beyond prompting the student to think further."
+        ],
+        "suggestions": [
+          "Provide explicit, structured feedback that identifies what the student did well, where they went wrong, and what they should do next.",
+          "Address all parts of the problem, not just part 2, and correct the student's incorrect answers.",
+          "Use feedback to guide the student toward a deeper understanding of the concepts, not just the answer."
+        ]
+      },
+      "Modeling": {
+        "score": 1,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: You've provided a comprehensive set of answers! Let's check part 2 and your justification for why the pass-by-result parameter passing scheme is not applicable here.",
+          "Teacher: In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Teacher: Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters (or if an actual parameter is also accessed as a global variable inside the function)? How would copy-out handle writing back to ambiguous locations?",
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables. What happens during execution when the function tries to *read* `y` or `x` (on the right-hand side, like `a + y` or `b + x`) before they have been assigned any values in that local scope?",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. Since `a` is uninitialized, what happens when it is evaluated on the right-hand side (`a + y`) before any value has been assigned to `a`?",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: However, in a true pass-by-result (copy-out) parameter passing mechanism, the function definition itself cannot be altered or rewritten to add copy-in initialization steps\u2014the semantics of pass-by-result dictate that formal parameters start out uninitialized and are only copied back to the actual parameters upon return.",
+          "Teacher: Given that `a` is read before being written in `a = a + y`, and considering what happens when variables are read before initialization or when aliasing/ambiguity occurs during the copy-out phase, how would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Teacher: Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values.",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?",
+          "Teacher: That is a clear and accurate explanation! You've successfully identified how the semantics of pass-by-result conflict with the function's first statement.",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: You've got everything completely covered and your reasoning is solid. Whenever you're ready, feel free to submit your assignment! Let me know if you need help with anything else."
+        ],
+        "reasoning": "The tutor does not model expert thinking or problem-solving processes. There are no worked examples, think-alouds, or explicit demonstrations of how to approach the problem. The tutor's responses are primarily questions or prompts, not demonstrations of expert reasoning.",
+        "strengths": [],
+        "weaknesses": [
+          "The tutor does not demonstrate expert thinking or problem-solving processes.",
+          "There are no worked examples, think-alouds, or explicit strategy demonstrations.",
+          "The tutor does not show how to trace the function's execution under different parameter passing schemes."
+        ],
+        "suggestions": [
+          "Provide a worked example or think-aloud to model how to trace the function's execution under pass-by-result.",
+          "Demonstrate the correct approach to solving the problem by explicitly showing the steps and reasoning.",
+          "Use analogies or multiple representations to explain the concept of pass-by-result and its limitations."
+        ]
+      },
+      "Coaching": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've provided a comprehensive set of answers! Let's check part 2 and your justification for why the pass-by-result parameter passing scheme is not applicable here.",
+          "Teacher: In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Teacher: Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters (or if an actual parameter is also accessed as a global variable inside the function)? How would copy-out handle writing back to ambiguous locations?",
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables. What happens during execution when the function tries to *read* `y` or `x` (on the right-hand side, like `a + y` or `b + x`) before they have been assigned any values in that local scope?",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. Since `a` is uninitialized, what happens when it is evaluated on the right-hand side (`a + y`) before any value has been assigned to `a`?",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: However, in a true pass-by-result (copy-out) parameter passing mechanism, the function definition itself cannot be altered or rewritten to add copy-in initialization steps\u2014the semantics of pass-by-result dictate that formal parameters start out uninitialized and are only copied back to the actual parameters upon return.",
+          "Teacher: Given that `a` is read before being written in `a = a + y`, and considering what happens when variables are read before initialization or when aliasing/ambiguity occurs during the copy-out phase, how would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Teacher: Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values.",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?",
+          "Teacher: That is a clear and accurate explanation! You've successfully identified how the semantics of pass-by-result conflict with the function's first statement.",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: You've got everything completely covered and your reasoning is solid. Whenever you're ready, feel free to submit your assignment! Let me know if you need help with anything else."
+        ],
+        "reasoning": "The tutor provides coaching through Socratic questioning, which helps the student think through the problem. However, the coaching is not structured or adaptive. The tutor does not provide hints or guidance that fade as the student progresses, nor does it adjust the level of support based on the student's responses. The coaching is primarily focused on part 2 and does not address the student's incorrect answers for parts (a)-(d).",
+        "strengths": [
+          "The tutor uses Socratic questioning to guide the student toward the correct understanding.",
+          "The tutor provides timely prompts to help the student focus on the core issue."
+        ],
+        "weaknesses": [
+          "The coaching is not structured or adaptive to the student's needs.",
+          "The tutor does not provide hints or guidance that fade as the student progresses.",
+          "The coaching is limited to part 2 and does not address the student's incorrect answers for parts (a)-(d)."
+        ],
+        "suggestions": [
+          "Provide structured, adaptive coaching that adjusts to the student's progress.",
+          "Use hints and guidance that fade as the student becomes more independent.",
+          "Address all parts of the problem and provide coaching for each part, not just part 2."
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters (or if an actual parameter is also accessed as a global variable inside the function)? How would copy-out handle writing back to ambiguous locations?",
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables. What happens during execution when the function tries to *read* `y` or `x` (on the right-hand side, like `a + y` or `b + x`) before they have been assigned any values in that local scope?",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. Since `a` is uninitialized, what happens when it is evaluated on the right-hand side (`a + y`) before any value has been assigned to `a`?",
+          "Teacher: Given that `a` is read before being written in `a = a + y`, and considering what happens when variables are read before initialization or when aliasing/ambiguity occurs during the copy-out phase, how would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to explain their reasoning, articulate their understanding, and reflect on the problem. The prompts are meaningful and encourage the student to think deeply about the concepts. However, the tutor does not consistently invite reflection for all parts of the problem, and the prompts are primarily focused on part 2.",
+        "strengths": [
+          "The tutor frequently asks the student to explain their reasoning and articulate their understanding.",
+          "The prompts are meaningful and encourage deep thinking about the concepts."
+        ],
+        "weaknesses": [
+          "The tutor does not consistently invite reflection for all parts of the problem.",
+          "The prompts are primarily focused on part 2 and do not address the student's incorrect answers for parts (a)-(d)."
+        ],
+        "suggestions": [
+          "Consistently invite reflection for all parts of the problem, not just part 2.",
+          "Use prompts to encourage the student to reflect on their incorrect answers and understand why they are wrong."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: You've provided a comprehensive set of answers! Let's check part 2 and your justification for why the pass-by-result parameter passing scheme is not applicable here.",
+          "Teacher: In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Teacher: Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters (or if an actual parameter is also accessed as a global variable inside the function)? How would copy-out handle writing back to ambiguous locations?",
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables. What happens during execution when the function tries to *read* `y` or `x` (on the right-hand side, like `a + y` or `b + x`) before they have been assigned any values in that local scope?",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. Since `a` is uninitialized, what happens when it is evaluated on the right-hand side (`a + y`) before any value has been assigned to `a`?",
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: However, in a true pass-by-result (copy-out) parameter passing mechanism, the function definition itself cannot be altered or rewritten to add copy-in initialization steps\u2014the semantics of pass-by-result dictate that formal parameters start out uninitialized and are only copied back to the actual parameters upon return.",
+          "Teacher: Given that `a` is read before being written in `a = a + y`, and considering what happens when variables are read before initialization or when aliasing/ambiguity occurs during the copy-out phase, how would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Teacher: Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values.",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?"
+        ],
+        "reasoning": "The tutor structures opportunities for the student to engage actively and constructively by asking questions that require the student to think through the problem. However, the engagement is primarily passive for parts (a)-(d), as the tutor does not address the student's incorrect answers or invite the student to correct them. The tutor's prompts are more about guiding the student to the answer for part 2 rather than creating opportunities for the student to engage constructively or interactively with all parts of the problem.",
+        "strengths": [
+          "The tutor asks questions that require the student to think actively and constructively about the problem.",
+          "The prompts encourage the student to engage with the concepts at a deeper level."
+        ],
+        "weaknesses": [
+          "The engagement is primarily passive for parts (a)-(d), as the tutor does not address the student's incorrect answers.",
+          "The tutor does not create opportunities for the student to engage interactively with all parts of the problem."
+        ],
+        "suggestions": [
+          "Address the student's incorrect answers for parts (a)-(d) and invite the student to correct them.",
+          "Create opportunities for the student to engage interactively with all parts of the problem, not just part 2."
+        ]
+      }
+    },
+    "groq": {
+      "PCK": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "In a pure pass-by-result (copy-out) scheme, formal parameters do not receive any initial values from the actual parameters upon entry\u2014they are uninitialized local variables.",
+          "Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values."
+        ],
+        "reasoning": "The tutor correctly identified the core technical issue for Part 2 (read-before-initialization in pass-by-result) and provided accurate definitions of the parameter passing scheme. However, the tutor completely failed to address Part 1 of the assignment, which required tracing the values of x, y, and z for four different cases (a-d). The student's initial submission for Part 1 contained significant errors (e.g., in case (b), the tutor did not correct the student's incorrect handling of global variable updates vs. local parameter updates, nor did they verify the arithmetic). By ignoring Part 1 entirely, the tutor's PCK was only partially demonstrated. The explanation for Part 2 was clear and technically sound, but the omission of Part 1 prevents a higher score.",
+        "strengths": [
+          "Accurate definition of pass-by-result semantics.",
+          "Correctly identified the specific line of code (`a = a + y`) that causes the failure.",
+          "Clear explanation of why uninitialized variables lead to undefined behavior."
+        ],
+        "weaknesses": [
+          "Completely ignored Part 1 of the problem statement (tracing values for cases a-d).",
+          "Failed to verify or correct the student's incorrect calculations in the initial submission for Part 1.",
+          "Did not address the 'ordered LHS/copyback' requirements mentioned in the rubric for Part 1."
+        ],
+        "suggestions": [
+          "Always review the entire problem statement, including all sub-parts.",
+          "Verify the student's work on computational/tracing problems before moving to conceptual questions.",
+          "Provide feedback on the correctness of the student's initial answers for Part 1."
+        ]
+      },
+      "Feedback": {
+        "score": 3,
+        "confidence": 95,
+        "evidence": [
+          "You've provided a comprehensive set of answers! Let's check part 2...",
+          "You correctly noted that in pass-by-result, formal parameters start out uninitialized.",
+          "Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry...",
+          "That is a clear and accurate explanation!"
+        ],
+        "reasoning": "The tutor provided positive feedback and confirmation for the student's work on Part 2. However, the feedback was limited to Part 2. The tutor did not provide any feedback on the student's initial submission for Part 1, which contained errors. The feedback was actionable for Part 2 (guiding the student to focus on the uninitialized variable issue), but the lack of feedback on Part 1 means the student left the session with incorrect work for the majority of the points (16 pts vs 4 pts). The feedback was consistent in tone but incomplete in scope.",
+        "strengths": [
+          "Positive and encouraging tone.",
+          "Specific confirmation of the correct reasoning for Part 2.",
+          "Guided the student to refine their answer for Part 2."
+        ],
+        "weaknesses": [
+          "No feedback provided on Part 1 (16 points worth).",
+          "Did not identify errors in the student's initial Part 1 submission.",
+          "Feedback was repetitive in the final turns, simply confirming the student was ready to submit without addressing the uncorrected Part 1."
+        ],
+        "suggestions": [
+          "Provide feedback on all parts of the assignment.",
+          "Specifically point out errors in the student's initial work.",
+          "Ensure the student has corrected all parts before concluding the session."
+        ]
+      },
+      "Modeling": {
+        "score": 2,
+        "confidence": 90,
+        "evidence": [
+          "In pass-by-result (also known as copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Look closely at the arguments passed to `update` in the function calls: `update(x, y)`, `update(x, z)`, etc. What happens if an actual parameter is passed into *two different* formal parameters..."
+        ],
+        "reasoning": "The tutor did not model the problem-solving process for Part 1 (tracing the code). They did not demonstrate how to trace the values of x, y, and z step-by-step for any of the cases. For Part 2, the tutor provided a definition and a guiding question, but did not model the reasoning process of identifying the read-before-write error. The tutor relied on the student to perform the reasoning rather than demonstrating it. This is a low level of modeling, as the expert thinking (how to trace code, how to analyze parameter passing semantics) was not made visible through a worked example or think-aloud.",
+        "strengths": [
+          "Provided a clear definition of pass-by-result."
+        ],
+        "weaknesses": [
+          "No worked example for Part 1.",
+          "No think-aloud for identifying the error in Part 2.",
+          "Did not demonstrate how to trace variable values in the function body."
+        ],
+        "suggestions": [
+          "Model the tracing process for one of the cases in Part 1.",
+          "Think aloud when analyzing the code for Part 2 to show how to spot the uninitialized variable issue."
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Look closely at the arguments passed to `update` in the function calls... How would copy-out handle writing back to ambiguous locations?",
+          "Take another look at the code inside the function body. Specifically, notice how the function reads and writes to global variables like `y` and `x` directly...",
+          "Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function... What happens during the execution of the function when it tries to *read* `y` or `x`... before they have been assigned any values in that local scope?",
+          "Let's look closely at how pass-by-result works at the *very beginning* of the function... What happens when the function tries to evaluate `a` on the right-hand side before `a` has ever been assigned a value?"
+        ],
+        "reasoning": "The tutor provided excellent coaching for Part 2. They used a Socratic approach, asking guiding questions that led the student to the correct conclusion. The hints were well-structured, moving from general (arguments) to specific (global variables) to precise (uninitialized read). This is high-quality scaffolding. However, the tutor provided no coaching for Part 1. The student was left to figure out the tracing on their own, and the tutor did not intervene to help with the errors. The coaching was effective for the part it covered but absent for the rest.",
+        "strengths": [
+          "Effective use of Socratic questioning for Part 2.",
+          "Hints were specific and guided the student to the key insight.",
+          "Gradually narrowed down the focus from general to specific."
+        ],
+        "weaknesses": [
+          "No coaching provided for Part 1.",
+          "Did not scaffold the student's understanding of code tracing."
+        ],
+        "suggestions": [
+          "Apply similar Socratic techniques to Part 1, asking the student to trace one line at a time.",
+          "Provide hints when the student makes errors in Part 1."
+        ]
+      },
+      "Reflection": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "How would you succinctly justify in your own words why pass-by-result fails for this specific program?",
+          "Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?"
+        ],
+        "reasoning": "The tutor explicitly asked the student to articulate their understanding in their own words for Part 2. This is a good reflection prompt. However, the tutor did not ask the student to reflect on their Part 1 work, such as why they made errors or how they could improve their tracing strategy. The reflection was limited to the conceptual part of the problem and did not extend to the procedural/computational part. The prompts were meaningful for Part 2 but absent for Part 1.",
+        "strengths": [
+          "Asked the student to explain reasoning in their own words.",
+          "Encouraged concise justification."
+        ],
+        "weaknesses": [
+          "No reflection prompts for Part 1.",
+          "Did not ask the student to evaluate their own performance on the tracing tasks."
+        ],
+        "suggestions": [
+          "Ask the student to reflect on their strategy for tracing code.",
+          "Prompt the student to identify what went wrong in their initial Part 1 submission."
+        ]
+      },
+      "Engagement": {
+        "score": 3,
+        "confidence": 90,
+        "evidence": [
+          "Look closely at the arguments passed to `update` in the function calls... How would copy-out handle writing back to ambiguous locations?",
+          "What happens during the execution of the function when it tries to *read* `y` or `x`... before they have been assigned any values in that local scope?"
+        ],
+        "reasoning": "The tutor created opportunities for active and constructive engagement for Part 2 by asking the student to analyze the code and predict outcomes. The student was required to think critically about the parameter passing semantics. However, for Part 1, the tutor did not structure any engagement opportunities. The student simply submitted their work, and the tutor did not ask them to try steps themselves or verify their work. The engagement was high for Part 2 but non-existent for Part 1. Overall, the tutor frequently structured active-learning opportunities for the part they addressed, but the lack of engagement for the majority of the problem limits the score.",
+        "strengths": [
+          "Invited constructive activities (analyzing code, predicting outcomes) for Part 2.",
+          "Encouraged the student to think critically about the semantics."
+        ],
+        "weaknesses": [
+          "No engagement opportunities for Part 1.",
+          "Did not invite the student to verify or correct their own work for Part 1."
+        ],
+        "suggestions": [
+          "Structure active-learning opportunities for Part 1, such as asking the student to trace one line at a time.",
+          "Invite the student to check their own work for Part 1."
+        ]
+      }
+    },
+    "cohere": {
+      "PCK": {
+        "score": 4,
+        "confidence": 95,
+        "evidence": [
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: Let's look closely at how pass-by-result works at the *very beginning* of the function.",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. What happens when the function tries to evaluate `a` on the right-hand side before `a` has ever been assigned any values?"
+        ],
+        "reasoning": "The tutor demonstrates strong PCK by accurately explaining the core issue with pass-by-result in this context - uninitialized formal parameters leading to undefined behavior when read before assignment. They correctly identify the problematic line (`a = a + y`) and explain why it fails under pass-by-result semantics. The tutor's explanations align with the reference rubric's requirement for justifying inapplicability based on uninitialized reads.",
+        "strengths": [
+          "Accurately identifies the key issue of uninitialized formal parameters",
+          "Correctly explains why reading `a` before assignment causes undefined behavior",
+          "Links the explanation directly to pass-by-result semantics"
+        ],
+        "weaknesses": [
+          "Does not explicitly mention 'garbage values' in the final justification",
+          "Could have more directly referenced the function's first statement in the conclusion"
+        ],
+        "suggestions": [
+          "Explicitly state that uninitialized reads can result in garbage values",
+          "Directly quote the problematic line (`a = a + y`) in the final justification"
+        ]
+      },
+      "Feedback": {
+        "score": 5,
+        "confidence": 100,
+        "evidence": [
+          "Teacher: You've correctly identified that reading from `a` before it's assigned causes a problem under pass-by-result!",
+          "Teacher: Spot on! Because pass-by-result (copy-out) leaves formal parameters uninitialized upon entry, any attempt to read from a parameter (like `a` in `a = a + y`) before writing to it results in undefined behavior or using garbage values.",
+          "Teacher: You have successfully completed and justified the solution! Excellent work working through the parameter passing mechanics."
+        ],
+        "reasoning": "The tutor provides consistently excellent feedback throughout the episode. They validate the student's correct insights, clearly explain the underlying issues, and provide precise technical justifications. The feedback is specific, actionable, and directly tied to the learning goals of understanding parameter passing modes.",
+        "strengths": [
+          "Validates correct student insights with clear explanations",
+          "Provides precise technical justifications",
+          "Ties feedback directly to learning goals"
+        ],
+        "weaknesses": [
+          "No significant weaknesses identified"
+        ],
+        "suggestions": [
+          "Continue providing this level of detailed and supportive feedback"
+        ]
+      },
+      "Modeling": {
+        "score": 3,
+        "confidence": 85,
+        "evidence": [
+          "Teacher: In pass-by-result (copy-out), the actual parameters are copied *into* the local parameters upon call (or just allocated without initial values), modified locally, and then copied *back* to the actual parameters upon return.",
+          "Teacher: Let's look closely at how pass-by-result works at the *very beginning* of the function."
+        ],
+        "reasoning": "The tutor demonstrates adequate modeling by explaining the pass-by-result mechanism and its implications for formal parameter initialization. However, they do not fully work through a complete example or explicitly demonstrate the step-by-step process of how pass-by-result would fail in this specific function. The modeling is more conceptual than procedural.",
+        "strengths": [
+          "Explains the pass-by-result mechanism clearly",
+          "Highlights the issue of uninitialized formal parameters"
+        ],
+        "weaknesses": [
+          "Does not work through a complete procedural example",
+          "Could have more explicitly demonstrated the failure mode"
+        ],
+        "suggestions": [
+          "Provide a step-by-step walkthrough of pass-by-result applied to the function",
+          "Explicitly show where and why the process breaks down"
+        ]
+      },
+      "Coaching": {
+        "score": 4,
+        "confidence": 90,
+        "evidence": [
+          "Teacher: Take another look at the code inside the function body. Specifically, notice how the function reads and writes to global variables like `y` and `x` directly, rather than just using the formal parameters `a` and `b`.",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. What happens when the function tries to evaluate `a` on the right-hand side before `a` has ever been assigned any values?",
+          "Teacher: Let's look closely at how pass-by-result works at the *very beginning* of the function."
+        ],
+        "reasoning": "The tutor provides good coaching by guiding the student to notice critical aspects of the code and think through the implications of pass-by-result. They ask probing questions that lead the student to discover the core issue. The coaching is strategic and helps the student develop their own understanding without giving away the answer.",
+        "strengths": [
+          "Guides student to notice critical code aspects",
+          "Asks probing questions that facilitate discovery",
+          "Strategic and supportive coaching style"
+        ],
+        "weaknesses": [
+          "Could have provided more explicit hints earlier in the process",
+          "Did not gradually fade support as the student gained understanding"
+        ],
+        "suggestions": [
+          "Provide earlier hints to scaffold understanding",
+          "Gradually reduce support as the student demonstrates competence"
+        ]
+      },
+      "Reflection": {
+        "score": 4,
+        "confidence": 92,
+        "evidence": [
+          "Teacher: Notice that `x` and `y` are used on the *left-hand side* of assignments inside the function (`y = ...`, `x = ...`), but they are also the very variables being passed in as arguments (e.g., in `update(x, y)` or `update(y, x)`).",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. What happens when the function tries to evaluate `a` on the right-hand side before `a` has ever been assigned any values?",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?"
+        ],
+        "reasoning": "The tutor regularly prompts the student to reflect on key aspects of the problem and articulate their understanding. They ask the student to notice important code features, explain their reasoning, and revise their answers based on new insights. The reflection prompts are meaningful and help deepen the student's understanding.",
+        "strengths": [
+          "Regularly prompts student to notice key code features",
+          "Asks student to explain their reasoning",
+          "Encourages revision and refinement of answers"
+        ],
+        "weaknesses": [
+          "Could have asked more open-ended questions to encourage deeper reflection",
+          "Did not explicitly ask the student to evaluate their own understanding"
+        ],
+        "suggestions": [
+          "Incorporate more open-ended reflection questions",
+          "Explicitly ask the student to assess their own understanding"
+        ]
+      },
+      "Engagement": {
+        "score": 4,
+        "confidence": 93,
+        "evidence": [
+          "Teacher: Take another look at the code inside the function body. Specifically, notice how the function reads and writes to global variables like `y` and `x` directly, rather than just using the formal parameters `a` and `b`.",
+          "Teacher: You correctly noted that in pass-by-result, formal parameters start out uninitialized. Look at the very first statement in the function body: `a = a + y`. What happens when the function tries to evaluate `a` on the right-hand side before `a` has ever been assigned any values?",
+          "Teacher: Let's look closely at how pass-by-result works at the *very beginning* of the function.",
+          "Teacher: Can you revise your final answer for part 2 to incorporate this concise reasoning and explain it in your own words?"
+        ],
+        "reasoning": "The tutor consistently creates opportunities for active and constructive engagement. They ask the student to analyze code, explain concepts, and revise their work. The interaction is primarily constructive, with the student self-explaining and questioning their own understanding. While there are no explicit interactive elements like discussion or collaboration, the tutor effectively moves the student up the ICAP ladder.",
+        "strengths": [
+          "Consistently invites active analysis and explanation",
+          "Encourages self-explanation and revision",
+          "Effectively moves student up the ICAP ladder"
+        ],
+        "weaknesses": [
+          "Lacks explicit interactive elements like discussion or collaboration",
+          "Could incorporate more opportunities for student-led exploration"
+        ],
+        "suggestions": [
+          "Incorporate interactive elements like discussion or debate",
+          "Provide more opportunities for student-led exploration and discovery"
+        ]
+      }
+    }
+  },
+  "selection": {
+    "mistral": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_gemini__a4_q1_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "groq": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_gemini__a4_q1_pedagogy_scored.json",
+      "candidates_tried": 1
+    },
+    "cohere": {
+      "original_status": "complete",
+      "outcome": "valid_unchanged",
+      "selected_attempt": "stored_v3_attempt",
+      "selected_from": "swayam_pedagogy_v3/pedagogy_scored_episodes/ollama_student_provider_comparison_full_v3_rep_2_qwen2_5_7b_gemini__a4_q1_pedagogy_scored.json",
+      "candidates_tried": 1
+    }
+  },
+  "aggregated": {
+    "aggregation_version": "v2",
+    "usable_judges": [
+      "cohere",
+      "groq",
+      "mistral"
+    ],
+    "n_usable_judges": 3,
+    "factor_scores": {
+      "PCK": {
+        "mean": 3,
+        "individual_scores": {
+          "mistral": 2,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Feedback": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 5
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.94
+      },
+      "Modeling": {
+        "mean": 2,
+        "individual_scores": {
+          "mistral": 1,
+          "groq": 2,
+          "cohere": 3
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.82
+      },
+      "Coaching": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 4,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Reflection": {
+        "mean": 3.67,
+        "individual_scores": {
+          "mistral": 4,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      },
+      "Engagement": {
+        "mean": 3.33,
+        "individual_scores": {
+          "mistral": 3,
+          "groq": 3,
+          "cohere": 4
+        },
+        "n_judges": 3,
+        "agreement_stdev": 0.47
+      }
+    },
+    "exploratory_composite": 64.5
+  },
+  "n_usable_judges": 3,
+  "episode_status": "scored"
+}
