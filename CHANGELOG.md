@@ -125,3 +125,10 @@ results entirely. Output: `swayam_pedagogy_v3/pedagogy_scored_episodes/`.
   `swayam_pedagogy_v3_fix1/`.
 - Judges: optional `attempt_log` retains every attempt.
 - `m1_fix/`: revalidation, rerun, summary scripts and Milestone 1 outputs. See `m1_fix/README.md`.
+
+## Milestone 1 final review (20 Dec 2026)
+- `utils/aggregation.py` (v3): composite from unrounded factor means (v2 moved 56 of 384 composites by 0.1).
+- `judges/api_retry.py` (new) + judges: retry temporary API errors with backoff; label context-length errors `input_too_long`.
+- `main.py`, `batch_run_v3.py`: every judge attempt is logged with a `selected` flag on all run paths.
+- `m1_fix/rebuild_corrected_baseline.py`: lists quotes in selected outputs not found in tutor text (`unmatched_evidence.csv`).
+- `tests/` (new): validator edge cases and run-logging checks; `m1_fix/independent_check.py` recomputes the baseline independently.

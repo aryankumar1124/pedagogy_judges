@@ -1,29 +1,31 @@
 """
-M1: rerun ONLY the judge calls listed in m1_fix/rerun_needed.csv, on the
-EXISTING v3 conversations (no new tutoring). Same models, prompt, temperature
-as the v3 run. Every attempt (original + repairs) is saved. Selection rule:
-first attempt if valid, else earliest valid repair - never chosen by score.
+M1: rerun ONLY the judge calls listed in m1_fix/rerun_needed.csv, on the EXISTING v3 conversations
+(no new tutoring). Same models, prompt and temperature as the v3 run. Every attempt (original +
+repairs, with full prompts, settings, raw output, validation result, API retries and the selected
+flag) is saved to swayam_pedagogy_v3_fix1/rerun_attempts/. This script does NOT edit episode
+records: afterwards run m1_fix/rebuild_corrected_baseline.py, which applies the score-blind
+selection rule to the original records plus all saved rerun attempts.
 
 Needs API keys in .env (MISTRAL_API_KEY, GROQ_API_KEY, COHERE_API_KEY).
 Run from repo root:
-    python3 m1_fix/rerun_missing_judges.py            # do the reruns
-    python3 m1_fix/rerun_missing_judges.py --dry-run  # just list them
-Then rebuild the summary:  python3 m1_fix/build_baseline_summary.py
+    python3 m1_fix/rerun_missing_judges.py --dry-run  # list the calls
+    python3 m1_fix/rerun_missing_judges.py            # make the calls
+    python3 m1_fix/rebuild_corrected_baseline.py      # then rebuild
 """
 import csv, glob, json, os, sys, time, datetime
 sys.path.insert(0, os.getcwd())
 from utils.transcript_converter import load_raw_transcript, iter_episode_contexts
-from utils.aggregation import aggregate
 from judges.validation import VALIDATOR_VERSION
 
 RAW_DIR = "swayam_pedagogy_v3/aryan_v3_handoff/raw"
-EP_DIR = "swayam_pedagogy_v3_fix1/episodes"
+EP_DIR = "swayam_pedagogy_v3_fix2/episodes"   # current corrected version (read-only here)
+RERUN_NEEDED = "m1_fix/rerun_needed.csv"
 LOG_DIR = "swayam_pedagogy_v3_fix1/rerun_attempts"
 LOG_CSV = "m1_fix/rerun_log.csv"
 
 def main():
     dry = "--dry-run" in sys.argv
-    todo = list(csv.DictReader(open("m1_fix/rerun_needed.csv")))
+    todo = list(csv.DictReader(open(RERUN_NEEDED)))
     print(f"{len(todo)} judge calls to rerun")
     if dry:
         for t in todo: print(t["run_id"], t["episode_id"], t["judge"])
@@ -50,29 +52,17 @@ def main():
                 print("already usable, skipping", key, j); continue
             attempts = []
             result = mods[j].score_episode(ctx[key], attempt_log=attempts)
-            stamp = datetime.datetime.now().isoformat(timespec="seconds")
-            log_file = os.path.join(LOG_DIR, f"{key[0]}__{key[1]}__{j}__{stamp.replace(':','')}.json")
-            json.dump({"run_id": key[0], "episode_id": key[1], "judge": j, "timestamp": stamp,
-                       "validator_version": VALIDATOR_VERSION,
-                       "selection_rule": "first attempt if valid, else earliest valid repair; scores never consulted",
-                       "selected_attempt": sel, "attempts": attempts, "returned": result},
-                      open(log_file, "w"), indent=2)
-            sel = next((a["attempt"] for a in attempts if a["valid"]), None)
+            sel = next((a["attempt"] for a in attempts if a.get("valid")), None) if "error" not in result else None
             for a in attempts:
                 a["selected"] = (a["attempt"] == sel)
-            if sel is not None and "error" not in result:
-                rec["judge_results_selected"][j] = result
-                rec["selection"][j].update({"outcome": "recovered_by_rerun", "v2_valid": True,
-                                            "selected_attempt": f"rerun_attempt_{sel}", "rerun_log": log_file})
-                rec["aggregated"] = aggregate(rec["judge_results_selected"])
-                rec["n_usable_judges"] = rec["aggregated"]["n_usable_judges"]
-                rec["episode_status"] = "scored" if rec["n_usable_judges"] else "missing_eval"
-                json.dump(rec, open(ep_path, "w"), indent=2)
-                outcome = "recovered"
-            else:
-                rec["selection"][j].update({"outcome": "rerun_failed", "rerun_log": log_file})
-                json.dump(rec, open(ep_path, "w"), indent=2)
-                outcome = "still_missing"
+            stamp = datetime.datetime.now().isoformat(timespec="seconds")
+            log_file = os.path.join(LOG_DIR, f"{key[0]}__{key[1]}__{j}__{stamp.replace(':','')}.json")
+            with open(log_file, "w") as fh:
+                json.dump({"run_id": key[0], "episode_id": key[1], "judge": j, "timestamp": stamp,
+                           "validator_version": VALIDATOR_VERSION,
+                           "selection_rule": "first attempt if valid, else earliest valid repair; scores never consulted",
+                           "selected_attempt": sel, "attempts": attempts, "returned": result}, fh, indent=2)
+            outcome = "recovered" if sel is not None else "still_missing"
             w.writerow({"timestamp": stamp, "run_id": key[0], "episode_id": key[1], "judge": j,
                         "attempts": len(attempts), "selected_attempt": sel or "", "result": outcome,
                         "attempt_log_file": log_file}); lf.flush()
@@ -81,3 +71,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if "--dry-run" not in sys.argv:
+        print("Now run: python3 m1_fix/rebuild_corrected_baseline.py")

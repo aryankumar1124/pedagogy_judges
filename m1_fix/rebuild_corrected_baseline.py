@@ -12,13 +12,17 @@ Output (new version, previous versions kept):
   swayam_pedagogy_v3_fix2/episodes/*.json   corrected episode records (validator v3)
   m1_fix/repair_audit.csv                   per episode x judge outcome
   m1_fix/rerun_needed.csv                   judge evaluations still missing
+  m1_fix/unmatched_evidence.csv             quotes in SELECTED outputs (tutor-evidence factors) that are
+                                            not found in tutor text; reported, selection unchanged
+                                            (the validator requires at least one matching quote per factor)
 Run from repo root:  python3 m1_fix/rebuild_corrected_baseline.py
 """
 import csv, glob, json, os, re, sys
 from collections import Counter
 sys.path.insert(0, os.getcwd())
 from utils.transcript_converter import load_raw_transcript, iter_episode_contexts
-from judges.validation import validate_judge_output, VALIDATOR_VERSION
+from judges.validation import validate_judge_output, VALIDATOR_VERSION, _evidence_matches_teacher, _extract_teacher_text
+from rubrics.pedagogy_rubric import FACTORS
 from utils.aggregation import aggregate, is_usable
 
 SRC_DIR = "swayam_pedagogy_v3/pedagogy_scored_episodes"
@@ -51,7 +55,8 @@ def main():
         log = json.load(open(f))
         reruns.setdefault((log["run_id"], log["episode_id"], log["judge"]), []).append((f, log))
 
-    audit, missing = [], []
+    audit, missing, unmatched = [], [], []
+    TUTOR_FACTORS = [f for f, d in FACTORS.items() if d.get("tutor_evidence_required")]
     for src in sorted(glob.glob(os.path.join(SRC_DIR, "*_pedagogy_scored.json"))):
         rec = json.load(open(src))
         key = (rec["run_id"], rec["episode_id"])
@@ -84,8 +89,18 @@ def main():
                 if ok and is_usable(obj):
                     chosen = (label, origin, obj); break
                 tried.append(f"{label}: {'; '.join(probs)[:300]}")
+            n_unmatched = 0
             if chosen:
                 selected[j] = chosen[2]
+                teacher_text = _extract_teacher_text(c)
+                for fac in TUTOR_FACTORS:
+                    for q in chosen[2][fac]["evidence"]:
+                        if "insufficient evidence" in str(q).lower():
+                            continue
+                        if not _evidence_matches_teacher(str(q), teacher_text):
+                            n_unmatched += 1
+                            unmatched.append({"run_id": key[0], "episode_id": key[1], "judge": j, "factor": fac,
+                                              "quote": str(q)})
                 outcome = ("valid_unchanged" if orig_status == "complete" and chosen[0] == "stored_v3_attempt"
                            else "recovered_by_revalidation" if chosen[0] == "stored_v3_attempt"
                            else "recovered_by_rerun")
@@ -95,12 +110,14 @@ def main():
                                 "candidates_tried": len(cands), "reasons": " | ".join(tried)})
             selection[j] = {"original_status": orig_status, "outcome": outcome,
                             "selected_attempt": chosen[0] if chosen else None,
-                            "selected_from": chosen[1] if chosen else None, "candidates_tried": len(cands)}
+                            "selected_from": chosen[1] if chosen else None, "candidates_tried": len(cands),
+                            "unmatched_tutor_quotes": n_unmatched}
             audit.append({"run_id": key[0], "episode_id": key[1], "judge": j,
                           "tutor_provider": rec.get("tutor_provider"), "student_model": rec.get("student_model"),
                           "question_id": rec.get("question_id"), "original_status": orig_status,
                           "candidates": len(cands), "selected_attempt": chosen[0] if chosen else "",
-                          "outcome": outcome, "rejected_candidates": " | ".join(tried),
+                          "outcome": outcome, "unmatched_tutor_quotes_in_selected": n_unmatched,
+                          "rejected_candidates": " | ".join(tried),
                           "attempts_retained_in_v3": "final_only", "source_record": src})
         agg = aggregate(selected)
         new.update({"judge_results_selected": selected, "selection": selection, "aggregated": agg,
@@ -108,6 +125,9 @@ def main():
                     "episode_status": "scored" if agg["n_usable_judges"] else "missing_eval"})
         json.dump(new, open(os.path.join(OUT_DIR, os.path.basename(src)), "w"), indent=2)
 
+    with open("m1_fix/unmatched_evidence.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["run_id", "episode_id", "judge", "factor", "quote"])
+        w.writeheader(); w.writerows(unmatched)
     for path, rows in (("m1_fix/repair_audit.csv", audit), ("m1_fix/rerun_needed.csv", missing)):
         with open(path, "w", newline="") as f:
             if rows:
@@ -116,6 +136,8 @@ def main():
                 f.write("run_id,episode_id,judge,candidates_tried,reasons\n")
     print("outcomes:", dict(Counter((r["judge"], r["outcome"]) for r in audit)))
     print("missing judge evaluations:", len(missing))
+    print("unmatched quotes in selected outputs:", len(unmatched), "in",
+          sum(1 for r in audit if r["unmatched_tutor_quotes_in_selected"]), "outputs")
 
 
 if __name__ == "__main__":

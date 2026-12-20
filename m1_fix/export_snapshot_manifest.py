@@ -15,7 +15,7 @@ GROUPS = [
     ("output_tables", "m1_fix/*.csv"),
     ("output_reports", "m1_fix/*.txt"), ("output_reports", "m1_fix/*.md"), ("output_reports", "m1_fix/traces/*.md"),
     ("code", "m1_fix/*.py"), ("code", "judges/*.py"), ("code", "utils/*.py"),
-    ("code", "prompts/*.py"), ("code", "rubrics/*.py"), ("code", "main.py"), ("code", "batch_run_v3.py"),
+    ("code", "prompts/*.py"), ("code", "rubrics/*.py"), ("code", "tests/*.py"), ("code", "main.py"), ("code", "batch_run_v3.py"),
 ]
 rows = []
 for role, pat in GROUPS:

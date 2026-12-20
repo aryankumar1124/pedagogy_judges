@@ -81,7 +81,8 @@ def process_one(task):
         msg = f"{run_id} / {episode_id} - N/A (0 tutor turns)"
     else:
         try:
-            results = run_all_judges(episode_context)
+            attempt_logs = {}
+            results = run_all_judges(episode_context, attempt_logs=attempt_logs)
             agg = aggregate(results)
             record = {
                 "run_id": run_id, "episode_id": episode_id,
@@ -94,6 +95,8 @@ def process_one(task):
                 "outcome": episode_context.get("outcome"),
                 "correctness_result": episode_context.get("correctness_result"),
                 "judge_results": results, "aggregated": agg,
+                "attempt_logs": attempt_logs,
+                "selection_rule": "first attempt if valid, else earliest valid repair; scores never consulted",
                 "episode_status": "scored" if agg["n_usable_judges"] > 0 else "missing_eval",
                 "validator_version": VALIDATOR_VERSION,
             }

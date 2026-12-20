@@ -26,7 +26,6 @@ or batch_run_all.py instead - they build a proper episode_context per episode.
 import os
 import sys
 import json
-import statistics
 
 from dotenv import load_dotenv
 
@@ -44,14 +43,25 @@ JUDGES = {
 }
 
 
-def run_all_judges(episode_context: dict) -> dict:
+def run_all_judges(episode_context: dict, attempt_logs: dict = None) -> dict:
+    """Runs every judge once on one episode. If attempt_logs is a dict, it is filled with
+    {judge: [attempt, ...]}: every attempt's full prompts, model, settings, raw output,
+    validation result, API retries, and a `selected` flag on the attempt that was used
+    (the first valid one; none if the judge produced no usable output)."""
     results = {}
     for name, judge_fn in JUDGES.items():
         print(f"Running {name} judge...")
+        log = []
         try:
-            results[name] = judge_fn(episode_context)
+            results[name] = judge_fn(episode_context, attempt_log=log)
         except Exception as e:
-            results[name] = {"error": str(e)}
+            results[name] = {"error": str(e), "status": "failed"}
+        usable = "error" not in results[name]
+        first_valid = next((a["attempt"] for a in log if a.get("valid")), None) if usable else None
+        for a in log:
+            a["selected"] = (a["attempt"] == first_valid)
+        if attempt_logs is not None:
+            attempt_logs[name] = log
     return results
 
 
