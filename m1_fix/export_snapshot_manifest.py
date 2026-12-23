@@ -20,7 +20,8 @@ GROUPS = [
 rows = []
 for role, pat in GROUPS:
     for f in sorted(glob.glob(pat)):
-        if f.endswith("baseline_snapshot_manifest.csv"): continue
+        # the manifest itself, and the hand-signed review record (changes when each reviewer signs)
+        if f.endswith(("baseline_snapshot_manifest.csv", "trace_review_record.md")): continue
         rows.append({"role": role, "path": f, "bytes": os.path.getsize(f),
                      "sha256": hashlib.sha256(open(f, "rb").read()).hexdigest()})
 with open("m1_fix/baseline_snapshot_manifest.csv", "w", newline="") as fh:

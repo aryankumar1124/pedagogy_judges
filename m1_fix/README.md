@@ -52,7 +52,7 @@ Running the sequence twice produces identical files (checked).
 | `count_reconciliation.csv` | Termination reason × episode status (405) |
 | `checker_verdict_affected.csv` | Episodes whose judge input contained the checker's verdict, with impact status |
 | `trace_examples.md`, `traces/` | Five traces for joint verification, with full transcripts |
-| `trace_review_record.md` | Hand-filled personal review of the five traces (names, dates); not regenerated |
+| `trace_review_record.md` | Hand-filled personal review of the five traces (names, dates); not regenerated and not in the snapshot manifest |
 | `baseline_snapshot_manifest.csv` | SHA-256 for every input, output and code file |
 
 ## Rules
