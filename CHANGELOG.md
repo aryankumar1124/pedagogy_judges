@@ -132,3 +132,16 @@ results entirely. Output: `swayam_pedagogy_v3/pedagogy_scored_episodes/`.
 - `main.py`, `batch_run_v3.py`: every judge attempt is logged with a `selected` flag on all run paths.
 - `m1_fix/rebuild_corrected_baseline.py`: lists quotes in selected outputs not found in tutor text (`unmatched_evidence.csv`).
 - `tests/` (new): validator edge cases and run-logging checks; `m1_fix/independent_check.py` recomputes the baseline independently.
+
+## M1 acceptance corrections (23 Dec 2026)
+**Changed:** `m1_fix/M1_review_Part2_section.md` (version 3) — tutor comparisons can also be affected by judges'
+different sensitivity to the supplied verdict, not only by different checker-error rates; full attempt logging is
+described as applying to the documented project batch and rerun paths; Dr Saha's acceptance decisions recorded.
+`m1_fix/README.md` aligned. New hand-filled `m1_fix/trace_review_record.md` for the personal trace review
+(`build_traces.py` now points to it instead of unticked boxes). Snapshot manifest regenerated; no data changed.
+
+## M2 study design (23 Dec 2026)
+**Changed:** `m2/study_protocol_v1.md` (matched settings incl. response limits, judge inputs without checker
+verdict, too-long-input rule, analysis plan), `m2/related_work.csv` (14 papers, columns as requested, figures checked
+against full texts), `m2/related_work_summary.md` (narrowed novelty), `m2/rater_hours_estimate.py` (two raters +
+adjudicator, three scenarios), new `m2/rater_schedule.md` (schedule and milestone timeline), `m2/M2_review.md`.

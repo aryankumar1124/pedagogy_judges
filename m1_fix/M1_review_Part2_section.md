@@ -1,6 +1,7 @@
 # M1_review.md — Part 2 section (Aryan Kumar), for Swayam to merge
 
-Version 2, 20 December 2026. Replaces the 11 December version. Branch `m1-fixes`.
+Version 3, 23 December 2026. Replaces the 20 December version and incorporates Dr Saha's acceptance of M1
+(23 December 2026) and his three remaining corrections. Branch `m1-fixes`.
 
 ## Status of M1 steps 3–6 (Part 2 and joint)
 | Step | Owner | Status | Evidence |
@@ -8,8 +9,8 @@ Version 2, 20 December 2026. Replaces the 11 December version. Branch `m1-fixes`
 | 3. Evidence matching uses complete tutor messages; each ellipsis segment checked independently, including short segments | Aryan | **Complete** (validator v3) | `tests/test_validation.py` (25/25 pass); `m1_fix/demo_validator_fix_output.txt` (cases A–F, incl. valid quote + `... answer is 42`, rejected; v2 accepted it) |
 | 4. Revalidate saved outputs with a fixed, score-blind rule; retain originals and attempts | Aryan | **Complete**, with stated limitation | `repair_audit.csv`, `v2_to_v3_changes.csv`, `m1_fix/independent_check.py` (13/13 pass) |
 | 5. Missing stays missing; distinct no-tutor status; denominators; remaining calls listed | Aryan | **Complete** | `baseline_summary.csv`, `episode_status.csv`, `rerun_needed.csv`, `missingness_by_group.csv` |
-| Record-keeping (plan Appendix B) | Aryan | **Complete** for all new judge calls | `tests/test_run_logging.py` (10/10 pass); `swayam_pedagogy_v3_fix1/rerun_attempts_annotated/` |
-| 6. Five traces + reproduction commands without API calls | Aryan + Swayam | **Reproduction complete; traces awaiting Swayam's verification** | `trace_examples.md`, `traces/`, `README.md`, `baseline_snapshot_manifest.csv` |
+| Record-keeping (plan Appendix B) | Aryan | **Complete** for the documented project batch and rerun paths | `tests/test_run_logging.py` (10/10 pass); `swayam_pedagogy_v3_fix1/rerun_attempts_annotated/` |
+| 6. Five traces + reproduction commands without API calls | Aryan + Swayam | **Reproduction complete** (confirmed by the coordinator's offline replay). **Personal trace review: pending** until both reviewers record their names and dates in `trace_review_record.md` | `trace_examples.md`, `traces/`, `README.md`, `baseline_snapshot_manifest.csv` |
 
 ## Response to Dr Saha's 11 December remarks
 1. **Ellipsis segments.** Each segment is checked on its own; segments under 4 words must appear verbatim; no segment may
@@ -22,8 +23,10 @@ Version 2, 20 December 2026. Replaces the 11 December version. Branch `m1-fixes`
    `count_reconciliation.csv`, `checker_verdict_affected.csv`.
 3. **Attempt logs.** Every new judge attempt stores provider, model, generation settings, validator version, timestamp,
    full system and user prompts, raw output, validation result, API retries, original/repair type and a `selected`
-   flag. This now holds on every run path (the batch runner saves them in each episode record), verified by
-   `tests/test_run_logging.py` and `tests/test_rerun_script.py`. **Limitation retained:** the original v3 run kept only one attempt per judge; earlier
+   flag. This applies to the documented project batch and rerun paths (`batch_run_v3.py` via `main.run_all_judges`,
+   which saves the logs in each episode record, and `m1_fix/rerun_missing_judges.py`), verified by
+   `tests/test_run_logging.py` and `tests/test_rerun_script.py`. Older historical scripts kept for inspection are not
+   covered. **Limitation retained:** the original v3 run kept only one attempt per judge; earlier
    attempts cannot be recovered. The 36 rerun logs of 5 Dec predate prompt logging; their prompts were reconstructed
    from unchanged code and are flagged `reconstructed_fields`.
 4. **Checker-verdict issue:** see below.
@@ -37,7 +40,7 @@ Version 2, 20 December 2026. Replaces the 11 December version. Branch `m1-fixes`
 - **Unmatched quotes inside accepted outputs.** The validator requires at least one matching tutor quote per
   tutor-evidence factor. In the 1,142 selected outputs, 576 of 18,640 such quotes (3.1%) are not found in tutor text,
   in 247 outputs (21.6%). They are listed in `unmatched_evidence.csv` and flagged per output; selections are unchanged.
-  Requiring every quote to match is a method decision (decision 4).
+  Dr Saha decided to keep the selection rule and preserve these flags (decision 3 below).
 
 ## Final counts (validator v3, aggregation v3)
 - **1,142 usable of 1,152** judge evaluations: 923 original, 192 recovered by revalidation, 27 by the 5 Dec reruns;
@@ -58,11 +61,14 @@ Version 2, 20 December 2026. Replaces the 11 December version. Branch `m1-fixes`
 - **Implications for existing scores:** (1) technical-judgement factors (PCK, Feedback) may be biased where the checker
   was wrong; size and direction unknown. (2) Episodes shown "correct" average 81.2 vs 71.7 for "incorrect", but this
   cannot be attributed to the verdict because accepted episodes also differ in tutoring. Existing v3 scores are
-  descriptive only. (3) Tutor comparisons are affected only if checker errors differ by tutor (Swayam's audit).
+  descriptive only. (3) Tutor comparisons can be
+  affected in two ways: if checker-error rates differ across tutors (Swayam's audit), and if judges respond
+  differently to the supplied verdict depending on the tutor's transcript, even at equal error rates. Neither effect
+  has been measured.
   (4) The 23 interrupted episodes should be flagged or excluded in any analysis.
 - **Remedy:** new study — judges get the expert reference only, never the checker's verdict; interruptions are recorded
-  as such. Existing v3 — after M6 relabelling, rescore affected episodes with the verdict removed (Swayam's proposed
-  sensitivity analysis), if approved; not part of this handover.
+  as such. Existing v3 — no rescoring with the verdict removed is required to close M1 (decision 5); checker
+  conditioning stays an explicit limitation.
 
 ## Unresolved limitations
 1. Earlier v3 judge attempts cannot be recovered (see remark 3).
@@ -71,15 +77,19 @@ Version 2, 20 December 2026. Replaces the 11 December version. Branch `m1-fixes`
    score (to be checked in the M4 pilot).
 4. 3.1% of tutor-factor quotes in accepted outputs are unmatched (above).
 
-## Open items
-| Item | Owner | Blocker | Proposed date |
-|---|---|---|---|
-| Joint verification of the five traces | Swayam (question/transcript/checker), Aryan (judge side) | — | [DATE] |
-| Merge this section into `M1_review.md` and send the coordinated package | Swayam | Trace verification | [DATE] |
+## Decisions recorded (Dr Saha, 23 December 2026)
+M1 is accepted with its documented limitations, and work moves to M2.
+1. **Validator v3 and its documented selection change** (1 of 1,152) are accepted for the existing baseline.
+2. **Averaging:** keep the current rule, the mean of available valid judge scores (an episode is scored with one or
+   more usable judges).
+3. **Unmatched-quotation flags** (`unmatched_evidence.csv`, per-output counts) are preserved; the selection rule is
+   unchanged.
+4. **Explicit limitations retained:** historical provenance gaps, reconstructed rerun prompts, missing earlier
+   attempts, and checker conditioning. The existing v3 scores remain descriptive.
+5. **No further legacy rescoring** and no separate checker-verdict experiment are required to close M1.
 
-## Decisions requested
-1. Accept validator v3 and the 1 changed selection as reported.
-2. Minimum usable judges per episode (currently ≥ 1).
-3. Approve the checker-verdict remedy and its timing.
-4. Unmatched quotes: keep the current rule (at least one matching quote per factor), or require every quote to match
-   (would invalidate 247 outputs and need reruns).
+## Pending entries
+| Item | Owner | Status |
+|---|---|---|
+| Personal review and joint confirmation of the five traces | Aryan (judge side), Swayam (question, transcript, checker) | Pending: each reviewer adds name and date in `trace_review_record.md` |
+| Replace the merged Part 2 text in `M1_review.md` with this version 3 | Swayam | Pending |

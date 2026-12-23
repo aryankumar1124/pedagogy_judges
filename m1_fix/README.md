@@ -52,6 +52,7 @@ Running the sequence twice produces identical files (checked).
 | `count_reconciliation.csv` | Termination reason × episode status (405) |
 | `checker_verdict_affected.csv` | Episodes whose judge input contained the checker's verdict, with impact status |
 | `trace_examples.md`, `traces/` | Five traces for joint verification, with full transcripts |
+| `trace_review_record.md` | Hand-filled personal review of the five traces (names, dates); not regenerated |
 | `baseline_snapshot_manifest.csv` | SHA-256 for every input, output and code file |
 
 ## Rules
@@ -65,8 +66,8 @@ Running the sequence twice produces identical files (checked).
 - **Episode status:** `scored` / `missing_eval` / `no_tutor_response`; only `scored` enters averages.
 
 ## Record-keeping (plan Appendix B)
-The runners used for this project's judge calls (`batch_run_v3.py` via `main.run_all_judges`, and `m1_fix/rerun_missing_judges.py`)
-saves attempt logs. API errors that are temporary are retried with backoff (`judges/api_retry.py`); inputs over the
+The documented project batch and rerun paths (`batch_run_v3.py` via `main.run_all_judges`, and
+`m1_fix/rerun_missing_judges.py`) save attempt logs; older historical scripts kept for inspection do not. API errors that are temporary are retried with backoff (`judges/api_retry.py`); inputs over the
 model's context are labelled `input_too_long`. New attempt logs store provider, model, generation settings, validator version, timestamp, full system and user
 prompts, raw output, validation result, API retries, original/repair type and the selected flag.
 **Limitation:** the original v3 run kept only one attempt per judge (the accepted output, or the last attempt for

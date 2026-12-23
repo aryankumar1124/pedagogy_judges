@@ -23,8 +23,9 @@ out = ["# M1 traces for joint verification (Aryan + Swayam)\n",
        "Corrected baseline: `swayam_pedagogy_v3_fix2` (validator v3). Original records are untouched.",
        "Each trace has a full transcript file in `m1_fix/traces/`. **Swayam:** please confirm the question, transcript,",
        "and checker fields; **Aryan:** judge selection, factor scores and aggregate contribution.\n",
-       "| # | run_id / episode | Verified by Aryan | Verified by Swayam |", "|---|---|---|---|"]
-out += [f"| {i} | `{r.replace(P, '')}` / `{e}` | ☐ | ☐ |" for i, (_, r, e) in enumerate(CASES, 1)]
+       "Personal review (reviewer names and dates) is recorded by hand in `m1_fix/trace_review_record.md`.\n",
+       "| # | run_id / episode |", "|---|---|"]
+out += [f"| {i} | `{r.replace(P, '')}` / `{e}` |" for i, (_, r, e) in enumerate(CASES, 1)]
 for i, (title, run_id, ep) in enumerate(CASES, 1):
     raw_path = f"swayam_pedagogy_v3/aryan_v3_handoff/raw/{run_id}.json"
     data = load_raw_transcript(raw_path)

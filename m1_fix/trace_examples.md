@@ -4,13 +4,15 @@ Corrected baseline: `swayam_pedagogy_v3_fix2` (validator v3). Original records a
 Each trace has a full transcript file in `m1_fix/traces/`. **Swayam:** please confirm the question, transcript,
 and checker fields; **Aryan:** judge selection, factor scores and aggregate contribution.
 
-| # | run_id / episode | Verified by Aryan | Verified by Swayam |
-|---|---|---|---|
-| 1 | `rep_1_gemma2_9b_anthropic` / `a6_q3` | ☐ | ☐ |
-| 2 | `rep_1_gemma2_9b_anthropic` / `a4_q1` | ☐ | ☐ |
-| 3 | `rep_1_llama3_2_1b_openai` / `a7_q3` | ☐ | ☐ |
-| 4 | `rep_1_mistral_small_24b_gemini` / `a6_q3` | ☐ | ☐ |
-| 5 | `rep_1_gemma3_27b_anthropic` / `a4_q1` | ☐ | ☐ |
+Personal review (reviewer names and dates) is recorded by hand in `m1_fix/trace_review_record.md`.
+
+| # | run_id / episode |
+|---|---|
+| 1 | `rep_1_gemma2_9b_anthropic` / `a6_q3` |
+| 2 | `rep_1_gemma2_9b_anthropic` / `a4_q1` |
+| 3 | `rep_1_llama3_2_1b_openai` / `a7_q3` |
+| 4 | `rep_1_mistral_small_24b_gemini` / `a6_q3` |
+| 5 | `rep_1_gemma3_27b_anthropic` / `a4_q1` |
 
 ## Trace 1: All 3 judges valid, unchanged (also Swayam's checker false-negative example)
 

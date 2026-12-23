@@ -2,30 +2,42 @@
 
 | Field | Entry |
 |---|---|
-| **Milestone and version** | M2, v1 draft · Coordinator: Aryan Kumar · Contributors: Aryan (steps 1, 3, 5), Swayam (steps 2, 4, 5) · Date: [DATE] · Files: `m2/` on branch `m1-fixes` |
-| **Status** | Aryan's parts complete as drafts. **Pending from Swayam:** `planned_runs.csv`, `resource_estimate.csv`, run specification, v3 tutor system prompt |
+| **Milestone and version** | M2, v1 · Coordinator: Aryan Kumar · Contributors: Aryan (steps 1, 3, 5), Swayam (steps 2, 4, 5) · Prepared 23 Dec 2026 · Branch `m1-fixes`, folder `m2/` |
+| **Proposed handover** | Sun 27 Dec 2026 (complete package with Swayam's files) |
+| **Status** | Aryan's deliverables complete. **Pending from Swayam:** `planned_runs.csv`, `resource_estimate.csv`, v3 tutor system prompt, confirmation of the M3/M5/M6 dates |
 
-## Completed work
-1. **Related work (step 1):** 10 papers compared on task, student-data source, human validation, multi-turn analysis and the difference we could establish (`related_work.csv`, `related_work_summary.md`).
-2. **Conditions and measures (step 3):** C0 basic help request vs C1 explicit pedagogical policy, all other settings matched; primary/secondary measures, exclusions and planned comparisons fixed before new data (`study_protocol_v1.md`).
-3. **Rater workload (step 5, Aryan's half):** hours by milestone and role, with assumptions stated (`rater_hours_estimate.csv`, `rater_schedule_draft.md`).
+## Deliverables
+| File | Owner | Status |
+|---|---|---|
+| `study_protocol_v1.md` | Aryan | Complete: RQs, C0/C1 conditions with matched settings, judge configuration, primary/secondary measures, exclusions, planned comparisons, fixed before new results |
+| `related_work.csv` (+ `related_work_summary.md`) | Aryan | Complete: 14 papers on task, student-data source, human validation, multi-turn analysis and specific contribution |
+| `planned_runs.csv` | Swayam | Pending |
+| `resource_estimate.csv` | Swayam | Pending |
+| `rater_schedule.md` (+ `rater_hours_estimate.csv`) | Both | Aryan's draft complete; Swayam to confirm |
 
-## Main finding
-Among the papers reviewed, no study holds the student input fixed while varying both commercial tutor and pedagogical prompt over full dialogues on computing misconceptions. The cited ITiCSE feedback studies are single-turn, multi-turn tutoring benchmarks are mostly in math, and prior judge validation used one human rater or none. This supports three bounded novelty claims (`related_work_summary.md`); we should avoid "first" until a systematic search is done.
+## Main findings
+1. **Novelty is narrower than first drafted.** Two 2025–2026 papers already study multi-turn tutoring in computing
+   with simulated students (TRAVER; SocraticRepair). What remains supported among the papers reviewed: seeded,
+   verified misconceptions on conceptual PL questions; a matched basic-vs-pedagogical prompt contrast across three
+   commercial tutors; and factor-level judge validation against two independent expert raters. We avoid "first".
+2. **The human-rating load does not fit the remaining time as planned.** With two raters covering both
+   assessments, the plan needs ≈121 h per rater (mid estimate; ≈107 h with deduplication). A reduced scenario needs
+   ≈62 h per rater and drops the v3 bridge sample. This is flagged for your decision; nothing has been changed.
 
-## Coverage
-Primary study 432 episodes (12 problems × 2 starts × 3 tutors × 2 conditions × 3 reps) + 18 pilot. Recommended: 72 self-revision baseline. Optional: 144 simulator robustness. Rating load (mid): ≈46 h per pedagogy rater, ≈60 h per content rater, ≈50 h adjudicator.
-
-## Quality checks
-Each novelty claim cites the specific papers that support it. Two papers were read at abstract level only (PromptTutor, Socratic debugging) and are marked as such. Rating times are assumptions, to be measured in the M4 pilot. Swayam has not yet reviewed this package.
+## Lessons from M1 built into the protocol
+Judges never receive the checker verdict, tutor identity or condition; transcripts are never truncated
+(`input_too_long` is missing, not 0); simulator and tutor response lengths are capped identically; fresh history per
+episode; every interruption keeps a traceable status.
 
 ## Decisions requested
-1. Approve C0/C1 prompt wording and the primary outcome set (six factors + premature disclosure, Holm-corrected).
-2. Include the 72-episode self-revision baseline (needed to attribute progress to tutoring)?
-3. Tutors receive no reference solution in either condition — agree?
-4. Report existing v3 pedagogy comparisons (requires the 45-episode bridge sample)?
-5. Raters, adjudicator, ethics determination, and an M6 workload reduction (deduplicate / sample).
-6. Approve scope, budget and dates once Swayam's resource estimate is added.
+1. Approve C0/C1 wording, primary outcomes and the analysis plan (sign-flip test over 12 problems, Holm across 7 tests).
+2. Include the 72-episode self-revision baseline?
+3. Tutors see neither the reference solution nor checker output — agree?
+4. Report existing v3 pedagogy comparisons (needs the 45-episode bridge sample)?
+5. Raters (two) and adjudicator for Jan 3–13; rating scenario A, B or C; ethics determination; paid judge API tiers.
+6. Approve the coordinated timeline in `rater_schedule.md` §4.
 
-## Next work
-Depends on these decisions: M3 materials (problem bank, rubric v1, rating packets). Can proceed now: rubric v1 definitions and anchors (Aryan), problem drafts (Swayam). Proposed next handover: M3, date to be agreed with Swayam.
+## Quality checks
+Every related-work figure was re-checked against the full text, except PromptTutor (abstract only; full text not
+accessible) and two recent preprints (marked in the CSV). Rating times are assumptions to be replaced with pilot
+measurements. Swayam reviews this package before handover.
