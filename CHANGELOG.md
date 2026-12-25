@@ -145,3 +145,17 @@ described as applying to the documented project batch and rerun paths; Dr Saha's
 verdict, too-long-input rule, analysis plan), `m2/related_work.csv` (14 papers, columns as requested, figures checked
 against full texts), `m2/related_work_summary.md` (narrowed novelty), `m2/rater_hours_estimate.py` (two raters +
 adjudicator, three scenarios), new `m2/rater_schedule.md` (schedule and milestone timeline), `m2/M2_review.md`.
+
+## M3 preparation (24 Dec 2026, draft while M2 is under review)
+**Added:** `rubrics/pedagogy_rubric_v1.py` (rubric v1 source, plan Appendix A); `m3/` with the rubric document
+(.md/.json/.docx), blinded sample rating packets with a separate protected mapping, the draft export/judge contract
+(`judge_contract_v4.py`: export validation, blinded judge input, v4 prompt, v4 validator, v4 aggregation), an offline
+end-to-end dry run, `schema_example.json`, `prompt_versions.json`; `tests/test_contract_v4.py`.
+**Unchanged:** all production judge code and the M1 baseline (independent check and snapshot manifest still pass).
+
+## M3 completion, Aryan's side (25 Dec 2026)
+**Added:** `m3/run_judges_v4.py` (runnable judge pipeline: blinded input, rubric-v1 prompt, original + 3 repairs,
+API retries, too-long status, full attempt logs with selected flag, append-only atomic writes) and
+`tests/test_run_judges_v4.py`; nine verified excerpts from development transcripts D1-D3 in the rubric (quotes checked
+verbatim at build time); `m3/build_worked_example.py` and `m3/worked_example/` (reference rating of D3 for rater
+training, validated against the v4 contract). Production judges and the M1 baseline unchanged.
