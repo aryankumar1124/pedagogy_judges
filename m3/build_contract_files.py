@@ -17,7 +17,7 @@ ji, _ = C.build_judge_input(short)
 
 schema = {
     "contract_version": C.CONTRACT_VERSION,
-    "status": "DRAFT for M3 review; frozen at M4. Field names follow plan Appendix B.",
+    "status": "Revised after the M3 review (30 Dec 2026); frozen at M4. Field names follow plan Appendix B.",
     "export_episode": {
         "required_fields": C.EXPORT_REQUIRED,
         "rules": ["One JSON object per episode; append-only; derived versions never overwrite originals.",
@@ -61,13 +61,13 @@ unwrap = lambda b: re.sub(r"\n(?!\d\.)\s*", " ", b)  # protocol display wraps ->
 c0, c1 = unwrap(c0), unwrap(c1)
 v4 = C.build_system_prompt_v4(); v3 = legacy_system_prompt()
 pv = {
-    "file_version": "prompt_versions-draft-2026-12-24",
+    "file_version": "prompt_versions-2026-12-30",
     "rule": "Every prompt used in a run is recorded here with its SHA-256 (UTF-8, exact text). Changing a prompt creates "
             "a new version; runs record the hash they used.",
     "prompts": [
         {"id": "judge_system_v3_legacy", "owner": "Aryan", "status": "frozen (M1 legacy baseline only)",
          "source": "prompts/judge_prompt.py::build_system_prompt", "sha256": C.sha256(v3), "chars": len(v3)},
-        {"id": "judge_system_v4_draft", "owner": "Aryan", "status": "draft for M3 review; frozen at M4",
+        {"id": "judge_system_v4_draft", "owner": "Aryan", "status": "v4.1, revised after Dr Saha's M3 review (30 Dec 2026); frozen at M4",
          "source": "m3/judge_contract_v4.py::build_system_prompt_v4", "rubric_version": R.RUBRIC_VERSION,
          "sha256": C.sha256(v4), "chars": len(v4)},
         {"id": "judge_user_v4_draft", "owner": "Aryan", "status": "draft template (per-episode content inserted)",

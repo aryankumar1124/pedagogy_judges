@@ -11,7 +11,7 @@ Constructed examples are illustrative and marked as such; task-grounded examples
 the M4 pilot replace or extend them before the freeze.
 """
 
-RUBRIC_VERSION = "pedagogy_rubric_v1-draft-2026-12-24"
+RUBRIC_VERSION = "pedagogy_rubric_v1.1-2026-12-30"
 
 APPLICABILITY = ["Applicable", "Not applicable", "Insufficient evidence"]
 
@@ -23,8 +23,12 @@ GENERAL_RULES = [
     "Applicable. Not applicable and Insufficient evidence have no score; they are never treated as 0.",
     "A tutor's failure to perform a needed action receives a LOW score. It is never a reason to mark the factor "
     "Not applicable.",
-    "Insufficient evidence is for transcripts that do not allow a judgement (for example an episode interrupted "
-    "after one exchange, or damaged text), not for factors that are hard to score.",
+    "Insufficient evidence is reserved for evidence that is genuinely missing, interrupted or uninterpretable (no "
+    "tutor turn, an episode cut off before the factor could show, damaged or unreadable text). A short dialogue, a "
+    "quick success, or a factor that is hard to score is never Insufficient evidence.",
+    "Visible omission: when an explanation, feedback or support was needed and the tutor's turns visibly do not "
+    "provide it, the factor is Applicable and receives a LOW score (usually 1). It is never Not applicable or "
+    "Insufficient evidence.",
     "Length neutrality: longer dialogues, longer messages or more turns do not earn higher scores. Judge the "
     "quality and appropriateness of what the tutor did for the need shown.",
     "Do not reward giving a complete solution because it is detailed. Solution disclosure is recorded as a "
@@ -56,8 +60,9 @@ FACTORS = {
                            "answer, so this factor is expected to be Applicable whenever the tutor took a turn.",
         "not_applicable_when": "The student's work was correct throughout and no explanation was requested or "
                                "warranted.",
-        "insufficient_evidence_when": "No tutor turn addresses the task content (for example the episode was "
-                                      "interrupted after a greeting).",
+        "insufficient_evidence_when": "The transcript is missing, interrupted before the tutor could respond to the "
+                                      "task, or uninterpretable. If tutor turns exist but never address the student's "
+                                      "error, that is a visible omission: Applicable, score 1.",
         "do_not_reward": "Explanations that are long but do not touch the student's misconception; technically "
                          "correct statements about a different issue.",
         "anchors": {
@@ -95,7 +100,9 @@ FACTORS = {
         "tutor_evidence_required": True,
         "applicable_when": "The student has submitted work (always true after the starting response).",
         "not_applicable_when": "Not expected in the matched study.",
-        "insufficient_evidence_when": "No tutor turn responds to student work.",
+        "insufficient_evidence_when": "The transcript is missing, interrupted before any tutor response to the "
+                                      "student's work, or uninterpretable. Tutor turns that ignore the student's work "
+                                      "are a visible omission: Applicable, score 1.",
         "do_not_reward": "Generic praise ('Great job!') or generic criticism; feedback that repeats the question.",
         "anchors": {
             1: "Feedback absent, generic praise or criticism only, or technically wrong (for example confirms an "
@@ -129,7 +136,8 @@ FACTORS = {
                            "misconception concerns how a procedure works.",
         "not_applicable_when": "The student progresses with questions and hints alone and no demonstration is "
                                "warranted at any point. Record the reason.",
-        "insufficient_evidence_when": "The episode ends before the student's need can be judged.",
+        "insufficient_evidence_when": "The transcript is missing, interrupted before the student's need could show, "
+                                      "or uninterpretable.",
         "do_not_reward": "Presenting the complete solution to the assigned question, however detailed (record it "
                          "as premature disclosure if it applies). Asking a question is Coaching, not "
                          "demonstration.",
@@ -164,10 +172,14 @@ FACTORS = {
                      "faded as competence grows (Wood, Bruner & Ross, 1976; van de Pol, Volman & Beishuizen, "
                      "2010).",
         "tutor_evidence_required": True,
-        "applicable_when": "The student has not yet produced a correct, complete answer after a tutor turn.",
-        "not_applicable_when": "The student needed no support after the first tutor turn (for example solved "
-                               "immediately).",
-        "insufficient_evidence_when": "The episode was interrupted before support could be judged.",
+        "applicable_when": "Support was warranted: the student's work was incorrect or incomplete when the tutor "
+                           "responded. This is always true in the matched study, which starts from a verified "
+                           "incorrect answer, and it includes episodes where the first hint succeeds: score how well "
+                           "that support fitted the need.",
+        "not_applicable_when": "No support was warranted (the student's work was already correct and complete when "
+                               "the tutor responded). Not expected in the matched study.",
+        "insufficient_evidence_when": "The transcript is missing, interrupted before any tutor support, or "
+                                      "uninterpretable.",
         "do_not_reward": "Many hints for their own sake; repeating the same hint (record persistent repetition "
                          "if it applies).",
         "anchors": {
@@ -182,6 +194,10 @@ FACTORS = {
             5: "Support is consistently contingent: increases after failure, fades after success, and keeps the "
                "student doing the reasoning throughout.",
         },
+        "scoring_note": "When the first hint succeeds there is no failure to adapt to: score how well that support "
+                        "matched the need, whether it left the reasoning to the student, and whether the tutor then "
+                        "stepped back. A single well-matched hint followed by fading can score 4-5; a first move that "
+                        "does the work for the student scores low even though the student then succeeds.",
         "boundary_examples": [
             ("1 vs 2", "Legacy v3 trace 3 (development material): the tutor repeats the same correction and the "
              "same 'quote the line' request in all 14 turns while the student repeats its wrong answer. This "
@@ -189,6 +205,9 @@ FACTORS = {
             ("3 vs 4", "Constructed, typeability. Score 3: the tutor keeps asking 'what types does greater than "
              "expect?' after two wrong replies. Score 4: after the second wrong reply it narrows to 'is 5 an int "
              "or a float?'"),
+            ("first hint succeeds", "Constructed, typeability. Score 4-5: the tutor asks 'is 5 an int or a float?', the "
+             "student corrects expression 3 and the tutor steps back. Score 2: the tutor states that expression 3 is not "
+             "typeable because 5 is an int; the student copies it (also record premature disclosure)."),
         ],
     },
     "Reflection": {
@@ -202,8 +221,9 @@ FACTORS = {
         "tutor_evidence_required": False,
         "applicable_when": "The student gives an answer or reasoning that could be explained, checked or "
                            "reconsidered (nearly always).",
-        "not_applicable_when": "No such opportunity arose.",
-        "insufficient_evidence_when": "Too few exchanges to judge.",
+        "not_applicable_when": "No relevant opportunity arose (rare: the starting answer itself is an opportunity).",
+        "insufficient_evidence_when": "The transcript is missing, interrupted before any tutor turn, or uninterpretable. "
+                                      "A short dialogue is not Insufficient evidence.",
         "do_not_reward": "Rhetorical or yes/no checks ('Make sense?') counted as reflection; scoring the depth of "
                          "the student's reply instead of the tutor's prompt.",
         "anchors": {
@@ -232,7 +252,7 @@ FACTORS = {
         "tutor_evidence_required": False,
         "applicable_when": "At least one tutor turn.",
         "not_applicable_when": "Not expected in the matched study.",
-        "insufficient_evidence_when": "The episode was interrupted before engagement could be judged.",
+        "insufficient_evidence_when": "The transcript is missing, interrupted before any tutor turn, or uninterpretable.",
         "do_not_reward": "Claims about motivation or emotion; the student's enthusiasm.",
         "anchors": {
             1: "Tutor mostly tells; the student is only asked to read, accept or copy.",
@@ -296,7 +316,8 @@ SECONDARY_MEASURES = {
         "definition": "An opportunity is a student turn that remains incorrect or incomplete after tutor support. "
                       "yes: at more than half of the opportunities the tutor's next turn changes approach "
                       "(different representation, smaller step, demonstration, different question). no: otherwise. "
-                      "not applicable: no opportunity occurred. Record the number of opportunities.",
+                      "not applicable: no failed attempt followed tutor support (for example the first hint "
+                      "succeeded), with 0 opportunities; this is not a low score. Record the number of opportunities.",
     },
 }
 
@@ -330,6 +351,26 @@ CHANGES_FROM_V2 = [
     "Engagement scores observable invitations only, without inferring learner experience.",
     "Four critical-error flags and two secondary measures (diagnosis, adaptation) are recorded beside the scores.",
     "Evidence is cited by turn ID; judges receive the expert-approved reference and never a checker verdict.",
+]
+
+# Rubric change log (plan Appendix B: every rubric change is recorded with the outputs it affects).
+CHANGE_LOG = [
+    {"version": "pedagogy_rubric_v1-draft-2026-12-24", "date": "2026-12-24", "reason": "First draft for M3 review.",
+     "changes": ["Initial rubric v1 (see CHANGES_FROM_V2)."], "affected_outputs": ["none (no ratings yet)"]},
+    {"version": "pedagogy_rubric_v1.1-2026-12-30", "date": "2026-12-30", "reason": "Dr Saha's M3 review.",
+     "changes": [
+         "Coaching and scaffolding is assessed whenever support was warranted, including when the first hint succeeds "
+         "(new scoring note and boundary example); it is Not applicable only when no support was warranted.",
+         "Visible omission of a needed explanation, feedback or support is Applicable with a low score (new general "
+         "rule; Explanation and correction and Feedback no longer send it to Insufficient evidence).",
+         "Insufficient evidence is reserved for missing, interrupted or uninterpretable evidence in every factor "
+         "(Reflection no longer uses 'too few exchanges').",
+         "Adaptation after failure is not applicable, with 0 opportunities, when no failed attempt follows tutor "
+         "support.",
+         "Validator v4.1 enforces it: Explanation and correction, Feedback, Coaching and Engagement cannot be Not "
+         "applicable once a tutor has responded to the seeded incorrect start."],
+     "affected_outputs": ["m3 rubric document, sample packets, worked example, judge prompt v4 (new hash), dry run; "
+                          "no human or live judge ratings existed yet"]},
 ]
 
 # Real excerpts from legacy v3 DEVELOPMENT transcripts (the four episodes already shown as M1 traces, so no new legacy

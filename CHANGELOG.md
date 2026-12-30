@@ -159,3 +159,23 @@ API retries, too-long status, full attempt logs with selected flag, append-only 
 `tests/test_run_judges_v4.py`; nine verified excerpts from development transcripts D1-D3 in the rubric (quotes checked
 verbatim at build time); `m3/build_worked_example.py` and `m3/worked_example/` (reference rating of D3 for rater
 training, validated against the v4 contract). Production judges and the M1 baseline unchanged.
+
+## M3 review corrections (30 Dec 2026)
+**Changed:** rubric v1.1 per Dr Saha's M3 review (Coaching scored whenever support was warranted, including first-hint
+success; visible omission scored low; Insufficient evidence reserved for missing/interrupted/uninterpretable evidence;
+adaptation not applicable when no failed attempt follows), with `m3/rubric_change_log.md`. Validator v4.1 rejects Not
+applicable for PCK, Feedback, Coaching and Engagement after a tutor response; judge prompt, packets, worked example,
+dry run and prompt hashes regenerated; 11 new regression checks in `tests/test_contract_v4.py`.
+
+## M4 preparation, Aryan's side (30 Dec 2026, no live calls)
+**Added:** `m4/frozen_judge_config.json` (draft; built by `m4/build_judge_config.py`): pinned judges `mistral-small-2603`
+(reasoning off; replaces the moving alias `mistral-medium-latest`), `qwen/qwen3.8-27b` (instruct mode), `command-a-03-2025`;
+temperature 0, JSON, 4,096 output tokens, $15 pilot judge cap. Runner upgraded: refuses a prompt that does not match the
+config fingerprint, dataset-role check (pilot never mixed with main/held-out), persistent spend ledger and cap,
+per-attempt log appended before moving on (resolved model, token usage, cost), per-judge checkpoints and first-valid
+resume after a crash. `m4/evidence_support_audit.py` (quote validity separate from support for the score),
+`m4/build_pilot_packets.py`, `m4/calibration.py` (immutable pre-discussion ratings; judge-human comparison),
+`m4/demo_report.py`, `m4/mock_demo_run.py` (end-to-end rehearsal, labelled MOCK), `m4/pilot_report_aryan_section.md`,
+`m4/README.md`, `development/ratings/calibration_ratings.csv` (header), rating forms gain `minutes_spent`;
+`m4/independent_check_judged.py` (independent recomputation of judged records), `m4/calibration.py time` (annotation time); tests `tests/test_run_judges_v4.py` (31) and `tests/test_m4_tools.py` (35). Shared mock conversion moved to
+`m3/legacy_mock_export.py`. Production M1 judges unchanged.

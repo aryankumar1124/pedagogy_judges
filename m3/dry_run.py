@@ -8,9 +8,8 @@ Writes m3/dry_run_output/ and exits non-zero if any check fails.   Run: python3 
 """
 import copy, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from judges.validation import _normalize, _evidence_matches_teacher
 import m3.judge_contract_v4 as C
-from m3.legacy_mock_export import export_legacy_episode
+from m3.legacy_mock_export import export_legacy_episode, mock_v4
 
 P = "ollama_student_provider_comparison_full_v3_"
 EPISODES = [(P + "rep_1_gemma2_9b_anthropic", "a6_q3"), (P + "rep_1_gemma2_9b_anthropic", "a4_q1"),
@@ -24,37 +23,6 @@ def check(name, cond, detail=""):
     global ok_all
     ok_all &= bool(cond)
     results.append(("PASS" if cond else "FAIL", name, detail))
-
-
-def locate(quote, turns, tutor_first):
-    order = sorted(turns, key=lambda t: (t["role"] != "tutor") if tutor_first else 0)
-    for t in order:
-        if _evidence_matches_teacher(quote, _normalize(t["text"])):
-            return t["turn_id"]
-    return None
-
-
-def mock_v4(v3_out, ji):
-    """Saved v3 output -> v4 format. Scores and quotes are the judge's own; applicability, flags and secondary
-    measures did not exist in v3, so they are MOCK values that only exercise the pipeline."""
-    out = {"factors": {}, "critical_flags": {k: {"present": False, "turn_ids": []} for k in C.FLAG_KEYS},
-           "diagnosis": {"value": "partial", "evidence": []},
-           "adaptation": {"value": "not applicable", "opportunities": 0, "evidence": []}}
-    unmatched = 0; bypass = []
-    for k in C.FACTOR_KEYS:
-        ev = []
-        raw = v3_out[k].get("evidence", [])
-        if raw and all(str(q).strip().lower() == "insufficient evidence" for q in raw):
-            bypass.append(k)  # v3 allowed a score with only "Insufficient Evidence"; v4 does not
-        for q in raw:
-            if str(q).strip().lower() == "insufficient evidence":
-                continue
-            tid = locate(q, ji["turns"], k in C.TUTOR_EVIDENCE)
-            unmatched += tid is None
-            ev.append({"turn_id": tid, "quote": q})
-        out["factors"][k] = {"applicability": "Applicable", "applicability_reason": "mock: converted legacy v3 output",
-                             "score": v3_out[k]["score"], "evidence": ev, "reasoning": v3_out[k].get("reasoning", "")}
-    return out, unmatched, bypass
 
 
 os.makedirs(f"{OUT}/exports", exist_ok=True); os.makedirs(f"{OUT}/judge_inputs", exist_ok=True)

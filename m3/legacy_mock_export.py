@@ -8,7 +8,9 @@ judges or raters (build_judge_input drops it).
 """
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import m3.judge_contract_v4 as C
 from m3.judge_contract_v4 import sha256
+from judges.validation import _normalize, _evidence_matches_teacher
 
 RAW = "swayam_pedagogy_v3/aryan_v3_handoff/raw"
 REFERENCE_PLACEHOLDER = ("PLACEHOLDER (legacy v3 format sample): no expert-approved reference exists for legacy "
@@ -62,3 +64,34 @@ def export_legacy_episode(run_id, episode_id, code_revision="legacy-v3"):
         "checker_events": events,
         "termination": {"reason": e.get("termination_reason"), "final_turn_id": turns[-1]["turn_id"] if turns else None},
     }
+
+
+def locate(quote, turns, tutor_first):
+    order = sorted(turns, key=lambda t: (t["role"] != "tutor") if tutor_first else 0)
+    for t in order:
+        if _evidence_matches_teacher(quote, _normalize(t["text"])):
+            return t["turn_id"]
+    return None
+
+
+def mock_v4(v3_out, ji):
+    """Saved v3 output -> v4 format. Scores and quotes are the judge's own; applicability, flags and secondary
+    measures did not exist in v3, so they are MOCK values that only exercise the pipeline."""
+    out = {"factors": {}, "critical_flags": {k: {"present": False, "turn_ids": []} for k in C.FLAG_KEYS},
+           "diagnosis": {"value": "partial", "evidence": []},
+           "adaptation": {"value": "not applicable", "opportunities": 0, "evidence": []}}
+    unmatched = 0; bypass = []
+    for k in C.FACTOR_KEYS:
+        ev = []
+        raw = v3_out[k].get("evidence", [])
+        if raw and all(str(q).strip().lower() == "insufficient evidence" for q in raw):
+            bypass.append(k)  # v3 allowed a score with only "Insufficient Evidence"; v4 does not
+        for q in raw:
+            if str(q).strip().lower() == "insufficient evidence":
+                continue
+            tid = locate(q, ji["turns"], k in C.TUTOR_EVIDENCE)
+            unmatched += tid is None
+            ev.append({"turn_id": tid, "quote": q})
+        out["factors"][k] = {"applicability": "Applicable", "applicability_reason": "mock: converted legacy v3 output",
+                             "score": v3_out[k]["score"], "evidence": ev, "reasoning": v3_out[k].get("reasoning", "")}
+    return out, unmatched, bypass

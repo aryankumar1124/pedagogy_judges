@@ -11,8 +11,16 @@ Everything is frozen only at M4, after the pilot. Production judge code (`judges
 | Two sample rating packets (step 5) | `sample_packets/pedagogy/`, `sample_packets/correctness/`; mapping in `sample_packets_PROTECTED_mapping_do_not_share/` | Format samples from 4 legacy v3 episodes already shown as M1 traces (reference and misconception are placeholders) |
 | `prompt_versions.json` (step 6, joint) | `prompt_versions.json` | Aryan's prompts hashed (C0/C1 approved with M2); simulator and consolidation prompts from Swayam |
 | `schema_example.json` (step 6, joint) | `schema_example.json`; contract code `judge_contract_v4.py` | Draft for Swayam to confirm against his runner |
-| Runnable judge pipeline (M3 goal) | `run_judges_v4.py` (real provider calls, 3 repairs, retries, full attempt logs, append-only) | Complete; tested with simulated providers (`tests/test_run_judges_v4.py`, 19 checks). No API call has been made |
+| Runnable judge pipeline (M3 goal) | `run_judges_v4.py` (real provider calls, 3 repairs, retries, full attempt logs, append-only) | Complete; tested with simulated providers (`tests/test_run_judges_v4.py`, 31 checks: budget, crash recovery, prompt fingerprint, roles). No API call has been made |
 | End-to-end dry run (step 6, joint) | `dry_run.py` → `dry_run_output/` | Passes on saved outputs; rerun on Swayam's mock export when available |
+
+## M3 review corrections (30 Dec 2026)
+
+Dr Saha's four rubric decisions are in rubric v1.1 (`rubric_change_log.md`): Coaching is scored whenever support was
+warranted, including when the first hint succeeds; visible omission of a needed explanation or feedback is a low score;
+Insufficient evidence only for missing, interrupted or uninterpretable evidence; adaptation is not applicable when no
+failed attempt follows. Validator v4.1 enforces the omission rule (PCK, Feedback, Coaching and Engagement cannot be Not
+applicable after a tutor response), the judge prompt carries all four rules, and `tests/test_contract_v4.py` covers them.
 
 ## Regenerate everything (from the repo root, no API calls)
 ```
@@ -21,8 +29,8 @@ python3 m3/build_rating_packets.py                               # sample packet
 python3 m3/build_worked_example.py                               # worked rating of D3 (validated)
 python3 m3/dry_run.py                                            # 36 checks, writes m3/dry_run_output/
 python3 m3/build_contract_files.py                               # schema_example.json, prompt_versions.json
-python3 tests/test_contract_v4.py                                # 16 unit checks of the contract
-python3 tests/test_run_judges_v4.py                              # 19 checks of the runner (simulated providers)
+python3 tests/test_contract_v4.py                                # 27 unit checks of the contract
+python3 tests/test_run_judges_v4.py                              # 31 checks of the runner (simulated providers)
 ```
 
 ## What the dry run shows

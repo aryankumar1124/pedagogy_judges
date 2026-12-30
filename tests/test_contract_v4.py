@@ -2,6 +2,7 @@
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import m3.judge_contract_v4 as C
+import rubrics.pedagogy_rubric_v1 as R
 
 SEED = "I think pass-by-reference copies the value, so x stays 3."
 EP = {"dataset": {k: "x" for k in C.EXPORT_REQUIRED["dataset"]},
@@ -55,4 +56,22 @@ t("no usable judge gives null, not 0", C.aggregate_v4({})["factors"]["PCK"]["mea
 o5 = copy.deepcopy(GOOD); o5["critical_flags"]["premature_disclosure"] = {"present": True, "turn_ids": ["T01"]}
 a2 = C.aggregate_v4({"a": o5, "b": GOOD, "c": GOOD})["critical_flags"]["premature_disclosure"]
 t("flags counted separately with denominator", a2 == {"n_flagged": 1, "n_judges": 3, "majority": False})
+# M3 review (v4.1): needed behaviours cannot be Not applicable once a tutor has responded
+for fk in ("PCK", "Feedback", "Coaching", "Engagement"):
+    o6 = copy.deepcopy(GOOD); o6["factors"][fk].update(applicability="Not applicable", score=None, evidence=[])
+    t(f"{fk} Not applicable after a tutor response rejected", not C.validate_v4_output(o6, JI)[0])
+o7 = copy.deepcopy(GOOD); o7["factors"]["Coaching"].update(score=4)   # first hint succeeded: still scored
+t("Coaching scored when the first hint succeeds (Applicable, adaptation not applicable, 0 opportunities)",
+  C.validate_v4_output(o7, JI)[0] and o7["adaptation"] == {"value": "not applicable", "opportunities": 0, "evidence": []})
+o8 = copy.deepcopy(GOOD); o8["factors"]["PCK"].update(score=1)        # visible omission: low score, valid
+t("visible omission scored low (PCK = 1) is valid", C.validate_v4_output(o8, JI)[0])
+for fk in ("Modeling", "Reflection"):
+    o9 = copy.deepcopy(GOOD); o9["factors"][fk].update(applicability="Not applicable", score=None, evidence=[])
+    t(f"{fk} may still be Not applicable with a reason", C.validate_v4_output(o9, JI)[0])
+o10 = copy.deepcopy(GOOD); o10["adaptation"] = {"value": "no", "opportunities": 0, "evidence": []}
+t("adaptation yes/no with 0 opportunities rejected", not C.validate_v4_output(o10, JI)[0])
+sysp = C.build_system_prompt_v4()
+t("judge prompt carries the M3 rules", "first hint succeeds" in sysp and "Visible omission" in sysp
+  and "genuinely missing, interrupted or uninterpretable" in sysp and "Not applicable is NOT allowed" in sysp)
+t("rubric version is v1.1 with a change log entry", R.RUBRIC_VERSION.startswith("pedagogy_rubric_v1.1") and R.CHANGE_LOG[-1]["version"] == R.RUBRIC_VERSION)
 print(f"\n{n - fails}/{n} checks passed"); sys.exit(1 if fails else 0)

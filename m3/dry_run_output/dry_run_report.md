@@ -1,6 +1,6 @@
 # M3 dry run report
 
-Contract `contract-v4-draft-2026-12-24`, validator `v4-draft`, aggregation `v4-draft`. No API calls. Mock judge outputs are saved v3 outputs converted to v4; their applicability, flags and secondary measures are placeholders that only exercise the pipeline.
+Contract `contract-v4.1-2026-12-30`, validator `v4.1`, aggregation `v4`. No API calls. Mock judge outputs are saved v3 outputs converted to v4; their applicability, flags and secondary measures are placeholders that only exercise the pipeline.
 
 **Result: ALL CHECKS PASSED** (36/36)
 

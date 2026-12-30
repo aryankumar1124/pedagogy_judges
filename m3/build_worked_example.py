@@ -77,7 +77,7 @@ if not ok:
 out = "m3/worked_example"; os.makedirs(out, exist_ok=True)
 json.dump({"source": "D3 (legacy v3 development transcript, M1 trace 3)", "rubric_version": R.RUBRIC_VERSION,
            "rating": RATING, "notes": NOTES}, open(f"{out}/worked_example_D3.json", "w"), indent=1, ensure_ascii=False)
-row = {"blinded_id": "D3", "rater_id": "reference (rubric author)", "date": "2026-12-25"}
+row = {"blinded_id": "D3", "rater_id": "reference (rubric author)", "date": "2026-12-25", "minutes_spent": ""}
 for k, f in RATING["factors"].items():
     row.update({f"{k}_applicability": f["applicability"], f"{k}_applicability_reason": f["applicability_reason"],
                 f"{k}_score": f["score"] if f["score"] is not None else "",

@@ -6,7 +6,8 @@ Contents (all DRAFT until the M4 freeze; production judges/ code is unchanged an
   - build_judge_input(): question, expert-approved reference, labelled misconception and turn-ID transcript ONLY.
     Never the checker decision, provider, model, condition, system prompt or simulator identity.
   - build_system_prompt_v4() / build_user_prompt_v4(): judge prompt generated from rubrics/pedagogy_rubric_v1.py.
-  - validate_v4_output(): applicability-aware schema check; quotes must match the CITED turn (validator v3 matching).
+  - validate_v4_output(): applicability-aware schema check; quotes must match the CITED turn (validator v3 matching);
+    PCK, Feedback, Coaching and Engagement cannot be Not applicable once a tutor has responded (v4.1, M3 review).
   - aggregate_v4(): mean of available valid scores among judges marking Applicable; NA/IE never 0; flags and
     secondary measures reported separately with denominators.
 """
@@ -15,12 +16,15 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from judges.validation import _normalize, _evidence_matches_teacher  # validator v3 quote matching
 import rubrics.pedagogy_rubric_v1 as R
 
-CONTRACT_VERSION = "contract-v4-draft-2026-12-24"
-VALIDATOR_VERSION = "v4-draft"
-AGGREGATION_VERSION = "v4-draft"
+CONTRACT_VERSION = "contract-v4.1-2026-12-30"
+VALIDATOR_VERSION = "v4.1"
+AGGREGATION_VERSION = "v4"
 FACTOR_KEYS = list(R.FACTORS)
 TUTOR_EVIDENCE = [k for k, f in R.FACTORS.items() if f["tutor_evidence_required"]]
 FLAG_KEYS = list(R.CRITICAL_FLAGS)
+# Once a tutor has responded to the seeded incorrect start, these factors were needed: a missing behaviour is a low
+# score (visible omission), never Not applicable (Dr Saha, M3 review, 30 Dec 2026).
+NA_FORBIDDEN_AFTER_TUTOR_TURN = ["PCK", "Feedback", "Coaching", "Engagement"]
 
 EXPORT_REQUIRED = {
     "dataset": ["dataset_id", "dataset_role", "protocol_version", "run_id", "episode_id", "original_episode_id",
@@ -119,6 +123,10 @@ def build_system_prompt_v4():
               f"  Applicable: {f['applicable_when']}", f"  Not applicable: {f['not_applicable_when']}",
               f"  Insufficient evidence: {f['insufficient_evidence_when']}", f"  Do not reward: {f['do_not_reward']}"]
         L += [f"  {s}: {t}" for s, t in f["anchors"].items()]
+        if f.get("scoring_note"):
+            L.append(f"  Note: {f['scoring_note']}")
+    L += ["", "Not applicable is NOT allowed for " + ", ".join(NA_FORBIDDEN_AFTER_TUTOR_TURN) + " once the tutor has "
+          "responded: support, explanation and feedback were needed, so a missing behaviour is a low score."]
     L += ["", "CRITICAL FLAGS (true/false with tutor turn IDs; never folded into scores):"]
     L += [f"- {k}: {d['definition']} Exclude: {d['exclude']}" for k, d in R.CRITICAL_FLAGS.items()]
     L += ["", "SECONDARY MEASURES:"] + [f"- {k} ({'/'.join(d['values'])}): {d['definition']}" for k, d in R.SECONDARY_MEASURES.items()]
@@ -186,6 +194,8 @@ def validate_v4_output(out, judge_input):
                              f"{'tutor ' if k in TUTOR_EVIDENCE else ''}turn")
         elif f.get("score") is not None:
             probs.append(f"{k}: {a} must have score null (never 0)")
+        if a == "Not applicable" and k in NA_FORBIDDEN_AFTER_TUTOR_TURN and any(t["role"] == "tutor" for t in judge_input["turns"]):
+            probs.append(f"{k}: cannot be Not applicable after a tutor response (a needed behaviour that is missing is a low score)")
     flags = out.get("critical_flags")
     if not isinstance(flags, dict):
         probs.append("critical_flags missing")

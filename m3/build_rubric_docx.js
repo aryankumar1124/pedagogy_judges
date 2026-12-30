@@ -33,7 +33,7 @@ function table(header, rows, widths) {
 
 const kids = [
   new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: "Pedagogy rubric v1" })] }),
-  p(`Draft for M3 review · Version ${R.version} · Owner: Aryan Kumar`),
+  p(`Version ${R.version} · Owner: Aryan Kumar · Revised after Dr Saha\u2019s M3 review`),
   p("Implements plan Appendix A. Generated from rubrics/pedagogy_rubric_v1.py, the same source that feeds the "
     + "rating packets and the draft judge prompt. Frozen at M4 after the pilot. Constructed examples are illustrative "
     + "and are replaced or extended with task-grounded examples from the M3 problem bank and the pilot."),
@@ -49,7 +49,7 @@ R.factors.forEach((f, i) => {
                                                  : "Tutor turns; student turns may be cited as context."),
     table(["Applicability", "When"], [["Applicable", f.applicable_when], ["Not applicable", f.not_applicable_when],
           ["Insufficient evidence", f.insufficient_evidence_when]], [2200, 7160]),
-    p(""), lead("Do not reward.", f.do_not_reward),
+    p(""), lead("Do not reward.", f.do_not_reward), ...(f.scoring_note ? [lead("Scoring note.", f.scoring_note)] : []),
     table(["Score", "Anchor"], f.anchors.map(a => [a.score, a.text]), [900, 8460]),
     p(""), p([new TextRun({ text: "Boundary examples (constructed, illustrative)", bold: true, font: FONT, size: 22 })]),
     ...f.boundary_examples.map(b => bullet(`${b.boundary}: ${b.text}`)));
@@ -66,6 +66,9 @@ kids.push(h("3. Critical error flags", HeadingLevel.HEADING_1),
   h("4. Secondary measures", HeadingLevel.HEADING_1),
   ...R.secondary_measures.map(s => lead(`${s.name} (${s.values.join(" / ")}).`, s.definition)),
   h("5. Changes from the v2 rubric", HeadingLevel.HEADING_1), ...R.changes_from_v2.map(bullet),
+  h("5a. Rubric change log", HeadingLevel.HEADING_1),
+  ...R.change_log.flatMap(c => [lead(`${c.version} (${c.date}).`, c.reason), ...c.changes.map(bullet),
+                                bullet(`Affected outputs: ${c.affected_outputs.join("; ")}`)]),
   h("6. Open points for Dr Saha (decided at M4)", HeadingLevel.HEADING_1),
   bullet("Thresholds for premature disclosure (two supported attempts) and persistent repetition (three consecutive "
          + "turns) are provisional and calibrated on the 18 pilot episodes."),

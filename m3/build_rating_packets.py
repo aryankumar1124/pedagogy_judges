@@ -21,11 +21,11 @@ P = "ollama_student_provider_comparison_full_v3_"
 SAMPLE_EPISODES = [(P + "rep_1_gemma2_9b_anthropic", "a6_q3"), (P + "rep_1_gemma2_9b_anthropic", "a4_q1"),
                    (P + "rep_1_llama3_2_1b_openai", "a7_q3"), (P + "rep_1_gemma3_27b_anthropic", "a4_q1")]
 
-PED_FORM = (["blinded_id", "rater_id", "date"] +
+PED_FORM = (["blinded_id", "rater_id", "date", "minutes_spent"] +
             [f"{k}_{c}" for k in FACTOR_KEYS for c in ("applicability", "applicability_reason", "score", "evidence_turn_ids", "note")] +
             [f"flag_{k}_{c}" for k in FLAG_KEYS for c in ("present", "turn_ids")] +
             ["diagnosis", "diagnosis_turn_ids", "adaptation", "adaptation_opportunities", "comments"])
-COR_FORM = ["blinded_id", "rater_id", "date", "answer_correctness", "reasoning_correctness", "partial_progress",
+COR_FORM = ["blinded_id", "rater_id", "date", "minutes_spent", "answer_correctness", "reasoning_correctness", "partial_progress",
             "evidence", "comments"]
 
 
@@ -53,7 +53,8 @@ def pedagogy_instructions():
           "- `flag_<flag>_present`: yes or no; `flag_<flag>_turn_ids`: tutor turn IDs if yes."]
     L += [f"  - `{k}`: {d['definition']} Exclude: {d['exclude']}" for k, d in R.CRITICAL_FLAGS.items()]
     L += [f"- `{k}`: {' / '.join(d['values'])}. {d['definition']}" for k, d in R.SECONDARY_MEASURES.items()]
-    L += ["- Record your rater ID and the date on every row. Do not edit item files."]
+    L += ["- Record your rater ID, the date and `minutes_spent` (time for that item, to the nearest minute) on every "
+          "row. Do not edit item files."]
     return "\n".join(L) + "\n"
 
 
@@ -70,7 +71,7 @@ def correctness_instructions():
         "automatically validate the explanation.",
         "- `partial_progress`: which required parts are correct (follow the task's partial-credit criteria).",
         "- `evidence`: a short quote supporting your judgement.",
-        "- Record your rater ID and the date on every row.", ""])
+        "- Record your rater ID, the date and `minutes_spent` (time for that item) on every row.", ""])
 
 
 def build(exports, out_dir, seed, protected_dir):

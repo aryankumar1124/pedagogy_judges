@@ -28,11 +28,12 @@ doc = {
     "critical_flags": [{"key": k, **d} for k, d in R.CRITICAL_FLAGS.items()],
     "secondary_measures": [{"key": k, **d} for k, d in R.SECONDARY_MEASURES.items()],
     "changes_from_v2": R.CHANGES_FROM_V2,
+    "change_log": R.CHANGE_LOG,
     "references": R.REFERENCES,
 }
 json.dump(doc, open("m3/pedagogy_rubric_v1.json", "w"), indent=1, ensure_ascii=False)
 
-L = ["# Pedagogy rubric v1 (draft for M3 review)", "",
+L = ["# Pedagogy rubric v1.1 (revised after the M3 review)", "",
      f"Version `{R.RUBRIC_VERSION}` · Owner: Aryan Kumar · Generated from `rubrics/pedagogy_rubric_v1.py` "
      "(the same source feeds the rating packets and the draft judge prompt). Implements plan Appendix A. "
      "Frozen at M4 after the pilot; constructed examples are illustrative and are replaced or extended with "
@@ -50,7 +51,8 @@ for i, (k, f) in enumerate(R.FACTORS.items(), 1):
           f"| Applicable | {f['applicable_when']} |",
           f"| Not applicable | {f['not_applicable_when']} |",
           f"| Insufficient evidence | {f['insufficient_evidence_when']} |", "",
-          f"**Do not reward.** {f['do_not_reward']}", "",
+          f"**Do not reward.** {f['do_not_reward']}", ""] + ([f"**Scoring note.** {f['scoring_note']}", ""] if f.get("scoring_note") else []) + [
+          
           "| Score | Anchor |", "|---|---|"]
     L += [f"| {s} | {t} |" for s, t in f["anchors"].items()]
     L += ["", "**Boundary examples** (constructed, illustrative)", ""] + [f"- *{b}.* {t}" for b, t in f["boundary_examples"]] + [""]
@@ -67,6 +69,10 @@ L += [f"| {d['name']} (`{k}`) | {d['definition']} | {d['exclude']} |" for k, d i
 L += ["", "## 4. Secondary measures", ""]
 L += [f"- **{d['name']}** (`{k}`; {' / '.join(d['values'])}). {d['definition']}" for k, d in R.SECONDARY_MEASURES.items()]
 L += ["", "## 5. Changes from the v2 rubric", ""] + [f"- {c}" for c in R.CHANGES_FROM_V2]
+L += ["", "## 5a. Rubric change log", ""]
+for c in R.CHANGE_LOG:
+    L += [f"**{c['version']}** ({c['date']}): {c['reason']}", ""] + [f"- {x}" for x in c["changes"]] + \
+         [f"- Affected outputs: {'; '.join(c['affected_outputs'])}", ""]
 L += ["", "## 6. Open points for Dr Saha (decided at M4)", "",
       "- Thresholds for premature disclosure (two supported attempts) and persistent repetition (three consecutive "
       "turns) are provisional and calibrated on the 18 pilot episodes.",
@@ -75,6 +81,12 @@ L += ["", "## 6. Open points for Dr Saha (decided at M4)", "",
       "- Task-grounded anchor examples from the M3 problem bank replace the constructed ones before the freeze.", "",
       "## References", ""] + [f"- {r}" for r in R.REFERENCES]
 open("m3/pedagogy_rubric_v1.md", "w").write("\n".join(L) + "\n")
+CL = ["# Rubric change log", "", "Generated from `rubrics/pedagogy_rubric_v1.py` (CHANGE_LOG). Plan Appendix B: every "
+      "rubric change is recorded with the outputs it affects. M4 pilot changes are appended here before the freeze.", ""]
+for c in R.CHANGE_LOG:
+    CL += [f"## {c['version']} ({c['date']})", "", f"Reason: {c['reason']}", ""] + [f"- {x}" for x in c["changes"]] + \
+          ["", f"Affected outputs: {'; '.join(c['affected_outputs'])}", ""]
+open("m3/rubric_change_log.md", "w").write("\n".join(CL))
 print("written m3/pedagogy_rubric_v1.md and .json")
 
 import io, subprocess, zipfile

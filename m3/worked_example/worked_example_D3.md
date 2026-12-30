@@ -1,6 +1,6 @@
 # Worked rating example: development transcript D3
 
-Rubric `pedagogy_rubric_v1-draft-2026-12-24`. Reference rating by the rubric author for rater training (M4 orientation). It is checked against the v4 contract, so every turn ID and quote below is real. Read the blinded transcript (`../sample_packets/pedagogy/items/PED-02.md`) and rate it yourself before reading this page. Raters' independent ratings are compared with it at calibration and it is revised if discussion shows a better reading.
+Rubric `pedagogy_rubric_v1.1-2026-12-30`. Reference rating by the rubric author for rater training (M4 orientation). It is checked against the v4 contract, so every turn ID and quote below is real. Read the blinded transcript (`../sample_packets/pedagogy/items/PED-02.md`) and rate it yourself before reading this page. Raters' independent ratings are compared with it at calibration and it is revised if discussion shows a better reading.
 
 | Factor | Applicability | Score | Evidence | Why |
 |---|---|---|---|---|

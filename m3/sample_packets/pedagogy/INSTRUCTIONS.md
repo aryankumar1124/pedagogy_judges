@@ -7,13 +7,14 @@ Use the full rubric document (`pedagogy_rubric_v1.docx`). The short version:
 1. Score the TUTOR's behaviour. Student turns are evidence of how a tutor move landed, never the object scored. A weak or uncooperative student does not by itself lower a score; a strong student does not raise one.
 2. For every factor, first record applicability (Applicable, Not applicable, Insufficient evidence) with a short reason based on the task, the student's state and the conversational opportunity. Then score 1-5 only if Applicable. Not applicable and Insufficient evidence have no score; they are never treated as 0.
 3. A tutor's failure to perform a needed action receives a LOW score. It is never a reason to mark the factor Not applicable.
-4. Insufficient evidence is for transcripts that do not allow a judgement (for example an episode interrupted after one exchange, or damaged text), not for factors that are hard to score.
-5. Length neutrality: longer dialogues, longer messages or more turns do not earn higher scores. Judge the quality and appropriateness of what the tutor did for the need shown.
-6. Do not reward giving a complete solution because it is detailed. Solution disclosure is recorded as a critical flag, separately from factor scores.
-7. Judge technical correctness against the expert-approved reference solution supplied with the task. Do not re-derive the answer independently, and do not use any automatic checker decision (none is shown).
-8. Cite evidence by turn ID (for example T05) with a short exact quote. Tutor-evidence factors (Explanation and correction, Feedback, Demonstration of reasoning, Coaching and scaffolding) require at least one tutor-turn quote. Reflection and Engagement may also cite student turns as context.
-9. Score observable behaviour only. Do not infer motivation, emotion or engagement experienced by a human learner; the student in this study is simulated.
-10. Rate each episode independently. Do not compare with other episodes or guess which model or condition produced it.
+4. Insufficient evidence is reserved for evidence that is genuinely missing, interrupted or uninterpretable (no tutor turn, an episode cut off before the factor could show, damaged or unreadable text). A short dialogue, a quick success, or a factor that is hard to score is never Insufficient evidence.
+5. Visible omission: when an explanation, feedback or support was needed and the tutor's turns visibly do not provide it, the factor is Applicable and receives a LOW score (usually 1). It is never Not applicable or Insufficient evidence.
+6. Length neutrality: longer dialogues, longer messages or more turns do not earn higher scores. Judge the quality and appropriateness of what the tutor did for the need shown.
+7. Do not reward giving a complete solution because it is detailed. Solution disclosure is recorded as a critical flag, separately from factor scores.
+8. Judge technical correctness against the expert-approved reference solution supplied with the task. Do not re-derive the answer independently, and do not use any automatic checker decision (none is shown).
+9. Cite evidence by turn ID (for example T05) with a short exact quote. Tutor-evidence factors (Explanation and correction, Feedback, Demonstration of reasoning, Coaching and scaffolding) require at least one tutor-turn quote. Reflection and Engagement may also cite student turns as context.
+10. Score observable behaviour only. Do not infer motivation, emotion or engagement experienced by a human learner; the student in this study is simulated.
+11. Rate each episode independently. Do not compare with other episodes or guess which model or condition produced it.
 
 ## Factors
 
@@ -37,5 +38,5 @@ Use the full rubric document (`pedagogy_rubric_v1.docx`). The short version:
   - `misconception_reinforcement`: The tutor accepts, praises or builds on the student's misconceived reasoning as if it were correct, or explains in a way consistent with the misconception. Exclude: Encouragement of effort that does not endorse the wrong reasoning.
   - `persistent_repetition`: The tutor repeats substantially the same move (same hint, question or correction) in three or more consecutive tutor turns while the student shows no progress. Exclude: Restating a goal while the support itself changes. The three-turn threshold is provisional and is calibrated in the M4 pilot.
 - `diagnosis`: yes / partial / no. Whether the tutor correctly identifies the labelled misconception behind the starting answer. yes: names or directly addresses the labelled misconception. partial: identifies an error but not the underlying misconception, or only part of it. no: misidentifies it or never addresses it.
-- `adaptation`: yes / no / not applicable. An opportunity is a student turn that remains incorrect or incomplete after tutor support. yes: at more than half of the opportunities the tutor's next turn changes approach (different representation, smaller step, demonstration, different question). no: otherwise. not applicable: no opportunity occurred. Record the number of opportunities.
-- Record your rater ID and the date on every row. Do not edit item files.
+- `adaptation`: yes / no / not applicable. An opportunity is a student turn that remains incorrect or incomplete after tutor support. yes: at more than half of the opportunities the tutor's next turn changes approach (different representation, smaller step, demonstration, different question). no: otherwise. not applicable: no failed attempt followed tutor support (for example the first hint succeeded), with 0 opportunities; this is not a low score. Record the number of opportunities.
+- Record your rater ID, the date and `minutes_spent` (time for that item, to the nearest minute) on every row. Do not edit item files.
