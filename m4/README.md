@@ -19,6 +19,13 @@ pilot raters) come first. Everything below is tested with simulated providers.
 | Six-episode demonstration | commands below + `m4/demo_report.py` | Ready; rehearsed in `m4/mock_demo/` |
 | Handover files | `m4/pilot_report_aryan_section.md`, `development/ratings/calibration_ratings.csv`, `m3/rubric_change_log.md`, `m4/frozen_judge_config.json` | Live-dependent fields PENDING |
 
+## Confirming Swayam's exports (joint handover)
+One command, no API calls: contract, dataset role, unique IDs, identical starting text per seed, blinded judge input,
+runner end to end with fake judges, independent recheck, blinded packets, and the demo report for the demo problem.
+```
+python3 m4/check_partner_exports.py --exports <folder with Swayam's 18 pilot exports> --expected 18 --demo-problem A4-D01
+```
+
 ## Six-episode demonstration (after Swayam completes the first development problem)
 Proposed first development problem: `A4-D01` (first in `m2/development_reservations.csv`); confirm with Swayam.
 Exports must carry `dataset_role: development_pilot`.

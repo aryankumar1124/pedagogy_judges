@@ -179,3 +179,11 @@ resume after a crash. `m4/evidence_support_audit.py` (quote validity separate fr
 `m4/README.md`, `development/ratings/calibration_ratings.csv` (header), rating forms gain `minutes_spent`;
 `m4/independent_check_judged.py` (independent recomputation of judged records), `m4/calibration.py time` (annotation time); tests `tests/test_run_judges_v4.py` (31) and `tests/test_m4_tools.py` (35). Shared mock conversion moved to
 `m3/legacy_mock_export.py`. Production M1 judges unchanged.
+
+## Partner-export compatibility check (30 Dec 2026)
+**Added:** `m4/check_partner_exports.py`: one-command, no-API check that Swayam's pilot exports run through Aryan's side
+unchanged (contract, role, IDs, seed hashes, blinding, runner with fake judges, independent recheck, packets, demo
+report). Verified on the mock exports (11/11) and on deliberately broken copies (each planted problem detected).
+Ran on Swayam's 18 R3 synthetic pilot exports (his commit 64669694; copies in `development/raw/swayam_synthetic/`):
+13/13 checks passed twice, 54/54 judge evaluations selected, exports use the approved C0/C1 prompt hashes; report in
+`m4/partner_compatibility_check.md`.
