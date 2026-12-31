@@ -13,7 +13,7 @@ ratings only; nothing here is estimated where a measurement is required.
 | Selection rule | first valid attempt: original, then up to three repairs (score-blind) |
 | Spending cap (judges, pilot) | $15 across all judges and restarts (persistent ledger); expected judge cost for 18 episodes about $1.65, conservative about $4.94 (resource_estimate.csv) |
 | Measured judge cost | PENDING |
-| SDK versions and one-call smoke test per judge | PENDING (needs Dr Saha's authorization for live calls) |
+| SDK versions and one-call smoke test per judge | PENDING (needs Dr Saha's authorization; command in `m4/README.md`) |
 
 ## 2. Parsing, evidence matching, applicability, missingness, aggregation (plan M4 step 2)
 | Check | Result |
@@ -42,6 +42,8 @@ reason and affected outputs; the pilot is re-judged after any consequential chan
 after discussion, that claim is simplified or removed before production.
 
 ## 6. Rehearsal already completed (no API calls)
+- Swayam's 18 R3 synthetic pilot exports (his commit 64669694) run through this side unchanged: 13/13 checks, 54/54
+  evaluations selected, approved C0/C1 prompt hashes (`m4/partner_compatibility_check.md`).
 - `python3 m4/mock_demo_run.py`: the real runner on five legacy episodes relabelled as pilot copies, with replayed judge
   outputs: 18 simulated calls, 2 missing evaluations (both expected), 3 episodes reproduce the accepted M1 means exactly;
   evidence sheet and demonstration report produced (`m4/mock_demo/`, labelled MOCK, not pilot data).
@@ -53,6 +55,6 @@ after discussion, that claim is simplified or removed before production.
    needs approval and a re-run of the pilot judging.
 2. Mistral moves from the M1 alias `mistral-medium-latest` to the pinned `mistral-small-2603` (approved M2 resource plan).
    Aliases change silently, so the runner now records the model each provider reports for every call.
-3. `reasoning_effort="none"` requires recent SDKs; a one-call smoke test per judge (cost under $0.05) confirms the
-   settings are accepted before the pilot. Needs authorization because it is a live call.
+3. `reasoning_effort="none"` requires recent SDKs; a one-call smoke test per judge (expected about $0.04, capped at
+   $0.15) confirms the settings are accepted before the pilot. Needs authorization because it is a live call.
 4. Spending cap for pilot judging: $15 (requested).

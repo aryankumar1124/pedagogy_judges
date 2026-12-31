@@ -19,6 +19,18 @@ pilot raters) come first. Everything below is tested with simulated providers.
 | Six-episode demonstration | commands below + `m4/demo_report.py` | Ready; rehearsed in `m4/mock_demo/` |
 | Handover files | `m4/pilot_report_aryan_section.md`, `development/ratings/calibration_ratings.csv`, `m3/rubric_change_log.md`, `m4/frozen_judge_config.json` | Live-dependent fields PENDING |
 
+## Smoke test (ONLY after Dr Saha authorizes live calls)
+One real call per judge on one synthetic episode; capped at $0.15 (expected about $0.04). Confirms JSON output,
+reasoning off and the pinned models are accepted, and records resolved model, tokens and cost.
+```
+mkdir -p development/raw/smoke_input && cp development/raw/swayam_synthetic/SYNTHETIC-A4-D01-openai-C0.json development/raw/smoke_input/
+python3 -m pip show mistralai groq cohere | grep -E "^(Name|Version)" > development/reports/sdk_versions.txt
+python3 m3/run_judges_v4.py --exports development/raw/smoke_input --out development/ratings/smoke_test --expect-role development_pilot --cap-usd 0.15
+python3 m4/independent_check_judged.py --judged development/ratings/smoke_test --exports development/raw/smoke_input --expected 1
+```
+If a judge is rejected (for example an SDK too old for `reasoning_effort`), update that SDK, rerun into a new output
+folder, and record the versions; do not change the frozen settings without recording it.
+
 ## Confirming Swayam's exports (joint handover)
 One command, no API calls: contract, dataset role, unique IDs, identical starting text per seed, blinded judge input,
 runner end to end with fake judges, independent recheck, blinded packets, and the demo report for the demo problem.
